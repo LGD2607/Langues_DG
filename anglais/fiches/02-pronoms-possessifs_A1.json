@@ -1,0 +1,362 @@
+{
+  "id": "possessifs_en_A1",
+  "activite": "grammaire",
+  "niveau": "A1",
+  "theme": "Pronoms et adjectifs possessifs",
+  "themeOrdre": 2,
+  "ordre": 1,
+  "titre": "Possessifs anglais",
+  "description": "My, your, his, her, its, our, their ; adjectifs et pronoms possessifs.",
+  "consigne": "Réponds en anglais.",
+  "placeholder": "Écris la réponse en anglais...",
+
+  "cours": {
+    "titre": "Cours : les possessifs anglais",
+    "sections": [
+      {
+        "titre": "Les adjectifs possessifs",
+        "texte": "L'adjectif possessif se place devant le nom. Il indique à qui appartient une personne, un objet ou un animal.",
+        "tableau": {
+          "entetes": ["Sujet", "Possessif", "Exemple"],
+          "lignes": [
+            ["I", "my", "my book"],
+            ["you", "your", "your car"],
+            ["he", "his", "his house"],
+            ["she", "her", "her bag"],
+            ["it", "its", "its tail"],
+            ["we", "our", "our school"],
+            ["they", "their", "their friends"]
+          ]
+        }
+      },
+      {
+        "titre": "Les pronoms possessifs",
+        "texte": "Le pronom possessif remplace le nom déjà connu.",
+        "tableau": {
+          "entetes": ["Adjectif possessif", "Pronom possessif"],
+          "lignes": [
+            ["my", "mine"],
+            ["your", "yours"],
+            ["his", "his"],
+            ["her", "hers"],
+            ["our", "ours"],
+            ["their", "theirs"]
+          ]
+        },
+        "exemples": [
+          {
+            "it": "This is my book.",
+            "fr": "C'est mon livre."
+          },
+          {
+            "it": "This book is mine.",
+            "fr": "Ce livre est à moi."
+          }
+        ]
+      },
+      {
+        "titre": "Pièges fréquents",
+        "points": [
+          "its = son, sa, ses (pour un animal ou une chose).",
+          "it's = it is.",
+          "his est à la fois adjectif possessif et pronom possessif.",
+          "their signifie leur ou leurs."
+        ]
+      },
+      {
+        "titre": "À retenir",
+        "points": [
+          "my, your, his, her, its, our, their",
+          "mine, yours, his, hers, ours, theirs",
+          "Le possessif dépend du propriétaire et non de l'objet."
+        ]
+      }
+    ]
+  },
+
+  "categories": [
+    {
+      "valeur": "adj",
+      "label": "Adjectifs possessifs",
+      "rappel": "my, your, his, her, its, our, their",
+      "rappelOral": "Choisis l'adjectif possessif correct."
+    },
+    {
+      "valeur": "pron",
+      "label": "Pronoms possessifs",
+      "rappel": "mine, yours, his, hers, ours, theirs",
+      "rappelOral": "Remplace le nom par un pronom possessif."
+    },
+    {
+      "valeur": "traduction",
+      "label": "Traduction",
+      "rappel": "Choisis le bon possessif selon le propriétaire.",
+      "rappelOral": "Traduis avec le possessif approprié."
+    },
+    {
+      "valeur": "correction",
+      "label": "Correction d'erreurs",
+      "rappel": "Attention à its et it's.",
+      "rappelOral": "Corrige l'erreur."
+    }
+  ],
+
+  "items": [
+    {
+      "depart": "I have a book.",
+      "solution": "my book",
+      "cat": "adj",
+      "cible": "Complète avec l'adjectif possessif :",
+      "langueDepart": "en"
+    },
+    {
+      "depart": "You have a car.",
+      "solution": "your car",
+      "cat": "adj",
+      "cible": "Complète avec l'adjectif possessif :",
+      "langueDepart": "en"
+    },
+    {
+      "depart": "He has a dog.",
+      "solution": "his dog",
+      "cat": "adj",
+      "cible": "Complète avec l'adjectif possessif :",
+      "langueDepart": "en"
+    },
+    {
+      "depart": "She has a bicycle.",
+      "solution": "her bicycle",
+      "cat": "adj",
+      "cible": "Complète avec l'adjectif possessif :",
+      "langueDepart": "en"
+    },
+    {
+      "depart": "It has a tail.",
+      "solution": "its tail",
+      "cat": "adj",
+      "cible": "Complète avec l'adjectif possessif :",
+      "langueDepart": "en"
+    },
+    {
+      "depart": "We have a house.",
+      "solution": "our house",
+      "cat": "adj",
+      "cible": "Complète avec l'adjectif possessif :",
+      "langueDepart": "en"
+    },
+    {
+      "depart": "They have friends.",
+      "solution": "their friends",
+      "cat": "adj",
+      "cible": "Complète avec l'adjectif possessif :",
+      "langueDepart": "en"
+    },
+    {
+      "depart": "I have a teacher.",
+      "solution": "my teacher",
+      "cat": "adj",
+      "cible": "Complète avec l'adjectif possessif :",
+      "langueDepart": "en"
+    },
+    {
+      "depart": "We have a garden.",
+      "solution": "our garden",
+      "cat": "adj",
+      "cible": "Complète avec l'adjectif possessif :",
+      "langueDepart": "en"
+    },
+    {
+      "depart": "They have a cat.",
+      "solution": "their cat",
+      "cat": "adj",
+      "cible": "Complète avec l'adjectif possessif :",
+      "langueDepart": "en"
+    },
+
+    {
+      "depart": "This book is my book.",
+      "solution": "This book is mine.",
+      "cat": "pron",
+      "cible": "Remplace par un pronom possessif :",
+      "langueDepart": "en"
+    },
+    {
+      "depart": "This bag is her bag.",
+      "solution": "This bag is hers.",
+      "cat": "pron",
+      "cible": "Remplace par un pronom possessif :",
+      "langueDepart": "en"
+    },
+    {
+      "depart": "This car is our car.",
+      "solution": "This car is ours.",
+      "cat": "pron",
+      "cible": "Remplace par un pronom possessif :",
+      "langueDepart": "en"
+    },
+    {
+      "depart": "These books are their books.",
+      "solution": "These books are theirs.",
+      "cat": "pron",
+      "cible": "Remplace par un pronom possessif :",
+      "langueDepart": "en"
+    },
+    {
+      "depart": "This bicycle is your bicycle.",
+      "solution": "This bicycle is yours.",
+      "cat": "pron",
+      "cible": "Remplace par un pronom possessif :",
+      "langueDepart": "en"
+    },
+    {
+      "depart": "This coat is his coat.",
+      "solution": "This coat is his.",
+      "cat": "pron",
+      "cible": "Remplace par un pronom possessif :",
+      "langueDepart": "en"
+    },
+    {
+      "depart": "The idea is our idea.",
+      "solution": "The idea is ours.",
+      "cat": "pron",
+      "cible": "Remplace par un pronom possessif :",
+      "langueDepart": "en"
+    },
+    {
+      "depart": "The classroom is their classroom.",
+      "solution": "The classroom is theirs.",
+      "cat": "pron",
+      "cible": "Remplace par un pronom possessif :",
+      "langueDepart": "en"
+    },
+
+    {
+      "depart": "mon livre",
+      "solution": "my book",
+      "cat": "traduction",
+      "cible": "Traduis en anglais :",
+      "langueDepart": "fr"
+    },
+    {
+      "depart": "ta voiture",
+      "solution": "your car",
+      "cat": "traduction",
+      "cible": "Traduis en anglais :",
+      "langueDepart": "fr"
+    },
+    {
+      "depart": "son chien",
+      "solution": "his dog",
+      "cat": "traduction",
+      "cible": "Traduis en anglais :",
+      "langueDepart": "fr",
+      "variantes": ["her dog"]
+    },
+    {
+      "depart": "notre maison",
+      "solution": "our house",
+      "cat": "traduction",
+      "cible": "Traduis en anglais :",
+      "langueDepart": "fr"
+    },
+    {
+      "depart": "leurs amis",
+      "solution": "their friends",
+      "cat": "traduction",
+      "cible": "Traduis en anglais :",
+      "langueDepart": "fr"
+    },
+    {
+      "depart": "ce livre est à moi",
+      "solution": "this book is mine",
+      "cat": "traduction",
+      "cible": "Traduis en anglais :",
+      "langueDepart": "fr"
+    },
+    {
+      "depart": "cette voiture est à lui",
+      "solution": "this car is his",
+      "cat": "traduction",
+      "cible": "Traduis en anglais :",
+      "langueDepart": "fr"
+    },
+    {
+      "depart": "cette maison est à nous",
+      "solution": "this house is ours",
+      "cat": "traduction",
+      "cible": "Traduis en anglais :",
+      "langueDepart": "fr"
+    },
+    {
+      "depart": "leur école",
+      "solution": "their school",
+      "cat": "traduction",
+      "cible": "Traduis en anglais :",
+      "langueDepart": "fr"
+    },
+    {
+      "depart": "sa queue",
+      "solution": "its tail",
+      "cat": "traduction",
+      "cible": "Traduis en anglais :",
+      "langueDepart": "fr"
+    },
+
+    {
+      "depart": "This is it's tail.",
+      "solution": "This is its tail.",
+      "cat": "correction",
+      "cible": "Corrige l'erreur :",
+      "langueDepart": "en"
+    },
+    {
+      "depart": "The red car is their.",
+      "solution": "The red car is theirs.",
+      "cat": "correction",
+      "cible": "Corrige l'erreur :",
+      "langueDepart": "en"
+    },
+    {
+      "depart": "This book is my.",
+      "solution": "This book is mine.",
+      "cat": "correction",
+      "cible": "Corrige l'erreur :",
+      "langueDepart": "en"
+    },
+    {
+      "depart": "She forgot his bag.",
+      "solution": "She forgot her bag.",
+      "cat": "correction",
+      "cible": "Corrige l'erreur :",
+      "langueDepart": "en"
+    },
+    {
+      "depart": "We love their country.",
+      "solution": "We love our country.",
+      "cat": "correction",
+      "cible": "Corrige l'erreur :",
+      "langueDepart": "en"
+    },
+    {
+      "depart": "This bicycle is yours.",
+      "solution": "This bicycle is yours.",
+      "cat": "correction",
+      "cible": "Corrige l'erreur :",
+      "langueDepart": "en"
+    },
+    {
+      "depart": "The bags are ours.",
+      "solution": "The bags are ours.",
+      "cat": "correction",
+      "cible": "Corrige l'erreur :",
+      "langueDepart": "en"
+    },
+    {
+      "depart": "Its a nice car.",
+      "solution": "It's a nice car.",
+      "cat": "correction",
+      "cible": "Corrige l'erreur :",
+      "langueDepart": "en"
+    }
+  ]
+}
