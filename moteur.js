@@ -1,0 +1,1706 @@
+// Réglages propres à la langue : définis dans config.js (window.CONFIG_LANGUE), valeurs italiennes par défaut.
+const CFG = Object.assign({
+    langue: "it", prefixeLangue: "atelier_it_",
+    githubOwner: "LGD2607", githubRepo: "Langues_DG", githubRef: "HEAD",
+    dossierFiches: "fiches", dossierSauvegardes: "Sauvegardes",
+    descGist: "Atelier Italien dictionnaire",
+    nomLangue: "italien", nomApp: "Atelier Italien", codeVoix: "it-IT",
+    articles: ["il", "lo", "la", "i", "gli", "le", "un", "uno", "una", "les", "des", "une"],
+    articlesApos: ["l", "un", "dell", "all"],
+    regroupeFormes: true, promptExtra: "", socle: null, cheminSW: "sw.js"
+}, window.CONFIG_LANGUE || {});
+const GITHUB_OWNER = CFG.githubOwner;
+const GITHUB_REPO  = CFG.githubRepo;
+const GITHUB_REF   = CFG.githubRef;
+function regexDossier(d){ return new RegExp("^" + d.replace(/[.*+?^${}()|[\]\\]/g, "\\$&") + "\\/[^/]+\\.json$", "i"); }
+
+const LISTE_MODELES_FREE_PAR_DEFAUT = [
+    "openrouter/free",
+    "meta-llama/llama-3.3-70b-instruct:free",
+    "mistralai/mistral-small-3.1-24b-instruct:free",
+    "google/gemma-3-27b-it:free",
+    "qwen/qwen3-coder:free",
+    "google/gemma-4-31b-it:free",
+    "google/gemma-4-26b-a4b-it:free",
+    "nvidia/nemotron-3-ultra-550b-a55b:free",
+    "inclusionai/ling-3.2-flash:free",
+    "baidu/ernie-5.5-flash-preview:free",
+    "nvidia/nemotron-3.5-lightning:free"
+];
+
+const SOCLE_ITALIEN = [
+  {
+    "id": "vocabulaire_dictionnaire_A2",
+    "activite": "dictionnaire",
+    "niveau": "A2",
+    "titre": "Vocabulaire & Dictionnaire personnel (FR ↔ IT)",
+    "description": "Répertoire unifié de vocabulaire et dictionnaire personnel.",
+    "categories": [
+      { "valeur": "general", "label": "Général", "sousCategories": [] }
+    ],
+    "items": [
+      { "id": "voc_001", "cat": "general", "mot": "la testa", "traduction": "la tête" }
+    ]
+  }
+];
+const SOCLE_FICHES_DEFAUT = Array.isArray(CFG.socle) ? CFG.socle : SOCLE_ITALIEN;
+
+let fiches = [];
+let ficheActuelle = null;
+let itemsFiltres = [];
+let courant = null;
+let sensCourant = "FR_IT";
+let bonnes = 0;
+let total = 0;
+
+document.getElementById("dicoDateAjout").value = new Date().toISOString().slice(0, 10);
+
+function normaliser(txt){
+    return (txt || "")
+        .toLowerCase()
+        .normalize("NFD")
+        .replace(/[\u0300-\u036f]/g, "")
+        .replace(/[.,!?;:()«»"'’‘`]/g, "")
+        .replace(/\s+/g, " ")
+        .trim();
+}
+
+function slugifier(txt){
+    return (txt || "")
+        .toLowerCase()
+        .normalize("NFD")
+        .replace(/[\u0300-\u036f]/g, "")
+        .replace(/[^a-z0-9]+/g, "_")
+        .replace(/^_+|_+$/g, "") || "element";
+}
+
+function pauseMs(ms){
+    return new Promise(resolve => setTimeout(resolve, ms));
+}
+
+function toggleDrawer(id){
+    const el = document.getElementById(id);
+    el.style.display = (el.style.display === "block") ? "none" : "block";
+}
+
+// ============================================================================
+// NORMALISATION & CHARGEMENT GITHUB (FICHES + DERNIÈRE SAUVEGARDE UNIQUEMENT)
+// ============================================================================
+
+function normaliserCategories(rawCats){
+    if(!Array.isArray(rawCats) || rawCats.length === 0){
+        return [{ valeur: "general", label: "Général", sousCategories: [] }];
+    }
+    return rawCats.map(c => ({
+        valeur: c.valeur || slugifier(c.label),
+        label: c.label || c.valeur,
+        rappel: c.rappel || "",
+        rappelOral: c.rappelOral || "",
+        sousCategories: Array.isArray(c.sousCategories)
+            ? c.sousCategories.map(sc => ({
+                valeur: sc.valeur || slugifier(sc.label),
+                label: sc.label || sc.valeur
+            }))
+            : []
+    }));
+}
+
+function normaliserFicheJson(raw){
+    if(!raw || !Array.isArray(raw.items)) return null;
+    const id = raw.id || ((raw.activite || "activite") + "_" + (raw.niveau || "A2"));
+    const categories = normaliserCategories(raw.categories);
+    const items = raw.items.map((it, idx) => {
+        const motIt = it.mot || it.solution || it.reponse || "";
+        const tradFr = it.traduction || it.depart || "";
+        const cible = it.cible || it.formeCible || it.temps || "";
+        return {
+            id: it.id || `${id}_${idx + 1}`,
+            cat: it.cat || categories[0].valeur,
+            sousCat: it.sousCat || "",
+            mot: motIt,
+            traduction: tradFr,
+            depart: it.depart || tradFr,
+            solution: it.solution || it.reponse || motIt,
+            cible: cible,
+            variantesFr: Array.isArray(it.variantesFr) ? it.variantesFr : [],
+            variantesIt: Array.isArray(it.variantesIt) ? it.variantesIt : (Array.isArray(it.variantesCible) ? it.variantesCible : (Array.isArray(it.variantes) ? it.variantes : [])),
+            phrase: it.phrase || it.exemple || "",
+            traductionPhrase: it.traductionPhrase || "",
+            accords: it.accords || "",
+            irreguliersConjugaison: it.irreguliersConjugaison || "",
+            note: it.note || "",
+            dateAjout: it.dateAjout || "",
+            aCompleter: Boolean(it.aCompleter),
+            exercice: Boolean(!it.mot && !it.traduction && it.depart && it.solution),
+            maj: Number(it.maj) || 0
+        };
+    }).filter(it => it.aCompleter || (it.depart && it.solution) || (it.mot && it.traduction));
+
+    if(!items.length) return null;
+    return {
+        id,
+        activite: raw.activite || id,
+        niveau: raw.niveau || "A2",
+        titre: raw.titre || id,
+        description: raw.description || "",
+        theme: raw.theme || "",
+        themeOrdre: Number(raw.themeOrdre) || 0,
+        ordre: Number(raw.ordre) || 0,
+        consigne: raw.consigne || "",
+        placeholder: raw.placeholder || "",
+        cours: (raw.cours && Array.isArray(raw.cours.sections)) ? raw.cours : null,
+        categories,
+        items
+    };
+}
+
+function ajouterOuRemplacerFiche(ficheNorm){
+    const idx = fiches.findIndex(f => f.id === ficheNorm.id);
+    if(idx !== -1){
+        if(ficheNorm.activite === "dictionnaire"){
+            ficheNorm.items = fusionnerItemsDico(fiches[idx].items, ficheNorm.items);
+            fiches[idx] = ficheNorm;
+            sauverLocal();
+        } else fiches[idx] = ficheNorm;
+    }
+    else fiches.push(ficheNorm);
+}
+
+function appliquerSauvegardeJson(data){
+    if(!data || typeof data !== "object") return;
+    if(typeof data.bonnes === "number") bonnes = data.bonnes;
+    if(typeof data.total === "number") total = data.total;
+    if(Array.isArray(data.fiches)){
+        data.fiches.forEach(rawF => {
+            const norm = normaliserFicheJson(rawF);
+            if(norm) ajouterOuRemplacerFiche(norm);
+        });
+    }
+    const sc = document.getElementById("bonnes");
+    const st = document.getElementById("total");
+    if(sc) sc.textContent = String(bonnes);
+    if(st) st.textContent = String(total);
+}
+
+async function chargerJsonDepuisGitHub(){
+    const statutEl = document.getElementById("statutSeance");
+    if(statutEl){
+        statutEl.textContent = "Récupération des fiches et de la dernière sauvegarde depuis GitHub...";
+    }
+
+    try {
+        const treeUrl = `https://api.github.com/repos/${GITHUB_OWNER}/${GITHUB_REPO}/git/trees/${GITHUB_REF}?recursive=1`;
+        const treeResp = await fetch(treeUrl, { cache: "no-store" });
+        if(!treeResp.ok){
+            throw new Error(`API GitHub HTTP ${treeResp.status}`);
+        }
+
+        const treeData = await treeResp.json();
+        const blobs = Array.isArray(treeData.tree) ? treeData.tree : [];
+
+        const cheminsFiches = blobs
+            .filter(b => b.type === "blob" && regexDossier(CFG.dossierFiches).test(b.path))
+            .map(b => b.path)
+            .sort();
+
+        const cheminsSauvegardes = blobs
+            .filter(b => b.type === "blob" && regexDossier(CFG.dossierSauvegardes).test(b.path))
+            .map(b => b.path)
+            .sort();
+
+        const derniereSauvegardePath = cheminsSauvegardes.length
+            ? cheminsSauvegardes[cheminsSauvegardes.length - 1]
+            : null;
+
+        let nbFiches = 0;
+        for(const chemin of cheminsFiches){
+            const rawUrl = `https://raw.githubusercontent.com/${GITHUB_OWNER}/${GITHUB_REPO}/${GITHUB_REF}/${chemin}`;
+            const resp = await fetch(rawUrl, { cache: "no-store" });
+            if(!resp.ok) continue;
+            const data = await resp.json();
+            const ficheNorm = normaliserFicheJson(data);
+            if(ficheNorm){
+                ajouterOuRemplacerFiche(ficheNorm);
+                nbFiches++;
+            }
+        }
+
+        let nomSavChargee = "";
+        if(derniereSauvegardePath){
+            const rawSavUrl = `https://raw.githubusercontent.com/${GITHUB_OWNER}/${GITHUB_REPO}/${GITHUB_REF}/${derniereSauvegardePath}`;
+            const savResp = await fetch(rawSavUrl, { cache: "no-store" });
+            if(savResp.ok){
+                const savData = await savResp.json();
+                appliquerSauvegardeJson(savData);
+                nomSavChargee = derniereSauvegardePath.split("/").pop();
+            }
+        }
+
+        peuplerSelectFiches();
+        changerFiche();
+
+        if(statutEl){
+            statutEl.textContent = nomSavChargee
+                ? `GitHub OK : ${nbFiches} fiche(s) + sauvegarde la plus récente (${nomSavChargee}).`
+                : `GitHub OK : ${nbFiches} fiche(s) chargée(s).`;
+        }
+    } catch(err){
+        peuplerSelectFiches();
+        changerFiche();
+        if(statutEl){
+            statutEl.textContent = `GitHub indisponible (${err.message}) — socle local actif.`;
+        }
+    }
+}
+
+function ouvertureSeanceFichiers(){
+    document.getElementById("inputOuvertureJson").click();
+}
+
+async function traiterOuvertureJson(event){
+    const files = Array.from(event.target.files || []);
+    if(!files.length) return;
+    let nb = 0;
+    for(const f of files){
+        try {
+            const data = JSON.parse(await f.text());
+            if(Array.isArray(data.fiches)){
+                appliquerSauvegardeJson(data);
+                nb++;
+            } else {
+                const norm = normaliserFicheJson(data);
+                if(norm){ ajouterOuRemplacerFiche(norm); nb++; }
+            }
+        } catch(_){}
+    }
+    peuplerSelectFiches();
+    changerFiche();
+    document.getElementById("statutSeance").textContent = `${nb} fichier(s) JSON local(aux) chargé(s).`;
+    event.target.value = "";
+}
+
+function enregistrerSauvegarde(){
+    const payload = {
+        dateSauvegarde: new Date().toISOString().slice(0, 10),
+        bonnes,
+        total,
+        fiches
+    };
+    const blob = new Blob([JSON.stringify(payload, null, 2)], { type: "application/json" });
+    const a = document.createElement("a");
+    a.href = URL.createObjectURL(blob);
+    a.download = `sauvegarde_${CFG.nomLangue}_${payload.dateSauvegarde}.json`;
+    a.click();
+    URL.revokeObjectURL(a.href);
+}
+
+// ============================================================================
+// NAVIGATION, FILTRES & EXERCICE
+// ============================================================================
+
+function peuplerSelectFiches(){
+    const cecrl = document.getElementById("filtreCecrl").value;
+    const sel = document.getElementById("selectFiche");
+    const ancienId = sel.value;
+    const visibles = cecrl === "TOUS" ? fiches : fiches.filter(f => f.niveau === cecrl);
+    const liste = visibles.length ? visibles : fiches;
+
+    sel.innerHTML = "";
+    const themeDe = f => f.theme || (f.activite === "dictionnaire" ? "Vocabulaire" : "Autres exercices");
+    const rangTheme = f => f.themeOrdre || (f.activite === "dictionnaire" ? 900 : 950);
+    const groupes = new Map();
+    liste.slice().sort((x, y) => rangTheme(x) - rangTheme(y) || x.ordre - y.ordre || String(x.niveau).localeCompare(String(y.niveau)) || x.titre.localeCompare(y.titre))
+        .forEach(f => { const t = themeDe(f); if(!groupes.has(t)) groupes.set(t, []); groupes.get(t).push(f); });
+    groupes.forEach((l, t) => {
+        const og = document.createElement("optgroup");
+        og.label = t;
+        l.forEach(f => {
+            const opt = document.createElement("option");
+            opt.value = f.id;
+            opt.textContent = `[${f.niveau}] ${f.titre} (${f.items.length})`;
+            og.appendChild(opt);
+        });
+        sel.appendChild(og);
+    });
+
+    let dernier = "";
+    try { dernier = localStorage.getItem(CFG.prefixeLangue + "derniere_fiche") || ""; } catch(e){}
+    if(!ficheChoisieParUtilisateur && dernier && liste.some(f => f.id === dernier)) sel.value = dernier;
+    else if(ancienId && liste.some(f => f.id === ancienId)) sel.value = ancienId;
+}
+let ficheChoisieParUtilisateur = false;
+document.getElementById("selectFiche").addEventListener("change", e => {
+    ficheChoisieParUtilisateur = true;
+    try { localStorage.setItem(CFG.prefixeLangue + "derniere_fiche", e.target.value); } catch(x){}
+});
+
+function filtrerParCecrl(){
+    peuplerSelectFiches();
+    changerFiche();
+}
+
+function changerFiche(){
+    const idSel = document.getElementById("selectFiche").value;
+    ficheActuelle = fiches.find(f => f.id === idSel) || fiches[0] || null;
+    if(!ficheActuelle) return;
+
+    document.getElementById("ficheDescription").textContent = ficheActuelle.description || "";
+    rendreCours();
+    document.getElementById("reponse").placeholder = ficheActuelle.placeholder || "Écris la réponse attendue...";
+    const selSens = document.getElementById("filtreSens");
+    if(selSens && selSens.parentElement) selSens.parentElement.style.display = (ficheActuelle.items || []).some(estVocabulaire) ? "" : "none";
+
+    const selCat = document.getElementById("filtreType");
+    selCat.innerHTML = `<option value="TOUTES">Toutes les catégories</option>`;
+    (ficheActuelle.categories || []).forEach(c => {
+        const opt = document.createElement("option");
+        opt.value = c.valeur;
+        opt.textContent = c.label;
+        selCat.appendChild(opt);
+    });
+
+    onChangementCategorieFiltre();
+}
+
+function onChangementCategorieFiltre(){
+    const catVal = document.getElementById("filtreType").value;
+    const blocSous = document.getElementById("blocSousCategorie");
+    const selSous = document.getElementById("filtreSousType");
+    const catObj = (ficheActuelle?.categories || []).find(c => c.valeur === catVal);
+    const sousCats = catObj?.sousCategories || [];
+
+    if(catVal !== "TOUTES" && sousCats.length){
+        selSous.innerHTML = `<option value="TOUTES">Toutes les sous-catégories</option>`;
+        sousCats.forEach(sc => {
+            const opt = document.createElement("option");
+            opt.value = sc.valeur;
+            opt.textContent = sc.label;
+            selSous.appendChild(opt);
+        });
+        blocSous.style.display = "inline-block";
+    } else {
+        selSous.innerHTML = `<option value="TOUTES">Toutes les sous-catégories</option>`;
+        blocSous.style.display = "none";
+    }
+
+    appliquerFiltres();
+}
+
+function appliquerFiltres(){
+    if(!ficheActuelle) return;
+    const catVal = document.getElementById("filtreType").value;
+    const sousVal = document.getElementById("filtreSousType").value;
+
+    itemsFiltres = (ficheActuelle.items || []).filter(it => {
+        if(catVal !== "TOUTES" && it.cat !== catVal) return false;
+        if(sousVal !== "TOUTES" && it.sousCat !== sousVal) return false;
+        if(it.aCompleter) return false;
+        return true;
+    });
+
+    document.getElementById("compteurFiltre").textContent = `${itemsFiltres.length} élément(s)`;
+    nouvelleQuestion();
+}
+
+function nouvelleQuestion(focus){
+    if(!itemsFiltres.length){
+        courant = null;
+        document.getElementById("phraseDepart").textContent = "Aucun élément dans ce filtre";
+        document.getElementById("formeCible").textContent = "";
+        return;
+    }
+
+    courant = itemsFiltres[Math.floor(Math.random() * itemsFiltres.length)];
+    const sensConfig = document.getElementById("filtreSens").value;
+    sensCourant = sensConfig === "MIXTE"
+        ? (Math.random() < 0.5 ? "FR_IT" : "IT_FR")
+        : sensConfig;
+
+    const estDico = estVocabulaire(courant);
+    let departTxt = "";
+    let cibleTxt = "";
+
+    if(estDico){
+        if(sensCourant === "IT_FR"){
+            departTxt = courant.mot;
+            cibleTxt = "Traduire en français";
+        } else {
+            departTxt = courant.traduction;
+            cibleTxt = "Traduire en " + CFG.nomLangue;
+        }
+    } else {
+        departTxt = courant.depart;
+        cibleTxt = courant.cible || (ficheActuelle && ficheActuelle.consigne) || "Réponse attendue";
+    }
+
+    document.getElementById("phraseDepart").textContent = departTxt;
+    document.getElementById("formeCible").textContent = cibleTxt;
+    const catObj = (ficheActuelle.categories || []).find(c => c.valeur === courant.cat);
+    const zr = document.getElementById("zoneRappel"), rb = document.getElementById("rappelBox");
+    if(!estDico && catObj && catObj.rappel){
+        zr.style.display = "block";
+        rb.innerHTML = mdCours(catObj.rappel);
+        rb.style.display = document.getElementById("rappelAuto").checked ? "block" : "none";
+    } else { zr.style.display = "none"; rb.style.display = "none"; }
+    document.getElementById("reponse").value = "";
+    document.getElementById("message").textContent = "";
+    document.getElementById("message").className = "";
+    if(focus === true) document.getElementById("reponse").focus();
+}
+
+function estVocabulaire(item){ return Boolean(item.mot && item.traduction) && !item.exercice; }
+
+function obtenirReponsesAcceptees(item){
+    const estDico = estVocabulaire(item);
+    if(estDico){
+        if(sensCourant === "IT_FR"){
+            return [item.traduction, ...(item.variantesFr || [])].filter(Boolean);
+        }
+        return [item.mot, ...(item.variantesIt || [])].filter(Boolean);
+    }
+    return [item.solution, ...(item.variantesIt || [])].filter(Boolean);
+}
+
+function verifier(){
+    if(!courant) return;
+    const saisie = normaliser(document.getElementById("reponse").value);
+    const attendues = obtenirReponsesAcceptees(courant);
+    const brute = document.getElementById("reponse").value;
+    const ok = attendues.some(a => normaliser(a) === saisie || (estVocabulaire(courant) && sansArticle(a) === sansArticle(brute)));
+
+    total++;
+    if(ok) bonnes++;
+    document.getElementById("bonnes").textContent = String(bonnes);
+    document.getElementById("total").textContent = String(total);
+
+    const msg = document.getElementById("message");
+    msg.className = ok ? "success" : "error";
+    const extra = [
+        courant.phrase ? `Exemple : <i>${courant.phrase}</i>` : "",
+        courant.accords ? `Accords : ${courant.accords}` : "",
+        courant.note ? `Note : ${courant.note}` : ""
+    ].filter(Boolean).join("<br>");
+
+    msg.innerHTML = ok
+        ? `<b>Correct !</b> (${attendues[0]})${extra ? "<br>" + extra : ""}`
+        : `<b>Attendu :</b> ${attendues.join(" / ")}${extra ? "<br>" + extra : ""}`;
+    if(document.getElementById("audioAuto")?.checked) parler("mot");
+}
+
+// ============================================================================
+// DICTIONNAIRE, CONFIGURATION API & SÉQUENCE :FREE
+// ============================================================================
+
+const CLE_TOKENS_STORAGE = "atelier_it_tokens_liste";
+const CLE_TOKEN_ACTIF_STORAGE = "atelier_it_token_actif_id";
+
+function obtenirListeModelesFree(){
+    const txt = (document.getElementById("apiListeFreeTextarea")?.value || "").trim();
+    if(!txt) return LISTE_MODELES_FREE_PAR_DEFAUT.slice();
+    return txt.split(/\r?\n/).map(l => l.trim()).filter(Boolean);
+}
+
+function reinitialiserListeFree(){
+    const ta = document.getElementById("apiListeFreeTextarea");
+    if(ta) ta.value = LISTE_MODELES_FREE_PAR_DEFAUT.join("\n");
+    sauvegarderConfigApi();
+}
+
+const URL_OPENROUTER = "https://openrouter.ai/api/v1/chat/completions";
+const URL_HUGGINGFACE = "https://router.huggingface.co/v1/chat/completions";
+const MODELE_HF_PAR_DEFAUT = "meta-llama/Llama-3.3-70B-Instruct";
+
+function deduireUrlDepuisToken(token){
+    const t = (token || "").trim();
+    if(t.startsWith("hf_")) return URL_HUGGINGFACE;
+    return URL_OPENROUTER;
+}
+function nomFournisseur(url){
+    const u = (url || "").toLowerCase();
+    if(u.includes("huggingface")) return "Hugging Face";
+    if(u.includes("openrouter")) return "OpenRouter";
+    return "Autre";
+}
+function modeleActuelSaisi(){
+    const select = document.getElementById("apiModelSelect");
+    const input = document.getElementById("apiModelInput");
+    return (select && select.value && select.value !== "__CUSTOM__") ? select.value.trim() : (input.value || "").trim();
+}
+function lireListeTokens(){
+    try { return JSON.parse(localStorage.getItem(CLE_TOKENS_STORAGE) || "[]"); } catch(e){ return []; }
+}
+function ecrireListeTokens(liste){
+    try { localStorage.setItem(CLE_TOKENS_STORAGE, JSON.stringify(liste)); } catch(e){}
+}
+function rafraichirSelectTokens(selectionId = null){
+    const select = document.getElementById("apiTokenSelect");
+    if(!select) return;
+    const tokens = lireListeTokens();
+    const actifId = selectionId !== null ? selectionId : (localStorage.getItem(CLE_TOKEN_ACTIF_STORAGE) || "");
+    select.innerHTML = '<option value="">-- Clé saisie manuellement --</option>';
+    tokens.forEach(t => {
+        const opt = document.createElement("option");
+        opt.value = t.id;
+        opt.textContent = `${t.nom} · ${nomFournisseur(t.url || deduireUrlDepuisToken(t.token))} (${t.token ? t.token.slice(0, 8) + "..." : "vide"})`;
+        select.appendChild(opt);
+    });
+    select.value = (actifId && tokens.some(t => t.id === actifId)) ? actifId : "";
+}
+function enregistrerNouveauToken(){
+    const nomInput = document.getElementById("apiTokenNom");
+    const tokenInput = document.getElementById("apiTokenInput");
+    const statut = document.getElementById("statutAutoFill");
+    const tokenVal = (tokenInput.value || "").trim();
+    if(!tokenVal){ statut.style.color = "#b00000"; statut.textContent = "Saisis d'abord une clé API."; return; }
+    const nomVal = (nomInput.value || "").trim() || `Clé ${lireListeTokens().length + 1}`;
+    const tokens = lireListeTokens();
+    const existant = tokens.find(t => t.token === tokenVal);
+    let idCible = existant ? existant.id : ("tok_" + Date.now());
+    const urlVal = (document.getElementById("apiUrlInput").value || "").trim() || deduireUrlDepuisToken(tokenVal);
+    const modeleVal = modeleActuelSaisi();
+    if(existant){ existant.nom = nomVal; existant.url = urlVal; existant.modele = modeleVal; }
+    else tokens.push({ id: idCible, nom: nomVal, token: tokenVal, url: urlVal, modele: modeleVal });
+    ecrireListeTokens(tokens);
+    try { localStorage.setItem(CLE_TOKEN_ACTIF_STORAGE, idCible); } catch(e){}
+    nomInput.value = "";
+    rafraichirSelectTokens(idCible);
+    sauvegarderConfigApi();
+    statut.style.color = "#0b6e29";
+    statut.textContent = `Token « ${nomVal} » mémorisé.`;
+}
+function changerTokenSelectionne(){
+    const id = document.getElementById("apiTokenSelect").value;
+    try { localStorage.setItem(CLE_TOKEN_ACTIF_STORAGE, id); } catch(e){}
+    if(id){
+        const trouve = lireListeTokens().find(t => t.id === id);
+        if(trouve){
+            document.getElementById("apiTokenInput").value = trouve.token;
+            const urlT = trouve.url || deduireUrlDepuisToken(trouve.token);
+            document.getElementById("apiUrlInput").value = urlT;
+            let modT = trouve.modele;
+            if(!modT || (urlT === URL_HUGGINGFACE && modT.includes(":free")) || (urlT === URL_HUGGINGFACE && modT === "openrouter/free")){
+                modT = (urlT === URL_HUGGINGFACE) ? MODELE_HF_PAR_DEFAUT : "openrouter/free";
+            }
+            document.getElementById("apiModelInput").value = modT;
+            synchroniserSelectAvecModele(modT);
+        }
+    }
+    sauvegarderConfigApi();
+}
+function supprimerTokenSelectionne(){
+    const id = document.getElementById("apiTokenSelect").value;
+    if(!id) return;
+    ecrireListeTokens(lireListeTokens().filter(t => t.id !== id));
+    try { localStorage.removeItem(CLE_TOKEN_ACTIF_STORAGE); } catch(e){}
+    rafraichirSelectTokens("");
+    sauvegarderConfigApi();
+}
+function synchroniserSelectAvecModele(modele){
+    const select = document.getElementById("apiModelSelect");
+    const input = document.getElementById("apiModelInput");
+    const existe = Array.from(select.options).some(o => o.value === modele);
+    select.value = existe ? modele : "__CUSTOM__";
+    input.style.display = existe ? "none" : "inline-block";
+}
+function onChangementSelectModele(){
+    const select = document.getElementById("apiModelSelect");
+    const input = document.getElementById("apiModelInput");
+    if(select.value === "__CUSTOM__"){ input.style.display = "inline-block"; input.focus(); }
+    else { input.style.display = "none"; input.value = select.value; }
+    sauvegarderConfigApi();
+}
+function onChangementChampModeleManuel(){
+    const val = (document.getElementById("apiModelInput").value || "").trim();
+    const select = document.getElementById("apiModelSelect");
+    select.value = Array.from(select.options).some(o => o.value === val) ? val : "__CUSTOM__";
+    sauvegarderConfigApi();
+}
+function chargerConfigApi(){
+    const ta = document.getElementById("apiListeFreeTextarea");
+    try {
+        const savedToken = localStorage.getItem("atelier_it_token");
+        const savedUrl = localStorage.getItem("atelier_it_url");
+        const savedModel = localStorage.getItem("atelier_it_model");
+        const savedFallback = localStorage.getItem("atelier_it_fallback");
+        const savedDelai = localStorage.getItem("atelier_it_delai_fallback");
+        const savedListe = localStorage.getItem("atelier_it_liste_free");
+
+        if(savedToken) document.getElementById("apiTokenInput").value = savedToken;
+        if(savedUrl) document.getElementById("apiUrlInput").value = savedUrl.trim();
+        const modeleInitial = (savedModel && savedModel.trim()) ? savedModel.trim() : "openrouter/free";
+        document.getElementById("apiModelInput").value = modeleInitial;
+        synchroniserSelectAvecModele(modeleInitial);
+        if(savedFallback !== null) document.getElementById("apiFallbackAuto").checked = (savedFallback === "true");
+        if(savedDelai !== null) document.getElementById("apiDelaiFallback").value = savedDelai;
+        if(ta){
+            ta.value = (savedListe && savedListe.trim()) ? savedListe : LISTE_MODELES_FREE_PAR_DEFAUT.join("\n");
+        }
+    } catch(e){
+        if(ta) ta.value = LISTE_MODELES_FREE_PAR_DEFAUT.join("\n");
+    }
+    rafraichirSelectTokens();
+    const selTok = document.getElementById("apiTokenSelect");
+    if(selTok && selTok.value) changerTokenSelectionne();
+}
+function sauvegarderConfigApi(){
+    try {
+        const select = document.getElementById("apiModelSelect");
+        const inputModele = document.getElementById("apiModelInput");
+        const modeleActif = (select && select.value && select.value !== "__CUSTOM__") ? select.value.trim() : (inputModele.value || "").trim();
+        localStorage.setItem("atelier_it_token", (document.getElementById("apiTokenInput").value || "").trim());
+        localStorage.setItem("atelier_it_url", (document.getElementById("apiUrlInput").value || "").trim());
+        localStorage.setItem("atelier_it_model", modeleActif);
+        localStorage.setItem("atelier_it_fallback", String(Boolean(document.getElementById("apiFallbackAuto")?.checked)));
+        localStorage.setItem("atelier_it_delai_fallback", document.getElementById("apiDelaiFallback")?.value || "1000");
+        localStorage.setItem("atelier_it_liste_free", document.getElementById("apiListeFreeTextarea")?.value || "");
+        const idActif = document.getElementById("apiTokenSelect")?.value;
+        if(idActif){
+            const tokens = lireListeTokens();
+            const t = tokens.find(x => x.id === idActif);
+            if(t){
+                t.url = (document.getElementById("apiUrlInput").value || "").trim();
+                t.modele = modeleActif;
+                ecrireListeTokens(tokens);
+            }
+        }
+    } catch(e){}
+}
+
+function extraireMessageErreurApi(texteBrut, status){
+    if(!texteBrut) return `HTTP ${status}`;
+    try {
+        const j = JSON.parse(texteBrut);
+        return `HTTP ${status} : ${j?.error?.message || j?.message || texteBrut}`;
+    } catch(_){
+        return `HTTP ${status} : ${texteBrut.slice(0, 180)}`;
+    }
+}
+
+function extraireObjetJsonDepuisTexte(texteBrut){
+    if(!texteBrut || typeof texteBrut !== "string") throw new Error("Réponse texte vide");
+    let propre = texteBrut.trim().replace(/^```(?:json)?\s*/i, "").replace(/\s*```$/i, "").trim();
+    const debut = propre.indexOf("{");
+    const fin = propre.lastIndexOf("}");
+    if(debut !== -1 && fin !== -1 && fin > debut) propre = propre.slice(debut, fin + 1);
+    return JSON.parse(propre);
+}
+
+async function appelerUnModele(apiUrl, token, modele, promptComplet){
+    const headers = {
+        "Content-Type": "application/json",
+        "Authorization": `Bearer ${token}`
+    };
+    if(apiUrl.includes("openrouter.ai")){
+        headers["HTTP-Referer"] = window.location.origin && window.location.origin !== "null" ? window.location.origin : "https://localhost";
+        headers["X-Title"] = CFG.nomApp;
+    }
+
+    const resp = await fetch(apiUrl, {
+        method: "POST",
+        headers,
+        body: JSON.stringify({
+            model: modele,
+            messages: [{ role: "user", content: promptComplet }],
+            temperature: 0.2,
+            max_tokens: 550
+        })
+    });
+
+    const corpsTexte = await resp.text();
+    if(!resp.ok) throw new Error(extraireMessageErreurApi(corpsTexte, resp.status));
+
+    const data = JSON.parse(corpsTexte);
+    if(data?.error) throw new Error(data.error.message || "Erreur JSON API");
+
+    const msg = data?.choices?.[0]?.message || {};
+    const texte = (typeof msg.content === "string" && msg.content.trim())
+        ? msg.content
+        : (msg.reasoning_content || msg.reasoning || "");
+
+    if(!texte || !String(texte).trim()) throw new Error("Réponse vide du modèle");
+    return extraireObjetJsonDepuisTexte(String(texte));
+}
+
+function construireCandidatsOrdonnes(modelePrincipal, fallbackAuto){
+    const listeFree = obtenirListeModelesFree();
+    const urlActuelle = (document.getElementById("apiUrlInput").value || "");
+    if(!fallbackAuto || !urlActuelle.includes("openrouter.ai")) return [modelePrincipal];
+    const fusion = [modelePrincipal, ...listeFree];
+    return fusion.filter((m, idx) => m && fusion.indexOf(m) === idx);
+}
+
+async function executerAvecSequenceFree(apiUrl, token, candidats, promptComplet, delaiMs, onEtape){
+    let derniereErreur = null;
+    const erreurs = [];
+    for(let i = 0; i < candidats.length; i++){
+        const modele = candidats[i];
+        if(onEtape) onEtape(i + 1, candidats.length, modele);
+        try {
+            const resultat = await appelerUnModele(apiUrl, token, modele, promptComplet);
+            return { resultat, modeleUtilise: modele };
+        } catch(err){
+            derniereErreur = err;
+            erreurs.push(`${modele} → ${err.message}`);
+            if(i < candidats.length - 1 && delaiMs > 0){
+                await pauseMs(delaiMs);
+            }
+        }
+    }
+    if(erreurs.length > 1) throw new Error(erreurs.slice(0, 3).join(" | ") + (erreurs.length > 3 ? ` | (+${erreurs.length - 3} autres)` : ""));
+    throw derniereErreur || new Error("Aucun modèle disponible");
+}
+
+async function testerConnexionApi(){
+    const token = document.getElementById("apiTokenInput").value.trim();
+    const apiUrl = document.getElementById("apiUrlInput").value.trim();
+    const selectModele = document.getElementById("apiModelSelect");
+    const modele = (selectModele && selectModele.value && selectModele.value !== "__CUSTOM__")
+        ? selectModele.value.trim()
+        : document.getElementById("apiModelInput").value.trim();
+    const statut = document.getElementById("statutAutoFill");
+
+    if(!token){ statut.style.color = "#b00000"; statut.textContent = "Renseigne d'abord une clé API."; return; }
+    sauvegarderConfigApi();
+    statut.style.color = "#003366";
+    statut.textContent = `Test de connexion avec « ${modele} »...`;
+
+    try {
+        const res = await appelerUnModele(apiUrl, token, modele, 'Réponds UNIQUEMENT par {"ok":"bonjour"}');
+        statut.style.color = "#0b6e29";
+        statut.textContent = `Connexion OK avec « ${modele} » (réponse : ${res.ok || "valide"}).`;
+    } catch(err){
+        statut.style.color = "#b00000";
+        statut.textContent = `Échec du test (${modele}) → ${err.message}`;
+    }
+}
+
+async function testerSequenceFree(){
+    const token = document.getElementById("apiTokenInput").value.trim();
+    const apiUrl = document.getElementById("apiUrlInput").value.trim();
+    const delaiMs = Number(document.getElementById("apiDelaiFallback")?.value || "1000");
+    const statut = document.getElementById("statutAutoFill");
+
+    if(!token){ statut.style.color = "#b00000"; statut.textContent = "Renseigne d'abord une clé API."; return; }
+    sauvegarderConfigApi();
+    const sequence = obtenirListeModelesFree();
+
+    try {
+        const { modeleUtilise } = await executerAvecSequenceFree(
+            apiUrl,
+            token,
+            sequence,
+            'Réponds UNIQUEMENT par {"ok":"pret"}',
+            delaiMs,
+            (idx, total, m) => {
+                statut.style.color = "#003366";
+                statut.textContent = `Test séquence :free (${idx}/${total}) → ${m}...`;
+            }
+        );
+        document.getElementById("apiModelInput").value = modeleUtilise;
+        synchroniserSelectAvecModele(modeleUtilise);
+        sauvegarderConfigApi();
+        statut.style.color = "#0b6e29";
+        statut.textContent = `Modèle fonctionnel trouvé : « ${modeleUtilise} » (sélectionné).`;
+    } catch(err){
+        statut.style.color = "#b00000";
+        statut.textContent = `Aucun modèle de la séquence n'a répondu (${sequence.length} testés). Dernière erreur → ${err.message}`;
+    }
+}
+
+async function preremplirFicheAuto(){
+    const motSaisi = document.getElementById("dicoMotAuto").value.trim();
+    const sens = document.getElementById("dicoSensAuto").value;
+    const token = document.getElementById("apiTokenInput").value.trim();
+    const apiUrl = document.getElementById("apiUrlInput").value.trim();
+    const selectModele = document.getElementById("apiModelSelect");
+    const modelePrincipal = (selectModele && selectModele.value && selectModele.value !== "__CUSTOM__")
+        ? selectModele.value.trim()
+        : document.getElementById("apiModelInput").value.trim();
+    const fallbackAuto = Boolean(document.getElementById("apiFallbackAuto")?.checked);
+    const delaiMs = Number(document.getElementById("apiDelaiFallback")?.value || "1000");
+    const statut = document.getElementById("statutAutoFill");
+
+    if(!motSaisi){ statut.style.color = "#b00000"; statut.textContent = "Saisis d'abord un mot."; return; }
+    if(!token){ statut.style.color = "#b00000"; statut.textContent = "Renseigne une clé API."; return; }
+
+    sauvegarderConfigApi();
+    const dico = obtenirOuCreerDictionnairePerso();
+    const listeCats = dico.categories.map(c => c.valeur).join(", ");
+    const promptComplet = `Réponds UNIQUEMENT avec un objet JSON valide (sans markdown) :
+{"mot_it":"...","traduction_fr":"...","categorie_suggeree":"${listeCats}","sous_categorie_suggeree":"","phrase_it":"...","phrase_fr":"...","accords":"","irreguliers_conjugaison":"","est_irregulier":false,"note":""}
+Entrée : "${motSaisi}" | Direction : ${sens}
+${consignePromptLangue()}`;
+
+    const candidats = construireCandidatsOrdonnes(modelePrincipal, fallbackAuto);
+
+    try {
+        const { resultat: fiche, modeleUtilise } = await executerAvecSequenceFree(
+            apiUrl,
+            token,
+            candidats,
+            promptComplet,
+            delaiMs,
+            (idx, total, m) => {
+                statut.style.color = "#003366";
+                statut.textContent = `Essai ${idx}/${total} via ${m}...`;
+            }
+        );
+
+        document.getElementById("dicoMotIt").value = fiche.mot_it || "";
+        document.getElementById("dicoTradFr").value = fiche.traduction_fr || "";
+        document.getElementById("dicoPhraseIt").value = fiche.phrase_it || "";
+        document.getElementById("dicoPhraseFr").value = fiche.phrase_fr || "";
+        document.getElementById("dicoAccords").value = fiche.accords || "";
+        document.getElementById("dicoIrregConj").value = fiche.irreguliers_conjugaison || "";
+        document.getElementById("dicoNote").value = fiche.note || "";
+        document.getElementById("dicoEstIrreg").checked = Boolean(fiche.est_irregulier);
+        if(fiche.categorie_suggeree && dico.categories.some(c => c.valeur === fiche.categorie_suggeree)){
+            document.getElementById("dicoCat").value = fiche.categorie_suggeree;
+            actualiserSelectSousCatFormulaire(fiche.sous_categorie_suggeree || null);
+        }
+        if(modeleUtilise !== modelePrincipal){
+            document.getElementById("apiModelInput").value = modeleUtilise;
+            synchroniserSelectAvecModele(modeleUtilise);
+            sauvegarderConfigApi();
+        }
+        statut.style.color = "#0b6e29";
+        statut.textContent = `Fiche préremplie avec « ${modeleUtilise} ».`;
+    } catch(err){
+        statut.style.color = "#b00000";
+        statut.textContent = `Échec après ${candidats.length} modèle(s) → ${err.message}`;
+    }
+}
+
+function obtenirOuCreerDictionnairePerso(){
+    let dico = fiches.find(f => f.activite === "dictionnaire");
+    if(!dico){
+        dico = normaliserFicheJson(SOCLE_FICHES_DEFAUT[0]);
+        fiches.push(dico);
+    }
+    return dico;
+}
+
+function ouvrirFormulaireAjoutDico(){
+    const dico = obtenirOuCreerDictionnairePerso();
+    const s = document.getElementById("dicoCat");
+    s.innerHTML = "";
+    dico.categories.forEach(c => {
+        const o = document.createElement("option");
+        o.value = c.valeur;
+        o.textContent = c.label;
+        s.appendChild(o);
+    });
+    actualiserSelectSousCatFormulaire();
+    toggleDrawer("ajoutDicoBox");
+}
+
+function actualiserSelectSousCatFormulaire(sousSel = null){
+    const dico = obtenirOuCreerDictionnairePerso();
+    const cat = dico.categories.find(c => c.valeur === document.getElementById("dicoCat").value);
+    const sel = document.getElementById("dicoSousCat");
+    sel.innerHTML = `<option value="">(Aucune sous-catégorie)</option>`;
+    (cat?.sousCategories || []).forEach(sc => {
+        const o = document.createElement("option");
+        o.value = sc.valeur;
+        o.textContent = sc.label;
+        sel.appendChild(o);
+    });
+    if(sousSel) sel.value = sousSel;
+}
+
+function ajouterEntreeDictionnaire(){
+    const mot = document.getElementById("dicoMotIt").value.trim();
+    const traduction = document.getElementById("dicoTradFr").value.trim();
+    if(!mot || !traduction) return;
+
+    const dico = obtenirOuCreerDictionnairePerso();
+    dico.items.unshift({
+        id: "voc_" + Date.now(),
+        cat: document.getElementById("dicoCat").value,
+        sousCat: document.getElementById("dicoSousCat").value,
+        mot,
+        traduction,
+        depart: traduction,
+        solution: mot,
+        phrase: document.getElementById("dicoPhraseIt").value.trim(),
+        traductionPhrase: document.getElementById("dicoPhraseFr").value.trim(),
+        accords: document.getElementById("dicoAccords").value.trim(),
+        irreguliersConjugaison: document.getElementById("dicoIrregConj").value.trim(),
+        note: document.getElementById("dicoNote").value.trim(),
+        dateAjout: document.getElementById("dicoDateAjout").value || new Date().toISOString().slice(0, 10)
+    });
+    sauverLocal();
+
+    document.getElementById("msgAjoutDico").textContent = `Ajouté : ${mot} ↔ ${traduction}`;
+    peuplerSelectFiches();
+    changerFiche();
+}
+
+document.getElementById("reponse").addEventListener("keydown", function(e){
+    if(e.key === "Enter") verifier();
+});
+
+// ============================================================================
+// SAUVEGARDE LOCALE, AJOUT RAPIDE, AUDIO
+// ============================================================================
+const CLE_DICO_LOCAL = (CFG.prefixeLangue + "dico_v1");
+const CLE_VOIX = CFG.prefixeLangue + "voix";
+const FEM = /elsa|isabella|alice|federica|paola|elena|emma|samantha|karen|victoria|zira|aria|jenny|hazel|susan|am[eé]lie|audrey|julie|hortense|denise|female|femme/i;
+const MASC = /diego|luca|cosimo|giorgio|daniel|alex|david|mark|guy|ryan|thomas|paul|henri|claude|male|homme/i;
+
+function fusionnerItemsDico(existants, entrants){
+    const res = existants.slice();
+    const cle = i => normaliser((i.mot || "") + "|" + (i.traduction || ""));
+    entrants.forEach(e => {
+        const k = res.findIndex(x => x.id === e.id || (cle(x) === cle(e) && cle(e) !== "|"));
+        if(k === -1) res.push(e);
+        else {
+            const ancien = res[k], ma = ancien.maj || 0, mb = e.maj || 0;
+            const gagnant = (mb > ma || (mb === ma && ancien.aCompleter && !e.aCompleter)) ? e : ancien;
+            const perdant = gagnant === e ? ancien : e;
+            ["phrase", "traductionPhrase", "accords", "variantesIt", "variantesFr", "dateAjout", "irreguliersConjugaison"].forEach(f => {
+                const v = gagnant[f], w = perdant[f];
+                const vide = x => x == null || x === "" || (Array.isArray(x) && !x.length);
+                if(vide(v) && !vide(w)) gagnant[f] = w;
+            });
+            res[k] = gagnant;
+        }
+    });
+    const supprimes = lireSupprimes();
+    return res.filter(i => !supprimes[i.id]);
+}
+function sauverLocal(){
+    try {
+        const d = fiches.find(f => f.activite === "dictionnaire");
+        if(d) localStorage.setItem(CLE_DICO_LOCAL, JSON.stringify(d));
+    } catch(e){}
+    majBadgeRapide();
+    if(document.body.classList.contains("vue-dico") && idEdition === null) rendreDico();
+    planifierSync();
+}
+function chargerLocal(){
+    try {
+        const raw = localStorage.getItem(CLE_DICO_LOCAL);
+        if(!raw) return;
+        const n = normaliserFicheJson(JSON.parse(raw));
+        if(n) ajouterOuRemplacerFiche(n);
+    } catch(e){}
+}
+function majBadgeRapide(){
+    const d = fiches.find(f => f.activite === "dictionnaire");
+    const n = d ? d.items.filter(i => i.aCompleter).length : 0;
+    const el = document.getElementById("nbAttente");
+    if(el) el.textContent = String(n);
+}
+function statutRapide(txt, couleur){
+    const el = document.getElementById("statutRapide");
+    if(el){ el.textContent = txt; el.style.color = couleur || "#333"; }
+}
+function ajoutRapide(){
+    const inp = document.getElementById("rapideMot");
+    const txt = inp.value.trim();
+    if(!txt) return;
+    const dico = obtenirOuCreerDictionnairePerso();
+    const existant = dico.items.find(i => sansArticle(i.mot || "") === sansArticle(txt));
+    if(existant){
+        statutRapide("Déjà présent : " + existant.mot, "#b36b00");
+        inp.value = "";
+        return;
+    }
+    dico.items.unshift({
+        id: "voc_" + Date.now(), cat: dico.categories[0].valeur, sousCat: "",
+        mot: txt, traduction: "", depart: "", solution: "", phrase: "", traductionPhrase: "",
+        accords: "", irreguliersConjugaison: "", note: "", variantesFr: [], variantesIt: [],
+        dateAjout: new Date().toISOString().slice(0, 10), aCompleter: true
+    });
+    inp.value = "";
+    sauverLocal();
+    statutRapide("Noté : " + txt, "#0b6e29");
+    inp.focus();
+}
+async function completerEnAttente(){
+    const dico = obtenirOuCreerDictionnairePerso();
+    const liste = dico.items.filter(i => i.aCompleter);
+    if(!liste.length){ statutRapide("Rien à compléter.", "#555"); return; }
+    const token = document.getElementById("apiTokenInput").value.trim();
+    const apiUrl = document.getElementById("apiUrlInput").value.trim();
+    if(!token){ statutRapide("Renseigne d'abord une clé API (section « Ajouter un mot »).", "#b00000"); return; }
+    const fallbackAuto = Boolean(document.getElementById("apiFallbackAuto")?.checked);
+    const delaiMs = Number(document.getElementById("apiDelaiFallback")?.value || "1000");
+    const candidats = construireCandidatsOrdonnes(modeleActuelSaisi(), fallbackAuto);
+    const listeCats = dico.categories.map(c => c.valeur).join(", ");
+    let ok = 0, ko = 0, derniereErr = "";
+    for(let k = 0; k < liste.length; k++){
+        const it = liste[k];
+        statutRapide(`Complétion ${k + 1}/${liste.length} : ${it.mot}…`, "#003366");
+        const prompt = `Réponds UNIQUEMENT avec un objet JSON valide (sans markdown) :
+{"mot_it":"...","traduction_fr":"...","categorie_suggeree":"${listeCats}","sous_categorie_suggeree":"","phrase_it":"...","phrase_fr":"...","accords":"","irreguliers_conjugaison":"","est_irregulier":false,"note":""}
+${consignePromptLangue()}
+Entrée : "${it.mot}"`;
+        try {
+            const { resultat: f } = await executerAvecSequenceFree(apiUrl, token, candidats, prompt, delaiMs);
+            if(!f.mot_it || !f.traduction_fr) throw new Error("Réponse incomplète");
+            it.mot = f.mot_it; it.traduction = f.traduction_fr;
+            it.depart = it.traduction; it.solution = it.mot;
+            it.phrase = f.phrase_it || ""; it.traductionPhrase = f.phrase_fr || "";
+            it.accords = f.accords || ""; it.irreguliersConjugaison = f.irreguliers_conjugaison || "";
+            it.note = f.note || "";
+            if(f.categorie_suggeree && dico.categories.some(c => c.valeur === f.categorie_suggeree)) it.cat = f.categorie_suggeree;
+            it.aCompleter = false;
+            ok++;
+            sauverLocal();
+        } catch(e){ ko++; derniereErr = e.message; }
+        await pauseMs(300);
+    }
+    statutRapide(`${ok} complété(s)` + (ko ? `, ${ko} échec(s) → ${derniereErr}` : ""), ko ? "#b00000" : "#0b6e29");
+    peuplerSelectFiches();
+    changerFiche();
+}
+
+// --- Audio : 2 voix par langue (1 = féminine, 2 = masculine si l'appareil les propose)
+let voixCache = [];
+let slotVoix = 1;
+function lireVoixPrefs(){ try { return JSON.parse(localStorage.getItem(CLE_VOIX) || "{}"); } catch(e){ return {}; } }
+function genreVoix(v){ return FEM.test(v.name) ? "F" : (MASC.test(v.name) ? "H" : "?"); }
+function voixDeLangue(l2){ const lg = (l2 === "it" ? CFG.langue : l2).toLowerCase(); return voixCache.filter(v => v.lang.toLowerCase().replace("_", "-").startsWith(lg)); }
+function peuplerSelectsVoix(){
+    const prefs = lireVoixPrefs();
+    ["it", "fr"].forEach(l2 => {
+        const vs = voixDeLangue(l2);
+        [1, 2].forEach(n => {
+            const sel = document.getElementById(`voix_${l2}_${n}`);
+            if(!sel) return;
+            sel.innerHTML = "";
+            vs.forEach(v => {
+                const o = document.createElement("option");
+                o.value = v.name; o.textContent = `${v.name} [${genreVoix(v)}] · ${v.lang}`;
+                sel.appendChild(o);
+            });
+            let choix = prefs[`${l2}_${n}`];
+            if(!choix || !vs.some(v => v.name === choix)){
+                const voulu = n === 1 ? "F" : "H";
+                const t = vs.find(v => genreVoix(v) === voulu) || vs[n - 1] || vs[0];
+                choix = t ? t.name : "";
+            }
+            sel.value = choix;
+        });
+    });
+}
+function memoVoix(){
+    const prefs = {};
+    ["it", "fr"].forEach(l2 => [1, 2].forEach(n => {
+        const sel = document.getElementById(`voix_${l2}_${n}`);
+        if(sel) prefs[`${l2}_${n}`] = sel.value;
+    }));
+    try { localStorage.setItem(CLE_VOIX, JSON.stringify(prefs)); } catch(e){}
+}
+function basculerVoix(){
+    slotVoix = slotVoix === 1 ? 2 : 1;
+    document.getElementById("btnVoix").textContent = "Voix " + slotVoix;
+}
+function parlerTexte(txt, l2){
+    if(!txt || !("speechSynthesis" in window)) return;
+    speechSynthesis.cancel();
+    const u = new SpeechSynthesisUtterance(txt);
+    const nom = document.getElementById(`voix_${l2}_${slotVoix}`)?.value;
+    const v = voixCache.find(x => x.name === nom);
+    if(v){ u.voice = v; u.lang = v.lang; } else u.lang = l2 === "it" ? CFG.codeVoix : "fr-FR";
+    u.rate = 0.9;
+    speechSynthesis.speak(u);
+}
+function parler(quoi){
+    if(!courant) return;
+    if(quoi === "mot") parlerTexte(courant.mot || courant.solution, "it");
+    else if(quoi === "phrase") parlerTexte(courant.phrase, "it");
+    else if(estVocabulaire(courant)) parlerTexte(courant.traduction, "fr");
+}
+if("speechSynthesis" in window){
+    speechSynthesis.onvoiceschanged = () => { voixCache = speechSynthesis.getVoices(); peuplerSelectsVoix(); };
+    voixCache = speechSynthesis.getVoices();
+    peuplerSelectsVoix();
+}
+document.getElementById("rapideMot").addEventListener("keydown", e => { if(e.key === "Enter") ajoutRapide(); });
+
+// --- Synchronisation entre appareils (Gist GitHub secret)
+const CLE_GH_TOKEN = "atelier_it_gh_token";
+const CLE_GIST_ID = (CFG.prefixeLangue + "gist_id");
+const DESC_GIST = CFG.descGist;
+const FICHIER_GIST = "dictionnaire.json";
+let enSync = false, minuterieSync = null;
+
+function statutSync(t, c){
+    const e = document.getElementById("statutSync");
+    if(e){ e.textContent = t; e.style.color = c || "#333"; }
+    const m = document.getElementById("syncMini");
+    if(m){ m.textContent = t.startsWith("Synchronisé") ? "☁✓" : (t.startsWith("Échec") ? "☁⚠" : "☁…"); m.title = t; }
+}
+function planifierSync(){
+    if(enSync || !localStorage.getItem(CLE_GH_TOKEN)) return;
+    clearTimeout(minuterieSync);
+    minuterieSync = setTimeout(syncGist, 3000);
+}
+async function ghFetch(url, opts = {}){
+    const r = await fetch(url, { ...opts, headers: {
+        "Accept": "application/vnd.github+json",
+        "Authorization": "Bearer " + localStorage.getItem(CLE_GH_TOKEN),
+        "Content-Type": "application/json" } });
+    if(!r.ok){
+        const e = new Error(r.status === 401 ? "jeton refusé (401)" : "GitHub HTTP " + r.status);
+        e.status = r.status;
+        throw e;
+    }
+    return r.json();
+}
+function memoriserTokenGh(){
+    const champ = document.getElementById("ghTokenInput");
+    const v = champ.value.trim();
+    if(!v){ statutSync("Colle d'abord le jeton.", "#b00000"); return; }
+    try { localStorage.setItem(CLE_GH_TOKEN, v); localStorage.removeItem(CLE_GIST_ID); } catch(e){}
+    champ.value = "";
+    syncGist();
+}
+function oublierSync(){
+    try { localStorage.removeItem(CLE_GH_TOKEN); localStorage.removeItem(CLE_GIST_ID); } catch(e){}
+    statutSync("Synchronisation désactivée sur cet appareil.", "#555");
+}
+async function syncGist(){
+    if(enSync || !localStorage.getItem(CLE_GH_TOKEN)) return;
+    if(!navigator.onLine){ statutSync("Hors ligne : synchro à la reconnexion.", "#b36b00"); return; }
+    enSync = true;
+    statutSync("Synchronisation…", "#003366");
+    try {
+        let id = localStorage.getItem(CLE_GIST_ID);
+        if(!id){
+            const liste = await ghFetch("https://api.github.com/gists?per_page=100");
+            const g = liste.find(x => x.description === DESC_GIST && x.files && x.files[FICHIER_GIST]);
+            if(g){ id = g.id; localStorage.setItem(CLE_GIST_ID, id); }
+        }
+        const dico = obtenirOuCreerDictionnairePerso();
+        let distant = { categories: [], items: [] };
+        if(id){
+            const g = await ghFetch("https://api.github.com/gists/" + id);
+            const f = g.files[FICHIER_GIST];
+            if(f){
+                let txt = f.content;
+                if(f.truncated) txt = await (await fetch(f.raw_url)).text();
+                try { distant = JSON.parse(txt); } catch(e){}
+            }
+        }
+        const cle = a => JSON.stringify(a.map(i => [i.id, !!i.aCompleter, i.mot, i.traduction]).sort());
+        const avantLocal = cle(dico.items);
+        const n = normaliserFicheJson({ id: dico.id, activite: "dictionnaire", categories: distant.categories, items: distant.items });
+        const sd = distant.supprimes || {};
+        const sm = { ...sd, ...lireSupprimes() };
+        ecrireSupprimes(sm);
+        const cleS = o => JSON.stringify(Object.keys(o).sort());
+        if(n){
+            dico.items = fusionnerItemsDico(dico.items, n.items);
+            n.categories.forEach(c => { if(!dico.categories.some(x => x.valeur === c.valeur)) dico.categories.push(c); });
+        }
+        dico.items = dico.items.filter(i => !sm[i.id]);
+        if(cle(dico.items) !== cle(distant.items || []) || cleS(sm) !== cleS(sd)){
+            const contenu = JSON.stringify({ version: 1, maj: new Date().toISOString(), categories: dico.categories, items: dico.items, supprimes: sm }, null, 1);
+            const corps = JSON.stringify({ description: DESC_GIST, public: false, files: { [FICHIER_GIST]: { content: contenu } } });
+            if(id) await ghFetch("https://api.github.com/gists/" + id, { method: "PATCH", body: corps });
+            else {
+                const cree = await ghFetch("https://api.github.com/gists", { method: "POST", body: corps });
+                localStorage.setItem(CLE_GIST_ID, cree.id);
+            }
+        }
+        sauverLocal();
+        if(cle(dico.items) !== avantLocal){ peuplerSelectFiches(); changerFiche(); }
+        statutSync("Synchronisé ✓ " + new Date().toLocaleTimeString("fr-FR", { hour: "2-digit", minute: "2-digit" }), "#0b6e29");
+    } catch(e){
+        statutSync("Échec synchro : " + e.message, "#b00000");
+    } finally { enSync = false; }
+}
+document.addEventListener("visibilitychange", () => { if(!document.hidden) syncGist(); });
+window.addEventListener("online", syncGist);
+
+// --- Mot sans article (tri, recherche, comparaison) et détection de doublons
+const ART_MOTS = new RegExp("^(" + CFG.articles.join("|") + ")\\s+", "i");
+const ART_APOS = new RegExp("^(" + CFG.articlesApos.join("|") + ")['’]\\s*", "i");
+function consignePromptLangue(){
+    return `Les champs mot_it et phrase_it sont en ${CFG.nomLangue} (langue étudiée) ; traduction_fr et phrase_fr sont en français. Si l'entrée est en français, donne sa traduction en ${CFG.nomLangue} dans mot_it ; si elle est en ${CFG.nomLangue}, donne la traduction française. ${CFG.promptExtra}`.trim();
+}
+function articleRetire(t){
+    return String(t == null ? "" : t).trim().replace(ART_APOS, "").replace(ART_MOTS, "");
+}
+function sansArticle(t){ return normaliser(articleRetire(t).toLowerCase()); }
+function estPlurielIt(ka, kb){
+    return (/i$/.test(ka) && !/i$/.test(kb)) || (/e$/.test(ka) && !/[ie]$/.test(kb)) || (/a$/.test(ka) && /o$/.test(kb));
+}
+function cleTrad(t){ return sansArticle(String(t || "").replace(/\(.*?\)/g, "")); }
+function ecartUn(a, b){
+    if(Math.abs(a.length - b.length) > 1) return false;
+    let i = 0, j = 0, e = 0;
+    while(i < a.length && j < b.length){
+        if(a[i] === b[j]){ i++; j++; continue; }
+        if(++e > 1) return false;
+        if(a.length > b.length) i++; else if(a.length < b.length) j++; else { i++; j++; }
+    }
+    return e + (a.length - i) + (b.length - j) <= 1;
+}
+function lireIgnores(){ try { return JSON.parse(localStorage.getItem((CFG.prefixeLangue + "doublons_ignores")) || "{}"); } catch(e){ return {}; } }
+function groupesDoublons(){
+    const items = obtenirOuCreerDictionnairePerso().items, ign = lireIgnores(), g = [], parCle = new Map();
+    items.forEach(i => { const k = sansArticle(i.mot); if(k){ if(!parCle.has(k)) parCle.set(k, []); parCle.get(k).push(i); } });
+    parCle.forEach(l => {
+        if(l.length < 2) return;
+        const compat = l.filter(a => l.some(b => b !== a && (!a.traduction || !b.traduction ||
+            cleTrad(a.traduction).includes(cleTrad(b.traduction)) || cleTrad(b.traduction).includes(cleTrad(a.traduction)))));
+        if(compat.length > 1) g.push({ type: "doublon", items: compat });
+    });
+    items.filter(i => i.aCompleter).forEach(p => {
+        const kp = sansArticle(p.mot);
+        if(kp.length < 4) return;
+        items.forEach(o => { const ko = sansArticle(o.mot); if(o !== p && ko && ko !== kp && ecartUn(kp, ko)) g.push({ type: "faute", items: [p, o] }); });
+    });
+    const fin = CFG.regroupeFormes ? items.filter(i => !i.aCompleter && i.mot) : [], rac = k => k.replace(/[aeiou]+$/, "");
+    for(let x = 0; x < fin.length; x++) for(let y = x + 1; y < fin.length; y++){
+        const a = fin[x], b = fin[y], ka = sansArticle(a.mot), kb = sansArticle(b.mot);
+        if(ka.length < 4 || kb.length < 4 || ka === kb || rac(ka) !== rac(kb) || rac(ka).length < 3) continue;
+        const lien = (a.variantesIt || []).some(v => sansArticle(v) === kb) || (b.variantesIt || []).some(v => sansArticle(v) === ka);
+        const ta = cleTrad(a.traduction), tb = cleTrad(b.traduction);
+        if(lien || (ta && tb && (ta.includes(tb) || tb.includes(ta)))) g.push({ type: "forme", items: estPlurielIt(ka, kb) ? [b, a] : [a, b] });
+    }
+    return g.filter(x => !ign[x.items.map(i => i.id).sort().join("|")]);
+}
+let groupesAffiches = [];
+function ouvrirDoublons(){
+    const pan = document.getElementById("panneauDoublons");
+    if(pan.style.display === "block"){ pan.style.display = "none"; return; }
+    groupesAffiches = groupesDoublons();
+    const riche = i => ["traduction", "phrase", "accords", "note"].filter(f => i[f]).length;
+    pan.innerHTML = groupesAffiches.length ? groupesAffiches.map((g, n) => {
+        if(g.type === "forme"){
+            const [sg, pl] = g.items;
+            return `<div class="carte-dico cd-attente" data-g="${n}"><div class="cd-meta"><b>Même mot : singulier et pluriel</b></div>
+<div>${esc(sg.mot)} — ${esc(sg.traduction)}<br>${esc(pl.mot)} — ${esc(pl.traduction)}</div>
+<div class="cd-meta">Résultat : <b>${esc(sg.mot)} / ${esc(pl.mot)}</b> — ${esc(sg.traduction)} / ${esc(pl.traduction)}</div>
+<button type="button" data-g-action="regrouper">Regrouper en une entrée</button> <button type="button" data-g-action="ignorer">Pas liés</button></div>`;
+        }
+        const meilleur = g.items.reduce((a, b) => riche(b) > riche(a) ? b : a);
+        return `<div class="carte-dico cd-attente" data-g="${n}"><div class="cd-meta"><b>${g.type === "doublon" ? "Doublon probable" : "Faute de frappe possible"}</b> · choisissez le mot à garder</div>` +
+            g.items.map(i => `<label style="display:block;margin:4px 0;"><input type="radio" name="g${n}" value="${esc(i.id)}"${i === meilleur ? " checked" : ""}> <b>${esc(i.mot)}</b> — ${esc(i.traduction || "(à compléter)")} <span class="cd-meta">${esc(i.dateAjout || "")}</span></label>`).join("") +
+            `<button type="button" data-g-action="fusion">Garder la sélection, supprimer les autres</button> <button type="button" data-g-action="ignorer">Pas des doublons</button></div>`;
+    }).join("") : '<div style="padding:12px;color:#0b6e29;">Aucun doublon détecté ✓</div>';
+    pan.style.display = "block";
+}
+document.getElementById("panneauDoublons").addEventListener("click", e => {
+    const b = e.target.closest("[data-g-action]");
+    if(!b) return;
+    const carte = b.closest("[data-g]"), g = groupesAffiches[Number(carte.dataset.g)];
+    if(!g) return;
+    if(b.dataset.gAction === "ignorer"){
+        const ign = lireIgnores(); ign[g.items.map(i => i.id).sort().join("|")] = 1;
+        try { localStorage.setItem((CFG.prefixeLangue + "doublons_ignores"), JSON.stringify(ign)); } catch(x){}
+    } else if(b.dataset.gAction === "regrouper"){
+        const [sg, pl] = g.items, dico = obtenirOuCreerDictionnairePerso(), sup = lireSupprimes();
+        const r = i => ["phrase", "traductionPhrase", "accords", "note"].filter(f => i[f]).length;
+        const garde = r(pl) >= r(sg) ? pl : sg, autre = garde === pl ? sg : pl;
+        const bas = t => t ? t.charAt(0).toLowerCase() + t.slice(1) : t;
+        const mots = [bas(sg.mot), bas(pl.mot)], trads = [sg.traduction, pl.traduction];
+        garde.mot = mots.join(" / ");
+        garde.traduction = trads[0] === trads[1] ? trads[0] : trads.join(" / ");
+        const uniq = l => [...new Set(l.filter(Boolean))];
+        garde.variantesIt = uniq([...mots, ...mots.map(articleRetire), ...(sg.variantesIt || []), ...(pl.variantesIt || [])]);
+        garde.variantesFr = uniq([...trads, ...trads.map(articleRetire), ...(sg.variantesFr || []), ...(pl.variantesFr || [])]);
+        ["phrase", "traductionPhrase", "accords", "dateAjout"].forEach(f => { if(!garde[f] && autre[f]) garde[f] = autre[f]; });
+        if(garde.depart) garde.depart = garde.traduction;
+        if(garde.solution) garde.solution = garde.mot;
+        dico.items = dico.items.filter(i => i.id !== autre.id); sup[autre.id] = Date.now();
+        garde.maj = Date.now(); ecrireSupprimes(sup); dicoModifie = true; sauverLocal();
+    } else {
+        const id = carte.querySelector("input:checked").value;
+        const dico = obtenirOuCreerDictionnairePerso();
+        const garde = dico.items.find(i => i.id === id);
+        const sup = lireSupprimes();
+        g.items.filter(i => i.id !== id).forEach(o => {
+            ["phrase", "traductionPhrase", "accords", "irreguliersConjugaison", "dateAjout"].forEach(f => { if(!garde[f] && o[f]) garde[f] = o[f]; });
+            ["variantesIt", "variantesFr"].forEach(f => { garde[f] = [...new Set([...(garde[f] || []), ...(o[f] || [])])]; });
+            dico.items = dico.items.filter(i => i.id !== o.id); sup[o.id] = Date.now();
+        });
+        garde.maj = Date.now(); ecrireSupprimes(sup); dicoModifie = true; sauverLocal();
+    }
+    document.getElementById("panneauDoublons").style.display = "none";
+    ouvrirDoublons(); rendreDico();
+});
+
+// --- Vue « Dictionnaire » consultable
+const CLE_SUPPR = (CFG.prefixeLangue + "supprimes");
+let idEdition = null, dicoModifie = false;
+function lireSupprimes(){ try { return JSON.parse(localStorage.getItem(CLE_SUPPR) || "{}"); } catch(e){ return {}; } }
+function ecrireSupprimes(o){ try { localStorage.setItem(CLE_SUPPR, JSON.stringify(o)); } catch(e){} }
+function esc(t){ return String(t == null ? "" : t).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c])); }
+function afficherVue(v){
+    const actif = (v === "dico");
+    document.body.classList.toggle("vue-dico", actif);
+    document.body.classList.toggle("vue-voiture", v === "voiture");
+    document.getElementById("ongQuiz").classList.toggle("actif", v === "quiz");
+    document.getElementById("ongDico").classList.toggle("actif", actif);
+    document.getElementById("ongVoiture").classList.toggle("actif", v === "voiture");
+    if(v !== "voiture") arreterVoiture(); else preparerVoiture();
+    if(v === "quiz" && dicoModifie){ dicoModifie = false; idEdition = null; peuplerSelectFiches(); changerFiche(); }
+    if(actif){
+        const dico = obtenirOuCreerDictionnairePerso();
+        const sel = document.getElementById("dicoFiltreCat");
+        const ancien = sel.value;
+        sel.innerHTML = '<option value="TOUTES">Toutes les catégories</option>' +
+            dico.categories.map(c => `<option value="${esc(c.valeur)}">${esc(c.label)}</option>`).join("");
+        if(ancien) sel.value = ancien;
+        rendreDico();
+    }
+}
+function rendreDico(){
+    const dico = obtenirOuCreerDictionnairePerso();
+    const q = normaliser(document.getElementById("dicoRecherche").value);
+    const q2 = sansArticle(document.getElementById("dicoRecherche").value);
+    const cat = document.getElementById("dicoFiltreCat").value || "TOUTES";
+    const tri = document.getElementById("dicoTri").value;
+    const labels = {};
+    dico.categories.forEach(c => { labels[c.valeur] = c.label; });
+    const horodatage = i => parseInt(String(i.id || "").replace(/\D/g, ""), 10) || 0;
+    let items = dico.items.filter(i => {
+        if(cat !== "TOUTES" && i.cat !== cat) return false;
+        if(!q) return true;
+        const h = normaliser([i.mot, i.traduction, i.phrase, i.traductionPhrase, i.note].join(" "));
+        return h.includes(q) || (q2 && h.includes(q2));
+    });
+    const attente = items.filter(i => i.aCompleter);
+    items = items.filter(i => !i.aCompleter);
+    if(tri === "az") items.sort((a, b) => sansArticle(a.mot).localeCompare(sansArticle(b.mot), CFG.langue));
+    else if(tri === "fr") items.sort((a, b) => sansArticle(a.traduction).localeCompare(sansArticle(b.traduction), "fr"));
+    else items.sort((a, b) => horodatage(b) - horodatage(a));
+    document.getElementById("nbDoublons").textContent = String(groupesDoublons().length);
+    const MAX = 200;
+    const optsCat = sel => dico.categories.map(c => `<option value="${esc(c.valeur)}"${c.valeur === sel ? " selected" : ""}>${esc(c.label)}</option>`).join("");
+    const carte = (i, enAttente) => {
+        if(i.id === idEdition) return `<div class="carte-dico" data-id="${esc(i.id)}">
+<input data-f="mot" value="${esc(i.mot)}" placeholder="Mot (${CFG.nomLangue})">
+<input data-f="traduction" value="${esc(i.traduction)}" placeholder="Traduction (français)">
+<select data-f="cat">${optsCat(i.cat)}</select>
+<input data-f="phrase" value="${esc(i.phrase)}" placeholder="Phrase d'exemple">
+<input data-f="traductionPhrase" value="${esc(i.traductionPhrase)}" placeholder="Traduction de la phrase">
+<input data-f="note" value="${esc(i.note)}" placeholder="Note">
+<button type="button" data-action="save">✔ Enregistrer</button> <button type="button" data-action="cancel">Annuler</button></div>`;
+        const actions = `<span class="cd-actions"><button type="button" data-action="edit" title="Modifier">✏️</button> <button type="button" data-action="del" title="Supprimer">🗑</button></span>`;
+        if(enAttente) return `<div class="carte-dico cd-attente" data-id="${esc(i.id)}"><div class="cd-it">${esc(i.mot)} ${actions}</div><div class="cd-meta">À compléter · noté le ${esc(i.dateAjout || "?")}</div></div>`;
+        return `<div class="carte-dico" data-id="${esc(i.id)}"><div class="cd-it">${esc(i.mot)} <button type="button" data-parler="mot">🔊</button> ${actions}</div>
+<div class="cd-fr">${esc(i.traduction)}</div>
+<div class="cd-meta"><select data-cat="1">${optsCat(i.cat)}</select>${i.dateAjout ? " · " + esc(i.dateAjout) : ""}${i.accords ? " · " + esc(i.accords) : ""}</div>
+${i.phrase ? `<div class="cd-phrase">${esc(i.phrase)} <button type="button" data-parler="phrase">🔊</button>${i.traductionPhrase ? `<br><span style="font-style:normal;color:#555;">${esc(i.traductionPhrase)}</span>` : ""}</div>` : ""}
+${i.irreguliersConjugaison ? `<div class="cd-note">Irrégulier : ${esc(i.irreguliersConjugaison)}</div>` : ""}${i.note ? `<div class="cd-note">${esc(i.note)}</div>` : ""}</div>`;
+    };
+    document.getElementById("dicoCompte").textContent =
+        `${items.length} mot(s)` + (attente.length ? ` · ${attente.length} à compléter` : "") + (items.length > MAX ? ` · affichage des ${MAX} premiers, affinez la recherche` : "");
+    const liste = document.getElementById("dicoListe");
+    liste.classList.toggle("masquer", document.getElementById("dicoMasquer").checked);
+    liste.innerHTML = attente.map(i => carte(i, true)).join("") + items.slice(0, MAX).map(i => carte(i, false)).join("") ||
+        '<div style="padding:16px;color:#555;">Aucun mot trouvé.</div>';
+}
+document.getElementById("dicoListe").addEventListener("click", e => {
+    const c = e.target.closest(".carte-dico");
+    if(!c) return;
+    const dico = obtenirOuCreerDictionnairePerso();
+    const it = dico.items.find(x => x.id === c.dataset.id);
+    if(!it) return;
+    const act = e.target.closest("[data-action]");
+    if(act){
+        const a = act.dataset.action;
+        if(a === "edit"){ idEdition = it.id; rendreDico(); }
+        else if(a === "cancel"){ idEdition = null; rendreDico(); }
+        else if(a === "save"){
+            c.querySelectorAll("[data-f]").forEach(el => { it[el.dataset.f] = el.value.trim(); });
+            if(it.depart) it.depart = it.traduction;
+            if(it.solution) it.solution = it.mot;
+            if(it.mot && it.traduction) it.aCompleter = false;
+            it.maj = Date.now(); idEdition = null; dicoModifie = true;
+            sauverLocal(); rendreDico();
+        } else if(a === "del"){
+            if(!confirm(`Supprimer « ${it.mot} » du dictionnaire ?`)) return;
+            dico.items = dico.items.filter(x => x.id !== it.id);
+            const sup = lireSupprimes(); sup[it.id] = Date.now(); ecrireSupprimes(sup);
+            dicoModifie = true; sauverLocal(); rendreDico();
+        }
+        return;
+    }
+    if(e.target.closest("input,select")) return;
+    const bp = e.target.closest("[data-parler]");
+    if(bp){ parlerTexte(bp.dataset.parler === "phrase" ? it.phrase : it.mot, "it"); return; }
+    c.classList.toggle("revele");
+});
+document.getElementById("dicoListe").addEventListener("change", e => {
+    const sel = e.target.closest("select[data-cat]");
+    if(!sel) return;
+    const it = obtenirOuCreerDictionnairePerso().items.find(x => x.id === sel.closest(".carte-dico").dataset.id);
+    if(!it) return;
+    it.cat = sel.value; it.sousCat = ""; it.maj = Date.now(); dicoModifie = true;
+    sauverLocal();
+});
+
+// --- Mode écoute (voiture) : mot français → pause → mot + phrase italiens → pause pour répéter
+const CLE_VOITURE = (CFG.prefixeLangue + "voiture");
+const voiture = { actif: false, token: 0, file: [], idx: 0, annule: null };
+let verrou = null;
+function lireReglagesVoiture(){ try { return JSON.parse(localStorage.getItem(CLE_VOITURE) || "{}"); } catch(e){ return {}; } }
+function memoVoiture(){
+    const r = {};
+    ["vSource", "vFiche", "vCat", "vOrdre", "vPauseRep", "vPauseRepet", "vVitesse"].forEach(id => { r[id] = document.getElementById(id).value; });
+    ["vMotIt", "vBoucle", "vRappel", "vNote"].forEach(id => { r[id] = document.getElementById(id).checked; });
+    try { localStorage.setItem(CLE_VOITURE, JSON.stringify(r)); } catch(e){}
+}
+function majSourceVoiture(){
+    const gram = document.getElementById("vSource").value === "gram";
+    document.querySelectorAll(".opt-dico").forEach(e => { e.style.display = gram ? "none" : ""; });
+    document.querySelectorAll(".opt-gram").forEach(e => { e.style.display = gram ? "" : "none"; });
+    document.getElementById("vOrdre").innerHTML = gram
+        ? '<option value="serie">Par rubrique (série)</option><option value="alea">Aléatoire</option>'
+        : '<option value="alea">Aléatoire</option><option value="recent">Plus récents d\'abord</option><option value="az">Alphabétique</option>';
+    if(gram){
+        const gs = fiches.filter(f => f.activite !== "dictionnaire" && f.items.some(i => i.exercice));
+        document.getElementById("vFiche").innerHTML = gs.map(f => `<option value="${esc(f.id)}">${esc((f.theme ? f.theme + " · " : "") + f.titre)}</option>`).join("");
+    }
+    remplirCatsVoiture();
+    voiture.file = []; voiture.idx = 0;
+}
+function remplirCatsVoiture(){
+    const gram = document.getElementById("vSource").value === "gram";
+    const cats = gram ? ((fiches.find(f => f.id === document.getElementById("vFiche").value) || {}).categories || []) : obtenirOuCreerDictionnairePerso().categories;
+    document.getElementById("vCat").innerHTML = '<option value="TOUTES">Toutes</option>' + cats.map(c => `<option value="${esc(c.valeur)}">${esc(c.label)}</option>`).join("");
+}
+function preparerVoiture(){
+    const r = lireReglagesVoiture();
+    if(r.vSource) document.getElementById("vSource").value = r.vSource;
+    majSourceVoiture();
+    if(r.vFiche && [...document.getElementById("vFiche").options].some(o => o.value === r.vFiche)){ document.getElementById("vFiche").value = r.vFiche; remplirCatsVoiture(); }
+    Object.keys(r).forEach(id => {
+        if(id === "vSource" || id === "vFiche") return;
+        const el = document.getElementById(id);
+        if(!el) return;
+        if(typeof r[id] === "boolean") el.checked = r[id]; else el.value = r[id];
+    });
+    if(!document.getElementById("vCat").value) document.getElementById("vCat").value = "TOUTES";
+}
+// --- Grammaire à l'écoute : rubrique + rappel, consigne, phrase, pause, réponse (autre voix), pause pour répéter
+function langueDepart(it){
+    if(it.langueDepart === "fr") return "fr";
+    if(["it", "en", "cible"].includes(it.langueDepart)) return "it";
+    return /^\s*(traduis|écris|ecris)/i.test(it.cible || "") ? "fr" : "it";
+}
+function construireFileGrammaire(){
+    const fiche = fiches.find(f => f.id === document.getElementById("vFiche").value);
+    if(!fiche) return [];
+    const cat = document.getElementById("vCat").value, ordre = document.getElementById("vOrdre").value;
+    let l = fiche.items.filter(i => i.exercice && i.depart && i.solution && (cat === "TOUTES" || i.cat === cat));
+    if(ordre === "alea"){
+        for(let k = l.length - 1; k > 0; k--){ const j = Math.floor(Math.random() * (k + 1)); [l[k], l[j]] = [l[j], l[k]]; }
+    } else {
+        const rang = i => Math.max(0, (fiche.categories || []).findIndex(c => c.valeur === i.cat));
+        l = l.map((i, k) => [i, k]).sort((x, y) => rang(x[0]) - rang(y[0]) || x[1] - y[1]).map(x => x[0]);
+    }
+    return l;
+}
+function afficherGram(it, etat, principal, secondaire){
+    document.getElementById("vEtat").textContent = etat;
+    document.getElementById("vMain").textContent = principal;
+    document.getElementById("vSub").textContent = secondaire || "";
+    document.getElementById("vCompteur").textContent = `${voiture.idx + 1} / ${voiture.file.length}`;
+}
+async function tourGrammaire(it, ok){
+    const cat = (voiture.fiche.categories || []).find(c => c.valeur === it.cat);
+    if(document.getElementById("vOrdre").value === "serie" && it.cat !== voiture.derniereCat){
+        voiture.derniereCat = it.cat;
+        if(cat && document.getElementById("vRappel").checked){
+            afficherGram(it, "Nouvelle rubrique", cat.label, cat.rappel);
+            await parlerPromesse(cat.label + (cat.rappelOral ? ". " + cat.rappelOral : ""), "fr", 1); if(!ok()) return;
+            await attendreVoiture(1.5); if(!ok()) return;
+        }
+    }
+    afficherGram(it, "Écoute et réponds", it.depart, it.cible);
+    if(it.cible){ await parlerPromesse(it.cible.replace(/\s*:\s*$/, ""), "fr", 1); if(!ok()) return; }
+    await parlerPromesse(it.depart, langueDepart(it), 1); if(!ok()) return;
+    const mots = it.solution.trim().split(/\s+/).length;
+    await attendreVoiture((parseFloat(document.getElementById("vPauseRep").value) || 4) + 0.35 * mots); if(!ok()) return;
+    afficherGram(it, "Réponse — répète", it.solution, it.note);
+    await parlerPromesse(it.solution, "it", 2); if(!ok()) return;
+    await attendreVoiture(document.getElementById("vPauseRepet").value); if(!ok()) return;
+    if(document.getElementById("vNote").checked && it.note) await parlerPromesse(it.note, "fr", 1);
+}
+function construireFileVoiture(){
+    if(document.getElementById("vSource").value === "gram") return construireFileGrammaire();
+    const dico = obtenirOuCreerDictionnairePerso();
+    const cat = document.getElementById("vCat").value;
+    const ordre = document.getElementById("vOrdre").value;
+    const l = dico.items.filter(i => !i.aCompleter && i.mot && i.traduction && (cat === "TOUTES" || i.cat === cat));
+    if(ordre === "alea"){
+        for(let k = l.length - 1; k > 0; k--){ const j = Math.floor(Math.random() * (k + 1)); [l[k], l[j]] = [l[j], l[k]]; }
+    } else if(ordre === "recent"){
+        const h = i => parseInt(String(i.id || "").replace(/\D/g, ""), 10) || 0;
+        l.sort((a, b) => h(b) - h(a));
+    } else l.sort((a, b) => sansArticle(a.mot).localeCompare(sansArticle(b.mot), CFG.langue));
+    return l;
+}
+async function verrouEcran(on){
+    try {
+        if(on && "wakeLock" in navigator) verrou = await navigator.wakeLock.request("screen");
+        else if(verrou){ await verrou.release(); verrou = null; }
+    } catch(e){}
+}
+document.addEventListener("visibilitychange", () => { if(!document.hidden && voiture.actif) verrouEcran(true); });
+function parlerPromesse(txt, l2, slot){
+    return new Promise(res => {
+        if(!txt || !("speechSynthesis" in window)){ res(); return; }
+        speechSynthesis.cancel();
+        const u = new SpeechSynthesisUtterance(txt);
+        const nom = document.getElementById(`voix_${l2}_${slot || slotVoix}`)?.value;
+        const v = voixCache.find(x => x.name === nom);
+        if(v){ u.voice = v; u.lang = v.lang; } else u.lang = l2 === "it" ? CFG.codeVoix : "fr-FR";
+        u.rate = parseFloat(document.getElementById("vVitesse").value) || 0.9;
+        u.onend = u.onerror = () => res();
+        speechSynthesis.speak(u);
+    });
+}
+function attendreVoiture(sec){
+    return new Promise(res => {
+        const t = setTimeout(res, Math.max(0.5, parseFloat(sec) || 4) * 1000);
+        voiture.annule = () => { clearTimeout(t); res(); };
+    });
+}
+function afficherVoiture(it, etat, phase){
+    document.getElementById("vEtat").textContent = etat;
+    document.getElementById("vMain").textContent = phase === "fr" ? it.traduction : it.mot;
+    document.getElementById("vSub").textContent = phase === "fr" ? "" : (it.phrase || "");
+    document.getElementById("vCompteur").textContent = `${voiture.idx + 1} / ${voiture.file.length}`;
+}
+async function boucleVoiture(token){
+    const ok = () => voiture.actif && voiture.token === token;
+    while(ok()){
+        if(voiture.idx >= voiture.file.length){
+            if(!document.getElementById("vBoucle").checked){ arreterVoiture("Terminé"); return; }
+            voiture.file = construireFileVoiture(); voiture.idx = 0;
+            if(!voiture.file.length){ arreterVoiture("Aucun mot disponible"); return; }
+        }
+        const it = voiture.file[voiture.idx];
+        if(voiture.source === "gram"){ await tourGrammaire(it, ok); if(!ok()) return; voiture.idx++; continue; }
+        afficherVoiture(it, `Traduis en ${CFG.nomLangue}…`, "fr");
+        await parlerPromesse(it.traduction, "fr"); if(!ok()) return;
+        await attendreVoiture(document.getElementById("vPauseRep").value); if(!ok()) return;
+        afficherVoiture(it, "Écoute puis répète", "it");
+        const motAvant = document.getElementById("vMotIt").checked;
+        if(motAvant || !it.phrase){ await parlerPromesse(it.mot, "it"); if(!ok()) return; }
+        if(it.phrase){ await parlerPromesse(it.phrase, "it"); if(!ok()) return; }
+        await attendreVoiture(document.getElementById("vPauseRepet").value); if(!ok()) return;
+        voiture.idx++;
+    }
+}
+function lancerVoiture(){
+    memoVoiture();
+    voiture.source = document.getElementById("vSource").value;
+    voiture.fiche = fiches.find(f => f.id === document.getElementById("vFiche").value) || null;
+    voiture.derniereCat = null;
+    if(voiture.source === "gram" && !voiture.fiche){ document.getElementById("vEtat").textContent = "Aucune fiche de grammaire chargée."; return; }
+    if(!voiture.file.length || voiture.idx >= voiture.file.length){ voiture.file = construireFileVoiture(); voiture.idx = 0; }
+    if(!voiture.file.length){ document.getElementById("vEtat").textContent = "Aucun mot disponible (catégorie vide ou mots non complétés)."; return; }
+    voiture.actif = true; voiture.token++;
+    document.getElementById("vPlay").textContent = "⏸";
+    verrouEcran(true);
+    boucleVoiture(voiture.token);
+}
+function arreterVoiture(msg){
+    const etaitActif = voiture.actif;
+    voiture.actif = false; voiture.token++;
+    if(voiture.annule) voiture.annule();
+    if("speechSynthesis" in window) speechSynthesis.cancel();
+    verrouEcran(false);
+    const b = document.getElementById("vPlay");
+    if(b) b.textContent = "▶";
+    if(msg || etaitActif){ const e = document.getElementById("vEtat"); if(e) e.textContent = msg || "En pause"; }
+}
+function basculerLectureVoiture(){ if(voiture.actif) arreterVoiture(); else lancerVoiture(); }
+function sauterVoiture(delta){
+    if(!voiture.file.length) return;
+    const relance = voiture.actif;
+    voiture.token++; if(voiture.annule) voiture.annule();
+    if("speechSynthesis" in window) speechSynthesis.cancel();
+    voiture.idx = Math.max(0, Math.min(voiture.file.length - 1, voiture.idx + delta));
+    afficherVoiture(voiture.file[voiture.idx], "Prêt", "fr");
+    if(relance){ voiture.token++; boucleVoiture(voiture.token); }
+}
+function suivantVoiture(){ sauterVoiture(1); }
+function precedentVoiture(){ sauterVoiture(-1); }
+document.getElementById("vSource").addEventListener("change", () => { majSourceVoiture(); memoVoiture(); });
+document.getElementById("vFiche").addEventListener("change", () => { remplirCatsVoiture(); voiture.file = []; voiture.idx = 0; memoVoiture(); });
+["vCat", "vOrdre", "vPauseRep", "vPauseRepet", "vVitesse", "vMotIt", "vBoucle", "vRappel", "vNote"].forEach(id => {
+    document.getElementById(id).addEventListener("change", () => { memoVoiture(); if(id === "vCat" || id === "vOrdre"){ voiture.file = []; voiture.idx = 0; } });
+});
+
+// --- Cours de grammaire (champ « cours » des fiches JSON)
+function mdCours(t){ return esc(t).replace(/\*\*(.+?)\*\*/g, "<b>$1</b>"); }
+function rendreCours(){
+    const box = document.getElementById("coursBox");
+    const c = ficheActuelle && ficheActuelle.cours;
+    if(!c){ box.style.display = "none"; box.dataset.fiche = ""; return; }
+    box.style.display = "block";
+    if(box.dataset.fiche === ficheActuelle.id) return;
+    box.dataset.fiche = ficheActuelle.id;
+    box.open = false;
+    document.getElementById("coursTitre").textContent = "📘 " + (c.titre || "Cours");
+    document.getElementById("coursContenu").innerHTML = c.sections.map(sec => {
+        let h = `<h4>${esc(sec.titre || "")}</h4>`;
+        if(sec.texte) h += String(sec.texte).split(/\n\s*\n/).map(par => `<p>${mdCours(par)}</p>`).join("");
+        if(Array.isArray(sec.points) && sec.points.length) h += "<ul>" + sec.points.map(pt => `<li>${mdCours(pt)}</li>`).join("") + "</ul>";
+        if(sec.tableau && Array.isArray(sec.tableau.lignes)){
+            h += '<div class="cours-table"><table>' +
+                (Array.isArray(sec.tableau.entetes) ? "<tr>" + sec.tableau.entetes.map(e => `<th>${esc(e)}</th>`).join("") + "</tr>" : "") +
+                sec.tableau.lignes.map(l => "<tr>" + l.map(cell => `<td>${mdCours(cell)}</td>`).join("") + "</tr>").join("") +
+                "</table></div>";
+        }
+        if(Array.isArray(sec.exemples)) h += sec.exemples.map(x => `<div class="cours-ex"><span class="ex-it">${esc(x.cible || x.it)}</span> <button type="button" data-ex="${esc(x.cible || x.it)}" title="Écouter">🔊</button><div class="ex-fr">${esc(x.fr || "")}</div></div>`).join("");
+        if(sec.astuce) h += `<div class="cours-astuce">💡 ${mdCours(sec.astuce)}</div>`;
+        return `<section>${h}</section>`;
+    }).join("");
+}
+document.getElementById("coursContenu").addEventListener("click", e => {
+    const b = e.target.closest("[data-ex]");
+    if(b) parlerTexte(b.dataset.ex, "it");
+});
+
+function basculerRappel(){
+    const rb = document.getElementById("rappelBox");
+    rb.style.display = rb.style.display === "none" ? "block" : "none";
+}
+function majRappelAuto(){
+    try { localStorage.setItem("atelier_it_rappel_auto", document.getElementById("rappelAuto").checked ? "1" : "0"); } catch(e){}
+    if(courant) document.getElementById("rappelBox").style.display = document.getElementById("rappelAuto").checked ? "block" : "none";
+}
+try { document.getElementById("rappelAuto").checked = localStorage.getItem("atelier_it_rappel_auto") === "1"; } catch(e){}
+// --- Mode simple (quotidien) / complet (administration)
+const CLE_MODE = "atelier_it_mode";
+function appliquerMode(simple){
+    document.body.classList.toggle("simple", simple);
+    const b = document.getElementById("btnMode");
+    if(b) b.innerHTML = simple ? '⚙<span class="lib"> Réglages</span>' : '✕<span class="lib"> Mode simple</span>';
+    try { localStorage.setItem(CLE_MODE, simple ? "simple" : "complet"); } catch(e){}
+}
+function basculerMode(){ appliquerMode(!document.body.classList.contains("simple")); }
+(function(){
+    let m = null;
+    try { m = localStorage.getItem(CLE_MODE); } catch(e){}
+    if(/[?&]simple/.test(location.search)) m = "simple";
+    else if(/[?&]complet/.test(location.search)) m = "complet";
+    appliquerMode(m === "simple");
+})();
+
+function initialiserApplication(){
+    fiches = SOCLE_FICHES_DEFAUT.map(normaliserFicheJson).filter(Boolean);
+    chargerLocal();
+    majBadgeRapide();
+    peuplerSelectFiches();
+    changerFiche();
+}
+
+chargerConfigApi();
+initialiserApplication();
+chargerJsonDepuisGitHub().then(() => { chargerLocal(); majBadgeRapide(); peuplerSelectFiches(); changerFiche(); syncGist(); }).catch(() => { syncGist(); });
+if("serviceWorker" in navigator && location.protocol.startsWith("http")) navigator.serviceWorker.register(CFG.cheminSW).catch(() => {});

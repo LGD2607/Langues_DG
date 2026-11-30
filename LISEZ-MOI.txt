@@ -1,0 +1,35 @@
+LANGUES_DG — ATELIERS DE LANGUES (ITALIEN + ANGLAIS)
+====================================================
+
+Site : https://lgd2607.github.io/Langues_DG/
+  - Italien : .../Langues_DG/italien/
+  - Anglais : .../Langues_DG/anglais/
+
+STRUCTURE
+---------
+index.html              page d'accueil (deux boutons)
+moteur.js               le fonctionnement de l'appli, COMMUN aux deux langues
+modeles/                modèle de fiche de grammaire (MODELE_GRAMMAIRE.json)
+italien/                index.html, config.js (réglages), fiches/, Sauvegardes/, audio/
+anglais/                index.html, config.js (réglages), fiches/
+
+Une amélioration du moteur (moteur.js) profite aux deux langues : on ne remplace qu'un fichier.
+
+FICHES (dossier fiches/ de chaque langue)
+-----------------------------------------
+Nom conseillé : NUMÉRO-DU-THÈME-sujet_NIVEAU.json   (ex. 08-imperatif_A2.json)
+Dans le JSON : "theme", "themeOrdre" (numéro), "ordre" (rang dans le thème).
+Thèmes italiens : 1 articles/noms · 2 adjectifs · 3 pronoms · 4 prépositions · 5 présent ·
+6 passés · 7 futur/conditionnel · 8 impératif · 9 subjonctif · 10 modaux · 11 passif/impersonnel ·
+12 négation/interrogation · 13 nombres/heures · 14 discours indirect.
+
+DONNÉES PERSONNELLES
+--------------------
+Le dictionnaire de chaque langue est enregistré dans le navigateur ET dans un Gist GitHub secret
+(synchronisation). Il n'est pas dans ce dépôt. Ne déposez JAMAIS de jeton (GitHub, Hugging Face,
+OpenRouter) dans ce dépôt : ils restent dans le navigateur.
+
+MISE À JOUR
+-----------
+Remplacer sur GitHub uniquement les fichiers modifiés (Add file > Upload files), puis recharger
+la page de force (Ctrl+Maj+R) ou fermer/rouvrir l'onglet sur téléphone.

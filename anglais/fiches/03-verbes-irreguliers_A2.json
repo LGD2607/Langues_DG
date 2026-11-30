@@ -1,0 +1,762 @@
+{
+ "id": "irreguliers_en_A2",
+ "activite": "grammaire",
+ "niveau": "A2",
+ "theme": "Verbes irréguliers",
+ "themeOrdre": 3,
+ "ordre": 1,
+ "titre": "Verbes irréguliers : prétérit et participe passé",
+ "description": "Les trois formes des verbes irréguliers anglais, au prétérit et au present perfect.",
+ "consigne": "Transforme, traduis ou corrige la phrase.",
+ "placeholder": "Écris la réponse en anglais...",
+ "cours": {
+  "titre": "Cours : les verbes irréguliers anglais",
+  "sections": [
+   {
+    "titre": "Pourquoi apprendre les verbes irréguliers ?",
+    "texte": "En anglais, la plupart des verbes forment le prétérit et le participe passé avec **-ed** (work → worked → worked). Les verbes **irréguliers** suivent leur propre forme, qu'il faut apprendre. Ce sont aussi les plus fréquents : be, have, go, see, take…\n\nChaque verbe a **trois formes** : la **base** (go), le **prétérit** ou past simple (went) et le **participe passé** (gone). Le prétérit est identique pour toutes les personnes, sauf be (I was, you were)."
+   },
+   {
+    "titre": "Les verbes à connaître d'abord",
+    "tableau": {
+     "entetes": [
+      "Base",
+      "Prétérit",
+      "Participe passé"
+     ],
+     "lignes": [
+      [
+       "be",
+       "was / were",
+       "been"
+      ],
+      [
+       "have",
+       "had",
+       "had"
+      ],
+      [
+       "do",
+       "did",
+       "done"
+      ],
+      [
+       "go",
+       "went",
+       "gone"
+      ],
+      [
+       "see",
+       "saw",
+       "seen"
+      ],
+      [
+       "take",
+       "took",
+       "taken"
+      ],
+      [
+       "make",
+       "made",
+       "made"
+      ],
+      [
+       "get",
+       "got",
+       "got (UK) / gotten (US)"
+      ],
+      [
+       "give",
+       "gave",
+       "given"
+      ],
+      [
+       "come",
+       "came",
+       "come"
+      ],
+      [
+       "eat",
+       "ate",
+       "eaten"
+      ],
+      [
+       "write",
+       "wrote",
+       "written"
+      ],
+      [
+       "buy",
+       "bought",
+       "bought"
+      ],
+      [
+       "bring",
+       "brought",
+       "brought"
+      ],
+      [
+       "think",
+       "thought",
+       "thought"
+      ],
+      [
+       "know",
+       "knew",
+       "known"
+      ],
+      [
+       "run",
+       "ran",
+       "run"
+      ],
+      [
+       "speak",
+       "spoke",
+       "spoken"
+      ],
+      [
+       "leave",
+       "left",
+       "left"
+      ],
+      [
+       "meet",
+       "met",
+       "met"
+      ],
+      [
+       "pay",
+       "paid",
+       "paid"
+      ],
+      [
+       "say",
+       "said",
+       "said"
+      ],
+      [
+       "tell",
+       "told",
+       "told"
+      ],
+      [
+       "find",
+       "found",
+       "found"
+      ],
+      [
+       "drink",
+       "drank",
+       "drunk"
+      ]
+     ]
+    },
+    "exemples": [
+     {
+      "it": "I went to London last year.",
+      "fr": "Je suis allé à Londres l'année dernière."
+     },
+     {
+      "it": "She has seen this film twice.",
+      "fr": "Elle a vu ce film deux fois."
+     },
+     {
+      "it": "We bought a house in 2019.",
+      "fr": "Nous avons acheté une maison en 2019."
+     }
+    ]
+   },
+   {
+    "titre": "Des groupes pour mieux retenir",
+    "tableau": {
+     "entetes": [
+      "Groupe",
+      "Exemples (base – prétérit – participe)"
+     ],
+     "lignes": [
+      [
+       "Trois formes identiques",
+       "cut – cut – cut · put – put – put · set – set – set · let – let – let"
+      ],
+      [
+       "Prétérit = participe",
+       "buy – bought – bought · bring – brought – brought · think – thought – thought · catch – caught – caught · teach – taught – taught · sell – sold – sold · tell – told – told"
+      ],
+      [
+       "i → a → u",
+       "sing – sang – sung · drink – drank – drunk · begin – began – begun · swim – swam – swum · ring – rang – rung"
+      ],
+      [
+       "participe en -n",
+       "know – knew – known · grow – grew – grown · throw – threw – thrown · fly – flew – flown · draw – drew – drawn"
+      ],
+      [
+       "participe en -en",
+       "eat – ate – eaten · take – took – taken · give – gave – given · write – wrote – written · speak – spoke – spoken · break – broke – broken · choose – chose – chosen · forget – forgot – forgotten"
+      ]
+     ]
+    },
+    "astuce": "Apprenez les verbes **par groupes** et à voix haute : l'oreille retient les rimes (bought, brought, thought) mieux que les listes."
+   },
+   {
+    "titre": "Prétérit ou participe passé ?",
+    "points": [
+     "**Prétérit** : action terminée à un moment précis du passé (yesterday, last year, in 2010) → I **went** to Paris in May.",
+     "**Participe passé** : après **have / has** (present perfect) → I **have gone** to Paris three times.",
+     "Le participe passé sert aussi après **had** (past perfect) et au passif : the book **was written** by Orwell."
+    ]
+   },
+   {
+    "titre": "Pièges fréquents",
+    "points": [
+     "Pas de **-ed** sur un verbe irrégulier : **went**, pas goed ; **bought**, pas buyed.",
+     "Ne pas confondre prétérit et participe passé : I have **gone** (pas I have went) ; she has **eaten** (pas she has ate).",
+     "**got / gotten** : l'anglais britannique garde **got** (I have got), l'américain emploie souvent **gotten** (I have gotten).",
+     "**read** s'écrit pareil aux trois formes, mais se prononce /riːd/ au présent et /rɛd/ au prétérit et au participe."
+    ]
+   },
+   {
+    "titre": "À retenir",
+    "points": [
+     "Trois formes à connaître : base, prétérit, participe passé.",
+     "Le prétérit ne change pas selon la personne (sauf be : was / were).",
+     "have / has + participe passé = present perfect.",
+     "Les erreurs courantes : goed, buyed, have went, have ate."
+    ]
+   }
+  ]
+ },
+ "categories": [
+  {
+   "valeur": "preterit",
+   "label": "Prétérit (past simple)",
+   "rappel": "**Past simple** : forme irrégulière à connaître (go → **went**), identique pour toutes les personnes, sauf be : was / were.",
+   "rappelOral": "Pour le prétérit, il faut connaître la forme irrégulière. Elle est la même pour toutes les personnes, sauf pour le verbe be : was ou were."
+  },
+  {
+   "valeur": "participe",
+   "label": "Present perfect (participe passé)",
+   "rappel": "**have / has + participe passé** (go → went → **gone**). Le participe passé est souvent différent du prétérit.",
+   "rappelOral": "Au present perfect, on emploie have ou has, suivi du participe passé, qui est souvent différent du prétérit."
+  },
+  {
+   "valeur": "trois",
+   "label": "Les trois formes",
+   "rappel": "base → prétérit → participe : **go – went – gone**. Groupes : cut-cut-cut · bought-bought · sang-sung.",
+   "rappelOral": "Donne les trois formes du verbe : la base, le prétérit et le participe passé."
+  },
+  {
+   "valeur": "traduction",
+   "label": "Traduction",
+   "rappel": "Action terminée avec une date ou un repère (hier, l'année dernière) → **prétérit**.",
+   "rappelOral": "Pour traduire, utilise le prétérit quand l'action est terminée et située dans le passé, par exemple hier ou l'année dernière."
+  },
+  {
+   "valeur": "correction",
+   "label": "Correction d'erreurs",
+   "rappel": "Pas de **-ed** sur un irrégulier, et pas de prétérit après have : have **gone**, pas have went.",
+   "rappelOral": "Repère l'erreur : pas de ed sur un verbe irrégulier, et après have, on utilise le participe passé."
+  }
+ ],
+ "items": [
+  {
+   "depart": "I go to school.",
+   "solution": "I went to school.",
+   "cat": "preterit",
+   "cible": "Mets au prétérit (past simple) :",
+   "langueDepart": "en",
+   "note": "go → went."
+  },
+  {
+   "depart": "She sees her friend.",
+   "solution": "She saw her friend.",
+   "cat": "preterit",
+   "cible": "Mets au prétérit (past simple) :",
+   "langueDepart": "en",
+   "note": "see → saw."
+  },
+  {
+   "depart": "They take the bus.",
+   "solution": "They took the bus.",
+   "cat": "preterit",
+   "cible": "Mets au prétérit (past simple) :",
+   "langueDepart": "en",
+   "note": "take → took."
+  },
+  {
+   "depart": "We buy a new car.",
+   "solution": "We bought a new car.",
+   "cat": "preterit",
+   "cible": "Mets au prétérit (past simple) :",
+   "langueDepart": "en",
+   "note": "buy → bought."
+  },
+  {
+   "depart": "He writes a letter.",
+   "solution": "He wrote a letter.",
+   "cat": "preterit",
+   "cible": "Mets au prétérit (past simple) :",
+   "langueDepart": "en",
+   "note": "write → wrote."
+  },
+  {
+   "depart": "I eat an apple.",
+   "solution": "I ate an apple.",
+   "cat": "preterit",
+   "cible": "Mets au prétérit (past simple) :",
+   "langueDepart": "en",
+   "note": "eat → ate."
+  },
+  {
+   "depart": "You speak very fast.",
+   "solution": "You spoke very fast.",
+   "cat": "preterit",
+   "cible": "Mets au prétérit (past simple) :",
+   "langueDepart": "en",
+   "note": "speak → spoke."
+  },
+  {
+   "depart": "She gives him a book.",
+   "solution": "She gave him a book.",
+   "cat": "preterit",
+   "cible": "Mets au prétérit (past simple) :",
+   "langueDepart": "en",
+   "note": "give → gave."
+  },
+  {
+   "depart": "I know the answer.",
+   "solution": "I knew the answer.",
+   "cat": "preterit",
+   "cible": "Mets au prétérit (past simple) :",
+   "langueDepart": "en",
+   "note": "know → knew."
+  },
+  {
+   "depart": "He comes home late.",
+   "solution": "He came home late.",
+   "cat": "preterit",
+   "cible": "Mets au prétérit (past simple) :",
+   "langueDepart": "en",
+   "note": "come → came."
+  },
+  {
+   "depart": "We meet at noon.",
+   "solution": "We met at noon.",
+   "cat": "preterit",
+   "cible": "Mets au prétérit (past simple) :",
+   "langueDepart": "en",
+   "note": "meet → met."
+  },
+  {
+   "depart": "They bring some bread.",
+   "solution": "They brought some bread.",
+   "cat": "preterit",
+   "cible": "Mets au prétérit (past simple) :",
+   "langueDepart": "en",
+   "note": "bring → brought."
+  },
+  {
+   "depart": "I think about it.",
+   "solution": "I thought about it.",
+   "cat": "preterit",
+   "cible": "Mets au prétérit (past simple) :",
+   "langueDepart": "en",
+   "note": "think → thought."
+  },
+  {
+   "depart": "She drinks a lot of water.",
+   "solution": "She drank a lot of water.",
+   "cat": "preterit",
+   "cible": "Mets au prétérit (past simple) :",
+   "langueDepart": "en",
+   "note": "drink → drank."
+  },
+  {
+   "depart": "He runs to the station.",
+   "solution": "He ran to the station.",
+   "cat": "preterit",
+   "cible": "Mets au prétérit (past simple) :",
+   "langueDepart": "en",
+   "note": "run → ran."
+  },
+  {
+   "depart": "I tell the truth.",
+   "solution": "I told the truth.",
+   "cat": "preterit",
+   "cible": "Mets au prétérit (past simple) :",
+   "langueDepart": "en",
+   "note": "tell → told."
+  },
+  {
+   "depart": "We find the keys.",
+   "solution": "We found the keys.",
+   "cat": "preterit",
+   "cible": "Mets au prétérit (past simple) :",
+   "langueDepart": "en",
+   "note": "find → found."
+  },
+  {
+   "depart": "I am tired.",
+   "solution": "I was tired.",
+   "cat": "preterit",
+   "cible": "Mets au prétérit (past simple) :",
+   "langueDepart": "en",
+   "note": "be → was / were."
+  },
+  {
+   "depart": "They are at home.",
+   "solution": "They were at home.",
+   "cat": "preterit",
+   "cible": "Mets au prétérit (past simple) :",
+   "langueDepart": "en",
+   "note": "be → were."
+  },
+  {
+   "depart": "She leaves early.",
+   "solution": "She left early.",
+   "cat": "preterit",
+   "cible": "Mets au prétérit (past simple) :",
+   "langueDepart": "en",
+   "note": "leave → left."
+  },
+  {
+   "depart": "I see this film.",
+   "solution": "I have seen this film.",
+   "cat": "participe",
+   "cible": "Mets au present perfect (have / has + participe passé) :",
+   "langueDepart": "en",
+   "note": "see → seen."
+  },
+  {
+   "depart": "She goes to Rome.",
+   "solution": "She has gone to Rome.",
+   "cat": "participe",
+   "cible": "Mets au present perfect (have / has + participe passé) :",
+   "langueDepart": "en",
+   "note": "go → gone."
+  },
+  {
+   "depart": "We eat lunch.",
+   "solution": "We have eaten lunch.",
+   "cat": "participe",
+   "cible": "Mets au present perfect (have / has + participe passé) :",
+   "langueDepart": "en",
+   "note": "eat → eaten."
+  },
+  {
+   "depart": "He writes a book.",
+   "solution": "He has written a book.",
+   "cat": "participe",
+   "cible": "Mets au present perfect (have / has + participe passé) :",
+   "langueDepart": "en",
+   "note": "write → written."
+  },
+  {
+   "depart": "They take the train.",
+   "solution": "They have taken the train.",
+   "cat": "participe",
+   "cible": "Mets au present perfect (have / has + participe passé) :",
+   "langueDepart": "en",
+   "note": "take → taken."
+  },
+  {
+   "depart": "I do my homework.",
+   "solution": "I have done my homework.",
+   "cat": "participe",
+   "cible": "Mets au present perfect (have / has + participe passé) :",
+   "langueDepart": "en",
+   "note": "do → done."
+  },
+  {
+   "depart": "She speaks to the manager.",
+   "solution": "She has spoken to the manager.",
+   "cat": "participe",
+   "cible": "Mets au present perfect (have / has + participe passé) :",
+   "langueDepart": "en",
+   "note": "speak → spoken."
+  },
+  {
+   "depart": "We drink coffee.",
+   "solution": "We have drunk coffee.",
+   "cat": "participe",
+   "cible": "Mets au present perfect (have / has + participe passé) :",
+   "langueDepart": "en",
+   "note": "drink → drunk."
+  },
+  {
+   "depart": "I know her.",
+   "solution": "I have known her.",
+   "cat": "participe",
+   "cible": "Mets au present perfect (have / has + participe passé) :",
+   "langueDepart": "en",
+   "note": "know → known."
+  },
+  {
+   "depart": "They give a speech.",
+   "solution": "They have given a speech.",
+   "cat": "participe",
+   "cible": "Mets au present perfect (have / has + participe passé) :",
+   "langueDepart": "en",
+   "note": "give → given."
+  },
+  {
+   "depart": "I come here.",
+   "solution": "I have come here.",
+   "cat": "participe",
+   "cible": "Mets au present perfect (have / has + participe passé) :",
+   "langueDepart": "en",
+   "note": "come → come."
+  },
+  {
+   "depart": "She is late.",
+   "solution": "She has been late.",
+   "cat": "participe",
+   "cible": "Mets au present perfect (have / has + participe passé) :",
+   "langueDepart": "en",
+   "note": "be → been."
+  },
+  {
+   "depart": "We buy a house.",
+   "solution": "We have bought a house.",
+   "cat": "participe",
+   "cible": "Mets au present perfect (have / has + participe passé) :",
+   "langueDepart": "en",
+   "note": "buy → bought."
+  },
+  {
+   "depart": "I get the message.",
+   "solution": "I have got the message.",
+   "cat": "participe",
+   "cible": "Mets au present perfect (have / has + participe passé) :",
+   "langueDepart": "en",
+   "variantes": [
+    "I have gotten the message."
+   ],
+   "note": "get → got (UK) / gotten (US)."
+  },
+  {
+   "depart": "to write",
+   "solution": "wrote, written",
+   "cat": "trois",
+   "cible": "Donne le prétérit et le participe passé :",
+   "langueDepart": "en",
+   "variantes": [
+    "wrote - written"
+   ],
+   "note": "base → prétérit → participe passé."
+  },
+  {
+   "depart": "to sing",
+   "solution": "sang, sung",
+   "cat": "trois",
+   "cible": "Donne le prétérit et le participe passé :",
+   "langueDepart": "en",
+   "variantes": [
+    "sang - sung"
+   ],
+   "note": "base → prétérit → participe passé."
+  },
+  {
+   "depart": "to buy",
+   "solution": "bought, bought",
+   "cat": "trois",
+   "cible": "Donne le prétérit et le participe passé :",
+   "langueDepart": "en",
+   "variantes": [
+    "bought - bought"
+   ],
+   "note": "base → prétérit → participe passé."
+  },
+  {
+   "depart": "to swim",
+   "solution": "swam, swum",
+   "cat": "trois",
+   "cible": "Donne le prétérit et le participe passé :",
+   "langueDepart": "en",
+   "variantes": [
+    "swam - swum"
+   ],
+   "note": "base → prétérit → participe passé."
+  },
+  {
+   "depart": "to throw",
+   "solution": "threw, thrown",
+   "cat": "trois",
+   "cible": "Donne le prétérit et le participe passé :",
+   "langueDepart": "en",
+   "variantes": [
+    "threw - thrown"
+   ],
+   "note": "base → prétérit → participe passé."
+  },
+  {
+   "depart": "to choose",
+   "solution": "chose, chosen",
+   "cat": "trois",
+   "cible": "Donne le prétérit et le participe passé :",
+   "langueDepart": "en",
+   "variantes": [
+    "chose - chosen"
+   ],
+   "note": "base → prétérit → participe passé."
+  },
+  {
+   "depart": "to put",
+   "solution": "put, put",
+   "cat": "trois",
+   "cible": "Donne le prétérit et le participe passé :",
+   "langueDepart": "en",
+   "variantes": [
+    "put - put"
+   ],
+   "note": "base → prétérit → participe passé."
+  },
+  {
+   "depart": "to begin",
+   "solution": "began, begun",
+   "cat": "trois",
+   "cible": "Donne le prétérit et le participe passé :",
+   "langueDepart": "en",
+   "variantes": [
+    "began - begun"
+   ],
+   "note": "base → prétérit → participe passé."
+  },
+  {
+   "depart": "to teach",
+   "solution": "taught, taught",
+   "cat": "trois",
+   "cible": "Donne le prétérit et le participe passé :",
+   "langueDepart": "en",
+   "variantes": [
+    "taught - taught"
+   ],
+   "note": "base → prétérit → participe passé."
+  },
+  {
+   "depart": "to forget",
+   "solution": "forgot, forgotten",
+   "cat": "trois",
+   "cible": "Donne le prétérit et le participe passé :",
+   "langueDepart": "en",
+   "variantes": [
+    "forgot - forgotten"
+   ],
+   "note": "base → prétérit → participe passé."
+  },
+  {
+   "depart": "Hier, j'ai pris le train.",
+   "solution": "Yesterday I took the train.",
+   "cat": "traduction",
+   "cible": "Traduis en anglais :",
+   "langueDepart": "fr",
+   "variantes": [
+    "I took the train yesterday."
+   ],
+   "note": "Action terminée → prétérit."
+  },
+  {
+   "depart": "Elle a écrit ce livre en 2010.",
+   "solution": "She wrote this book in 2010.",
+   "cat": "traduction",
+   "cible": "Traduis en anglais :",
+   "langueDepart": "fr",
+   "note": "Action terminée → prétérit."
+  },
+  {
+   "depart": "Nous avons acheté une maison l'année dernière.",
+   "solution": "We bought a house last year.",
+   "cat": "traduction",
+   "cible": "Traduis en anglais :",
+   "langueDepart": "fr",
+   "variantes": [
+    "Last year we bought a house."
+   ],
+   "note": "Action terminée → prétérit."
+  },
+  {
+   "depart": "Il est parti à huit heures.",
+   "solution": "He left at eight o'clock.",
+   "cat": "traduction",
+   "cible": "Traduis en anglais :",
+   "langueDepart": "fr",
+   "variantes": [
+    "He left at eight."
+   ],
+   "note": "Action terminée → prétérit."
+  },
+  {
+   "depart": "Ils ont mangé au restaurant hier soir.",
+   "solution": "They ate at the restaurant last night.",
+   "cat": "traduction",
+   "cible": "Traduis en anglais :",
+   "langueDepart": "fr",
+   "variantes": [
+    "They ate in the restaurant last night.",
+    "They ate at a restaurant last night."
+   ],
+   "note": "Action terminée → prétérit."
+  },
+  {
+   "depart": "J'ai déjà vu ce film.",
+   "solution": "I have already seen this film.",
+   "cat": "traduction",
+   "cible": "Traduis en anglais :",
+   "langueDepart": "fr",
+   "variantes": [
+    "I've already seen this film.",
+    "I already saw this film."
+   ],
+   "note": "Action terminée → prétérit."
+  },
+  {
+   "depart": "I goed to school yesterday.",
+   "solution": "I went to school yesterday.",
+   "cat": "correction",
+   "cible": "Corrige l'erreur :",
+   "langueDepart": "en",
+   "note": "goed n'existe pas : go → went."
+  },
+  {
+   "depart": "She buyed a new bag.",
+   "solution": "She bought a new bag.",
+   "cat": "correction",
+   "cible": "Corrige l'erreur :",
+   "langueDepart": "en",
+   "note": "buy → bought."
+  },
+  {
+   "depart": "We have went to Paris.",
+   "solution": "We have gone to Paris.",
+   "cat": "correction",
+   "cible": "Corrige l'erreur :",
+   "langueDepart": "en",
+   "note": "Après have : participe passé → gone."
+  },
+  {
+   "depart": "He taked my pen.",
+   "solution": "He took my pen.",
+   "cat": "correction",
+   "cible": "Corrige l'erreur :",
+   "langueDepart": "en",
+   "note": "take → took."
+  },
+  {
+   "depart": "They have ate already.",
+   "solution": "They have eaten already.",
+   "cat": "correction",
+   "cible": "Corrige l'erreur :",
+   "langueDepart": "en",
+   "note": "Après have : eaten."
+  },
+  {
+   "depart": "I seen him yesterday.",
+   "solution": "I saw him yesterday.",
+   "cat": "correction",
+   "cible": "Corrige l'erreur :",
+   "langueDepart": "en",
+   "note": "Prétérit : saw (seen demande have)."
+  }
+ ]
+}
