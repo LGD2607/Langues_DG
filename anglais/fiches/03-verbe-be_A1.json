@@ -1,0 +1,372 @@
+{
+  "id": "verbe_be_A1",
+  "activite": "grammaire",
+  "niveau": "A1",
+  "theme": "Verbe BE",
+  "themeOrdre": 3,
+  "ordre": 1,
+  "titre": "Le verbe BE au présent",
+  "description": "Le verbe be au présent : affirmatif, négatif, questions et contractions.",
+  "consigne": "Réponds en anglais.",
+  "placeholder": "Écris la réponse en anglais...",
+
+  "cours": {
+    "titre": "Cours : le verbe BE",
+    "sections": [
+      {
+        "titre": "Le présent du verbe BE",
+        "tableau": {
+          "entetes": ["Sujet", "Forme", "Exemple"],
+          "lignes": [
+            ["I", "am", "I am happy."],
+            ["You", "are", "You are my friend."],
+            ["He", "is", "He is tall."],
+            ["She", "is", "She is a teacher."],
+            ["It", "is", "It is cold."],
+            ["We", "are", "We are students."],
+            ["They", "are", "They are at home."]
+          ]
+        }
+      },
+      {
+        "titre": "La négation",
+        "texte": "On ajoute not après le verbe.",
+        "exemples": [
+          {
+            "it": "I am not tired.",
+            "fr": "Je ne suis pas fatigué."
+          },
+          {
+            "it": "They are not ready.",
+            "fr": "Ils ne sont pas prêts."
+          }
+        ]
+      },
+      {
+        "titre": "Les questions",
+        "texte": "On inverse le sujet et le verbe.",
+        "exemples": [
+          {
+            "it": "Are you ready?",
+            "fr": "Es-tu prêt ?"
+          },
+          {
+            "it": "Is she a teacher?",
+            "fr": "Est-elle professeur ?"
+          }
+        ]
+      },
+      {
+        "titre": "Les contractions",
+        "points": [
+          "I'm = I am",
+          "You're = You are",
+          "He's = He is",
+          "She's = She is",
+          "It's = It is",
+          "We're = We are",
+          "They're = They are"
+        ]
+      }
+    ]
+  },
+
+  "categories": [
+    {
+      "valeur": "affirmatif",
+      "label": "Affirmatif",
+      "rappel": "am, is, are",
+      "rappelOral": "Complète avec la bonne forme du verbe be."
+    },
+    {
+      "valeur": "negatif",
+      "label": "Négatif",
+      "rappel": "am not, is not, are not",
+      "rappelOral": "Mets la phrase à la forme négative."
+    },
+    {
+      "valeur": "question",
+      "label": "Questions",
+      "rappel": "Inversion sujet-verbe.",
+      "rappelOral": "Transforme en question."
+    },
+    {
+      "valeur": "contraction",
+      "label": "Contractions",
+      "rappel": "I'm, you're, he's...",
+      "rappelOral": "Utilise la contraction."
+    },
+    {
+      "valeur": "traduction",
+      "label": "Traduction",
+      "rappel": "Traduis en utilisant be.",
+      "rappelOral": "Traduis en anglais."
+    },
+    {
+      "valeur": "correction",
+      "label": "Correction",
+      "rappel": "Repère l'erreur.",
+      "rappelOral": "Corrige la phrase."
+    }
+  ],
+
+  "items": [
+    {
+      "depart": "I ___ happy.",
+      "solution": "I am happy.",
+      "cat": "affirmatif",
+      "cible": "Complète :",
+      "langueDepart": "en"
+    },
+    {
+      "depart": "You ___ my friend.",
+      "solution": "You are my friend.",
+      "cat": "affirmatif",
+      "cible": "Complète :",
+      "langueDepart": "en"
+    },
+    {
+      "depart": "He ___ tall.",
+      "solution": "He is tall.",
+      "cat": "affirmatif",
+      "cible": "Complète :",
+      "langueDepart": "en"
+    },
+    {
+      "depart": "She ___ a teacher.",
+      "solution": "She is a teacher.",
+      "cat": "affirmatif",
+      "cible": "Complète :",
+      "langueDepart": "en"
+    },
+    {
+      "depart": "It ___ cold.",
+      "solution": "It is cold.",
+      "cat": "affirmatif",
+      "cible": "Complète :",
+      "langueDepart": "en"
+    },
+    {
+      "depart": "We ___ students.",
+      "solution": "We are students.",
+      "cat": "affirmatif",
+      "cible": "Complète :",
+      "langueDepart": "en"
+    },
+    {
+      "depart": "They ___ at home.",
+      "solution": "They are at home.",
+      "cat": "affirmatif",
+      "cible": "Complète :",
+      "langueDepart": "en"
+    },
+    {
+      "depart": "I ___ French.",
+      "solution": "I am French.",
+      "cat": "affirmatif",
+      "cible": "Complète :",
+      "langueDepart": "en"
+    },
+    {
+      "depart": "She ___ ready.",
+      "solution": "She is ready.",
+      "cat": "affirmatif",
+      "cible": "Complète :",
+      "langueDepart": "en"
+    },
+    {
+      "depart": "The children ___ happy.",
+      "solution": "The children are happy.",
+      "cat": "affirmatif",
+      "cible": "Complète :",
+      "langueDepart": "en"
+    },
+
+    {
+      "depart": "I am tired.",
+      "solution": "I am not tired.",
+      "cat": "negatif",
+      "cible": "Mets à la forme négative :",
+      "langueDepart": "en"
+    },
+    {
+      "depart": "She is busy.",
+      "solution": "She is not busy.",
+      "cat": "negatif",
+      "cible": "Mets à la forme négative :",
+      "langueDepart": "en"
+    },
+    {
+      "depart": "They are late.",
+      "solution": "They are not late.",
+      "cat": "negatif",
+      "cible": "Mets à la forme négative :",
+      "langueDepart": "en"
+    },
+    {
+      "depart": "We are hungry.",
+      "solution": "We are not hungry.",
+      "cat": "negatif",
+      "cible": "Mets à la forme négative :",
+      "langueDepart": "en"
+    },
+    {
+      "depart": "He is at home.",
+      "solution": "He is not at home.",
+      "cat": "negatif",
+      "cible": "Mets à la forme négative :",
+      "langueDepart": "en"
+    },
+    {
+      "depart": "You are right.",
+      "solution": "You are not right.",
+      "cat": "negatif",
+      "cible": "Mets à la forme négative :",
+      "langueDepart": "en"
+    },
+
+    {
+      "depart": "You are ready.",
+      "solution": "Are you ready?",
+      "cat": "question",
+      "cible": "Transforme en question :",
+      "langueDepart": "en"
+    },
+    {
+      "depart": "She is a doctor.",
+      "solution": "Is she a doctor?",
+      "cat": "question",
+      "cible": "Transforme en question :",
+      "langueDepart": "en"
+    },
+    {
+      "depart": "They are at school.",
+      "solution": "Are they at school?",
+      "cat": "question",
+      "cible": "Transforme en question :",
+      "langueDepart": "en"
+    },
+    {
+      "depart": "He is happy.",
+      "solution": "Is he happy?",
+      "cat": "question",
+      "cible": "Transforme en question :",
+      "langueDepart": "en"
+    },
+    {
+      "depart": "We are late.",
+      "solution": "Are we late?",
+      "cat": "question",
+      "cible": "Transforme en question :",
+      "langueDepart": "en"
+    },
+    {
+      "depart": "It is cold.",
+      "solution": "Is it cold?",
+      "cat": "question",
+      "cible": "Transforme en question :",
+      "langueDepart": "en"
+    },
+
+    {
+      "depart": "I am happy.",
+      "solution": "I'm happy.",
+      "cat": "contraction",
+      "cible": "Utilise une contraction :",
+      "langueDepart": "en"
+    },
+    {
+      "depart": "You are my friend.",
+      "solution": "You're my friend.",
+      "cat": "contraction",
+      "cible": "Utilise une contraction :",
+      "langueDepart": "en"
+    },
+    {
+      "depart": "He is tall.",
+      "solution": "He's tall.",
+      "cat": "contraction",
+      "cible": "Utilise une contraction :",
+      "langueDepart": "en"
+    },
+    {
+      "depart": "They are here.",
+      "solution": "They're here.",
+      "cat": "contraction",
+      "cible": "Utilise une contraction :",
+      "langueDepart": "en"
+    },
+
+    {
+      "depart": "Je suis français.",
+      "solution": "I am French.",
+      "cat": "traduction",
+      "cible": "Traduis en anglais :",
+      "langueDepart": "fr"
+    },
+    {
+      "depart": "Elle est professeur.",
+      "solution": "She is a teacher.",
+      "cat": "traduction",
+      "cible": "Traduis en anglais :",
+      "langueDepart": "fr"
+    },
+    {
+      "depart": "Nous sommes à la maison.",
+      "solution": "We are at home.",
+      "cat": "traduction",
+      "cible": "Traduis en anglais :",
+      "langueDepart": "fr"
+    },
+    {
+      "depart": "Ils sont prêts.",
+      "solution": "They are ready.",
+      "cat": "traduction",
+      "cible": "Traduis en anglais :",
+      "langueDepart": "fr"
+    },
+    {
+      "depart": "Es-tu prêt ?",
+      "solution": "Are you ready?",
+      "cat": "traduction",
+      "cible": "Traduis en anglais :",
+      "langueDepart": "fr"
+    },
+
+    {
+      "depart": "I are happy.",
+      "solution": "I am happy.",
+      "cat": "correction",
+      "cible": "Corrige :",
+      "langueDepart": "en"
+    },
+    {
+      "depart": "She are a teacher.",
+      "solution": "She is a teacher.",
+      "cat": "correction",
+      "cible": "Corrige :",
+      "langueDepart": "en"
+    },
+    {
+      "depart": "They is at home.",
+      "solution": "They are at home.",
+      "cat": "correction",
+      "cible": "Corrige :",
+      "langueDepart": "en"
+    },
+    {
+      "depart": "Are she ready?",
+      "solution": "Is she ready?",
+      "cat": "correction",
+      "cible": "Corrige :",
+      "langueDepart": "en"
+    },
+    {
+      "depart": "We am students.",
+      "solution": "We are students.",
+      "cat": "correction",
+      "cible": "Corrige :",
+      "langueDepart": "en"
+    }
+  ]
+}
