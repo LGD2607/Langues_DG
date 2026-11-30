@@ -1,0 +1,162 @@
+{
+  "id": "possessifs_en_A1",
+  "activite": "grammaire",
+  "niveau": "A1",
+  "theme": "Pronoms et adjectifs possessifs",
+  "themeOrdre": 2,
+  "ordre": 1,
+  "titre": "Possessifs anglais",
+  "description": "My, your, his, her, its, our, their ; pronoms et adjectifs possessifs.",
+  "consigne": "Réponds en anglais.",
+  "placeholder": "Écris la réponse en anglais...",
+
+  "cours": {
+    "titre": "Cours : les possessifs anglais",
+    "sections": [
+      {
+        "titre": "Les adjectifs possessifs",
+        "texte": "L'adjectif possessif se place devant le nom. Il indique à qui appartient une personne, un objet ou un animal.",
+        "tableau": {
+          "entetes": [
+            "Sujet",
+            "Possessif",
+            "Exemple"
+          ],
+          "lignes": [
+            ["I", "my", "my book"],
+            ["you", "your", "your car"],
+            ["he", "his", "his house"],
+            ["she", "her", "her bag"],
+            ["it", "its", "its tail"],
+            ["we", "our", "our school"],
+            ["they", "their", "their friends"]
+          ]
+        }
+      },
+      {
+        "titre": "Les pronoms possessifs",
+        "texte": "Le pronom possessif remplace le nom déjà connu.",
+        "tableau": {
+          "entetes": [
+            "Adjectif possessif",
+            "Pronom possessif"
+          ],
+          "lignes": [
+            ["my", "mine"],
+            ["your", "yours"],
+            ["his", "his"],
+            ["her", "hers"],
+            ["our", "ours"],
+            ["their", "theirs"]
+          ]
+        },
+        "exemples": [
+          {
+            "it": "This is my book.",
+            "fr": "C'est mon livre."
+          },
+          {
+            "it": "This book is mine.",
+            "fr": "Ce livre est à moi."
+          }
+        ]
+      },
+      {
+        "titre": "Pièges fréquents",
+        "points": [
+          "its = son, sa, ses (pour un animal ou une chose).",
+          "it's = it is.",
+          "his sert à la fois d'adjectif possessif et de pronom possessif.",
+          "their signifie leur ou leurs."
+        ]
+      },
+      {
+        "titre": "À retenir",
+        "points": [
+          "my, your, his, her, its, our, their",
+          "mine, yours, his, hers, ours, theirs",
+          "Le possessif dépend du propriétaire."
+        ]
+      }
+    ]
+  },
+
+  "categories": [
+    {
+      "valeur": "adj",
+      "label": "Adjectifs possessifs",
+      "rappel": "my, your, his, her, its, our, their",
+      "rappelOral": "Choisis l'adjectif possessif correct."
+    },
+    {
+      "valeur": "pron",
+      "label": "Pronoms possessifs",
+      "rappel": "mine, yours, his, hers, ours, theirs",
+      "rappelOral": "Remplace le nom par un pronom possessif."
+    },
+    {
+      "valeur": "traduction",
+      "label": "Traduction",
+      "rappel": "Choisis le bon possessif selon le propriétaire.",
+      "rappelOral": "Traduis avec le possessif approprié."
+    },
+    {
+      "valeur": "correction",
+      "label": "Correction d'erreurs",
+      "rappel": "Attention à its et it's.",
+      "rappelOral": "Corrige l'erreur."
+    }
+  ],
+
+  "items": [
+    {
+      "depart": "I have a book.",
+      "solution": "my book",
+      "cat": "adj",
+      "cible": "Complète avec l'adjectif possessif :",
+      "langueDepart": "en",
+      "note": "I → my."
+    },
+    {
+      "depart": "You have a car.",
+      "solution": "your car",
+      "cat": "adj",
+      "cible": "Complète avec l'adjectif possessif :",
+      "langueDepart": "en",
+      "note": "You → your."
+    },
+    {
+      "depart": "He has a dog.",
+      "solution": "his dog",
+      "cat": "adj",
+      "cible": "Complète avec l'adjectif possessif :",
+      "langueDepart": "en",
+      "note": "He → his."
+    },
+    {
+      "depart": "She has a bicycle.",
+      "solution": "her bicycle",
+      "cat": "adj",
+      "cible": "Complète avec l'adjectif possessif :",
+      "langueDepart": "en",
+      "note": "She → her."
+    },
+    {
+      "depart": "We have a house.",
+      "solution": "our house",
+      "cat": "adj",
+      "cible": "Complète avec l'adjectif possessif :",
+      "langueDepart": "en",
+      "note": "We → our."
+    },
+    {
+      "depart": "They have friends.",
+      "solution": "their friends",
+      "cat": "adj",
+      "cible": "Complète avec l'adjectif possessif :",
+      "langueDepart": "en",
+      "note": "They → their."
+    },
+
+    {
+      "depart": "This book is
