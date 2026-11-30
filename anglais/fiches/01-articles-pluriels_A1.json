@@ -1,0 +1,716 @@
+{
+  "id": "articles_pluriels_en_A1",
+  "activite": "grammaire",
+  "niveau": "A1",
+  "theme": "Articles et pluriels",
+  "themeOrdre": 1,
+  "ordre": 1,
+  "titre": "Articles et pluriels",
+  "description": "A, an, the, absence d'article, pluriels réguliers et irréguliers.",
+  "consigne": "Réponds en anglais.",
+  "placeholder": "Écris la réponse en anglais...",
+
+  "cours": {
+    "titre": "Cours : articles et pluriels",
+    "sections": [
+      {
+        "titre": "Les articles a et an",
+        "texte": "A et an signifient un ou une. A s'emploie devant un son consonne. An s'emploie devant un son voyelle."
+      },
+      {
+        "titre": "Exemples",
+        "exemples": [
+          {
+            "it": "a dog",
+            "fr": "un chien"
+          },
+          {
+            "it": "a book",
+            "fr": "un livre"
+          },
+          {
+            "it": "an apple",
+            "fr": "une pomme"
+          },
+          {
+            "it": "an orange",
+            "fr": "une orange"
+          }
+        ]
+      },
+      {
+        "titre": "L'article the",
+        "texte": "The signifie le, la ou les. Il s'utilise pour parler d'une chose ou d'une personne identifiée."
+      },
+      {
+        "titre": "Sans article",
+        "texte": "En anglais, on n'utilise souvent aucun article pour parler d'une chose en général : Dogs are friendly. I like music."
+      },
+      {
+        "titre": "Le pluriel régulier",
+        "tableau": {
+          "entetes": [
+            "Singulier",
+            "Pluriel"
+          ],
+          "lignes": [
+            ["book", "books"],
+            ["car", "cars"],
+            ["dog", "dogs"],
+            ["cat", "cats"],
+            ["table", "tables"]
+          ]
+        }
+      },
+      {
+        "titre": "Les pluriels particuliers",
+        "tableau": {
+          "entetes": [
+            "Singulier",
+            "Pluriel"
+          ],
+          "lignes": [
+            ["box", "boxes"],
+            ["watch", "watches"],
+            ["baby", "babies"],
+            ["city", "cities"],
+            ["man", "men"],
+            ["woman", "women"],
+            ["child", "children"],
+            ["person", "people"]
+          ]
+        }
+      },
+      {
+        "titre": "Pièges fréquents",
+        "points": [
+          "a university mais an umbrella",
+          "a European city mais an English teacher",
+          "children est déjà un pluriel",
+          "people est déjà un pluriel",
+          "information est indénombrable"
+        ]
+      },
+      {
+        "titre": "À retenir",
+        "points": [
+          "a devant un son consonne",
+          "an devant un son voyelle",
+          "the pour quelque chose de précis",
+          "la plupart des pluriels prennent -s",
+          "certains pluriels sont irréguliers"
+        ]
+      }
+    ]
+  },
+
+  "categories": [
+    {
+      "valeur": "aan",
+      "label": "A ou An",
+      "rappel": "A devant un son consonne, an devant un son voyelle.",
+      "rappelOral": "Choisis l'article correct."
+    },
+    {
+      "valeur": "the",
+      "label": "The ou rien",
+      "rappel": "The pour une personne ou une chose identifiée.",
+      "rappelOral": "Choisis the ou aucun article."
+    },
+    {
+      "valeur": "plreg",
+      "label": "Pluriels réguliers",
+      "rappel": "Ajouter généralement s ou es.",
+      "rappelOral": "Mets le mot au pluriel."
+    },
+    {
+      "valeur": "plirr",
+      "label": "Pluriels irréguliers",
+      "rappel": "men, women, children, people.",
+      "rappelOral": "Donne le pluriel irrégulier."
+    },
+    {
+      "valeur": "traduction",
+      "label": "Traduction",
+      "rappel": "Choisir le bon article et le bon pluriel.",
+      "rappelOral": "Traduis en anglais."
+    },
+    {
+      "valeur": "correction",
+      "label": "Correction d'erreurs",
+      "rappel": "Repère l'erreur d'article ou de pluriel.",
+      "rappelOral": "Corrige la phrase."
+    }
+  ],
+
+  "items": [
+
+    {
+      "depart": "apple",
+      "solution": "an apple",
+      "cat": "aan",
+      "cible": "Ajoute a ou an :",
+      "langueDepart": "en"
+    },
+    {
+      "depart": "orange",
+      "solution": "an orange",
+      "cat": "aan",
+      "cible": "Ajoute a ou an :",
+      "langueDepart": "en"
+    },
+    {
+      "depart": "egg",
+      "solution": "an egg",
+      "cat": "aan",
+      "cible": "Ajoute a ou an :",
+      "langueDepart": "en"
+    },
+    {
+      "depart": "umbrella",
+      "solution": "an umbrella",
+      "cat": "aan",
+      "cible": "Ajoute a ou an :",
+      "langueDepart": "en"
+    },
+    {
+      "depart": "apple tree",
+      "solution": "an apple tree",
+      "cat": "aan",
+      "cible": "Ajoute a ou an :",
+      "langueDepart": "en"
+    },
+    {
+      "depart": "book",
+      "solution": "a book",
+      "cat": "aan",
+      "cible": "Ajoute a ou an :",
+      "langueDepart": "en"
+    },
+    {
+      "depart": "dog",
+      "solution": "a dog",
+      "cat": "aan",
+      "cible": "Ajoute a ou an :",
+      "langueDepart": "en"
+    },
+    {
+      "depart": "table",
+      "solution": "a table",
+      "cat": "aan",
+      "cible": "Ajoute a ou an :",
+      "langueDepart": "en"
+    },
+    {
+      "depart": "car",
+      "solution": "a car",
+      "cat": "aan",
+      "cible": "Ajoute a ou an :",
+      "langueDepart": "en"
+    },
+    {
+      "depart": "house",
+      "solution": "a house",
+      "cat": "aan",
+      "cible": "Ajoute a ou an :",
+      "langueDepart": "en"
+    },
+,
+{
+  "depart": "... sun",
+  "solution": "the sun",
+  "cat": "the",
+  "cible": "Complète avec the ou rien :",
+  "langueDepart": "en"
+},
+{
+  "depart": "... moon",
+  "solution": "the moon",
+  "cat": "the",
+  "cible": "Complète avec the ou rien :",
+  "langueDepart": "en"
+},
+{
+  "depart": "... door",
+  "solution": "the door",
+  "cat": "the",
+  "cible": "Complète avec the ou rien :",
+  "langueDepart": "en"
+},
+{
+  "depart": "... teacher",
+  "solution": "the teacher",
+  "cat": "the",
+  "cible": "Complète avec the ou rien :",
+  "langueDepart": "en"
+},
+{
+  "depart": "... kitchen",
+  "solution": "the kitchen",
+  "cat": "the",
+  "cible": "Complète avec the ou rien :",
+  "langueDepart": "en"
+},
+{
+  "depart": "I like ... music.",
+  "solution": "I like music.",
+  "cat": "the",
+  "cible": "Complète avec the ou rien :",
+  "langueDepart": "en"
+},
+{
+  "depart": "Dogs are ... friendly.",
+  "solution": "Dogs are friendly.",
+  "cat": "the",
+  "cible": "Complète avec the ou rien :",
+  "langueDepart": "en"
+},
+{
+  "depart": "She speaks ... English.",
+  "solution": "She speaks English.",
+  "cat": "the",
+  "cible": "Complète avec the ou rien :",
+  "langueDepart": "en"
+},
+{
+  "depart": "We have ... lunch at noon.",
+  "solution": "We have lunch at noon.",
+  "cat": "the",
+  "cible": "Complète avec the ou rien :",
+  "langueDepart": "en"
+},
+{
+  "depart": "Children like ... games.",
+  "solution": "Children like games.",
+  "cat": "the",
+  "cible": "Complète avec the ou rien :",
+  "langueDepart": "en"
+},
+
+{
+  "depart": "book",
+  "solution": "books",
+  "cat": "plreg",
+  "cible": "Mets au pluriel :",
+  "langueDepart": "en"
+},
+{
+  "depart": "dog",
+  "solution": "dogs",
+  "cat": "plreg",
+  "cible": "Mets au pluriel :",
+  "langueDepart": "en"
+},
+{
+  "depart": "cat",
+  "solution": "cats",
+  "cat": "plreg",
+  "cible": "Mets au pluriel :",
+  "langueDepart": "en"
+},
+{
+  "depart": "car",
+  "solution": "cars",
+  "cat": "plreg",
+  "cible": "Mets au pluriel :",
+  "langueDepart": "en"
+},
+{
+  "depart": "table",
+  "solution": "tables",
+  "cat": "plreg",
+  "cible": "Mets au pluriel :",
+  "langueDepart": "en"
+},
+{
+  "depart": "chair",
+  "solution": "chairs",
+  "cat": "plreg",
+  "cible": "Mets au pluriel :",
+  "langueDepart": "en"
+},
+{
+  "depart": "window",
+  "solution": "windows",
+  "cat": "plreg",
+  "cible": "Mets au pluriel :",
+  "langueDepart": "en"
+},
+{
+  "depart": "student",
+  "solution": "students",
+  "cat": "plreg",
+  "cible": "Mets au pluriel :",
+  "langueDepart": "en"
+},
+{
+  "depart": "flower",
+  "solution": "flowers",
+  "cat": "plreg",
+  "cible": "Mets au pluriel :",
+  "langueDepart": "en"
+},
+{
+  "depart": "computer",
+  "solution": "computers",
+  "cat": "plreg",
+  "cible": "Mets au pluriel :",
+  "langueDepart": "en"
+},
+
+{
+  "depart": "box",
+  "solution": "boxes",
+  "cat": "plreg",
+  "cible": "Mets au pluriel :",
+  "langueDepart": "en"
+},
+{
+  "depart": "watch",
+  "solution": "watches",
+  "cat": "plreg",
+  "cible": "Mets au pluriel :",
+  "langueDepart": "en"
+},
+{
+  "depart": "dish",
+  "solution": "dishes",
+  "cat": "plreg",
+  "cible": "Mets au pluriel :",
+  "langueDepart": "en"
+},
+{
+  "depart": "bus",
+  "solution": "buses",
+  "cat": "plreg",
+  "cible": "Mets au pluriel :",
+  "langueDepart": "en"
+},
+{
+  "depart": "baby",
+  "solution": "babies",
+  "cat": "plreg",
+  "cible": "Mets au pluriel :",
+  "langueDepart": "en"
+},
+{
+  "depart": "city",
+  "solution": "cities",
+  "cat": "plreg",
+  "cible": "Mets au pluriel :",
+  "langueDepart": "en"
+},
+{
+  "depart": "family",
+  "solution": "families",
+  "cat": "plreg",
+  "cible": "Mets au pluriel :",
+  "langueDepart": "en"
+},
+{
+  "depart": "country",
+  "solution": "countries",
+  "cat": "plreg",
+  "cible": "Mets au pluriel :",
+  "langueDepart": "en"
+},
+,
+{
+  "depart": "man",
+  "solution": "men",
+  "cat": "plirr",
+  "cible": "Donne le pluriel :",
+  "langueDepart": "en"
+},
+{
+  "depart": "woman",
+  "solution": "women",
+  "cat": "plirr",
+  "cible": "Donne le pluriel :",
+  "langueDepart": "en"
+},
+{
+  "depart": "child",
+  "solution": "children",
+  "cat": "plirr",
+  "cible": "Donne le pluriel :",
+  "langueDepart": "en"
+},
+{
+  "depart": "person",
+  "solution": "people",
+  "cat": "plirr",
+  "cible": "Donne le pluriel :",
+  "langueDepart": "en"
+},
+{
+  "depart": "foot",
+  "solution": "feet",
+  "cat": "plirr",
+  "cible": "Donne le pluriel :",
+  "langueDepart": "en"
+},
+{
+  "depart": "tooth",
+  "solution": "teeth",
+  "cat": "plirr",
+  "cible": "Donne le pluriel :",
+  "langueDepart": "en"
+},
+{
+  "depart": "mouse",
+  "solution": "mice",
+  "cat": "plirr",
+  "cible": "Donne le pluriel :",
+  "langueDepart": "en"
+},
+{
+  "depart": "sheep",
+  "solution": "sheep",
+  "cat": "plirr",
+  "cible": "Donne le pluriel :",
+  "langueDepart": "en"
+},
+{
+  "depart": "fish",
+  "solution": "fish",
+  "cat": "plirr",
+  "cible": "Donne le pluriel :",
+  "langueDepart": "en"
+},
+{
+  "depart": "life",
+  "solution": "lives",
+  "cat": "plirr",
+  "cible": "Donne le pluriel :",
+  "langueDepart": "en"
+},
+
+{
+  "depart": "un livre",
+  "solution": "a book",
+  "cat": "traduction",
+  "cible": "Traduis en anglais :",
+  "langueDepart": "fr"
+},
+{
+  "depart": "une orange",
+  "solution": "an orange",
+  "cat": "traduction",
+  "cible": "Traduis en anglais :",
+  "langueDepart": "fr"
+},
+{
+  "depart": "une pomme",
+  "solution": "an apple",
+  "cat": "traduction",
+  "cible": "Traduis en anglais :",
+  "langueDepart": "fr"
+},
+{
+  "depart": "un chien",
+  "solution": "a dog",
+  "cat": "traduction",
+  "cible": "Traduis en anglais :",
+  "langueDepart": "fr"
+},
+{
+  "depart": "une maison",
+  "solution": "a house",
+  "cat": "traduction",
+  "cible": "Traduis en anglais :",
+  "langueDepart": "fr"
+},
+{
+  "depart": "les livres",
+  "solution": "the books",
+  "cat": "traduction",
+  "cible": "Traduis en anglais :",
+  "langueDepart": "fr"
+},
+{
+  "depart": "les voitures",
+  "solution": "the cars",
+  "cat": "traduction",
+  "cible": "Traduis en anglais :",
+  "langueDepart": "fr"
+},
+{
+  "depart": "les enfants",
+  "solution": "the children",
+  "cat": "traduction",
+  "cible": "Traduis en anglais :",
+  "langueDepart": "fr"
+},
+{
+  "depart": "les femmes",
+  "solution": "the women",
+  "cat": "traduction",
+  "cible": "Traduis en anglais :",
+  "langueDepart": "fr"
+},
+{
+  "depart": "les hommes",
+  "solution": "the men",
+  "cat": "traduction",
+  "cible": "Traduis en anglais :",
+  "langueDepart": "fr"
+},
+{
+  "depart": "les personnes",
+  "solution": "the people",
+  "cat": "traduction",
+  "cible": "Traduis en anglais :",
+  "langueDepart": "fr"
+},
+{
+  "depart": "une boîte",
+  "solution": "a box",
+  "cat": "traduction",
+  "cible": "Traduis en anglais :",
+  "langueDepart": "fr"
+},
+{
+  "depart": "des boîtes",
+  "solution": "boxes",
+  "cat": "traduction",
+  "cible": "Traduis en anglais :",
+  "langueDepart": "fr",
+  "variantes": [
+    "the boxes"
+  ]
+},
+{
+  "depart": "une ville",
+  "solution": "a city",
+  "cat": "traduction",
+  "cible": "Traduis en anglais :",
+  "langueDepart": "fr"
+},
+{
+  "depart": "des villes",
+  "solution": "cities",
+  "cat": "traduction",
+  "cible": "Traduis en anglais :",
+  "langueDepart": "fr",
+  "variantes": [
+    "the cities"
+  ]
+},
+,
+{
+  "depart": "a apple",
+  "solution": "an apple",
+  "cat": "correction",
+  "cible": "Corrige :",
+  "langueDepart": "en",
+  "note": "apple commence par un son voyelle."
+},
+{
+  "depart": "a orange",
+  "solution": "an orange",
+  "cat": "correction",
+  "cible": "Corrige :",
+  "langueDepart": "en",
+  "note": "orange commence par un son voyelle."
+},
+{
+  "depart": "two childs",
+  "solution": "two children",
+  "cat": "correction",
+  "cible": "Corrige :",
+  "langueDepart": "en",
+  "note": "child → children."
+},
+{
+  "depart": "three womans",
+  "solution": "three women",
+  "cat": "correction",
+  "cible": "Corrige :",
+  "langueDepart": "en",
+  "note": "woman → women."
+},
+{
+  "depart": "two mans",
+  "solution": "two men",
+  "cat": "correction",
+  "cible": "Corrige :",
+  "langueDepart": "en",
+  "note": "man → men."
+},
+{
+  "depart": "five childs are here",
+  "solution": "five children are here",
+  "cat": "correction",
+  "cible": "Corrige :",
+  "langueDepart": "en"
+},
+{
+  "depart": "a umbrella",
+  "solution": "an umbrella",
+  "cat": "correction",
+  "cible": "Corrige :",
+  "langueDepart": "en"
+},
+{
+  "depart": "three boxs",
+  "solution": "three boxes",
+  "cat": "correction",
+  "cible": "Corrige :",
+  "langueDepart": "en"
+},
+{
+  "depart": "many citys",
+  "solution": "many cities",
+  "cat": "correction",
+  "cible": "Corrige :",
+  "langueDepart": "en"
+},
+{
+  "depart": "two babys",
+  "solution": "two babies",
+  "cat": "correction",
+  "cible": "Corrige :",
+  "langueDepart": "en"
+},
+{
+  "depart": "I like the music",
+  "solution": "I like music",
+  "cat": "correction",
+  "cible": "Corrige :",
+  "langueDepart": "en",
+  "variantes": [
+    "I like music."
+  ]
+},
+{
+  "depart": "Dogs are the friendly",
+  "solution": "Dogs are friendly",
+  "cat": "correction",
+  "cible": "Corrige :",
+  "langueDepart": "en"
+},
+{
+  "depart": "She speaks the English",
+  "solution": "She speaks English",
+  "cat": "correction",
+  "cible": "Corrige :",
+  "langueDepart": "en"
+},
+{
+  "depart": "three person",
+  "solution": "three people",
+  "cat": "correction",
+  "cible": "Corrige :",
+  "langueDepart": "en"
+},
+{
+  "depart": "four foot",
+  "solution": "four feet",
+  "cat": "correction",
+  "cible": "Corrige :",
+  "langueDepart": "en"
+}
+  ]
+}
+
