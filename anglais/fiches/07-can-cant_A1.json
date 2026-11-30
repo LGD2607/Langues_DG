@@ -1,0 +1,382 @@
+{
+  "id": "can_cant_A1",
+  "activite": "grammaire",
+  "niveau": "A1",
+  "theme": "Can et Can't",
+  "themeOrdre": 7,
+  "ordre": 1,
+  "titre": "Can et Can't",
+  "description": "Exprimer une capacité, une possibilité ou une incapacité avec can et can't.",
+  "consigne": "Réponds en anglais.",
+  "placeholder": "Écris la réponse en anglais...",
+
+  "cours": {
+    "titre": "Cours : Can et Can't",
+    "sections": [
+      {
+        "titre": "Can",
+        "texte": "Can signifie pouvoir ou savoir faire quelque chose.",
+        "exemples": [
+          {
+            "it": "I can swim.",
+            "fr": "Je sais nager."
+          },
+          {
+            "it": "She can speak English.",
+            "fr": "Elle sait parler anglais."
+          }
+        ]
+      },
+      {
+        "titre": "Can't",
+        "texte": "Can't signifie ne pas pouvoir ou ne pas savoir faire quelque chose.",
+        "exemples": [
+          {
+            "it": "I can't drive.",
+            "fr": "Je ne sais pas conduire."
+          },
+          {
+            "it": "He can't swim.",
+            "fr": "Il ne sait pas nager."
+          }
+        ]
+      },
+      {
+        "titre": "Les questions",
+        "texte": "On place can avant le sujet.",
+        "exemples": [
+          {
+            "it": "Can you swim?",
+            "fr": "Sais-tu nager ?"
+          },
+          {
+            "it": "Can she speak English?",
+            "fr": "Sait-elle parler anglais ?"
+          }
+        ]
+      },
+      {
+        "titre": "À retenir",
+        "points": [
+          "Can ne change jamais de forme.",
+          "Pas de -s à la troisième personne.",
+          "Can + verbe sans to.",
+          "Can't = cannot."
+        ]
+      }
+    ]
+  },
+
+  "categories": [
+    {
+      "valeur": "affirmatif",
+      "label": "Can",
+      "rappel": "Can + base verbale.",
+      "rappelOral": "Complète avec can."
+    },
+    {
+      "valeur": "negatif",
+      "label": "Can't",
+      "rappel": "Can't + base verbale.",
+      "rappelOral": "Mets à la forme négative."
+    },
+    {
+      "valeur": "question",
+      "label": "Questions",
+      "rappel": "Can + sujet + verbe ?",
+      "rappelOral": "Transforme en question."
+    },
+    {
+      "valeur": "capacite",
+      "label": "Capacités",
+      "rappel": "Décrire ce que quelqu'un sait faire.",
+      "rappelOral": "Choisis can ou can't."
+    },
+    {
+      "valeur": "traduction",
+      "label": "Traduction",
+      "rappel": "Traduis avec can ou can't.",
+      "rappelOral": "Traduis en anglais."
+    },
+    {
+      "valeur": "correction",
+      "label": "Correction",
+      "rappel": "Pas de to après can.",
+      "rappelOral": "Corrige la phrase."
+    }
+  ],
+
+  "items": [
+    {
+      "depart": "I ___ swim.",
+      "solution": "I can swim.",
+      "cat": "affirmatif",
+      "cible": "Complète :",
+      "langueDepart": "en"
+    },
+    {
+      "depart": "She ___ speak English.",
+      "solution": "She can speak English.",
+      "cat": "affirmatif",
+      "cible": "Complète :",
+      "langueDepart": "en"
+    },
+    {
+      "depart": "He ___ ride a bike.",
+      "solution": "He can ride a bike.",
+      "cat": "affirmatif",
+      "cible": "Complète :",
+      "langueDepart": "en"
+    },
+    {
+      "depart": "We ___ play football.",
+      "solution": "We can play football.",
+      "cat": "affirmatif",
+      "cible": "Complète :",
+      "langueDepart": "en"
+    },
+    {
+      "depart": "They ___ cook.",
+      "solution": "They can cook.",
+      "cat": "affirmatif",
+      "cible": "Complète :",
+      "langueDepart": "en"
+    },
+    {
+      "depart": "My sister ___ dance.",
+      "solution": "My sister can dance.",
+      "cat": "affirmatif",
+      "cible": "Complète :",
+      "langueDepart": "en"
+    },
+    {
+      "depart": "The children ___ sing.",
+      "solution": "The children can sing.",
+      "cat": "affirmatif",
+      "cible": "Complète :",
+      "langueDepart": "en"
+    },
+    {
+      "depart": "My father ___ drive.",
+      "solution": "My father can drive.",
+      "cat": "affirmatif",
+      "cible": "Complète :",
+      "langueDepart": "en"
+    },
+
+    {
+      "depart": "I can drive.",
+      "solution": "I can't drive.",
+      "cat": "negatif",
+      "cible": "Mets à la forme négative :",
+      "langueDepart": "en"
+    },
+    {
+      "depart": "She can swim.",
+      "solution": "She can't swim.",
+      "cat": "negatif",
+      "cible": "Mets à la forme négative :",
+      "langueDepart": "en"
+    },
+    {
+      "depart": "He can speak Spanish.",
+      "solution": "He can't speak Spanish.",
+      "cat": "negatif",
+      "cible": "Mets à la forme négative :",
+      "langueDepart": "en"
+    },
+    {
+      "depart": "They can play tennis.",
+      "solution": "They can't play tennis.",
+      "cat": "negatif",
+      "cible": "Mets à la forme négative :",
+      "langueDepart": "en"
+    },
+    {
+      "depart": "We can dance.",
+      "solution": "We can't dance.",
+      "cat": "negatif",
+      "cible": "Mets à la forme négative :",
+      "langueDepart": "en"
+    },
+    {
+      "depart": "My brother can cook.",
+      "solution": "My brother can't cook.",
+      "cat": "negatif",
+      "cible": "Mets à la forme négative :",
+      "langueDepart": "en"
+    },
+
+    {
+      "depart": "You can swim.",
+      "solution": "Can you swim?",
+      "cat": "question",
+      "cible": "Transforme en question :",
+      "langueDepart": "en"
+    },
+    {
+      "depart": "She can drive.",
+      "solution": "Can she drive?",
+      "cat": "question",
+      "cible": "Transforme en question :",
+      "langueDepart": "en"
+    },
+    {
+      "depart": "He can cook.",
+      "solution": "Can he cook?",
+      "cat": "question",
+      "cible": "Transforme en question :",
+      "langueDepart": "en"
+    },
+    {
+      "depart": "They can play football.",
+      "solution": "Can they play football?",
+      "cat": "question",
+      "cible": "Transforme en question :",
+      "langueDepart": "en"
+    },
+    {
+      "depart": "Your sister can sing.",
+      "solution": "Can your sister sing?",
+      "cat": "question",
+      "cible": "Transforme en question :",
+      "langueDepart": "en"
+    },
+    {
+      "depart": "The children can dance.",
+      "solution": "Can the children dance?",
+      "cat": "question",
+      "cible": "Transforme en question :",
+      "langueDepart": "en"
+    },
+
+    {
+      "depart": "I ___ swim but I cannot drive.",
+      "solution": "I can swim but I cannot drive.",
+      "cat": "capacite",
+      "cible": "Complète :",
+      "langueDepart": "en"
+    },
+    {
+      "depart": "She ___ speak French and English.",
+      "solution": "She can speak French and English.",
+      "cat": "capacite",
+      "cible": "Complète :",
+      "langueDepart": "en"
+    },
+    {
+      "depart": "My dog ___ climb a tree.",
+      "solution": "My dog can't climb a tree.",
+      "cat": "capacite",
+      "cible": "Complète :",
+      "langueDepart": "en"
+    },
+    {
+      "depart": "Birds ___ fly.",
+      "solution": "Birds can fly.",
+      "cat": "capacite",
+      "cible": "Complète :",
+      "langueDepart": "en"
+    },
+    {
+      "depart": "Fish ___ fly.",
+      "solution": "Fish can't fly.",
+      "cat": "capacite",
+      "cible": "Complète :",
+      "langueDepart": "en"
+    },
+    {
+      "depart": "A baby ___ drive a car.",
+      "solution": "A baby can't drive a car.",
+      "cat": "capacite",
+      "cible": "Complète :",
+      "langueDepart": "en"
+    },
+
+    {
+      "depart": "Je sais nager.",
+      "solution": "I can swim.",
+      "cat": "traduction",
+      "cible": "Traduis en anglais :",
+      "langueDepart": "fr"
+    },
+    {
+      "depart": "Elle sait parler anglais.",
+      "solution": "She can speak English.",
+      "cat": "traduction",
+      "cible": "Traduis en anglais :",
+      "langueDepart": "fr"
+    },
+    {
+      "depart": "Il ne sait pas conduire.",
+      "solution": "He can't drive.",
+      "cat": "traduction",
+      "cible": "Traduis en anglais :",
+      "langueDepart": "fr"
+    },
+    {
+      "depart": "Peux-tu cuisiner ?",
+      "solution": "Can you cook?",
+      "cat": "traduction",
+      "cible": "Traduis en anglais :",
+      "langueDepart": "fr"
+    },
+    {
+      "depart": "Nous pouvons jouer au football.",
+      "solution": "We can play football.",
+      "cat": "traduction",
+      "cible": "Traduis en anglais :",
+      "langueDepart": "fr"
+    },
+    {
+      "depart": "Les oiseaux peuvent voler.",
+      "solution": "Birds can fly.",
+      "cat": "traduction",
+      "cible": "Traduis en anglais :",
+      "langueDepart": "fr"
+    },
+
+    {
+      "depart": "He cans swim.",
+      "solution": "He can swim.",
+      "cat": "correction",
+      "cible": "Corrige :",
+      "langueDepart": "en"
+    },
+    {
+      "depart": "She can to drive.",
+      "solution": "She can drive.",
+      "cat": "correction",
+      "cible": "Corrige :",
+      "langueDepart": "en"
+    },
+    {
+      "depart": "Can she drives?",
+      "solution": "Can she drive?",
+      "cat": "correction",
+      "cible": "Corrige :",
+      "langueDepart": "en"
+    },
+    {
+      "depart": "He can't swims.",
+      "solution": "He can't swim.",
+      "cat": "correction",
+      "cible": "Corrige :",
+      "langueDepart": "en"
+    },
+    {
+      "depart": "They can playing football.",
+      "solution": "They can play football.",
+      "cat": "correction",
+      "cible": "Corrige :",
+      "langueDepart": "en"
+    },
+    {
+      "depart": "She can speaks English.",
+      "solution": "She can speak English.",
+      "cat": "correction",
+      "cible": "Corrige :",
+      "langueDepart": "en"
+    }
+  ]
+}
