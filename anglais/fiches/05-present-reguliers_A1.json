@@ -1,0 +1,672 @@
+{
+ "id": "present_reguliers_A1",
+ "activite": "grammaire",
+ "niveau": "A1",
+ "theme": "Présent de l'indicatif",
+ "themeOrdre": 5,
+ "ordre": 2,
+ "titre": "Le présent : verbes réguliers",
+ "description": "Verbes en -are, -ere, -ire (avec et sans -isc-) et orthographe de -care, -gare, -iare.",
+ "consigne": "Réponds en italien.",
+ "placeholder": "Écris la réponse en italien...",
+ "cours": {
+  "titre": "Cours : le présent des verbes réguliers",
+  "sections": [
+   {
+    "titre": "Trois groupes de verbes",
+    "texte": "Les verbes italiens se terminent à l'infinitif en **-are** (parlare), **-ere** (scrivere) ou **-ire** (dormire). On retire cette terminaison et on ajoute celle de la personne. Le plus fréquent est le groupe en **-are**."
+   },
+   {
+    "titre": "Les terminaisons",
+    "tableau": {
+     "entetes": [
+      "",
+      "parlare",
+      "scrivere",
+      "dormire",
+      "finire (-isc-)"
+     ],
+     "lignes": [
+      [
+       "io",
+       "parlo",
+       "scrivo",
+       "dormo",
+       "finisco"
+      ],
+      [
+       "tu",
+       "parli",
+       "scrivi",
+       "dormi",
+       "finisci"
+      ],
+      [
+       "lui / lei",
+       "parla",
+       "scrive",
+       "dorme",
+       "finisce"
+      ],
+      [
+       "noi",
+       "parliamo",
+       "scriviamo",
+       "dormiamo",
+       "finiamo"
+      ],
+      [
+       "voi",
+       "parlate",
+       "scrivete",
+       "dormite",
+       "finite"
+      ],
+      [
+       "loro",
+       "parlano",
+       "scrivono",
+       "dormono",
+       "finiscono"
+      ]
+     ]
+    },
+    "astuce": "**noi** finit toujours par **-iamo** et **voi** par **-ate / -ete / -ite**.",
+    "exemples": [
+     {
+      "it": "Parlo italiano.",
+      "fr": "Je parle italien."
+     },
+     {
+      "it": "Scrivi una mail.",
+      "fr": "Tu écris un mail."
+     },
+     {
+      "it": "Dormiamo poco.",
+      "fr": "Nous dormons peu."
+     }
+    ]
+   },
+   {
+    "titre": "Les verbes en -ire avec -isc-",
+    "texte": "Une partie des verbes en **-ire** ajoute **-isc-** à **io, tu, lui/lei et loro** : finire, capire, preferire, pulire. Pas à noi ni à voi.",
+    "tableau": {
+     "entetes": [
+      "Verbe",
+      "io",
+      "loro"
+     ],
+     "lignes": [
+      [
+       "finire",
+       "finisco",
+       "finiscono"
+      ],
+      [
+       "capire",
+       "capisco",
+       "capiscono"
+      ],
+      [
+       "preferire",
+       "preferisco",
+       "preferiscono"
+      ]
+     ]
+    },
+    "astuce": "Il faut apprendre quels verbes en -ire prennent -isc- ; dormire, partire, aprire et sentire n'en prennent pas."
+   },
+   {
+    "titre": "Orthographe : -care, -gare, -iare",
+    "points": [
+     "**-care, -gare** : on ajoute **h** devant -i et -iamo pour garder le son dur : pagare → **paghi, paghiamo** ; cercare → **cerchi, cerchiamo**.",
+     "**-iare** : un seul i devant -i et -iamo : mangiare → **mangi, mangiamo** ; cominciare → **cominci**."
+    ]
+   },
+   {
+    "titre": "Pièges fréquents",
+    "points": [
+     "La terminaison de **lui/lei** change selon le groupe : parla (-are) / scrive (-ere) / dorme (-ire).",
+     "**-isc-** : **finisco**, jamais « finio » ; mais **finiamo**, pas « finiscamo ».",
+     "Le sujet est facultatif : **Parlo italiano** suffit."
+    ]
+   },
+   {
+    "titre": "À retenir",
+    "points": [
+     "-are : -o, -i, -a, -iamo, -ate, -ano.",
+     "-ere : -o, -i, -e, -iamo, -ete, -ono.",
+     "-ire : -o, -i, -e, -iamo, -ite, -ono ; avec -isc- : finisco, finisci, finisce, finiamo, finite, finiscono.",
+     "-care / -gare : h devant i ; -iare : un seul i."
+    ]
+   }
+  ]
+ },
+ "categories": [
+  {
+   "valeur": "are",
+   "label": "Verbes en -are",
+   "rappel": "**-are** : -o · -i · -a · -iamo · -ate · -ano (parlare : parlo, parli, parla…).",
+   "rappelOral": "Les verbes en are : o, i, a, iamo, ate, ano."
+  },
+  {
+   "valeur": "ere",
+   "label": "Verbes en -ere",
+   "rappel": "**-ere** : -o · -i · -e · -iamo · -ete · -ono (scrivere : scrivo, scrivi, scrive…).",
+   "rappelOral": "Les verbes en ere : o, i, e, iamo, ete, ono."
+  },
+  {
+   "valeur": "ire",
+   "label": "Verbes en -ire",
+   "rappel": "**-ire** : -o · -i · -e · -iamo · -ite · -ono (dormire : dormo, dormi, dorme…).",
+   "rappelOral": "Les verbes en ire : o, i, e, iamo, ite, ono."
+  },
+  {
+   "valeur": "isc",
+   "label": "Verbes en -ire avec -isc-",
+   "rappel": "**-isc-** à io, tu, lui/lei, loro : finisco, finisci, finisce, finiscono ; mais finiamo, finite.",
+   "rappelOral": "Certains verbes en ire ajoutent isc à io, tu, lui et loro, mais pas à noi et voi."
+  },
+  {
+   "valeur": "orto",
+   "label": "Orthographe -care, -gare, -iare",
+   "rappel": "**-care / -gare** + i → **-chi / -ghi** (cerchi, paghi) ; **-iare** : un seul i (mangi).",
+   "rappelOral": "Avec care et gare, on ajoute h devant i : cerchi, paghi. Avec iare, on garde un seul i : mangi."
+  },
+  {
+   "valeur": "traduction",
+   "label": "Traduction",
+   "rappel": "Le pronom sujet est facultatif : **Parlo italiano** = Io parlo italiano.",
+   "rappelOral": "Pour traduire, le pronom sujet est facultatif."
+  },
+  {
+   "valeur": "correction",
+   "label": "Correction d'erreurs",
+   "rappel": "Vérifier le groupe (-are / -ere / -ire), le -isc-, et le h de -care / -gare.",
+   "rappelOral": "Repère l'erreur de terminaison."
+  }
+ ],
+ "items": [
+  {
+   "depart": "Io (parlare) italiano.",
+   "solution": "Io parlo italiano.",
+   "cat": "are",
+   "cible": "Conjugue le verbe au présent (écris la phrase) :",
+   "langueDepart": "it",
+   "variantes": [
+    "Parlo italiano."
+   ],
+   "note": "parlare — -are : -o, -i, -a, -iamo, -ate, -ano."
+  },
+  {
+   "depart": "Tu (lavorare) a Milano.",
+   "solution": "Tu lavori a Milano.",
+   "cat": "are",
+   "cible": "Conjugue le verbe au présent (écris la phrase) :",
+   "langueDepart": "it",
+   "variantes": [
+    "Lavori a Milano."
+   ],
+   "note": "lavorare — -are : -o, -i, -a, -iamo, -ate, -ano."
+  },
+  {
+   "depart": "Lei (abitare) a Roma.",
+   "solution": "Lei abita a Roma.",
+   "cat": "are",
+   "cible": "Conjugue le verbe au présent (écris la phrase) :",
+   "langueDepart": "it",
+   "variantes": [
+    "Abita a Roma."
+   ],
+   "note": "abitare — -are : -o, -i, -a, -iamo, -ate, -ano."
+  },
+  {
+   "depart": "Noi (mangiare) la pizza.",
+   "solution": "Noi mangiamo la pizza.",
+   "cat": "are",
+   "cible": "Conjugue le verbe au présent (écris la phrase) :",
+   "langueDepart": "it",
+   "variantes": [
+    "Mangiamo la pizza."
+   ],
+   "note": "mangiare — -are : -o, -i, -a, -iamo, -ate, -ano."
+  },
+  {
+   "depart": "Voi (studiare) l'italiano.",
+   "solution": "Voi studiate l'italiano.",
+   "cat": "are",
+   "cible": "Conjugue le verbe au présent (écris la phrase) :",
+   "langueDepart": "it",
+   "variantes": [
+    "Studiate l'italiano."
+   ],
+   "note": "studiare — -are : -o, -i, -a, -iamo, -ate, -ano."
+  },
+  {
+   "depart": "Loro (comprare) il pane.",
+   "solution": "Loro comprano il pane.",
+   "cat": "are",
+   "cible": "Conjugue le verbe au présent (écris la phrase) :",
+   "langueDepart": "it",
+   "variantes": [
+    "Comprano il pane."
+   ],
+   "note": "comprare — -are : -o, -i, -a, -iamo, -ate, -ano."
+  },
+  {
+   "depart": "Io (ascoltare) la radio.",
+   "solution": "Io ascolto la radio.",
+   "cat": "are",
+   "cible": "Conjugue le verbe au présent (écris la phrase) :",
+   "langueDepart": "it",
+   "variantes": [
+    "Ascolto la radio."
+   ],
+   "note": "ascoltare — -are : -o, -i, -a, -iamo, -ate, -ano."
+  },
+  {
+   "depart": "Tu (guardare) la TV.",
+   "solution": "Tu guardi la TV.",
+   "cat": "are",
+   "cible": "Conjugue le verbe au présent (écris la phrase) :",
+   "langueDepart": "it",
+   "variantes": [
+    "Guardi la TV."
+   ],
+   "note": "guardare — -are : -o, -i, -a, -iamo, -ate, -ano."
+  },
+  {
+   "depart": "Marco e Anna (cantare) bene.",
+   "solution": "Marco e Anna cantano bene.",
+   "cat": "are",
+   "cible": "Conjugue le verbe au présent (écris la phrase) :",
+   "langueDepart": "it",
+   "note": "cantare — -are : -o, -i, -a, -iamo, -ate, -ano."
+  },
+  {
+   "depart": "Io (scrivere) una mail.",
+   "solution": "Io scrivo una mail.",
+   "cat": "ere",
+   "cible": "Conjugue le verbe au présent (écris la phrase) :",
+   "langueDepart": "it",
+   "variantes": [
+    "Scrivo una mail."
+   ],
+   "note": "scrivere — -ere : -o, -i, -e, -iamo, -ete, -ono."
+  },
+  {
+   "depart": "Tu (leggere) un libro.",
+   "solution": "Tu leggi un libro.",
+   "cat": "ere",
+   "cible": "Conjugue le verbe au présent (écris la phrase) :",
+   "langueDepart": "it",
+   "variantes": [
+    "Leggi un libro."
+   ],
+   "note": "leggere — -ere : -o, -i, -e, -iamo, -ete, -ono."
+  },
+  {
+   "depart": "Lui (vedere) un film.",
+   "solution": "Lui vede un film.",
+   "cat": "ere",
+   "cible": "Conjugue le verbe au présent (écris la phrase) :",
+   "langueDepart": "it",
+   "variantes": [
+    "Vede un film."
+   ],
+   "note": "vedere — -ere : -o, -i, -e, -iamo, -ete, -ono."
+  },
+  {
+   "depart": "Noi (prendere) il treno.",
+   "solution": "Noi prendiamo il treno.",
+   "cat": "ere",
+   "cible": "Conjugue le verbe au présent (écris la phrase) :",
+   "langueDepart": "it",
+   "variantes": [
+    "Prendiamo il treno."
+   ],
+   "note": "prendere — -ere : -o, -i, -e, -iamo, -ete, -ono."
+  },
+  {
+   "depart": "Voi (chiudere) la porta.",
+   "solution": "Voi chiudete la porta.",
+   "cat": "ere",
+   "cible": "Conjugue le verbe au présent (écris la phrase) :",
+   "langueDepart": "it",
+   "variantes": [
+    "Chiudete la porta."
+   ],
+   "note": "chiudere — -ere : -o, -i, -e, -iamo, -ete, -ono."
+  },
+  {
+   "depart": "Loro (vendere) la casa.",
+   "solution": "Loro vendono la casa.",
+   "cat": "ere",
+   "cible": "Conjugue le verbe au présent (écris la phrase) :",
+   "langueDepart": "it",
+   "variantes": [
+    "Vendono la casa."
+   ],
+   "note": "vendere — -ere : -o, -i, -e, -iamo, -ete, -ono."
+  },
+  {
+   "depart": "Io (vivere) a Torino.",
+   "solution": "Io vivo a Torino.",
+   "cat": "ere",
+   "cible": "Conjugue le verbe au présent (écris la phrase) :",
+   "langueDepart": "it",
+   "variantes": [
+    "Vivo a Torino."
+   ],
+   "note": "vivere — -ere : -o, -i, -e, -iamo, -ete, -ono."
+  },
+  {
+   "depart": "Io (dormire) otto ore.",
+   "solution": "Io dormo otto ore.",
+   "cat": "ire",
+   "cible": "Conjugue le verbe au présent (écris la phrase) :",
+   "langueDepart": "it",
+   "variantes": [
+    "Dormo otto ore."
+   ],
+   "note": "dormire — -ire : -o, -i, -e, -iamo, -ite, -ono."
+  },
+  {
+   "depart": "Tu (partire) domani.",
+   "solution": "Tu parti domani.",
+   "cat": "ire",
+   "cible": "Conjugue le verbe au présent (écris la phrase) :",
+   "langueDepart": "it",
+   "variantes": [
+    "Parti domani."
+   ],
+   "note": "partire — -ire : -o, -i, -e, -iamo, -ite, -ono."
+  },
+  {
+   "depart": "Lei (aprire) la finestra.",
+   "solution": "Lei apre la finestra.",
+   "cat": "ire",
+   "cible": "Conjugue le verbe au présent (écris la phrase) :",
+   "langueDepart": "it",
+   "variantes": [
+    "Apre la finestra."
+   ],
+   "note": "aprire — -ire : -o, -i, -e, -iamo, -ite, -ono."
+  },
+  {
+   "depart": "Noi (sentire) la musica.",
+   "solution": "Noi sentiamo la musica.",
+   "cat": "ire",
+   "cible": "Conjugue le verbe au présent (écris la phrase) :",
+   "langueDepart": "it",
+   "variantes": [
+    "Sentiamo la musica."
+   ],
+   "note": "sentire — -ire : -o, -i, -e, -iamo, -ite, -ono."
+  },
+  {
+   "depart": "Voi (dormire) tardi.",
+   "solution": "Voi dormite tardi.",
+   "cat": "ire",
+   "cible": "Conjugue le verbe au présent (écris la phrase) :",
+   "langueDepart": "it",
+   "variantes": [
+    "Dormite tardi."
+   ],
+   "note": "dormire — -ire : -o, -i, -e, -iamo, -ite, -ono."
+  },
+  {
+   "depart": "Loro (partire) alle otto.",
+   "solution": "Loro partono alle otto.",
+   "cat": "ire",
+   "cible": "Conjugue le verbe au présent (écris la phrase) :",
+   "langueDepart": "it",
+   "variantes": [
+    "Partono alle otto."
+   ],
+   "note": "partire — -ire : -o, -i, -e, -iamo, -ite, -ono."
+  },
+  {
+   "depart": "Io (finire) il lavoro.",
+   "solution": "Io finisco il lavoro.",
+   "cat": "isc",
+   "cible": "Conjugue le verbe au présent (écris la phrase) :",
+   "langueDepart": "it",
+   "variantes": [
+    "Finisco il lavoro."
+   ],
+   "note": "finire — -isc- : io, tu, lui/lei, loro."
+  },
+  {
+   "depart": "Tu (capire) tutto.",
+   "solution": "Tu capisci tutto.",
+   "cat": "isc",
+   "cible": "Conjugue le verbe au présent (écris la phrase) :",
+   "langueDepart": "it",
+   "variantes": [
+    "Capisci tutto."
+   ],
+   "note": "capire — -isc- : io, tu, lui/lei, loro."
+  },
+  {
+   "depart": "Lui (preferire) il caffè.",
+   "solution": "Lui preferisce il caffè.",
+   "cat": "isc",
+   "cible": "Conjugue le verbe au présent (écris la phrase) :",
+   "langueDepart": "it",
+   "variantes": [
+    "Preferisce il caffè."
+   ],
+   "note": "preferire — -isc- : io, tu, lui/lei, loro."
+  },
+  {
+   "depart": "Noi (finire) alle sei.",
+   "solution": "Noi finiamo alle sei.",
+   "cat": "isc",
+   "cible": "Conjugue le verbe au présent (écris la phrase) :",
+   "langueDepart": "it",
+   "variantes": [
+    "Finiamo alle sei."
+   ],
+   "note": "finire — -isc- : io, tu, lui/lei, loro."
+  },
+  {
+   "depart": "Voi (capire) l'italiano.",
+   "solution": "Voi capite l'italiano.",
+   "cat": "isc",
+   "cible": "Conjugue le verbe au présent (écris la phrase) :",
+   "langueDepart": "it",
+   "variantes": [
+    "Capite l'italiano."
+   ],
+   "note": "capire — -isc- : io, tu, lui/lei, loro."
+  },
+  {
+   "depart": "Loro (preferire) il tè.",
+   "solution": "Loro preferiscono il tè.",
+   "cat": "isc",
+   "cible": "Conjugue le verbe au présent (écris la phrase) :",
+   "langueDepart": "it",
+   "variantes": [
+    "Preferiscono il tè."
+   ],
+   "note": "preferire — -isc- : io, tu, lui/lei, loro."
+  },
+  {
+   "depart": "Tu (pagare) il conto.",
+   "solution": "Tu paghi il conto.",
+   "cat": "orto",
+   "cible": "Conjugue le verbe au présent (écris la phrase) :",
+   "langueDepart": "it",
+   "variantes": [
+    "Paghi il conto."
+   ],
+   "note": "pagare — h devant i (-care, -gare) ; un seul i (-iare)."
+  },
+  {
+   "depart": "Noi (cercare) le chiavi.",
+   "solution": "Noi cerchiamo le chiavi.",
+   "cat": "orto",
+   "cible": "Conjugue le verbe au présent (écris la phrase) :",
+   "langueDepart": "it",
+   "variantes": [
+    "Cerchiamo le chiavi."
+   ],
+   "note": "cercare — h devant i (-care, -gare) ; un seul i (-iare)."
+  },
+  {
+   "depart": "Tu (mangiare) troppo.",
+   "solution": "Tu mangi troppo.",
+   "cat": "orto",
+   "cible": "Conjugue le verbe au présent (écris la phrase) :",
+   "langueDepart": "it",
+   "variantes": [
+    "Mangi troppo."
+   ],
+   "note": "mangiare — h devant i (-care, -gare) ; un seul i (-iare)."
+  },
+  {
+   "depart": "Noi (pagare) in contanti.",
+   "solution": "Noi paghiamo in contanti.",
+   "cat": "orto",
+   "cible": "Conjugue le verbe au présent (écris la phrase) :",
+   "langueDepart": "it",
+   "variantes": [
+    "Paghiamo in contanti."
+   ],
+   "note": "pagare — h devant i (-care, -gare) ; un seul i (-iare)."
+  },
+  {
+   "depart": "Tu (cominciare) alle nove.",
+   "solution": "Tu cominci alle nove.",
+   "cat": "orto",
+   "cible": "Conjugue le verbe au présent (écris la phrase) :",
+   "langueDepart": "it",
+   "variantes": [
+    "Cominci alle nove."
+   ],
+   "note": "cominciare — h devant i (-care, -gare) ; un seul i (-iare)."
+  },
+  {
+   "depart": "Je parle italien.",
+   "solution": "Parlo italiano.",
+   "cat": "traduction",
+   "cible": "Traduis en italien :",
+   "langueDepart": "fr",
+   "variantes": [
+    "Io parlo italiano."
+   ],
+   "note": "parlare : io parlo."
+  },
+  {
+   "depart": "Tu écris un message.",
+   "solution": "Scrivi un messaggio.",
+   "cat": "traduction",
+   "cible": "Traduis en italien :",
+   "langueDepart": "fr",
+   "variantes": [
+    "Tu scrivi un messaggio."
+   ],
+   "note": "scrivere : tu scrivi."
+  },
+  {
+   "depart": "Nous dormons.",
+   "solution": "Dormiamo.",
+   "cat": "traduction",
+   "cible": "Traduis en italien :",
+   "langueDepart": "fr",
+   "variantes": [
+    "Noi dormiamo."
+   ],
+   "note": "dormire : noi dormiamo."
+  },
+  {
+   "depart": "Ils finissent le travail.",
+   "solution": "Finiscono il lavoro.",
+   "cat": "traduction",
+   "cible": "Traduis en italien :",
+   "langueDepart": "fr",
+   "variantes": [
+    "Loro finiscono il lavoro."
+   ],
+   "note": "finire : loro finiscono."
+  },
+  {
+   "depart": "Vous habitez ici ?",
+   "solution": "Abitate qui?",
+   "cat": "traduction",
+   "cible": "Traduis en italien :",
+   "langueDepart": "fr",
+   "variantes": [
+    "Voi abitate qui?"
+   ],
+   "note": "abitare : voi abitate."
+  },
+  {
+   "depart": "Elle lit le journal.",
+   "solution": "Legge il giornale.",
+   "cat": "traduction",
+   "cible": "Traduis en italien :",
+   "langueDepart": "fr",
+   "variantes": [
+    "Lei legge il giornale."
+   ],
+   "note": "leggere : lei legge."
+  },
+  {
+   "depart": "Io parli italiano.",
+   "solution": "Io parlo italiano.",
+   "cat": "correction",
+   "cible": "Corrige l'erreur :",
+   "langueDepart": "it",
+   "variantes": [
+    "Parlo italiano."
+   ],
+   "note": "io → -o."
+  },
+  {
+   "depart": "Noi scrivamo una mail.",
+   "solution": "Noi scriviamo una mail.",
+   "cat": "correction",
+   "cible": "Corrige l'erreur :",
+   "langueDepart": "it",
+   "variantes": [
+    "Scriviamo una mail."
+   ],
+   "note": "noi → -iamo."
+  },
+  {
+   "depart": "Io finio il lavoro.",
+   "solution": "Io finisco il lavoro.",
+   "cat": "correction",
+   "cible": "Corrige l'erreur :",
+   "langueDepart": "it",
+   "variantes": [
+    "Finisco il lavoro."
+   ],
+   "note": "finire → finisco (-isc-)."
+  },
+  {
+   "depart": "Tu pagi il conto.",
+   "solution": "Tu paghi il conto.",
+   "cat": "correction",
+   "cible": "Corrige l'erreur :",
+   "langueDepart": "it",
+   "variantes": [
+    "Paghi il conto."
+   ],
+   "note": "pagare → paghi (h devant i)."
+  },
+  {
+   "depart": "Loro dormiscono.",
+   "solution": "Loro dormono.",
+   "cat": "correction",
+   "cible": "Corrige l'erreur :",
+   "langueDepart": "it",
+   "variantes": [
+    "Dormono."
+   ],
+   "note": "dormire n'a pas de -isc-."
+  }
+ ]
+}
