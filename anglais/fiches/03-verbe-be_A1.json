@@ -367,6 +367,34 @@
       "cat": "correction",
       "cible": "Corrige :",
       "langueDepart": "en"
-    }
+    },
+{
+  "depart": "You ___ my best friend.",
+  "solution": "You are my best friend.",
+  "cat": "affirmatif",
+  "cible": "Complète :",
+  "langueDepart": "en"
+},
+{
+  "depart": "The weather ___ nice today.",
+  "solution": "The weather is nice today.",
+  "cat": "affirmatif",
+  "cible": "Complète :",
+  "langueDepart": "en"
+},
+{
+  "depart": "Sommes-nous en retard ?",
+  "solution": "Are we late?",
+  "cat": "traduction",
+  "cible": "Traduis en anglais :",
+  "langueDepart": "fr"
+},
+{
+  "depart": "They am ready.",
+  "solution": "They are ready.",
+  "cat": "correction",
+  "cible": "Corrige :",
+  "langueDepart": "en"
+}
   ]
 }
