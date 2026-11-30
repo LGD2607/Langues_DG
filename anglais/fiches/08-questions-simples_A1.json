@@ -1,0 +1,378 @@
+{
+  "id": "questions_simples_A1",
+  "activite": "grammaire",
+  "niveau": "A1",
+  "theme": "Questions simples",
+  "themeOrdre": 8,
+  "ordre": 1,
+  "titre": "Les questions simples",
+  "description": "Poser des questions simples avec be, have, can et do.",
+  "consigne": "Réponds en anglais.",
+  "placeholder": "Écris la réponse en anglais...",
+
+  "cours": {
+    "titre": "Cours : les questions simples",
+    "sections": [
+      {
+        "titre": "Questions avec BE",
+        "texte": "Avec le verbe BE, on inverse simplement le sujet et le verbe.",
+        "exemples": [
+          {
+            "it": "You are happy. → Are you happy?",
+            "fr": "Tu es heureux. → Es-tu heureux ?"
+          },
+          {
+            "it": "She is a teacher. → Is she a teacher?",
+            "fr": "Elle est professeure. → Est-elle professeure ?"
+          }
+        ]
+      },
+      {
+        "titre": "Questions avec HAVE",
+        "texte": "Au présent simple, on utilise do ou does.",
+        "exemples": [
+          {
+            "it": "You have a car. → Do you have a car?",
+            "fr": "Tu as une voiture. → As-tu une voiture ?"
+          },
+          {
+            "it": "He has a dog. → Does he have a dog?",
+            "fr": "Il a un chien. → A-t-il un chien ?"
+          }
+        ]
+      },
+      {
+        "titre": "Questions avec CAN",
+        "texte": "Can se place devant le sujet.",
+        "exemples": [
+          {
+            "it": "You can swim. → Can you swim?",
+            "fr": "Tu sais nager. → Sais-tu nager ?"
+          }
+        ]
+      },
+      {
+        "titre": "Questions avec DO",
+        "texte": "Pour la plupart des verbes, on utilise do ou does.",
+        "exemples": [
+          {
+            "it": "You speak English. → Do you speak English?",
+            "fr": "Tu parles anglais. → Parles-tu anglais ?"
+          },
+          {
+            "it": "She works here. → Does she work here?",
+            "fr": "Elle travaille ici. → Travaille-t-elle ici ?"
+          }
+        ]
+      },
+      {
+        "titre": "À retenir",
+        "points": [
+          "BE : inversion simple.",
+          "CAN : can + sujet.",
+          "Présent simple : do ou does.",
+          "Après does, le verbe reste à sa forme de base."
+        ]
+      }
+    ]
+  },
+
+  "categories": [
+    {
+      "valeur": "be",
+      "label": "Questions avec BE",
+      "rappel": "Am, is, are devant le sujet.",
+      "rappelOral": "Transforme en question avec be."
+    },
+    {
+      "valeur": "have",
+      "label": "Questions avec HAVE",
+      "rappel": "Do ou does + have.",
+      "rappelOral": "Transforme en question avec have."
+    },
+    {
+      "valeur": "can",
+      "label": "Questions avec CAN",
+      "rappel": "Can devant le sujet.",
+      "rappelOral": "Transforme en question avec can."
+    },
+    {
+      "valeur": "present",
+      "label": "Questions au présent simple",
+      "rappel": "Do ou does.",
+      "rappelOral": "Transforme en question au présent."
+    },
+    {
+      "valeur": "traduction",
+      "label": "Traduction",
+      "rappel": "Traduis la question.",
+      "rappelOral": "Traduis en anglais."
+    },
+    {
+      "valeur": "correction",
+      "label": "Correction",
+      "rappel": "Attention à do, does et à l'ordre des mots.",
+      "rappelOral": "Corrige l'erreur."
+    }
+  ],
+
+  "items": [
+    {
+      "depart": "You are ready.",
+      "solution": "Are you ready?",
+      "cat": "be",
+      "cible": "Transforme en question :",
+      "langueDepart": "en"
+    },
+    {
+      "depart": "She is a doctor.",
+      "solution": "Is she a doctor?",
+      "cat": "be",
+      "cible": "Transforme en question :",
+      "langueDepart": "en"
+    },
+    {
+      "depart": "They are at home.",
+      "solution": "Are they at home?",
+      "cat": "be",
+      "cible": "Transforme en question :",
+      "langueDepart": "en"
+    },
+    {
+      "depart": "He is busy.",
+      "solution": "Is he busy?",
+      "cat": "be",
+      "cible": "Transforme en question :",
+      "langueDepart": "en"
+    },
+    {
+      "depart": "We are late.",
+      "solution": "Are we late?",
+      "cat": "be",
+      "cible": "Transforme en question :",
+      "langueDepart": "en"
+    },
+    {
+      "depart": "It is cold today.",
+      "solution": "Is it cold today?",
+      "cat": "be",
+      "cible": "Transforme en question :",
+      "langueDepart": "en"
+    },
+
+    {
+      "depart": "You have a car.",
+      "solution": "Do you have a car?",
+      "cat": "have",
+      "cible": "Transforme en question :",
+      "langueDepart": "en"
+    },
+    {
+      "depart": "He has a bike.",
+      "solution": "Does he have a bike?",
+      "cat": "have",
+      "cible": "Transforme en question :",
+      "langueDepart": "en"
+    },
+    {
+      "depart": "She has a cat.",
+      "solution": "Does she have a cat?",
+      "cat": "have",
+      "cible": "Transforme en question :",
+      "langueDepart": "en"
+    },
+    {
+      "depart": "They have a house.",
+      "solution": "Do they have a house?",
+      "cat": "have",
+      "cible": "Transforme en question :",
+      "langueDepart": "en"
+    },
+    {
+      "depart": "Your father has a car.",
+      "solution": "Does your father have a car?",
+      "cat": "have",
+      "cible": "Transforme en question :",
+      "langueDepart": "en"
+    },
+    {
+      "depart": "The students have computers.",
+      "solution": "Do the students have computers?",
+      "cat": "have",
+      "cible": "Transforme en question :",
+      "langueDepart": "en"
+    },
+
+    {
+      "depart": "You can swim.",
+      "solution": "Can you swim?",
+      "cat": "can",
+      "cible": "Transforme en question :",
+      "langueDepart": "en"
+    },
+    {
+      "depart": "She can drive.",
+      "solution": "Can she drive?",
+      "cat": "can",
+      "cible": "Transforme en question :",
+      "langueDepart": "en"
+    },
+    {
+      "depart": "He can cook.",
+      "solution": "Can he cook?",
+      "cat": "can",
+      "cible": "Transforme en question :",
+      "langueDepart": "en"
+    },
+    {
+      "depart": "They can play football.",
+      "solution": "Can they play football?",
+      "cat": "can",
+      "cible": "Transforme en question :",
+      "langueDepart": "en"
+    },
+    {
+      "depart": "Your sister can dance.",
+      "solution": "Can your sister dance?",
+      "cat": "can",
+      "cible": "Transforme en question :",
+      "langueDepart": "en"
+    },
+    {
+      "depart": "The children can sing.",
+      "solution": "Can the children sing?",
+      "cat": "can",
+      "cible": "Transforme en question :",
+      "langueDepart": "en"
+    },
+
+    {
+      "depart": "You work here.",
+      "solution": "Do you work here?",
+      "cat": "present",
+      "cible": "Transforme en question :",
+      "langueDepart": "en"
+    },
+    {
+      "depart": "He plays football.",
+      "solution": "Does he play football?",
+      "cat": "present",
+      "cible": "Transforme en question :",
+      "langueDepart": "en"
+    },
+    {
+      "depart": "She speaks English.",
+      "solution": "Does she speak English?",
+      "cat": "present",
+      "cible": "Transforme en question :",
+      "langueDepart": "en"
+    },
+    {
+      "depart": "They live in London.",
+      "solution": "Do they live in London?",
+      "cat": "present",
+      "cible": "Transforme en question :",
+      "langueDepart": "en"
+    },
+    {
+      "depart": "Your brother studies French.",
+      "solution": "Does your brother study French?",
+      "cat": "present",
+      "cible": "Transforme en question :",
+      "langueDepart": "en"
+    },
+    {
+      "depart": "The dog likes water.",
+      "solution": "Does the dog like water?",
+      "cat": "present",
+      "cible": "Transforme en question :",
+      "langueDepart": "en"
+    },
+
+    {
+      "depart": "Es-tu prêt ?",
+      "solution": "Are you ready?",
+      "cat": "traduction",
+      "cible": "Traduis en anglais :",
+      "langueDepart": "fr"
+    },
+    {
+      "depart": "A-t-elle un chat ?",
+      "solution": "Does she have a cat?",
+      "cat": "traduction",
+      "cible": "Traduis en anglais :",
+      "langueDepart": "fr"
+    },
+    {
+      "depart": "Sais-tu conduire ?",
+      "solution": "Can you drive?",
+      "cat": "traduction",
+      "cible": "Traduis en anglais :",
+      "langueDepart": "fr"
+    },
+    {
+      "depart": "Parles-tu anglais ?",
+      "solution": "Do you speak English?",
+      "cat": "traduction",
+      "cible": "Traduis en anglais :",
+      "langueDepart": "fr"
+    },
+    {
+      "depart": "Travailles-tu ici ?",
+      "solution": "Do you work here?",
+      "cat": "traduction",
+      "cible": "Traduis en anglais :",
+      "langueDepart": "fr"
+    },
+    {
+      "depart": "Avez-vous une voiture ?",
+      "solution": "Do you have a car?",
+      "cat": "traduction",
+      "cible": "Traduis en anglais :",
+      "langueDepart": "fr"
+    },
+
+    {
+      "depart": "Do she speak English?",
+      "solution": "Does she speak English?",
+      "cat": "correction",
+      "cible": "Corrige :",
+      "langueDepart": "en"
+    },
+    {
+      "depart": "Does he works here?",
+      "solution": "Does he work here?",
+      "cat": "correction",
+      "cible": "Corrige :",
+      "langueDepart": "en"
+    },
+    {
+      "depart": "Can she drives?",
+      "solution": "Can she drive?",
+      "cat": "correction",
+      "cible": "Corrige :",
+      "langueDepart": "en"
+    },
+    {
+      "depart": "Are you have a dog?",
+      "solution": "Do you have a dog?",
+      "cat": "correction",
+      "cible": "Corrige :",
+      "langueDepart": "en"
+    },
+    {
+      "depart": "Is they ready?",
+      "solution": "Are they ready?",
+      "cat": "correction",
+      "cible": "Corrige :",
+      "langueDepart": "en"
+    },
+    {
+      "depart": "Do he play football?",
+      "solution": "Does he play football?",
+      "cat": "correction",
+      "cible": "Corrige :",
+      "langueDepart": "en"
+    }
+  ]
+}
