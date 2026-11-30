@@ -1,0 +1,387 @@
+{
+  "id": "verbe_have_A1",
+  "activite": "grammaire",
+  "niveau": "A1",
+  "theme": "Verbe HAVE",
+  "themeOrdre": 4,
+  "ordre": 1,
+  "titre": "Le verbe HAVE au présent",
+  "description": "Le verbe have au présent : affirmatif, négatif, questions et contractions.",
+  "consigne": "Réponds en anglais.",
+  "placeholder": "Écris la réponse en anglais...",
+
+  "cours": {
+    "titre": "Cours : le verbe HAVE",
+    "sections": [
+      {
+        "titre": "Le présent du verbe HAVE",
+        "tableau": {
+          "entetes": ["Sujet", "Forme", "Exemple"],
+          "lignes": [
+            ["I", "have", "I have a dog."],
+            ["You", "have", "You have a car."],
+            ["He", "has", "He has a bike."],
+            ["She", "has", "She has a cat."],
+            ["It", "has", "It has four legs."],
+            ["We", "have", "We have a house."],
+            ["They", "have", "They have friends."]
+          ]
+        }
+      },
+      {
+        "titre": "La négation",
+        "texte": "Au présent simple, on utilise do not ou does not.",
+        "exemples": [
+          {
+            "it": "I do not have a car.",
+            "fr": "Je n'ai pas de voiture."
+          },
+          {
+            "it": "She does not have a cat.",
+            "fr": "Elle n'a pas de chat."
+          }
+        ]
+      },
+      {
+        "titre": "Les questions",
+        "texte": "On utilise Do ou Does au début de la question.",
+        "exemples": [
+          {
+            "it": "Do you have a dog?",
+            "fr": "As-tu un chien ?"
+          },
+          {
+            "it": "Does he have a bike?",
+            "fr": "A-t-il un vélo ?"
+          }
+        ]
+      },
+      {
+        "titre": "Les contractions",
+        "points": [
+          "I've = I have",
+          "You've = You have",
+          "He's got = He has got",
+          "She's got = She has got",
+          "We've = We have",
+          "They've = They have",
+          "don't = do not",
+          "doesn't = does not"
+        ]
+      }
+    ]
+  },
+
+  "categories": [
+    {
+      "valeur": "affirmatif",
+      "label": "Affirmatif",
+      "rappel": "have ou has",
+      "rappelOral": "Complète avec have ou has."
+    },
+    {
+      "valeur": "negatif",
+      "label": "Négatif",
+      "rappel": "do not have, does not have",
+      "rappelOral": "Mets la phrase à la forme négative."
+    },
+    {
+      "valeur": "question",
+      "label": "Questions",
+      "rappel": "Do ou Does",
+      "rappelOral": "Transforme en question."
+    },
+    {
+      "valeur": "contraction",
+      "label": "Contractions",
+      "rappel": "I've, you've, don't, doesn't",
+      "rappelOral": "Utilise une contraction."
+    },
+    {
+      "valeur": "traduction",
+      "label": "Traduction",
+      "rappel": "Traduis avec have ou has.",
+      "rappelOral": "Traduis en anglais."
+    },
+    {
+      "valeur": "correction",
+      "label": "Correction",
+      "rappel": "Repère l'erreur.",
+      "rappelOral": "Corrige la phrase."
+    }
+  ],
+
+  "items": [
+    {
+      "depart": "I ___ a car.",
+      "solution": "I have a car.",
+      "cat": "affirmatif",
+      "cible": "Complète :",
+      "langueDepart": "en"
+    },
+    {
+      "depart": "You ___ a bicycle.",
+      "solution": "You have a bicycle.",
+      "cat": "affirmatif",
+      "cible": "Complète :",
+      "langueDepart": "en"
+    },
+    {
+      "depart": "He ___ a dog.",
+      "solution": "He has a dog.",
+      "cat": "affirmatif",
+      "cible": "Complète :",
+      "langueDepart": "en"
+    },
+    {
+      "depart": "She ___ a cat.",
+      "solution": "She has a cat.",
+      "cat": "affirmatif",
+      "cible": "Complète :",
+      "langueDepart": "en"
+    },
+    {
+      "depart": "It ___ four legs.",
+      "solution": "It has four legs.",
+      "cat": "affirmatif",
+      "cible": "Complète :",
+      "langueDepart": "en"
+    },
+    {
+      "depart": "We ___ a garden.",
+      "solution": "We have a garden.",
+      "cat": "affirmatif",
+      "cible": "Complète :",
+      "langueDepart": "en"
+    },
+    {
+      "depart": "They ___ many books.",
+      "solution": "They have many books.",
+      "cat": "affirmatif",
+      "cible": "Complète :",
+      "langueDepart": "en"
+    },
+    {
+      "depart": "My friend ___ a laptop.",
+      "solution": "My friend has a laptop.",
+      "cat": "affirmatif",
+      "cible": "Complète :",
+      "langueDepart": "en"
+    },
+    {
+      "depart": "The teacher ___ a question.",
+      "solution": "The teacher has a question.",
+      "cat": "affirmatif",
+      "cible": "Complète :",
+      "langueDepart": "en"
+    },
+    {
+      "depart": "The children ___ a ball.",
+      "solution": "The children have a ball.",
+      "cat": "affirmatif",
+      "cible": "Complète :",
+      "langueDepart": "en"
+    },
+
+    {
+      "depart": "I have a car.",
+      "solution": "I do not have a car.",
+      "cat": "negatif",
+      "cible": "Mets à la forme négative :",
+      "langueDepart": "en"
+    },
+    {
+      "depart": "You have a bike.",
+      "solution": "You do not have a bike.",
+      "cat": "negatif",
+      "cible": "Mets à la forme négative :",
+      "langueDepart": "en"
+    },
+    {
+      "depart": "He has a dog.",
+      "solution": "He does not have a dog.",
+      "cat": "negatif",
+      "cible": "Mets à la forme négative :",
+      "langueDepart": "en"
+    },
+    {
+      "depart": "She has a cat.",
+      "solution": "She does not have a cat.",
+      "cat": "negatif",
+      "cible": "Mets à la forme négative :",
+      "langueDepart": "en"
+    },
+    {
+      "depart": "We have a garden.",
+      "solution": "We do not have a garden.",
+      "cat": "negatif",
+      "cible": "Mets à la forme négative :",
+      "langueDepart": "en"
+    },
+    {
+      "depart": "They have time.",
+      "solution": "They do not have time.",
+      "cat": "negatif",
+      "cible": "Mets à la forme négative :",
+      "langueDepart": "en"
+    },
+
+    {
+      "depart": "You have a dog.",
+      "solution": "Do you have a dog?",
+      "cat": "question",
+      "cible": "Transforme en question :",
+      "langueDepart": "en"
+    },
+    {
+      "depart": "He has a car.",
+      "solution": "Does he have a car?",
+      "cat": "question",
+      "cible": "Transforme en question :",
+      "langueDepart": "en"
+    },
+    {
+      "depart": "She has a bicycle.",
+      "solution": "Does she have a bicycle?",
+      "cat": "question",
+      "cible": "Transforme en question :",
+      "langueDepart": "en"
+    },
+    {
+      "depart": "They have a house.",
+      "solution": "Do they have a house?",
+      "cat": "question",
+      "cible": "Transforme en question :",
+      "langueDepart": "en"
+    },
+    {
+      "depart": "We have enough money.",
+      "solution": "Do we have enough money?",
+      "cat": "question",
+      "cible": "Transforme en question :",
+      "langueDepart": "en"
+    },
+    {
+      "depart": "The teacher has a pen.",
+      "solution": "Does the teacher have a pen?",
+      "cat": "question",
+      "cible": "Transforme en question :",
+      "langueDepart": "en"
+    },
+
+    {
+      "depart": "I have two brothers.",
+      "solution": "I've two brothers.",
+      "cat": "contraction",
+      "cible": "Utilise une contraction :",
+      "langueDepart": "en"
+    },
+    {
+      "depart": "You have a new phone.",
+      "solution": "You've a new phone.",
+      "cat": "contraction",
+      "cible": "Utilise une contraction :",
+      "langueDepart": "en"
+    },
+    {
+      "depart": "I do not have a car.",
+      "solution": "I don't have a car.",
+      "cat": "contraction",
+      "cible": "Utilise une contraction :",
+      "langueDepart": "en"
+    },
+    {
+      "depart": "She does not have a cat.",
+      "solution": "She doesn't have a cat.",
+      "cat": "contraction",
+      "cible": "Utilise une contraction :",
+      "langueDepart": "en"
+    },
+
+    {
+      "depart": "J'ai une voiture.",
+      "solution": "I have a car.",
+      "cat": "traduction",
+      "cible": "Traduis en anglais :",
+      "langueDepart": "fr"
+    },
+    {
+      "depart": "Tu as un chien.",
+      "solution": "You have a dog.",
+      "cat": "traduction",
+      "cible": "Traduis en anglais :",
+      "langueDepart": "fr"
+    },
+    {
+      "depart": "Il a un vélo.",
+      "solution": "He has a bike.",
+      "cat": "traduction",
+      "cible": "Traduis en anglais :",
+      "langueDepart": "fr"
+    },
+    {
+      "depart": "Elle a un chat.",
+      "solution": "She has a cat.",
+      "cat": "traduction",
+      "cible": "Traduis en anglais :",
+      "langueDepart": "fr"
+    },
+    {
+      "depart": "Nous avons une maison.",
+      "solution": "We have a house.",
+      "cat": "traduction",
+      "cible": "Traduis en anglais :",
+      "langueDepart": "fr"
+    },
+    {
+      "depart": "As-tu un ordinateur ?",
+      "solution": "Do you have a computer?",
+      "cat": "traduction",
+      "cible": "Traduis en anglais :",
+      "langueDepart": "fr"
+    },
+
+    {
+      "depart": "He have a dog.",
+      "solution": "He has a dog.",
+      "cat": "correction",
+      "cible": "Corrige :",
+      "langueDepart": "en"
+    },
+    {
+      "depart": "She have a cat.",
+      "solution": "She has a cat.",
+      "cat": "correction",
+      "cible": "Corrige :",
+      "langueDepart": "en"
+    },
+    {
+      "depart": "Does he has a bike?",
+      "solution": "Does he have a bike?",
+      "cat": "correction",
+      "cible": "Corrige :",
+      "langueDepart": "en"
+    },
+    {
+      "depart": "I doesn't have a car.",
+      "solution": "I don't have a car.",
+      "cat": "correction",
+      "cible": "Corrige :",
+      "langueDepart": "en"
+    },
+    {
+      "depart": "They has a house.",
+      "solution": "They have a house.",
+      "cat": "correction",
+      "cible": "Corrige :",
+      "langueDepart": "en"
+    },
+    {
+      "depart": "Does she has a cat?",
+      "solution": "Does she have a cat?",
+      "cat": "correction",
+      "cible": "Corrige :",
+      "langueDepart": "en"
+    }
+  ]
+}
