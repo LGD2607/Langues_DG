@@ -215,7 +215,6 @@
       "cible": "Ajoute a ou an :",
       "langueDepart": "en"
     },
-,
 {
   "depart": "... sun",
   "solution": "the sun",
@@ -286,7 +285,6 @@
   "cible": "Complète avec the ou rien :",
   "langueDepart": "en"
 },
-
 {
   "depart": "book",
   "solution": "books",
@@ -357,7 +355,6 @@
   "cible": "Mets au pluriel :",
   "langueDepart": "en"
 },
-
 {
   "depart": "box",
   "solution": "boxes",
@@ -414,7 +411,6 @@
   "cible": "Mets au pluriel :",
   "langueDepart": "en"
 },
-,
 {
   "depart": "man",
   "solution": "men",
@@ -485,7 +481,6 @@
   "cible": "Donne le pluriel :",
   "langueDepart": "en"
 },
-
 {
   "depart": "un livre",
   "solution": "a book",
@@ -597,7 +592,6 @@
     "the cities"
   ]
 },
-,
 {
   "depart": "a apple",
   "solution": "an apple",
