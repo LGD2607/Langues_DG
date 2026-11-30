@@ -1,0 +1,416 @@
+{
+  "id": "present_simple_A1",
+  "activite": "grammaire",
+  "niveau": "A1",
+  "theme": "Présent simple",
+  "themeOrdre": 5,
+  "ordre": 1,
+  "titre": "Le présent simple",
+  "description": "Le présent simple : affirmatif, négatif, questions et adverbes de fréquence.",
+  "consigne": "Réponds en anglais.",
+  "placeholder": "Écris la réponse en anglais...",
+
+  "cours": {
+    "titre": "Cours : le présent simple",
+    "sections": [
+      {
+        "titre": "Quand utiliser le présent simple ?",
+        "texte": "Le présent simple sert à parler des habitudes, des routines, des goûts et des faits généraux."
+      },
+      {
+        "titre": "Forme affirmative",
+        "tableau": {
+          "entetes": ["Sujet", "Verbe", "Exemple"],
+          "lignes": [
+            ["I", "work", "I work every day."],
+            ["You", "play", "You play football."],
+            ["He", "works", "He works in Paris."],
+            ["She", "plays", "She plays tennis."],
+            ["We", "live", "We live in France."],
+            ["They", "study", "They study English."]
+          ]
+        }
+      },
+      {
+        "titre": "La troisième personne",
+        "texte": "Avec he, she et it, on ajoute généralement -s au verbe.",
+        "exemples": [
+          {
+            "it": "He works every day.",
+            "fr": "Il travaille chaque jour."
+          },
+          {
+            "it": "She speaks English.",
+            "fr": "Elle parle anglais."
+          }
+        ]
+      },
+      {
+        "titre": "La négation",
+        "texte": "On utilise don't ou doesn't.",
+        "exemples": [
+          {
+            "it": "I don't work on Sunday.",
+            "fr": "Je ne travaille pas le dimanche."
+          },
+          {
+            "it": "She doesn't play football.",
+            "fr": "Elle ne joue pas au football."
+          }
+        ]
+      },
+      {
+        "titre": "Les questions",
+        "texte": "On utilise do ou does.",
+        "exemples": [
+          {
+            "it": "Do you speak English?",
+            "fr": "Parles-tu anglais ?"
+          },
+          {
+            "it": "Does he drive a car?",
+            "fr": "Conduit-il une voiture ?"
+          }
+        ]
+      },
+      {
+        "titre": "Adverbes de fréquence",
+        "points": [
+          "always = toujours",
+          "usually = habituellement",
+          "often = souvent",
+          "sometimes = parfois",
+          "never = jamais"
+        ]
+      }
+    ]
+  },
+
+  "categories": [
+    {
+      "valeur": "affirmatif",
+      "label": "Affirmatif",
+      "rappel": "Ajouter -s avec he, she, it.",
+      "rappelOral": "Complète avec la bonne forme du verbe."
+    },
+    {
+      "valeur": "negatif",
+      "label": "Négatif",
+      "rappel": "don't ou doesn't",
+      "rappelOral": "Mets à la forme négative."
+    },
+    {
+      "valeur": "question",
+      "label": "Questions",
+      "rappel": "do ou does",
+      "rappelOral": "Transforme en question."
+    },
+    {
+      "valeur": "frequence",
+      "label": "Fréquence",
+      "rappel": "always, usually, often, sometimes, never",
+      "rappelOral": "Choisis l'adverbe correct."
+    },
+    {
+      "valeur": "traduction",
+      "label": "Traduction",
+      "rappel": "Utilise le présent simple.",
+      "rappelOral": "Traduis en anglais."
+    },
+    {
+      "valeur": "correction",
+      "label": "Correction",
+      "rappel": "Attention à la troisième personne.",
+      "rappelOral": "Corrige la phrase."
+    }
+  ],
+
+  "items": [
+    {
+      "depart": "I ___ to school every day. (go)",
+      "solution": "I go to school every day.",
+      "cat": "affirmatif",
+      "cible": "Complète :",
+      "langueDepart": "en"
+    },
+    {
+      "depart": "You ___ football on Saturday. (play)",
+      "solution": "You play football on Saturday.",
+      "cat": "affirmatif",
+      "cible": "Complète :",
+      "langueDepart": "en"
+    },
+    {
+      "depart": "He ___ in London. (live)",
+      "solution": "He lives in London.",
+      "cat": "affirmatif",
+      "cible": "Complète :",
+      "langueDepart": "en"
+    },
+    {
+      "depart": "She ___ English. (speak)",
+      "solution": "She speaks English.",
+      "cat": "affirmatif",
+      "cible": "Complète :",
+      "langueDepart": "en"
+    },
+    {
+      "depart": "It ___ a lot. (rain)",
+      "solution": "It rains a lot.",
+      "cat": "affirmatif",
+      "cible": "Complète :",
+      "langueDepart": "en"
+    },
+    {
+      "depart": "We ___ in France. (live)",
+      "solution": "We live in France.",
+      "cat": "affirmatif",
+      "cible": "Complète :",
+      "langueDepart": "en"
+    },
+    {
+      "depart": "They ___ English at school. (study)",
+      "solution": "They study English at school.",
+      "cat": "affirmatif",
+      "cible": "Complète :",
+      "langueDepart": "en"
+    },
+    {
+      "depart": "My father ___ coffee every morning. (drink)",
+      "solution": "My father drinks coffee every morning.",
+      "cat": "affirmatif",
+      "cible": "Complète :",
+      "langueDepart": "en"
+    },
+    {
+      "depart": "My sister ___ the piano. (play)",
+      "solution": "My sister plays the piano.",
+      "cat": "affirmatif",
+      "cible": "Complète :",
+      "langueDepart": "en"
+    },
+    {
+      "depart": "The dog ___ in the garden. (run)",
+      "solution": "The dog runs in the garden.",
+      "cat": "affirmatif",
+      "cible": "Complète :",
+      "langueDepart": "en"
+    },
+
+    {
+      "depart": "I work on Sunday.",
+      "solution": "I don't work on Sunday.",
+      "cat": "negatif",
+      "cible": "Mets à la forme négative :",
+      "langueDepart": "en"
+    },
+    {
+      "depart": "You play tennis every day.",
+      "solution": "You don't play tennis every day.",
+      "cat": "negatif",
+      "cible": "Mets à la forme négative :",
+      "langueDepart": "en"
+    },
+    {
+      "depart": "He drives a car.",
+      "solution": "He doesn't drive a car.",
+      "cat": "negatif",
+      "cible": "Mets à la forme négative :",
+      "langueDepart": "en"
+    },
+    {
+      "depart": "She speaks Spanish.",
+      "solution": "She doesn't speak Spanish.",
+      "cat": "negatif",
+      "cible": "Mets à la forme négative :",
+      "langueDepart": "en"
+    },
+    {
+      "depart": "They eat meat.",
+      "solution": "They don't eat meat.",
+      "cat": "negatif",
+      "cible": "Mets à la forme négative :",
+      "langueDepart": "en"
+    },
+    {
+      "depart": "My brother watches TV every day.",
+      "solution": "My brother doesn't watch TV every day.",
+      "cat": "negatif",
+      "cible": "Mets à la forme négative :",
+      "langueDepart": "en"
+    },
+
+    {
+      "depart": "You speak English.",
+      "solution": "Do you speak English?",
+      "cat": "question",
+      "cible": "Transforme en question :",
+      "langueDepart": "en"
+    },
+    {
+      "depart": "He drives to work.",
+      "solution": "Does he drive to work?",
+      "cat": "question",
+      "cible": "Transforme en question :",
+      "langueDepart": "en"
+    },
+    {
+      "depart": "She plays tennis.",
+      "solution": "Does she play tennis?",
+      "cat": "question",
+      "cible": "Transforme en question :",
+      "langueDepart": "en"
+    },
+    {
+      "depart": "They study English.",
+      "solution": "Do they study English?",
+      "cat": "question",
+      "cible": "Transforme en question :",
+      "langueDepart": "en"
+    },
+    {
+      "depart": "Your father works here.",
+      "solution": "Does your father work here?",
+      "cat": "question",
+      "cible": "Transforme en question :",
+      "langueDepart": "en"
+    },
+    {
+      "depart": "The children play outside.",
+      "solution": "Do the children play outside?",
+      "cat": "question",
+      "cible": "Transforme en question :",
+      "langueDepart": "en"
+    },
+
+    {
+      "depart": "I ___ go to bed at ten o'clock.",
+      "solution": "I usually go to bed at ten o'clock.",
+      "cat": "frequence",
+      "cible": "Ajoute usually :",
+      "langueDepart": "en"
+    },
+    {
+      "depart": "She ___ drinks coffee in the morning.",
+      "solution": "She always drinks coffee in the morning.",
+      "cat": "frequence",
+      "cible": "Ajoute always :",
+      "langueDepart": "en"
+    },
+    {
+      "depart": "They ___ watch TV after dinner.",
+      "solution": "They often watch TV after dinner.",
+      "cat": "frequence",
+      "cible": "Ajoute often :",
+      "langueDepart": "en"
+    },
+    {
+      "depart": "We ___ eat pizza on Friday.",
+      "solution": "We sometimes eat pizza on Friday.",
+      "cat": "frequence",
+      "cible": "Ajoute sometimes :",
+      "langueDepart": "en"
+    },
+    {
+      "depart": "My grandfather ___ drives at night.",
+      "solution": "My grandfather never drives at night.",
+      "cat": "frequence",
+      "cible": "Ajoute never :",
+      "langueDepart": "en"
+    },
+    {
+      "depart": "He ___ arrives late.",
+      "solution": "He rarely arrives late.",
+      "cat": "frequence",
+      "cible": "Complète :",
+      "langueDepart": "en",
+      "variantes": ["He seldom arrives late."]
+    },
+
+    {
+      "depart": "Je travaille tous les jours.",
+      "solution": "I work every day.",
+      "cat": "traduction",
+      "cible": "Traduis en anglais :",
+      "langueDepart": "fr"
+    },
+    {
+      "depart": "Elle parle anglais.",
+      "solution": "She speaks English.",
+      "cat": "traduction",
+      "cible": "Traduis en anglais :",
+      "langueDepart": "fr"
+    },
+    {
+      "depart": "Nous habitons en France.",
+      "solution": "We live in France.",
+      "cat": "traduction",
+      "cible": "Traduis en anglais :",
+      "langueDepart": "fr"
+    },
+    {
+      "depart": "Ils jouent au football.",
+      "solution": "They play football.",
+      "cat": "traduction",
+      "cible": "Traduis en anglais :",
+      "langueDepart": "fr"
+    },
+    {
+      "depart": "Regardes-tu la télévision ?",
+      "solution": "Do you watch TV?",
+      "cat": "traduction",
+      "cible": "Traduis en anglais :",
+      "langueDepart": "fr"
+    },
+    {
+      "depart": "Mon frère aime la musique.",
+      "solution": "My brother likes music.",
+      "cat": "traduction",
+      "cible": "Traduis en anglais :",
+      "langueDepart": "fr"
+    },
+
+    {
+      "depart": "He play football.",
+      "solution": "He plays football.",
+      "cat": "correction",
+      "cible": "Corrige :",
+      "langueDepart": "en"
+    },
+    {
+      "depart": "She speak English.",
+      "solution": "She speaks English.",
+      "cat": "correction",
+      "cible": "Corrige :",
+      "langueDepart": "en"
+    },
+    {
+      "depart": "Does he plays football?",
+      "solution": "Does he play football?",
+      "cat": "correction",
+      "cible": "Corrige :",
+      "langueDepart": "en"
+    },
+    {
+      "depart": "I doesn't like coffee.",
+      "solution": "I don't like coffee.",
+      "cat": "correction",
+      "cible": "Corrige :",
+      "langueDepart": "en"
+    },
+    {
+      "depart": "They likes music.",
+      "solution": "They like music.",
+      "cat": "correction",
+      "cible": "Corrige :",
+      "langueDepart": "en"
+    },
+    {
+      "depart": "My father work in Lyon.",
+      "solution": "My father works in Lyon.",
+      "cat": "correction",
+      "cible": "Corrige :",
+      "langueDepart": "en"
+    }
+  ]
+}
