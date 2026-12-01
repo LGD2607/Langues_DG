@@ -1,0 +1,451 @@
+{
+ "id": "passato_prossimo_A2",
+ "activite": "grammaire",
+ "niveau": "A2",
+ "theme": "Passato prossimo",
+ "themeOrdre": 9,
+ "ordre": 1,
+ "titre": "Le passato prossimo (passé composé)",
+ "description": "Formation du passato prossimo, choix de l'auxiliaire essere ou avere, accord du participe passé et participes passés irréguliers.",
+ "consigne": "Réponds en italien.",
+ "placeholder": "Écris la réponse en italien...",
+ "cours": {
+  "titre": "Cours : le passato prossimo",
+  "sections": [
+   {
+    "titre": "Formation du passato prossimo",
+    "texte": "Le *passato prossimo* exprime une action passée et achevée. Il se forme avec l'auxiliaire **essere** ou **avere** au présent + le **participe passé** du verbe.",
+    "tableau": {
+     "entetes": [
+      "Infinitif",
+      "Participe passé régulier",
+      "Exemple"
+     ],
+     "lignes": [
+      [
+       "-are → -ato",
+       "parlato",
+       "Ho parlato con Marco."
+      ],
+      [
+       "-ere → -uto",
+       "venduto",
+       "Abbiamo venduto la casa."
+      ],
+      [
+       "-ire → -ito",
+       "dormito",
+       "Hai dormito bene?"
+      ]
+     ]
+    }
+   },
+   {
+    "titre": "Essere ou avere ?",
+    "points": [
+     "On utilise **avere** avec tous les verbes **transitifs** (qui admettent un COD : *mangiare, leggere, vedere, comprare*) et certains verbes intransitifs (*dormire, lavorare, viaggiare, camminare, parlare*).",
+     "On utilise **essere** avec : 1) les verbes de **mouvement directionnel** (*andare, venire, partire, arrivare, entrare, uscire, tornare, salire, scendere*) ; 2) les verbes de **changement d'état ou de permanence** (*nascere, morire, diventare, restare, rimanere, stare, essere*) ; 3) tous les **verbes pronominaux** (*alzarsi, svegliarsi, divertirsi*)."
+    ],
+    "astuce": "Avec **essere**, le participe passé s'accorde **toujours** en genre et en nombre avec le sujet (*Maria è andata*, *I ragazzi sono partiti*). Avec **avere**, il reste invariable en **-o** (sauf devant les pronoms COD *lo, la, li, le*)."
+   },
+   {
+    "titre": "Les participes passés irréguliers essentiels",
+    "tableau": {
+     "entetes": [
+      "Infinitif",
+      "Participe passé",
+      "Infinitif",
+      "Participe passé"
+     ],
+     "lignes": [
+      [
+       "aprire",
+       "aperto",
+       "leggere",
+       "letto"
+      ],
+      [
+       "bere",
+       "bevuto",
+       "mettere",
+       "messo"
+      ],
+      [
+       "chiedere",
+       "chiesto",
+       "nascere",
+       "nato"
+      ],
+      [
+       "chiudere",
+       "chiuso",
+       "prendere",
+       "preso"
+      ],
+      [
+       "decidere",
+       "deciso",
+       "rimanere",
+       "rimasto"
+      ],
+      [
+       "dire",
+       "detto",
+       "rispondere",
+       "risposto"
+      ],
+      [
+       "essere",
+       "stato",
+       "scegliere",
+       "scelto"
+      ],
+      [
+       "fare",
+       "fatto",
+       "scrivere",
+       "scritto"
+      ],
+      [
+       "venire",
+       "venuto",
+       "vedere",
+       "visto"
+      ]
+     ]
+    }
+   },
+   {
+    "titre": "Pièges fréquents",
+    "points": [
+     "Le participe passé de **essere** et de **stare** est identique : **stato** (*Sono stato a Roma*). Il s'emploie toujours avec l'auxiliaire *essere*.",
+     "Avec un verbe pronominal, on utilise **toujours essere** : *Mi sono alzato/a*, *Ci siamo divertiti/e*.",
+     "Les verbes atmosphériques (*piovere, nevicare*) s'emploient le plus souvent avec *essere* (*È piovuto*), mais *avere* est aussi accepté (*Ha piovuto*)."
+    ]
+   },
+   {
+    "titre": "À retenir",
+    "points": [
+     "Réguliers : -are → **-ato**, -ere → **-uto**, -ire → **-ito**.",
+     "**essere** (mouvement, état, pronominaux) → accord obligatoire avec le sujet.",
+     "**avere** (transitifs, dormir, travailler, voyager) → participe invariable en -o.",
+     "Irréguliers clés : fatto, detto, scritto, letto, preso, visto, chiuso, aperto, stato, venuto."
+    ]
+   }
+  ]
+ },
+ "categories": [
+  {
+   "valeur": "avere",
+   "label": "Avec avere (invariable)",
+   "rappel": "Transitifs + dormire, lavorare, viaggiare. Participe en **-o** invariable : *Maria ha mangiato*.",
+   "rappelOral": "Avec avere, le participe passé reste invariable en o, même si le sujet est féminin ou pluriel."
+  },
+  {
+   "valeur": "essere",
+   "label": "Avec essere (accord)",
+   "rappel": "Mouvement, état, pronominaux. Accord avec le sujet : **-o / -a / -i / -e** (*Anna è partita*, *Loro sono andati*).",
+   "rappelOral": "Avec essere, accorde toujours le participe passé en genre et en nombre avec le sujet."
+  },
+  {
+   "valeur": "irreguliers",
+   "label": "Participes irréguliers",
+   "rappel": "fare → **fatto**, dire → **detto**, scrivere → **scritto**, leggere → **letto**, prendere → **preso**, vedere → **visto**, aprire → **aperto**, chiudere → **chiuso**.",
+   "rappelOral": "Attention aux irréguliers : fatto, detto, scritto, letto, preso, visto, aperto et chiuso."
+  },
+  {
+   "valeur": "traduction",
+   "label": "Traduction",
+   "rappel": "Choisis d'abord **essere** ou **avere**, puis vérifie si le participe passé s'accorde.",
+   "rappelOral": "Pour traduire au passé composé, choisis le bon auxiliaire et accorde le participe si c'est essere."
+  },
+  {
+   "valeur": "correction",
+   "label": "Correction d'erreurs",
+   "rappel": "Vérifie le choix de l'auxiliaire (ex. *sono andato*, jamais *ho andato*) et l'accord du participe.",
+   "rappelOral": "Repère l'erreur sur l'auxiliaire essere ou avere, l'accord ou le participe irrégulier."
+  }
+ ],
+ "items": [
+  {
+   "depart": "Ieri io (mangiare) una pizza.",
+   "solution": "Ieri io ho mangiato una pizza.",
+   "cat": "avere",
+   "variantes": [
+    "Ieri ho mangiato una pizza."
+   ],
+   "cible": "Conjugue au passato prossimo :",
+   "langueDepart": "it",
+   "note": "mangiare + avere → ho mangiato."
+  },
+  {
+   "depart": "Maria (comprare) una macchina.",
+   "solution": "Maria ha comprato una macchina.",
+   "cat": "avere",
+   "cible": "Conjugue au passato prossimo :",
+   "langueDepart": "it",
+   "note": "Avec avere, le participe ne s'accorde pas avec le sujet."
+  },
+  {
+   "depart": "Noi (lavorare) tutto il giorno.",
+   "solution": "Noi abbiamo lavorato tutto il giorno.",
+   "cat": "avere",
+   "variantes": [
+    "Abbiamo lavorato tutto il giorno."
+   ],
+   "cible": "Conjugue au passato prossimo :",
+   "langueDepart": "it",
+   "note": "lavorare prend l'auxiliaire avere."
+  },
+  {
+   "depart": "Loro (dormire) molto bene.",
+   "solution": "Loro hanno dormito molto bene.",
+   "cat": "avere",
+   "variantes": [
+    "Hanno dormito molto bene."
+   ],
+   "cible": "Conjugue au passato prossimo :",
+   "langueDepart": "it",
+   "note": "dormire + avere → hanno dormito."
+  },
+  {
+   "depart": "Voi (viaggiare) in treno.",
+   "solution": "Voi avete viaggiato in treno.",
+   "cat": "avere",
+   "variantes": [
+    "Avete viaggiato in treno."
+   ],
+   "cible": "Conjugue au passato prossimo :",
+   "langueDepart": "it",
+   "note": "viaggiare + avere → avete viaggiato."
+  },
+  {
+   "depart": "Marco (andare) a Milano.",
+   "solution": "Marco è andato a Milano.",
+   "cat": "essere",
+   "cible": "Conjugue au passato prossimo :",
+   "langueDepart": "it",
+   "note": "andare + essere, masculin singulier : è andato."
+  },
+  {
+   "depart": "Anna (partire) stamattina.",
+   "solution": "Anna è partita stamattina.",
+   "cat": "essere",
+   "cible": "Conjugue au passato prossimo :",
+   "langueDepart": "it",
+   "note": "partire + essere, féminin singulier : è partita."
+  },
+  {
+   "depart": "I ragazzi (arrivare) in ritardo.",
+   "solution": "I ragazzi sono arrivati in ritardo.",
+   "cat": "essere",
+   "cible": "Conjugue au passato prossimo :",
+   "langueDepart": "it",
+   "note": "arrivare + essere, masculin pluriel : sono arrivati."
+  },
+  {
+   "depart": "Le ragazze (uscire) insieme.",
+   "solution": "Le ragazze sono uscite insieme.",
+   "cat": "essere",
+   "cible": "Conjugue au passato prossimo :",
+   "langueDepart": "it",
+   "note": "uscire + essere, féminin pluriel : sono uscite."
+  },
+  {
+   "depart": "Noi (restare) a casa.",
+   "solution": "Noi siamo restati a casa.",
+   "cat": "essere",
+   "variantes": [
+    "Siamo restati a casa.",
+    "Noi siamo restate a casa.",
+    "Siamo restate a casa."
+   ],
+   "cible": "Conjugue au passato prossimo :",
+   "langueDepart": "it",
+   "note": "restare + essere → siamo restati/e."
+  },
+  {
+   "depart": "Lucia (alzarsi) alle sette.",
+   "solution": "Lucia si è alzata alle sette.",
+   "cat": "essere",
+   "cible": "Conjugue au passato prossimo :",
+   "langueDepart": "it",
+   "note": "Verbe pronominal → essere + accord féminin : si è alzata."
+  },
+  {
+   "depart": "Noi (divertirsi) molto.",
+   "solution": "Noi ci siamo divertiti molto.",
+   "cat": "essere",
+   "variantes": [
+    "Ci siamo divertiti molto.",
+    "Noi ci siamo divertite molto.",
+    "Ci siamo divertite molto."
+   ],
+   "cible": "Conjugue au passato prossimo :",
+   "langueDepart": "it",
+   "note": "Verbe pronominal → ci siamo divertiti/e."
+  },
+  {
+   "depart": "Che cosa (fare) tu ieri?",
+   "solution": "Che cosa hai fatto tu ieri?",
+   "cat": "irreguliers",
+   "variantes": [
+    "Che cosa hai fatto ieri?"
+   ],
+   "cible": "Conjugue au passato prossimo :",
+   "langueDepart": "it",
+   "note": "fare → fatto."
+  },
+  {
+   "depart": "Io (leggere) un bel libro.",
+   "solution": "Io ho letto un bel libro.",
+   "cat": "irreguliers",
+   "variantes": [
+    "Ho letto un bel libro."
+   ],
+   "cible": "Conjugue au passato prossimo :",
+   "langueDepart": "it",
+   "note": "leggere → letto."
+  },
+  {
+   "depart": "Noi (prendere) un caffè.",
+   "solution": "Noi abbiamo preso un caffè.",
+   "cat": "irreguliers",
+   "variantes": [
+    "Abbiamo preso un caffè."
+   ],
+   "cible": "Conjugue au passato prossimo :",
+   "langueDepart": "it",
+   "note": "prendere → preso."
+  },
+  {
+   "depart": "Loro (vedere) quel film.",
+   "solution": "Loro hanno visto quel film.",
+   "cat": "irreguliers",
+   "variantes": [
+    "Hanno visto quel film."
+   ],
+   "cible": "Conjugue au passato prossimo :",
+   "langueDepart": "it",
+   "note": "vedere → visto."
+  },
+  {
+   "depart": "Chi (scrivere) questa email?",
+   "solution": "Chi ha scritto questa email?",
+   "cat": "irreguliers",
+   "cible": "Conjugue au passato prossimo :",
+   "langueDepart": "it",
+   "note": "scrivere → scritto."
+  },
+  {
+   "depart": "Tu (aprire) la finestra?",
+   "solution": "Tu hai aperto la finestra?",
+   "cat": "irreguliers",
+   "variantes": [
+    "Hai aperto la finestra?"
+   ],
+   "cible": "Conjugue au passato prossimo :",
+   "langueDepart": "it",
+   "note": "aprire → aperto."
+  },
+  {
+   "depart": "Maria (venire) alla festa.",
+   "solution": "Maria è venuta alla festa.",
+   "cat": "irreguliers",
+   "cible": "Conjugue au passato prossimo :",
+   "langueDepart": "it",
+   "note": "venire + essere → è venuta."
+  },
+  {
+   "depart": "Io (essere) a Roma l'anno scorso.",
+   "solution": "Io sono stato a Roma l'anno scorso.",
+   "cat": "irreguliers",
+   "variantes": [
+    "Sono stato a Roma l'anno scorso.",
+    "Sono stata a Roma l'anno scorso."
+   ],
+   "cible": "Conjugue au passato prossimo :",
+   "langueDepart": "it",
+   "note": "essere → sono stato/a."
+  },
+  {
+   "depart": "Elle est allée à Paris.",
+   "solution": "È andata a Parigi.",
+   "cat": "traduction",
+   "variantes": [
+    "Lei è andata a Parigi."
+   ],
+   "cible": "Traduis en italien :",
+   "langueDepart": "fr",
+   "note": "andare + essere + féminin singulier : è andata."
+  },
+  {
+   "depart": "Nous avons vu Marco.",
+   "solution": "Abbiamo visto Marco.",
+   "cat": "traduction",
+   "variantes": [
+    "Noi abbiamo visto Marco."
+   ],
+   "cible": "Traduis en italien :",
+   "langueDepart": "fr",
+   "note": "vedere → abbiamo visto."
+  },
+  {
+   "depart": "Ils ont dit la vérité.",
+   "solution": "Hanno detto la verità.",
+   "cat": "traduction",
+   "variantes": [
+    "Loro hanno detto la verità."
+   ],
+   "cible": "Traduis en italien :",
+   "langueDepart": "fr",
+   "note": "dire → hanno detto."
+  },
+  {
+   "depart": "J'ai pris le train.",
+   "solution": "Ho preso il treno.",
+   "cat": "traduction",
+   "variantes": [
+    "Io ho preso il treno."
+   ],
+   "cible": "Traduis en italien :",
+   "langueDepart": "fr",
+   "note": "prendere → ho preso."
+  },
+  {
+   "depart": "Maria ha andata al mare.",
+   "solution": "Maria è andata al mare.",
+   "cat": "correction",
+   "cible": "Corrige l'erreur :",
+   "langueDepart": "it",
+   "note": "andare se conjugue avec essere."
+  },
+  {
+   "depart": "Le ragazze sono arrivato.",
+   "solution": "Le ragazze sono arrivate.",
+   "cat": "correction",
+   "cible": "Corrige l'erreur :",
+   "langueDepart": "it",
+   "note": "Accord féminin pluriel avec essere : arrivate."
+  },
+  {
+   "depart": "Ho leggito un libro.",
+   "solution": "Ho letto un libro.",
+   "cat": "correction",
+   "cible": "Corrige l'erreur :",
+   "langueDepart": "it",
+   "note": "Participe irrégulier de leggere : letto."
+  },
+  {
+   "depart": "Ho stato a Venezia.",
+   "solution": "Sono stato a Venezia.",
+   "cat": "correction",
+   "variantes": [
+    "Sono stata a Venezia."
+   ],
+   "cible": "Corrige l'erreur :",
+   "langueDepart": "it",
+   "note": "essere se conjugue avec essere : sono stato/a."
+  }
+ ]
+}

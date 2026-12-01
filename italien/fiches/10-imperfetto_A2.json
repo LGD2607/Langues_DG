@@ -1,0 +1,426 @@
+{
+ "id": "imperfetto_A2",
+ "activite": "grammaire",
+ "niveau": "A2",
+ "theme": "Imperfetto et récit au passé",
+ "themeOrdre": 10,
+ "ordre": 1,
+ "titre": "L'imperfetto et l'opposition passato prossimo / imperfetto",
+ "description": "Conjugaison de l'imparfait (réguliers et irréguliers : essere, fare, dire, bere) et choix entre passato prossimo et imperfetto.",
+ "consigne": "Réponds en italien.",
+ "placeholder": "Écris la réponse en italien...",
+ "cours": {
+  "titre": "Cours : l'imperfetto",
+  "sections": [
+   {
+    "titre": "Formation de l'imperfetto (très régulière !)",
+    "texte": "L'imparfait italien se forme sur le radical de l'infinitif + **-vo, -vi, -va, -vamo, -vate, -vano** précédé de la voyelle du groupe (**a**, **e** ou **i**).",
+    "tableau": {
+     "entetes": [
+      "Personne",
+      "-are (parlare)",
+      "-ere (prendere)",
+      "-ire (dormire)"
+     ],
+     "lignes": [
+      [
+       "io",
+       "parlavo",
+       "prendevo",
+       "dormivo"
+      ],
+      [
+       "tu",
+       "parlavi",
+       "prendevi",
+       "dormivi"
+      ],
+      [
+       "lui / lei",
+       "parlava",
+       "prendeva",
+       "dormiva"
+      ],
+      [
+       "noi",
+       "parlavamo",
+       "prendevamo",
+       "dormivamo"
+      ],
+      [
+       "voi",
+       "parlavate",
+       "prendevate",
+       "dormivate"
+      ],
+      [
+       "loro",
+       "parlavano",
+       "prendevano",
+       "dormivano"
+      ]
+     ]
+    },
+    "astuce": "Les verbes en **-isc-** (capire, finire) sont **totalement réguliers** à l'imparfait : *capivo, finivo* (jamais de -isc- !)."
+   },
+   {
+    "titre": "Les 4 principaux verbes irréguliers",
+    "tableau": {
+     "entetes": [
+      "Personne",
+      "essere",
+      "fare",
+      "dire",
+      "bere"
+     ],
+     "lignes": [
+      [
+       "io",
+       "ero",
+       "facevo",
+       "dicevo",
+       "bevevo"
+      ],
+      [
+       "tu",
+       "eri",
+       "facevi",
+       "dicevi",
+       "bevevi"
+      ],
+      [
+       "lui / lei",
+       "era",
+       "faceva",
+       "diceva",
+       "beveva"
+      ],
+      [
+       "noi",
+       "eravamo",
+       "facevamo",
+       "dicevamo",
+       "bevevamo"
+      ],
+      [
+       "voi",
+       "eravate",
+       "facevate",
+       "dicevate",
+       "bevevate"
+      ],
+      [
+       "loro",
+       "erano",
+       "facevano",
+       "dicevano",
+       "bevevano"
+      ]
+     ]
+    }
+   },
+   {
+    "titre": "Quand utiliser imperfetto ou passato prossimo ?",
+    "tableau": {
+     "entetes": [
+      "Imperfetto (le décor, l'habitude)",
+      "Passato prossimo (l'événement, l'action ponctuelle)"
+     ],
+     "lignes": [
+      [
+       "Description (lieu, météo, âge, état physique ou moral) : Era una bella giornata, avevo vent'anni.",
+       "Action ponctuelle, délimitée dans le temps : Ieri ho comprato un libro."
+      ],
+      [
+       "Habitude répétée dans le passé (spesso, sempre, ogni giorno, da bambino) : Da bambino giocavo sempre al parco.",
+       "Action qui interrompt une action en cours : Mentre dormivo, ha suonato il telefono."
+      ],
+      [
+       "Deux actions simultanées en cours (mentre) : Mentre io cucinavo, lui leggeva.",
+       "Succession d'actions achevées : Sono entrato, ho salutato e mi sono seduto."
+      ]
+     ]
+    }
+   },
+   {
+    "titre": "Pièges fréquents",
+    "points": [
+     "L'accent à **loro** recule : *parlàvano, prendèvano, dormìvano, èrano*.",
+     "Après **mentre** (pendant que), on emploie presque toujours l'**imperfetto** (*Mentre camminavo, ho incontrato Paolo*).",
+     "Avec une durée précise et fermée (*per tre anni*, *dal 2018 al 2020*), on utilise le **passato prossimo** (*Ho vissuto a Roma per tre anni*)."
+    ]
+   },
+   {
+    "titre": "À retenir",
+    "points": [
+     "Terminaisons : **-vo, -vi, -va, -vamo, -vate, -vano** (pas de -isc-).",
+     "Irréguliers : **ero** (essere), **facevo** (fare), **dicevo** (dire), **bevevo** (bere).",
+     "**Imperfetto** = description, habitude, action en cours (*mentre*).",
+     "**Passato prossimo** = événement ponctuel, succession d'actions, durée fermée."
+    ]
+   }
+  ]
+ },
+ "categories": [
+  {
+   "valeur": "reguliers",
+   "label": "Imperfetto régulier",
+   "rappel": "**-avo / -evo / -ivo** + -vi, -va, -vamo, -vate, -vano. Pas de -isc- (capivo, finivo).",
+   "rappelOral": "À l'imparfait : avo, evo ou ivo selon le groupe, puis vi, va, vamo, vate, vano."
+  },
+  {
+   "valeur": "irreguliers",
+   "label": "Essere, fare, dire, bere",
+   "rappel": "**ero/eri/era/eravamo/eravate/erano** · **facevo** · **dicevo** · **bevevo**.",
+   "rappelOral": "Les quatre irréguliers de l'imparfait : ero pour essere, facevo pour fare, dicevo pour dire et bevevo pour bere."
+  },
+  {
+   "valeur": "choix",
+   "label": "Imperfetto ou Passato prossimo ?",
+   "rappel": "Habitude, décor, *mentre* → **imperfetto**. Action ponctuelle, événement soudain → **passato prossimo**.",
+   "rappelOral": "Choisis l'imparfait pour l'habitude, le décor ou après mentre ; choisis le passato prossimo pour une action ponctuelle."
+  },
+  {
+   "valeur": "traduction",
+   "label": "Traduction",
+   "rappel": "Distingue l'habitude/description (imperfetto) de l'événement ponctuel (passato prossimo).",
+   "rappelOral": "Pour traduire, vérifie s'il s'agit d'une habitude ou d'une action ponctuelle."
+  },
+  {
+   "valeur": "correction",
+   "label": "Correction d'erreurs",
+   "rappel": "Attention à **ero** (essere), à l'absence de -isc- (*finivo*) et à l'emploi de l'imperfetto après *mentre*.",
+   "rappelOral": "Repère l'erreur sur ero, le suffixe isc en trop, ou le choix du temps après mentre."
+  }
+ ],
+ "items": [
+  {
+   "depart": "Da bambino io (giocare) sempre in giardino.",
+   "solution": "Da bambino io giocavo sempre in giardino.",
+   "cat": "reguliers",
+   "variantes": [
+    "Da bambino giocavo sempre in giardino."
+   ],
+   "cible": "Conjugue à l'imperfetto :",
+   "langueDepart": "it",
+   "note": "giocare → giocavo."
+  },
+  {
+   "depart": "Noi (abitare) in un piccolo paese.",
+   "solution": "Noi abitavamo in un piccolo paese.",
+   "cat": "reguliers",
+   "variantes": [
+    "Abitavamo in un piccolo paese."
+   ],
+   "cible": "Conjugue à l'imperfetto :",
+   "langueDepart": "it",
+   "note": "abitare → abitavamo."
+  },
+  {
+   "depart": "Loro (leggere) molti libri.",
+   "solution": "Loro leggevano molti libri.",
+   "cat": "reguliers",
+   "variantes": [
+    "Leggevano molti libri."
+   ],
+   "cible": "Conjugue à l'imperfetto :",
+   "langueDepart": "it",
+   "note": "leggere → leggevano."
+  },
+  {
+   "depart": "Tu (capire) tutto?",
+   "solution": "Tu capivi tutto?",
+   "cat": "reguliers",
+   "variantes": [
+    "Capivi tutto?"
+   ],
+   "cible": "Conjugue à l'imperfetto :",
+   "langueDepart": "it",
+   "note": "Pas de -isc- à l'imparfait : capivi."
+  },
+  {
+   "depart": "Il film (finire) tardi.",
+   "solution": "Il film finiva tardi.",
+   "cat": "reguliers",
+   "cible": "Conjugue à l'imperfetto :",
+   "langueDepart": "it",
+   "note": "finire → finiva."
+  },
+  {
+   "depart": "Voi (dormire) ancora.",
+   "solution": "Voi dormivate ancora.",
+   "cat": "reguliers",
+   "variantes": [
+    "Dormivate ancora."
+   ],
+   "cible": "Conjugue à l'imperfetto :",
+   "langueDepart": "it",
+   "note": "dormire → dormivate."
+  },
+  {
+   "depart": "Ieri (essere) una bella giornata.",
+   "solution": "Ieri era una bella giornata.",
+   "cat": "irreguliers",
+   "cible": "Conjugue à l'imperfetto :",
+   "langueDepart": "it",
+   "note": "essere → era."
+  },
+  {
+   "depart": "Quando (essere) giovani, viaggiavamo molto.",
+   "solution": "Quando eravamo giovani, viaggiavamo molto.",
+   "cat": "irreguliers",
+   "cible": "Conjugue à l'imperfetto :",
+   "langueDepart": "it",
+   "note": "essere (noi) → eravamo."
+  },
+  {
+   "depart": "Che cosa (fare) tu ieri sera?",
+   "solution": "Che cosa facevi tu ieri sera?",
+   "cat": "irreguliers",
+   "variantes": [
+    "Che cosa facevi ieri sera?"
+   ],
+   "cible": "Conjugue à l'imperfetto :",
+   "langueDepart": "it",
+   "note": "fare → facevi."
+  },
+  {
+   "depart": "Lui (dire) sempre la verità.",
+   "solution": "Lui diceva sempre la verità.",
+   "cat": "irreguliers",
+   "variantes": [
+    "Diceva sempre la verità."
+   ],
+   "cible": "Conjugue à l'imperfetto :",
+   "langueDepart": "it",
+   "note": "dire → diceva."
+  },
+  {
+   "depart": "Noi (bere) il caffè al bar ogni mattina.",
+   "solution": "Noi bevevamo il caffè al bar ogni mattina.",
+   "cat": "irreguliers",
+   "variantes": [
+    "Bevevamo il caffè al bar ogni mattina."
+   ],
+   "cible": "Conjugue à l'imperfetto :",
+   "langueDepart": "it",
+   "note": "bere → bevevamo."
+  },
+  {
+   "depart": "Mentre (camminare), ho incontrato Luca.",
+   "solution": "Mentre camminavo, ho incontrato Luca.",
+   "cat": "choix",
+   "cible": "Choisis entre imperfetto et passato prossimo :",
+   "langueDepart": "it",
+   "note": "Action en cours après mentre : imperfetto (camminavo)."
+  },
+  {
+   "depart": "Mentre dormivo, (suonare) il telefono.",
+   "solution": "Mentre dormivo, ha suonato il telefono.",
+   "cat": "choix",
+   "cible": "Choisis entre imperfetto et passato prossimo :",
+   "langueDepart": "it",
+   "note": "Événement soudain qui interrompt : passato prossimo (ha suonato)."
+  },
+  {
+   "depart": "Quando (avere) dieci anni, avevo un cane.",
+   "solution": "Quando avevo dieci anni, avevo un cane.",
+   "cat": "choix",
+   "cible": "Choisis entre imperfetto et passato prossimo :",
+   "langueDepart": "it",
+   "note": "Âge/état dans le passé : imperfetto (avevo)."
+  },
+  {
+   "depart": "Ieri sera (andare) al cinema con Anna.",
+   "solution": "Ieri sera sono andato al cinema con Anna.",
+   "cat": "choix",
+   "variantes": [
+    "Ieri sera sono andata al cinema con Anna."
+   ],
+   "cible": "Choisis entre imperfetto et passato prossimo :",
+   "langueDepart": "it",
+   "note": "Événement ponctuel daté (ieri sera) : passato prossimo."
+  },
+  {
+   "depart": "Ogni estate noi (andare) al mare.",
+   "solution": "Ogni estate noi andavamo al mare.",
+   "cat": "choix",
+   "variantes": [
+    "Ogni estate andavamo al mare."
+   ],
+   "cible": "Choisis entre imperfetto et passato prossimo :",
+   "langueDepart": "it",
+   "note": "Habitude (ogni estate) : imperfetto (andavamo)."
+  },
+  {
+   "depart": "Ho vissuto a Napoli (per cinque anni) / io (vivere).",
+   "solution": "Ho vissuto a Napoli per cinque anni.",
+   "cat": "choix",
+   "cible": "Choisis entre imperfetto et passato prossimo :",
+   "langueDepart": "it",
+   "note": "Durée précise et achevée : passato prossimo."
+  },
+  {
+   "depart": "Il faisait froid.",
+   "solution": "Faceva freddo.",
+   "cat": "traduction",
+   "cible": "Traduis en italien :",
+   "langueDepart": "fr",
+   "note": "Météo/description au passé : imperfetto (faceva)."
+  },
+  {
+   "depart": "Nous étions fatigués.",
+   "solution": "Eravamo stanchi.",
+   "cat": "traduction",
+   "variantes": [
+    "Noi eravamo stanchi."
+   ],
+   "cible": "Traduis en italien :",
+   "langueDepart": "fr",
+   "note": "essere → eravamo."
+  },
+  {
+   "depart": "Pendant que je lisais, il est arrivé.",
+   "solution": "Mentre leggevo, è arrivato.",
+   "cat": "traduction",
+   "cible": "Traduis en italien :",
+   "langueDepart": "fr",
+   "note": "Action en cours (imperfetto) + événement (passato prossimo)."
+  },
+  {
+   "depart": "Quand j'étais petit, je parlais français.",
+   "solution": "Quando ero piccolo, parlavo francese.",
+   "cat": "traduction",
+   "cible": "Traduis en italien :",
+   "langueDepart": "fr",
+   "note": "Description + habitude : deux imperfetti."
+  },
+  {
+   "depart": "Quando essero bambino, giocavo a calcio.",
+   "solution": "Quando ero bambino, giocavo a calcio.",
+   "cat": "correction",
+   "cible": "Corrige l'erreur :",
+   "langueDepart": "it",
+   "note": "essere à l'imparfait : ero."
+  },
+  {
+   "depart": "Io finiscivo sempre alle cinque.",
+   "solution": "Io finivo sempre alle cinque.",
+   "cat": "correction",
+   "variantes": [
+    "Finivo sempre alle cinque."
+   ],
+   "cible": "Corrige l'erreur :",
+   "langueDepart": "it",
+   "note": "Jamais de -isc- à l'imparfait : finivo."
+  },
+  {
+   "depart": "Mentre ho mangiato, ha telefonato Marco.",
+   "solution": "Mentre mangiavo, ha telefonato Marco.",
+   "cat": "correction",
+   "cible": "Corrige l'erreur :",
+   "langueDepart": "it",
+   "note": "Après mentre, on utilise l'imperfetto : mangiavo."
+  }
+ ]
+}

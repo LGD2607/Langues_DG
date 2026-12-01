@@ -1,0 +1,493 @@
+{
+ "id": "adjectifs_accords_A1",
+ "activite": "grammaire",
+ "niveau": "A1",
+ "theme": "Adjectifs et accords",
+ "themeOrdre": 2,
+ "ordre": 1,
+ "titre": "Les adjectifs qualificatifs et les accords",
+ "description": "Accord en genre et en nombre des adjectifs en -o/-a et -e, place de l'adjectif et cas particuliers (bello, buono).",
+ "consigne": "Réponds en italien.",
+ "placeholder": "Écris la réponse en italien...",
+ "cours": {
+  "titre": "Cours : les adjectifs et leurs accords",
+  "sections": [
+   {
+    "titre": "Les deux grandes classes d'adjectifs",
+    "texte": "En italien, l'adjectif s'accorde toujours en **genre** (masculin/féminin) et en **nombre** (singulier/pluriel) avec le nom qu'il qualifie. Il existe deux modèles principaux.",
+    "tableau": {
+     "entetes": [
+      "Modèle",
+      "Masc. sing.",
+      "Fém. sing.",
+      "Masc. plur.",
+      "Fém. plur."
+     ],
+     "lignes": [
+      [
+       "Classe 1 (-o / -a)",
+       "rosso",
+       "rossa",
+       "rossi",
+       "rosse"
+      ],
+      [
+       "Classe 2 (-e)",
+       "grande",
+       "grande",
+       "grandi",
+       "grandi"
+      ]
+     ]
+    },
+    "exemples": [
+     {
+      "it": "un libro rosso / una casa rossa",
+      "fr": "un livre rouge / une maison rouge"
+     },
+     {
+      "it": "un ragazzo gentile / una ragazza gentile",
+      "fr": "un garçon gentil / une fille gentille"
+     },
+     {
+      "it": "i ragazzi gentili / le ragazze gentili",
+      "fr": "les garçons gentils / les filles gentilles"
+     }
+    ],
+    "astuce": "Les adjectifs en **-e** (grande, francese, intelligente, giovane, facile) ont la **même forme** au masculin et au féminin singulier, et prennent **-i** aux deux pluriels."
+   },
+   {
+    "titre": "Orthographe au pluriel (-co, -go, -ca, -ga)",
+    "points": [
+     "Au féminin pluriel, **-ca** et **-ga** prennent toujours un **h** pour garder le son dur : **bianca → bianche**, **lunga → lunghe**.",
+     "Au masculin pluriel, **-co** et **-go** prennent souvent **-chi / -ghi** (bianco → **bianchi**, lungo → **lunghi**), mais parfois **-ci** (simpatico → **simpatici**, greco → **greci**)."
+    ]
+   },
+   {
+    "titre": "Place de l'adjectif",
+    "texte": "Comme en français, l'adjectif qualificatif se place le plus souvent **après le nom** (surtout pour les couleurs, les nationalités et les caractéristiques objectives). Certains adjectifs courts et fréquents se placent souvent **avant le nom** : *bello, buono, nuovo, vecchio, piccolo, grande, brutto*.",
+    "exemples": [
+     {
+      "it": "una macchina italiana",
+      "fr": "une voiture italienne"
+     },
+     {
+      "it": "una bella giornata",
+      "fr": "une belle journée"
+     },
+     {
+      "it": "un buon caffè",
+      "fr": "un bon café"
+     }
+    ]
+   },
+   {
+    "titre": "Cas particuliers : bello et buono devant le nom",
+    "points": [
+     "**buono** devant un nom suit les terminaisons de l'article indéfini (*un, uno, una, un'*) : **un buon libro**, **un buono studente**, **una buona pizza**, **un'ottima / una buon'amica**.",
+     "**bello** devant un nom suit les terminaisons de l'article défini (*il, lo, l', la, i, gli, le*) : **un bel libro**, **un bello zaino**, **un bell'amico**, **una bella casa**, **bei libri**, **begli amici**, **belle case**.",
+     "Placés **après** le nom ou après *essere*, ils sont réguliers : *Il libro è bello*, *La pizza è buona*."
+    ]
+   },
+   {
+    "titre": "Pièges fréquents",
+    "points": [
+     "Ne pas accorder un adjectif en -e en *-a* au féminin : on dit **una donna intelligente** (jamais *intelligenta*).",
+     "Avec deux noms de genres différents, l'accord se fait au **masculin pluriel** : *Marco e Anna sono italiani*.",
+     "Adjectifs de couleur invariables : **blu, rosa, viola** ne changent jamais (*una maglia blu, due maglie blu*)."
+    ]
+   },
+   {
+    "titre": "À retenir",
+    "points": [
+     "Classe 1 : -o / -a / -i / -e (nuovo, nuova, nuovi, nuove).",
+     "Classe 2 : -e / -e / -i / -i (facile, facile, facili, facili).",
+     "Couleurs invariables : blu, rosa, viola.",
+     "Devant le nom : buon / buono / buona / buon' ; bel / bello / bell' / bella / bei / begli / belle."
+    ]
+   }
+  ]
+ },
+ "categories": [
+  {
+   "valeur": "classe1",
+   "label": "Adjectifs en -o/-a",
+   "rappel": "Terminaisons : **-o** (masc. sing.), **-a** (fém. sing.), **-i** (masc. plur.), **-e** (fém. plur.). Attention à -ca/-ga → **-che/-ghe**.",
+   "rappelOral": "Pour les adjectifs en o et a : o au masculin singulier, a au féminin singulier, i au masculin pluriel et e au féminin pluriel."
+  },
+  {
+   "valeur": "classe2",
+   "label": "Adjectifs en -e",
+   "rappel": "Terminaisons : **-e** au singulier (masc. et fém.), **-i** au pluriel (masc. et fém.). Ex. : grande → grandi.",
+   "rappelOral": "Les adjectifs en e gardent e au masculin et au féminin singulier, et prennent i aux deux pluriels."
+  },
+  {
+   "valeur": "pluriel",
+   "label": "Mise au pluriel",
+   "rappel": "Accorder l'article, le nom et l'adjectif : -o → -i, -a → -e, -e → -i. Couleurs **blu, rosa, viola** invariables.",
+   "rappelOral": "Au pluriel, accorde l'article, le nom et l'adjectif. Attention, blu, rosa et viola sont invariables."
+  },
+  {
+   "valeur": "bello_buono",
+   "label": "Bello et buono",
+   "rappel": "Devant un nom : **buon / buono / buona / buon'** ; **bel / bello / bell' / bella / bei / begli / belle**.",
+   "rappelOral": "Devant un nom, buono suit l'article indéfini et bello suit l'article défini."
+  },
+  {
+   "valeur": "traduction",
+   "label": "Traduction",
+   "rappel": "L'adjectif se place en général **après** le nom (nationalités, couleurs) et s'accorde en genre et en nombre.",
+   "rappelOral": "En italien, place l'adjectif de couleur ou de nationalité après le nom et accorde-le."
+  },
+  {
+   "valeur": "correction",
+   "label": "Correction d'erreurs",
+   "rappel": "Vérifie la classe de l'adjectif (-o/-a ou -e), les couleurs invariables (blu, rosa, viola) et l'accord masculin pluriel mixte.",
+   "rappelOral": "Repère l'erreur d'accord : vérifie si l'adjectif est en e ou invariable."
+  }
+ ],
+ "items": [
+  {
+   "depart": "un ragazzo (alto)",
+   "solution": "un ragazzo alto",
+   "cat": "classe1",
+   "cible": "Accorde l'adjectif :",
+   "langueDepart": "it",
+   "note": "Masculin singulier : -o."
+  },
+  {
+   "depart": "una ragazza (alto)",
+   "solution": "una ragazza alta",
+   "cat": "classe1",
+   "cible": "Accorde l'adjectif :",
+   "langueDepart": "it",
+   "note": "Féminin singulier : -a."
+  },
+  {
+   "depart": "i ragazzi (alto)",
+   "solution": "i ragazzi alti",
+   "cat": "classe1",
+   "cible": "Accorde l'adjectif :",
+   "langueDepart": "it",
+   "note": "Masculin pluriel : -i."
+  },
+  {
+   "depart": "le ragazze (alto)",
+   "solution": "le ragazze alte",
+   "cat": "classe1",
+   "cible": "Accorde l'adjectif :",
+   "langueDepart": "it",
+   "note": "Féminin pluriel : -e."
+  },
+  {
+   "depart": "una macchina (nuovo)",
+   "solution": "una macchina nuova",
+   "cat": "classe1",
+   "cible": "Accorde l'adjectif :",
+   "langueDepart": "it",
+   "note": "Féminin singulier : nuova."
+  },
+  {
+   "depart": "due case (bianco)",
+   "solution": "due case bianche",
+   "cat": "classe1",
+   "cible": "Accorde l'adjectif :",
+   "langueDepart": "it",
+   "note": "Féminin pluriel de bianco : bianche (avec h)."
+  },
+  {
+   "depart": "i capelli (lungo)",
+   "solution": "i capelli lunghi",
+   "cat": "classe1",
+   "cible": "Accorde l'adjectif :",
+   "langueDepart": "it",
+   "note": "Masculin pluriel de lungo : lunghi."
+  },
+  {
+   "depart": "gli amici (simpatico)",
+   "solution": "gli amici simpatici",
+   "cat": "classe1",
+   "cible": "Accorde l'adjectif :",
+   "langueDepart": "it",
+   "note": "simpatico → simpatici au masculin pluriel."
+  },
+  {
+   "depart": "le amiche (simpatico)",
+   "solution": "le amiche simpatiche",
+   "cat": "classe1",
+   "cible": "Accorde l'adjectif :",
+   "langueDepart": "it",
+   "note": "simpatica → simpatiche au féminin pluriel."
+  },
+  {
+   "depart": "un problema (serio)",
+   "solution": "un problema serio",
+   "cat": "classe1",
+   "cible": "Accorde l'adjectif :",
+   "langueDepart": "it",
+   "note": "problema est masculin singulier : serio."
+  },
+  {
+   "depart": "una donna (intelligente)",
+   "solution": "una donna intelligente",
+   "cat": "classe2",
+   "cible": "Accorde l'adjectif :",
+   "langueDepart": "it",
+   "note": "Les adjectifs en -e ne prennent pas de -a au féminin."
+  },
+  {
+   "depart": "un uomo (gentile)",
+   "solution": "un uomo gentile",
+   "cat": "classe2",
+   "cible": "Accorde l'adjectif :",
+   "langueDepart": "it",
+   "note": "Masculin singulier : gentile."
+  },
+  {
+   "depart": "due esercizi (facile)",
+   "solution": "due esercizi facili",
+   "cat": "classe2",
+   "cible": "Accorde l'adjectif :",
+   "langueDepart": "it",
+   "note": "Pluriel des adjectifs en -e : -i."
+  },
+  {
+   "depart": "le studentesse (francese)",
+   "solution": "le studentesse francesi",
+   "cat": "classe2",
+   "cible": "Accorde l'adjectif :",
+   "langueDepart": "it",
+   "note": "Féminin pluriel de francese : francesi."
+  },
+  {
+   "depart": "i professori (giovane)",
+   "solution": "i professori giovani",
+   "cat": "classe2",
+   "cible": "Accorde l'adjectif :",
+   "langueDepart": "it",
+   "note": "Pluriel de giovane : giovani."
+  },
+  {
+   "depart": "una città (grande)",
+   "solution": "una città grande",
+   "cat": "classe2",
+   "cible": "Accorde l'adjectif :",
+   "langueDepart": "it",
+   "note": "Féminin singulier : grande."
+  },
+  {
+   "depart": "le città (grande)",
+   "solution": "le città grandi",
+   "cat": "classe2",
+   "cible": "Accorde l'adjectif :",
+   "langueDepart": "it",
+   "note": "Féminin pluriel : grandi."
+  },
+  {
+   "depart": "un film (interessante)",
+   "solution": "un film interessante",
+   "cat": "classe2",
+   "cible": "Accorde l'adjectif :",
+   "langueDepart": "it",
+   "note": "Masculin singulier : interessante."
+  },
+  {
+   "depart": "il libro rosso",
+   "solution": "i libri rossi",
+   "cat": "pluriel",
+   "cible": "Mets au pluriel :",
+   "langueDepart": "it",
+   "note": "il → i, -o → -i."
+  },
+  {
+   "depart": "la casa piccola",
+   "solution": "le case piccole",
+   "cat": "pluriel",
+   "cible": "Mets au pluriel :",
+   "langueDepart": "it",
+   "note": "la → le, -a → -e."
+  },
+  {
+   "depart": "lo studente inglese",
+   "solution": "gli studenti inglesi",
+   "cat": "pluriel",
+   "cible": "Mets au pluriel :",
+   "langueDepart": "it",
+   "note": "lo → gli, -e → -i."
+  },
+  {
+   "depart": "la maglia blu",
+   "solution": "le maglie blu",
+   "cat": "pluriel",
+   "cible": "Mets au pluriel :",
+   "langueDepart": "it",
+   "note": "blu est un adjectif de couleur invariable."
+  },
+  {
+   "depart": "il fiore rosa",
+   "solution": "i fiori rosa",
+   "cat": "pluriel",
+   "cible": "Mets au pluriel :",
+   "langueDepart": "it",
+   "note": "rosa est invariable."
+  },
+  {
+   "depart": "la strada lunga",
+   "solution": "le strade lunghe",
+   "cat": "pluriel",
+   "cible": "Mets au pluriel :",
+   "langueDepart": "it",
+   "note": "lunga → lunghe."
+  },
+  {
+   "depart": "il medico bravo",
+   "solution": "i medici bravi",
+   "cat": "pluriel",
+   "cible": "Mets au pluriel :",
+   "langueDepart": "it",
+   "note": "il medico → i medici ; bravo → bravi."
+  },
+  {
+   "depart": "un (buono) caffè",
+   "solution": "un buon caffè",
+   "cat": "bello_buono",
+   "cible": "Complète avec la bonne forme :",
+   "langueDepart": "it",
+   "note": "Devant consonne masculine : buon."
+  },
+  {
+   "depart": "un (buono) studente",
+   "solution": "un buono studente",
+   "cat": "bello_buono",
+   "cible": "Complète avec la bonne forme :",
+   "langueDepart": "it",
+   "note": "Devant s + consonne : buono."
+  },
+  {
+   "depart": "una (buono) pizza",
+   "solution": "una buona pizza",
+   "cat": "bello_buono",
+   "cible": "Complète avec la bonne forme :",
+   "langueDepart": "it",
+   "note": "Devant consonne féminine : buona."
+  },
+  {
+   "depart": "un (bello) libro",
+   "solution": "un bel libro",
+   "cat": "bello_buono",
+   "cible": "Complète avec la bonne forme :",
+   "langueDepart": "it",
+   "note": "Comme il libro → bel libro."
+  },
+  {
+   "depart": "un (bello) zaino",
+   "solution": "un bello zaino",
+   "cat": "bello_buono",
+   "cible": "Complète avec la bonne forme :",
+   "langueDepart": "it",
+   "note": "Comme lo zaino → bello zaino."
+  },
+  {
+   "depart": "un (bello) amico",
+   "solution": "un bell'amico",
+   "cat": "bello_buono",
+   "cible": "Complète avec la bonne forme :",
+   "langueDepart": "it",
+   "note": "Comme l'amico → bell'amico."
+  },
+  {
+   "depart": "i (bello) giorni",
+   "solution": "i bei giorni",
+   "cat": "bello_buono",
+   "cible": "Complète avec la bonne forme :",
+   "langueDepart": "it",
+   "note": "Comme i giorni → bei giorni."
+  },
+  {
+   "depart": "gli (bello) occhi",
+   "solution": "gli begli occhi",
+   "cat": "bello_buono",
+   "variantes": [
+    "begli occhi"
+   ],
+   "cible": "Complète avec la bonne forme :",
+   "langueDepart": "it",
+   "note": "Comme gli occhi → begli occhi."
+  },
+  {
+   "depart": "une voiture rouge",
+   "solution": "una macchina rossa",
+   "cat": "traduction",
+   "cible": "Traduis en italien :",
+   "langueDepart": "fr",
+   "note": "Adjectif de couleur après le nom."
+  },
+  {
+   "depart": "des garçons italiens",
+   "solution": "dei ragazzi italiani",
+   "cat": "traduction",
+   "variantes": [
+    "ragazzi italiani"
+   ],
+   "cible": "Traduis en italien :",
+   "langueDepart": "fr",
+   "note": "Masculin pluriel : italiani."
+  },
+  {
+   "depart": "une belle maison",
+   "solution": "una bella casa",
+   "cat": "traduction",
+   "cible": "Traduis en italien :",
+   "langueDepart": "fr",
+   "note": "bella devant le nom féminin."
+  },
+  {
+   "depart": "les chaussures noires",
+   "solution": "le scarpe nere",
+   "cat": "traduction",
+   "cible": "Traduis en italien :",
+   "langueDepart": "fr",
+   "note": "scarpa est féminin : le scarpe nere."
+  },
+  {
+   "depart": "un livre intéressant",
+   "solution": "un libro interessante",
+   "cat": "traduction",
+   "cible": "Traduis en italien :",
+   "langueDepart": "fr",
+   "note": "interessante après le nom."
+  },
+  {
+   "depart": "Una ragazza intelligenta.",
+   "solution": "Una ragazza intelligente.",
+   "cat": "correction",
+   "cible": "Corrige l'erreur :",
+   "langueDepart": "it",
+   "note": "intelligente est invariable en genre au singulier."
+  },
+  {
+   "depart": "Due maglie blui.",
+   "solution": "Due maglie blu.",
+   "cat": "correction",
+   "cible": "Corrige l'erreur :",
+   "langueDepart": "it",
+   "note": "blu est toujours invariable."
+  },
+  {
+   "depart": "Marco e Lucia sono italiane.",
+   "solution": "Marco e Lucia sono italiani.",
+   "cat": "correction",
+   "cible": "Corrige l'erreur :",
+   "langueDepart": "it",
+   "note": "Accord au masculin pluriel avec un groupe mixte."
+  },
+  {
+   "depart": "Un bello ragazzo.",
+   "solution": "Un bel ragazzo.",
+   "cat": "correction",
+   "cible": "Corrige l'erreur :",
+   "langueDepart": "it",
+   "note": "Devant consonne simple : bel."
+  }
+ ]
+}

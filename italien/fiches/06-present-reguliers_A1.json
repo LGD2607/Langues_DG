@@ -1,0 +1,474 @@
+{
+ "id": "present_reguliers_A1",
+ "activite": "grammaire",
+ "niveau": "A1",
+ "theme": "Présent de l'indicatif",
+ "themeOrdre": 6,
+ "ordre": 1,
+ "titre": "Le présent des verbes réguliers (-are, -ere, -ire)",
+ "description": "Conjugaison au présent des trois groupes réguliers, verbes en -isc- (capire, finire) et particularités orthographiques (-care, -gare, -ciare, -giare).",
+ "consigne": "Réponds en italien.",
+ "placeholder": "Écris la réponse en italien...",
+ "cours": {
+  "titre": "Cours : le présent des verbes réguliers",
+  "sections": [
+   {
+    "titre": "Les trois conjugaisons régulières",
+    "texte": "En italien, les verbes se répartissent en trois groupes selon la terminaison de leur infinitif : **-are**, **-ere**, **-ire**.",
+    "tableau": {
+     "entetes": [
+      "Personne",
+      "-are (parlare)",
+      "-ere (prendere)",
+      "-ire (dormire)",
+      "-ire avec -isc- (capire)"
+     ],
+     "lignes": [
+      [
+       "io",
+       "parlo",
+       "prendo",
+       "dormo",
+       "capisco"
+      ],
+      [
+       "tu",
+       "parli",
+       "prendi",
+       "dormi",
+       "capisci"
+      ],
+      [
+       "lui / lei",
+       "parla",
+       "prende",
+       "dorme",
+       "capisce"
+      ],
+      [
+       "noi",
+       "parliamo",
+       "prendiamo",
+       "dormiamo",
+       "capiamo"
+      ],
+      [
+       "voi",
+       "parlate",
+       "prendete",
+       "dormite",
+       "capite"
+      ],
+      [
+       "loro",
+       "parlano",
+       "prendono",
+       "dormono",
+       "capiscono"
+      ]
+     ]
+    },
+    "astuce": "À **io** (-o), **tu** (-i) et **noi** (-iamo), les terminaisons sont **identiques** dans les trois groupes !"
+   },
+   {
+    "titre": "Les verbes en -ire avec -isc-",
+    "texte": "De nombreux verbes courants en **-ire** ajoutent le suffixe **-isc-** entre le radical et la terminaison aux trois personnes du singulier et à la 3e du pluriel (*io, tu, lui/lei, loro*), mais **jamais** à *noi* et *voi*.",
+    "points": [
+     "Principaux verbes en -isc- : **capire** (comprendre), **finire** (finir), **preferire** (préférer), **pulire** (nettoyer), **spedire** (envoyer), **costruire** (construire).",
+     "Verbes en -ire sans -isc- : **dormire**, **partire**, **aprire**, **sentire**, **offrire**, **servire**."
+    ],
+    "exemples": [
+     {
+      "it": "Capisco tutto, ma noi non capiamo questa parola.",
+      "fr": "Je comprends tout, mais nous ne comprenons pas ce mot."
+     },
+     {
+      "it": "A che ora finisci di lavorare?",
+      "fr": "À quelle heure finis-tu de travailler ?"
+     }
+    ]
+   },
+   {
+    "titre": "Particularités orthographiques des verbes en -are",
+    "points": [
+     "Verbes en **-care** et **-gare** (*cercare, giocare, pagare*) : on ajoute un **h** devant **-i** et **-iamo** pour conserver le son dur : *tu cerchi, noi cerchiamo* ; *tu paghi, noi paghiamo*.",
+     "Verbes en **-ciare** et **-giare** (*mangiare, cominciare, viaggiare*) : on **ne double pas le i** devant **-i** et **-iamo** : *tu mangi, noi mangiamo* (jamais *mangii* ou *mangiiamo*)."
+    ]
+   },
+   {
+    "titre": "Pièges fréquents",
+    "points": [
+     "L'accent tonique à **loro** recule toujours sur l'avant-avant-dernière syllabe : *pàrlano, prèndono, dòrmono, capìscono*.",
+     "Ne pas oublier le **h** dans *paghi / paghiamo* et *cerchi / cerchiamo*."
+    ]
+   },
+   {
+    "titre": "À retenir",
+    "points": [
+     "Terminaisons communes : io **-o**, tu **-i**, noi **-iamo**.",
+     "3e singulier : -are → **-a** ; -ere / -ire → **-e**.",
+     "2e pluriel : **-ate / -ete / -ite** ; 3e pluriel : **-ano / -ono / -ono**.",
+     "-isc- s'ajoute à io, tu, lui/lei, loro pour capire, finire, preferire, pulire."
+    ]
+   }
+  ]
+ },
+ "categories": [
+  {
+   "valeur": "are",
+   "label": "Verbes en -are",
+   "rappel": "**-o, -i, -a, -iamo, -ate, -ano**. Attention à **-care/-gare** (+ h devant i) et **-ciare/-giare** (un seul i).",
+   "rappelOral": "Pour les verbes en are : o, i, a, iamo, ate, ano. Ajoute un h devant i pour cercare et pagare."
+  },
+  {
+   "valeur": "ere",
+   "label": "Verbes en -ere",
+   "rappel": "**-o, -i, -e, -iamo, -ete, -ono** (prendo, prendi, prende, prendiamo, prendete, prendono).",
+   "rappelOral": "Pour les verbes en ere : o, i, e, iamo, ete, ono."
+  },
+  {
+   "valeur": "ire",
+   "label": "Verbes en -ire (simples et -isc-)",
+   "rappel": "Simples : **-o, -i, -e, -iamo, -ite, -ono**. Avec -isc- (capire, finire, preferire) : **-isco, -isci, -isce, -iamo, -ite, -iscono**.",
+   "rappelOral": "Pour les verbes en ire : o, i, e, iamo, ite, ono. Capire, finire et preferire ajoutent isc sauf à noi et voi."
+  },
+  {
+   "valeur": "traduction",
+   "label": "Traduction",
+   "rappel": "Pronom sujet facultatif : **Parlo italiano** = Je parle italien.",
+   "rappelOral": "Pour traduire, le pronom sujet est facultatif, la terminaison indique la personne."
+  },
+  {
+   "valeur": "correction",
+   "label": "Correction d'erreurs",
+   "rappel": "Vérifie la voyelle thématique (-a / -e), le suffixe **-isc-** et l'orthographe (-chi / -ghi).",
+   "rappelOral": "Repère l'erreur de terminaison, de suffixe isc ou d'orthographe."
+  }
+ ],
+ "items": [
+  {
+   "depart": "Io (parlare) italiano.",
+   "solution": "Io parlo italiano.",
+   "cat": "are",
+   "variantes": [
+    "Parlo italiano."
+   ],
+   "cible": "Conjugue au présent :",
+   "langueDepart": "it",
+   "note": "parlare → parlo."
+  },
+  {
+   "depart": "Tu (lavorare) molto.",
+   "solution": "Tu lavori molto.",
+   "cat": "are",
+   "variantes": [
+    "Lavori molto."
+   ],
+   "cible": "Conjugue au présent :",
+   "langueDepart": "it",
+   "note": "lavorare → lavori."
+  },
+  {
+   "depart": "Maria (abitare) a Firenze.",
+   "solution": "Maria abita a Firenze.",
+   "cat": "are",
+   "cible": "Conjugue au présent :",
+   "langueDepart": "it",
+   "note": "abitare → abita."
+  },
+  {
+   "depart": "Noi (mangiare) la pizza.",
+   "solution": "Noi mangiamo la pizza.",
+   "cat": "are",
+   "variantes": [
+    "Mangiamo la pizza."
+   ],
+   "cible": "Conjugue au présent :",
+   "langueDepart": "it",
+   "note": "mangiare → mangiamo (un seul i)."
+  },
+  {
+   "depart": "Tu (pagare) il conto.",
+   "solution": "Tu paghi il conto.",
+   "cat": "are",
+   "variantes": [
+    "Paghi il conto."
+   ],
+   "cible": "Conjugue au présent :",
+   "langueDepart": "it",
+   "note": "pagare → paghi (avec h)."
+  },
+  {
+   "depart": "Noi (cercare) un albergo.",
+   "solution": "Noi cerchiamo un albergo.",
+   "cat": "are",
+   "variantes": [
+    "Cerchiamo un albergo."
+   ],
+   "cible": "Conjugue au présent :",
+   "langueDepart": "it",
+   "note": "cercare → cerchiamo (avec h)."
+  },
+  {
+   "depart": "Voi (guardare) la televisione.",
+   "solution": "Voi guardate la televisione.",
+   "cat": "are",
+   "variantes": [
+    "Guardate la televisione."
+   ],
+   "cible": "Conjugue au présent :",
+   "langueDepart": "it",
+   "note": "guardare → guardate."
+  },
+  {
+   "depart": "Loro (studiare) all'università.",
+   "solution": "Loro studiano all'università.",
+   "cat": "are",
+   "variantes": [
+    "Studiano all'università."
+   ],
+   "cible": "Conjugue au présent :",
+   "langueDepart": "it",
+   "note": "studiare → studiano."
+  },
+  {
+   "depart": "Io (prendere) un caffè.",
+   "solution": "Io prendo un caffè.",
+   "cat": "ere",
+   "variantes": [
+    "Prendo un caffè."
+   ],
+   "cible": "Conjugue au présent :",
+   "langueDepart": "it",
+   "note": "prendere → prendo."
+  },
+  {
+   "depart": "Tu (scrivere) una lettera.",
+   "solution": "Tu scrivi una lettera.",
+   "cat": "ere",
+   "variantes": [
+    "Scrivi una lettera."
+   ],
+   "cible": "Conjugue au présent :",
+   "langueDepart": "it",
+   "note": "scrivere → scrivi."
+  },
+  {
+   "depart": "Lui (leggere) il giornale.",
+   "solution": "Lui legge il giornale.",
+   "cat": "ere",
+   "variantes": [
+    "Legge il giornale."
+   ],
+   "cible": "Conjugue au présent :",
+   "langueDepart": "it",
+   "note": "leggere → legge."
+  },
+  {
+   "depart": "Noi (vedere) un film.",
+   "solution": "Noi vediamo un film.",
+   "cat": "ere",
+   "variantes": [
+    "Vediamo un film."
+   ],
+   "cible": "Conjugue au présent :",
+   "langueDepart": "it",
+   "note": "vedere → vediamo."
+  },
+  {
+   "depart": "Voi (chiudere) la finestra.",
+   "solution": "Voi chiudete la finestra.",
+   "cat": "ere",
+   "variantes": [
+    "Chiudete la finestra."
+   ],
+   "cible": "Conjugue au présent :",
+   "langueDepart": "it",
+   "note": "chiudere → chiudete."
+  },
+  {
+   "depart": "Loro (vivere) in campagna.",
+   "solution": "Loro vivono in campagna.",
+   "cat": "ere",
+   "variantes": [
+    "Vivono in campagna."
+   ],
+   "cible": "Conjugue au présent :",
+   "langueDepart": "it",
+   "note": "vivere → vivono."
+  },
+  {
+   "depart": "Io (dormire) otto ore.",
+   "solution": "Io dormo otto ore.",
+   "cat": "ire",
+   "variantes": [
+    "Dormo otto ore."
+   ],
+   "cible": "Conjugue au présent :",
+   "langueDepart": "it",
+   "note": "dormire (sans -isc-) → dormo."
+  },
+  {
+   "depart": "Il treno (partire) alle nove.",
+   "solution": "Il treno parte alle nove.",
+   "cat": "ire",
+   "cible": "Conjugue au présent :",
+   "langueDepart": "it",
+   "note": "partire → parte."
+  },
+  {
+   "depart": "Io (capire) bene.",
+   "solution": "Io capisco bene.",
+   "cat": "ire",
+   "variantes": [
+    "Capisco bene."
+   ],
+   "cible": "Conjugue au présent :",
+   "langueDepart": "it",
+   "note": "capire (-isc-) → capisco."
+  },
+  {
+   "depart": "Tu (finire) alle sei.",
+   "solution": "Tu finisci alle sei.",
+   "cat": "ire",
+   "variantes": [
+    "Finisci alle sei."
+   ],
+   "cible": "Conjugue au présent :",
+   "langueDepart": "it",
+   "note": "finire (-isc-) → finisci."
+  },
+  {
+   "depart": "Lei (preferire) il tè.",
+   "solution": "Lei preferisce il tè.",
+   "cat": "ire",
+   "variantes": [
+    "Preferisce il tè."
+   ],
+   "cible": "Conjugue au présent :",
+   "langueDepart": "it",
+   "note": "preferire (-isc-) → preferisce."
+  },
+  {
+   "depart": "Noi (finire) il lavoro.",
+   "solution": "Noi finiamo il lavoro.",
+   "cat": "ire",
+   "variantes": [
+    "Finiamo il lavoro."
+   ],
+   "cible": "Conjugue au présent :",
+   "langueDepart": "it",
+   "note": "Pas de -isc- à noi : finiamo."
+  },
+  {
+   "depart": "Voi (capire) la domanda?",
+   "solution": "Voi capite la domanda?",
+   "cat": "ire",
+   "variantes": [
+    "Capite la domanda?"
+   ],
+   "cible": "Conjugue au présent :",
+   "langueDepart": "it",
+   "note": "Pas de -isc- à voi : capite."
+  },
+  {
+   "depart": "Loro (pulire) la casa.",
+   "solution": "Loro puliscono la casa.",
+   "cat": "ire",
+   "variantes": [
+    "Puliscono la casa."
+   ],
+   "cible": "Conjugue au présent :",
+   "langueDepart": "it",
+   "note": "pulire (-isc-) → puliscono."
+  },
+  {
+   "depart": "Je comprends l'italien.",
+   "solution": "Capisco l'italiano.",
+   "cat": "traduction",
+   "variantes": [
+    "Io capisco l'italiano."
+   ],
+   "cible": "Traduis en italien :",
+   "langueDepart": "fr",
+   "note": "capire → capisco."
+  },
+  {
+   "depart": "Nous mangeons ensemble.",
+   "solution": "Mangiamo insieme.",
+   "cat": "traduction",
+   "variantes": [
+    "Noi mangiamo insieme."
+   ],
+   "cible": "Traduis en italien :",
+   "langueDepart": "fr",
+   "note": "mangiare → mangiamo."
+  },
+  {
+   "depart": "Ils prennent le train.",
+   "solution": "Prendono il treno.",
+   "cat": "traduction",
+   "variantes": [
+    "Loro prendono il treno."
+   ],
+   "cible": "Traduis en italien :",
+   "langueDepart": "fr",
+   "note": "prendere → prendono."
+  },
+  {
+   "depart": "Tu préfères le café ?",
+   "solution": "Preferisci il caffè?",
+   "cat": "traduction",
+   "variantes": [
+    "Tu preferisci il caffè?"
+   ],
+   "cible": "Traduis en italien :",
+   "langueDepart": "fr",
+   "note": "preferire → preferisci."
+  },
+  {
+   "depart": "Io capo tutto.",
+   "solution": "Io capisco tutto.",
+   "cat": "correction",
+   "variantes": [
+    "Capisco tutto."
+   ],
+   "cible": "Corrige l'erreur :",
+   "langueDepart": "it",
+   "note": "capire prend -isc- : capisco."
+  },
+  {
+   "depart": "Tu pagi il conto.",
+   "solution": "Tu paghi il conto.",
+   "cat": "correction",
+   "variantes": [
+    "Paghi il conto."
+   ],
+   "cible": "Corrige l'erreur :",
+   "langueDepart": "it",
+   "note": "pagare prend un h devant i : paghi."
+  },
+  {
+   "depart": "Noi finisciamo presto.",
+   "solution": "Noi finiamo presto.",
+   "cat": "correction",
+   "variantes": [
+    "Finiamo presto."
+   ],
+   "cible": "Corrige l'erreur :",
+   "langueDepart": "it",
+   "note": "Pas de -isc- à noi : finiamo."
+  },
+  {
+   "depart": "Loro parleno italiano.",
+   "solution": "Loro parlano italiano.",
+   "cat": "correction",
+   "variantes": [
+    "Parlano italiano."
+   ],
+   "cible": "Corrige l'erreur :",
+   "langueDepart": "it",
+   "note": "Verbe en -are : parlano."
+  }
+ ]
+}

@@ -1,0 +1,582 @@
+{
+ "id": "present_irreguliers_A1",
+ "activite": "grammaire",
+ "niveau": "A1",
+ "theme": "Présent de l'indicatif",
+ "themeOrdre": 7,
+ "ordre": 1,
+ "titre": "Présent des verbes irréguliers et modaux",
+ "description": "Conjugaison des verbes irréguliers essentiels (andare, fare, stare, dare, venire, uscire, dire, bere, sapere) et des verbes modaux (potere, volere, dovere).",
+ "consigne": "Réponds en italien.",
+ "placeholder": "Écris la réponse en italien...",
+ "cours": {
+  "titre": "Cours : verbes irréguliers et modaux au présent",
+  "sections": [
+   {
+    "titre": "Les irréguliers en -are : andare, fare, stare, dare",
+    "tableau": {
+     "entetes": [
+      "Personne",
+      "andare (aller)",
+      "fare (faire)",
+      "stare (rester/aller)",
+      "dare (donner)"
+     ],
+     "lignes": [
+      [
+       "io",
+       "vado",
+       "faccio",
+       "sto",
+       "do"
+      ],
+      [
+       "tu",
+       "vai",
+       "fai",
+       "stai",
+       "dai"
+      ],
+      [
+       "lui / lei",
+       "va",
+       "fa",
+       "sta",
+       "dà"
+      ],
+      [
+       "noi",
+       "andiamo",
+       "facciamo",
+       "stiamo",
+       "diamo"
+      ],
+      [
+       "voi",
+       "andate",
+       "fate",
+       "state",
+       "date"
+      ],
+      [
+       "loro",
+       "vanno",
+       "fanno",
+       "stanno",
+       "danno"
+      ]
+     ]
+    },
+    "astuce": "Remarque l'accent sur **dà** (il donne) pour le distinguer de la préposition **da** (de/chez), et le double **n** à **loro** (*vanno, fanno, stanno, danno*)."
+   },
+   {
+    "titre": "Autres irréguliers très fréquents",
+    "tableau": {
+     "entetes": [
+      "Personne",
+      "venire (venir)",
+      "uscire (sortir)",
+      "dire (dire)",
+      "bere (boire)",
+      "sapere (savoir)"
+     ],
+     "lignes": [
+      [
+       "io",
+       "vengo",
+       "esco",
+       "dico",
+       "bevo",
+       "so"
+      ],
+      [
+       "tu",
+       "vieni",
+       "esci",
+       "dici",
+       "bevi",
+       "sai"
+      ],
+      [
+       "lui / lei",
+       "viene",
+       "esce",
+       "dice",
+       "beve",
+       "sa"
+      ],
+      [
+       "noi",
+       "veniamo",
+       "usciamo",
+       "diciamo",
+       "beviamo",
+       "sappiamo"
+      ],
+      [
+       "voi",
+       "venite",
+       "uscite",
+       "dite",
+       "bevete",
+       "sapete"
+      ],
+      [
+       "loro",
+       "vengono",
+       "escono",
+       "dicono",
+       "bevono",
+       "sanno"
+      ]
+     ]
+    },
+    "points": [
+     "**venire** et **uscire** ont le radical irrégulier aux mêmes personnes que les verbes en -isc- (*io, tu, lui/lei, loro*), mais sont réguliers à *noi* et *voi* (*veniamo, venite* ; *usciamo, uscite*)."
+    ]
+   },
+   {
+    "titre": "Les trois verbes modaux : potere, volere, dovere",
+    "texte": "Les verbes modaux sont toujours suivis directement d'un **verbe à l'infinitif** (sans préposition).",
+    "tableau": {
+     "entetes": [
+      "Personne",
+      "potere (pouvoir)",
+      "volere (vouloir)",
+      "dovere (devoir)"
+     ],
+     "lignes": [
+      [
+       "io",
+       "posso",
+       "voglio",
+       "devo"
+      ],
+      [
+       "tu",
+       "puoi",
+       "vuoi",
+       "devi"
+      ],
+      [
+       "lui / lei",
+       "può",
+       "vuole",
+       "deve"
+      ],
+      [
+       "noi",
+       "possiamo",
+       "vogliamo",
+       "dobbiamo"
+      ],
+      [
+       "voi",
+       "potete",
+       "volete",
+       "dovete"
+      ],
+      [
+       "loro",
+       "possono",
+       "vogliono",
+       "devono"
+      ]
+     ]
+    },
+    "exemples": [
+     {
+      "it": "Posso entrare?",
+      "fr": "Je peux entrer ?"
+     },
+     {
+      "it": "Vogliamo partire domani.",
+      "fr": "Nous voulons partir demain."
+     },
+     {
+      "it": "Devi studiare di più.",
+      "fr": "Tu dois étudier davantage."
+     }
+    ]
+   },
+   {
+    "titre": "Pièges fréquents",
+    "points": [
+     "Ne jamais mettre de préposition après un verbe modal : **Devo andare** (et non *devo di andare*).",
+     "Ne pas confondre **sapere** (savoir un fait ou savoir faire : *So nuotare*) et **conoscere** (connaître une personne ou un lieu : *Conosco Roma*).",
+     "Accent obligatoire sur **può** (il peut) et **dà** (il donne)."
+    ]
+   },
+   {
+    "titre": "À retenir",
+    "points": [
+     "andare : vado, vai, va, andiamo, andate, vanno.",
+     "fare : faccio, fai, fa, facciamo, fate, fanno.",
+     "venire : vengo, vieni, viene, veniamo, venite, vengono.",
+     "Modaux (+ infinitif direct) : posso/puoi/può ; voglio/vuoi/vuole ; devo/devi/deve."
+    ]
+   }
+  ]
+ },
+ "categories": [
+  {
+   "valeur": "are_irreg",
+   "label": "Andare, fare, stare, dare",
+   "rappel": "vado/vai/va/vanno · faccio/fai/fa/fanno · sto/stai/sta/stanno · do/dai/dà/danno.",
+   "rappelOral": "Andare : vado, vai, va, andiamo, andate, vanno. Fare : faccio, fai, fa, facciamo, fate, fanno."
+  },
+  {
+   "valeur": "autres_irreg",
+   "label": "Venire, uscire, dire, bere, sapere",
+   "rappel": "vengo/vieni/viene · esco/esci/esce · dico/dici/dice · bevo/bevi/beve · so/sai/sa/sappiamo/sapete/sanno.",
+   "rappelOral": "Venire : vengo, vieni, viene. Uscire : esco, esci, esce. Sapere : so, sai, sa, sappiamo, sapete, sanno."
+  },
+  {
+   "valeur": "modaux",
+   "label": "Modaux (potere, volere, dovere)",
+   "rappel": "posso/puoi/può/possiamo · voglio/vuoi/vuole/vogliamo · devo/devi/deve/dobbiamo + **infinitif direct**.",
+   "rappelOral": "Potere : posso, puoi, può. Volere : voglio, vuoi, vuole. Dovere : devo, devi, deve, suivis directement de l'infinitif."
+  },
+  {
+   "valeur": "traduction",
+   "label": "Traduction",
+   "rappel": "Pas de préposition entre un verbe modal et l'infinitif : **Posso venire**.",
+   "rappelOral": "Pour traduire, relie directement le verbe modal à l'infinitif sans préposition."
+  },
+  {
+   "valeur": "correction",
+   "label": "Correction d'erreurs",
+   "rappel": "Vérifie les radicaux irréguliers (vado, vengo, esco, posso, voglio) et les accents (**può**, **dà**).",
+   "rappelOral": "Repère l'erreur sur le radical irrégulier ou l'accent obligatoire sur può et dà."
+  }
+ ],
+ "items": [
+  {
+   "depart": "Io (andare) al cinema.",
+   "solution": "Io vado al cinema.",
+   "cat": "are_irreg",
+   "variantes": [
+    "Vado al cinema."
+   ],
+   "cible": "Conjugue au présent :",
+   "langueDepart": "it",
+   "note": "andare → vado."
+  },
+  {
+   "depart": "Loro (andare) in vacanza.",
+   "solution": "Loro vanno in vacanza.",
+   "cat": "are_irreg",
+   "variantes": [
+    "Vanno in vacanza."
+   ],
+   "cible": "Conjugue au présent :",
+   "langueDepart": "it",
+   "note": "andare → vanno."
+  },
+  {
+   "depart": "Io (fare) colazione.",
+   "solution": "Io faccio colazione.",
+   "cat": "are_irreg",
+   "variantes": [
+    "Faccio colazione."
+   ],
+   "cible": "Conjugue au présent :",
+   "langueDepart": "it",
+   "note": "fare → faccio."
+  },
+  {
+   "depart": "Noi (fare) una passeggiata.",
+   "solution": "Noi facciamo una passeggiata.",
+   "cat": "are_irreg",
+   "variantes": [
+    "Facciamo una passeggiata."
+   ],
+   "cible": "Conjugue au présent :",
+   "langueDepart": "it",
+   "note": "fare → facciamo."
+  },
+  {
+   "depart": "Come (stare) tu?",
+   "solution": "Come stai tu?",
+   "cat": "are_irreg",
+   "variantes": [
+    "Come stai?"
+   ],
+   "cible": "Conjugue au présent :",
+   "langueDepart": "it",
+   "note": "stare → stai."
+  },
+  {
+   "depart": "Marco mi (dare) un libro.",
+   "solution": "Marco mi dà un libro.",
+   "cat": "are_irreg",
+   "cible": "Conjugue au présent :",
+   "langueDepart": "it",
+   "note": "dare → dà (avec accent)."
+  },
+  {
+   "depart": "Io (venire) con te.",
+   "solution": "Io vengo con te.",
+   "cat": "autres_irreg",
+   "variantes": [
+    "Vengo con te."
+   ],
+   "cible": "Conjugue au présent :",
+   "langueDepart": "it",
+   "note": "venire → vengo."
+  },
+  {
+   "depart": "Loro (venire) domani.",
+   "solution": "Loro vengono domani.",
+   "cat": "autres_irreg",
+   "variantes": [
+    "Vengono domani."
+   ],
+   "cible": "Conjugue au présent :",
+   "langueDepart": "it",
+   "note": "venire → vengono."
+  },
+  {
+   "depart": "Io (uscire) stasera.",
+   "solution": "Io esco stasera.",
+   "cat": "autres_irreg",
+   "variantes": [
+    "Esco stasera."
+   ],
+   "cible": "Conjugue au présent :",
+   "langueDepart": "it",
+   "note": "uscire → esco."
+  },
+  {
+   "depart": "Noi (uscire) alle otto.",
+   "solution": "Noi usciamo alle otto.",
+   "cat": "autres_irreg",
+   "variantes": [
+    "Usciamo alle otto."
+   ],
+   "cible": "Conjugue au présent :",
+   "langueDepart": "it",
+   "note": "uscire → usciamo."
+  },
+  {
+   "depart": "Che cosa (dire) voi?",
+   "solution": "Che cosa dite voi?",
+   "cat": "autres_irreg",
+   "variantes": [
+    "Che cosa dite?"
+   ],
+   "cible": "Conjugue au présent :",
+   "langueDepart": "it",
+   "note": "dire → dite."
+  },
+  {
+   "depart": "Noi (bere) acqua naturale.",
+   "solution": "Noi beviamo acqua naturale.",
+   "cat": "autres_irreg",
+   "variantes": [
+    "Beviamo acqua naturale."
+   ],
+   "cible": "Conjugue au présent :",
+   "langueDepart": "it",
+   "note": "bere → beviamo."
+  },
+  {
+   "depart": "Io non (sapere) la risposta.",
+   "solution": "Io non so la risposta.",
+   "cat": "autres_irreg",
+   "variantes": [
+    "Non so la risposta."
+   ],
+   "cible": "Conjugue au présent :",
+   "langueDepart": "it",
+   "note": "sapere → so."
+  },
+  {
+   "depart": "Noi (sapere) parlare italiano.",
+   "solution": "Noi sappiamo parlare italiano.",
+   "cat": "autres_irreg",
+   "variantes": [
+    "Sappiamo parlare italiano."
+   ],
+   "cible": "Conjugue au présent :",
+   "langueDepart": "it",
+   "note": "sapere → sappiamo."
+  },
+  {
+   "depart": "Io (potere) aiutarti.",
+   "solution": "Io posso aiutarti.",
+   "cat": "modaux",
+   "variantes": [
+    "Posso aiutarti."
+   ],
+   "cible": "Conjugue au présent :",
+   "langueDepart": "it",
+   "note": "potere → posso."
+  },
+  {
+   "depart": "Lei non (potere) venire.",
+   "solution": "Lei non può venire.",
+   "cat": "modaux",
+   "variantes": [
+    "Non può venire."
+   ],
+   "cible": "Conjugue au présent :",
+   "langueDepart": "it",
+   "note": "potere → può (avec accent)."
+  },
+  {
+   "depart": "Noi (potere) entrare?",
+   "solution": "Noi possiamo entrare?",
+   "cat": "modaux",
+   "variantes": [
+    "Possiamo entrare?"
+   ],
+   "cible": "Conjugue au présent :",
+   "langueDepart": "it",
+   "note": "potere → possiamo."
+  },
+  {
+   "depart": "Io (volere) un gelato.",
+   "solution": "Io voglio un gelato.",
+   "cat": "modaux",
+   "variantes": [
+    "Voglio un gelato."
+   ],
+   "cible": "Conjugue au présent :",
+   "langueDepart": "it",
+   "note": "volere → voglio."
+  },
+  {
+   "depart": "Tu (volere) uscire?",
+   "solution": "Tu vuoi uscire?",
+   "cat": "modaux",
+   "variantes": [
+    "Vuoi uscire?"
+   ],
+   "cible": "Conjugue au présent :",
+   "langueDepart": "it",
+   "note": "volere → vuoi."
+  },
+  {
+   "depart": "Loro (volere) partire.",
+   "solution": "Loro vogliono partire.",
+   "cat": "modaux",
+   "variantes": [
+    "Vogliono partire."
+   ],
+   "cible": "Conjugue au présent :",
+   "langueDepart": "it",
+   "note": "volere → vogliono."
+  },
+  {
+   "depart": "Io (dovere) lavorare.",
+   "solution": "Io devo lavorare.",
+   "cat": "modaux",
+   "variantes": [
+    "Devo lavorare."
+   ],
+   "cible": "Conjugue au présent :",
+   "langueDepart": "it",
+   "note": "dovere → devo."
+  },
+  {
+   "depart": "Noi (dovere) studiare.",
+   "solution": "Noi dobbiamo studiare.",
+   "cat": "modaux",
+   "variantes": [
+    "Dobbiamo studiare."
+   ],
+   "cible": "Conjugue au présent :",
+   "langueDepart": "it",
+   "note": "dovere → dobbiamo."
+  },
+  {
+   "depart": "Je vais à Rome.",
+   "solution": "Vado a Roma.",
+   "cat": "traduction",
+   "variantes": [
+    "Io vado a Roma."
+   ],
+   "cible": "Traduis en italien :",
+   "langueDepart": "fr",
+   "note": "andare → vado."
+  },
+  {
+   "depart": "Nous voulons manger.",
+   "solution": "Vogliamo mangiare.",
+   "cat": "traduction",
+   "variantes": [
+    "Noi vogliamo mangiare."
+   ],
+   "cible": "Traduis en italien :",
+   "langueDepart": "fr",
+   "note": "volere → vogliamo + infinitif."
+  },
+  {
+   "depart": "Ils doivent partir.",
+   "solution": "Devono partire.",
+   "cat": "traduction",
+   "variantes": [
+    "Loro devono partire."
+   ],
+   "cible": "Traduis en italien :",
+   "langueDepart": "fr",
+   "note": "dovere → devono + infinitif."
+  },
+  {
+   "depart": "Je ne sais pas.",
+   "solution": "Non lo so.",
+   "cat": "traduction",
+   "variantes": [
+    "Non so."
+   ],
+   "cible": "Traduis en italien :",
+   "langueDepart": "fr",
+   "note": "sapere → so."
+  },
+  {
+   "depart": "Io ando a casa.",
+   "solution": "Io vado a casa.",
+   "cat": "correction",
+   "variantes": [
+    "Vado a casa."
+   ],
+   "cible": "Corrige l'erreur :",
+   "langueDepart": "it",
+   "note": "andare → vado."
+  },
+  {
+   "depart": "Lui puo venire domani.",
+   "solution": "Lui può venire domani.",
+   "cat": "correction",
+   "variantes": [
+    "Può venire domani."
+   ],
+   "cible": "Corrige l'erreur :",
+   "langueDepart": "it",
+   "note": "Accent obligatoire : può."
+  },
+  {
+   "depart": "Io uscio adesso.",
+   "solution": "Io esco adesso.",
+   "cat": "correction",
+   "variantes": [
+    "Esco adesso."
+   ],
+   "cible": "Corrige l'erreur :",
+   "langueDepart": "it",
+   "note": "uscire → esco."
+  },
+  {
+   "depart": "Noi doviamo partire.",
+   "solution": "Noi dobbiamo partire.",
+   "cat": "correction",
+   "variantes": [
+    "Dobbiamo partire."
+   ],
+   "cible": "Corrige l'erreur :",
+   "langueDepart": "it",
+   "note": "dovere → dobbiamo."
+  }
+ ]
+}

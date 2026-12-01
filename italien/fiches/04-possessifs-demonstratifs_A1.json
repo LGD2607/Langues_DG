@@ -1,0 +1,406 @@
+{
+ "id": "possessifs_demonstratifs_A1",
+ "activite": "grammaire",
+ "niveau": "A1",
+ "theme": "Possessifs et démonstratifs",
+ "themeOrdre": 4,
+ "ordre": 1,
+ "titre": "Adjectifs possessifs et démonstratifs",
+ "description": "Les adjectifs possessifs (avec ou sans article, exception de la famille) et démonstratifs (questo, quello).",
+ "consigne": "Réponds en italien.",
+ "placeholder": "Écris la réponse en italien...",
+ "cours": {
+  "titre": "Cours : possessifs et démonstratifs",
+  "sections": [
+   {
+    "titre": "Les adjectifs possessifs",
+    "texte": "En italien, le possessif est presque toujours précédé de l'**article défini** et s'accorde avec l'**objet possédé** (et non avec le possesseur).",
+    "tableau": {
+     "entetes": [
+      "Possesseur",
+      "Masc. sing.",
+      "Fém. sing.",
+      "Masc. plur.",
+      "Fém. plur."
+     ],
+     "lignes": [
+      [
+       "io (mon/ma/mes)",
+       "il mio",
+       "la mia",
+       "i miei",
+       "le mie"
+      ],
+      [
+       "tu (ton/ta/tes)",
+       "il tuo",
+       "la tua",
+       "i tuoi",
+       "le tue"
+      ],
+      [
+       "lui / lei (son/sa/ses)",
+       "il suo",
+       "la sua",
+       "i suoi",
+       "le sue"
+      ],
+      [
+       "noi (notre/nos)",
+       "il nostro",
+       "la nostra",
+       "i nostri",
+       "le nostre"
+      ],
+      [
+       "voi (votre/vos)",
+       "il vostro",
+       "la vostra",
+       "i vostri",
+       "le vostre"
+      ],
+      [
+       "loro (leur/leurs)",
+       "il loro",
+       "la loro",
+       "i loro",
+       "le loro"
+      ]
+     ]
+    },
+    "astuce": "**loro** est **invariable** : seul l'article change (*il loro libro, la loro casa, i loro libri, le loro case*)."
+   },
+   {
+    "titre": "L'exception des noms de famille",
+    "texte": "On **supprime l'article** devant un nom de parenté proche au **singulier** et non modifié (*padre, madre, fratello, sorella, figlio, figlia, marito, moglie, zio, zia, nonno, nonna, cugino, cugina*).",
+    "points": [
+     "Sans article : **mio padre**, **tua sorella**, **nostro nonno**, **suo zio**.",
+     "On **remet l'article** dans 4 cas : au **pluriel** (*i miei genitori, le tue sorelle*), avec **loro** (*il loro padre*), avec un **adjectif** (*il mio caro fratello*) ou un **diminutif** (*la mia sorellina*, *il mio papà*, *la mia mamma*)."
+    ],
+    "exemples": [
+     {
+      "it": "Mia madre è italiana, ma i miei nonni sono francesi.",
+      "fr": "Ma mère est italienne, mais mes grands-parents sont français."
+     },
+     {
+      "it": "Il loro fratello abita a Torino.",
+      "fr": "Leur frère habite à Turin."
+     }
+    ]
+   },
+   {
+    "titre": "Les démonstratifs : questo et quello",
+    "points": [
+     "**questo** (ce, cette, ces — proche) s'accorde comme un adjectif régulier : **questo** libro, **questa** casa, **questi** libri, **queste** case. Devant une voyelle au singulier : **quest'uomo**, **quest'amica**.",
+     "**quello** (ce... -là — éloigné) placé devant un nom suit les formes de l'article défini : **quel** libro, **quello** zaino, **quell'**amico, **quella** casa, **quei** libri, **quegli** zaini, **quelle** case."
+    ]
+   },
+   {
+    "titre": "Pièges fréquents",
+    "points": [
+     "Oublier l'article devant un nom ordinaire : en italien on dit **il mio cane** (jamais *mio cane*).",
+     "Mettre l'article devant un membre de la famille au singulier : on dit **mia sorella** (jamais *la mia sorella*).",
+     "Confondre *il suo* et *la sua* : **la sua macchina** signifie aussi bien « sa voiture (à lui) » que « sa voiture (à elle) »."
+    ]
+   },
+   {
+    "titre": "À retenir",
+    "points": [
+     "Possessif = **article + possessif** (*il mio, la tua, i suoi...*), sauf **loro** qui est invariable.",
+     "Famille proche au singulier : **pas d'article** (*mio padre, tua madre*), sauf avec **loro**, au **pluriel**, ou avec un **adjectif/diminutif**.",
+     "Démonstratifs : **questo / questa / questi / queste** ; **quel / quello / quell' / quella / quei / quegli / quelle**."
+    ]
+   }
+  ]
+ },
+ "categories": [
+  {
+   "valeur": "possessifs",
+   "label": "Possessifs courants",
+   "rappel": "Article + possessif : **il mio / la mia / i miei / le mie**, **il tuo...**, **il suo...**, **il nostro...**, **il vostro...**, **il/la/i/le loro** (invariable).",
+   "rappelOral": "Le possessif prend l'article défini et s'accorde avec le nom qui suit. Loro reste toujours invariable."
+  },
+  {
+   "valeur": "famille",
+   "label": "Famille (avec ou sans article)",
+   "rappel": "Famille au singulier : **pas d'article** (mio padre). Article obligatoire au **pluriel** (i miei fratelli), avec **loro** (il loro padre) ou un **adjectif/diminutif** (la mia mamma).",
+   "rappelOral": "Pas d'article devant un nom de famille au singulier comme mio padre, sauf au pluriel, avec loro, ou avec un adjectif."
+  },
+  {
+   "valeur": "demonstratifs",
+   "label": "Questo et quello",
+   "rappel": "**questo / questa / questi / queste** (quest' devant voyelle). **quel / quello / quell' / quella / quei / quegli / quelle**.",
+   "rappelOral": "Questo s'accorde en o, a, i, e. Quello suit les terminaisons de l'article défini."
+  },
+  {
+   "valeur": "traduction",
+   "label": "Traduction",
+   "rappel": "Vérifie s'il s'agit d'un nom ordinaire (avec article) ou d'un membre de la famille au singulier (sans article).",
+   "rappelOral": "Pour traduire, n'oublie pas l'article devant le possessif, sauf pour la famille proche au singulier."
+  },
+  {
+   "valeur": "correction",
+   "label": "Correction d'erreurs",
+   "rappel": "Vérifie : article présent devant les noms courants, absent devant la famille au singulier, et **loro** invariable.",
+   "rappelOral": "Repère l'erreur : article en trop devant la famille au singulier, article manquant, ou accord de loro."
+  }
+ ],
+ "items": [
+  {
+   "depart": "… libro (io)",
+   "solution": "il mio libro",
+   "cat": "possessifs",
+   "cible": "Complète avec l'article et le possessif :",
+   "langueDepart": "it",
+   "note": "Masculin singulier : il mio."
+  },
+  {
+   "depart": "… casa (tu)",
+   "solution": "la tua casa",
+   "cat": "possessifs",
+   "cible": "Complète avec l'article et le possessif :",
+   "langueDepart": "it",
+   "note": "Féminin singulier : la tua."
+  },
+  {
+   "depart": "… amici (lui)",
+   "solution": "i suoi amici",
+   "cat": "possessifs",
+   "cible": "Complète avec l'article et le possessif :",
+   "langueDepart": "it",
+   "note": "Masculin pluriel : i suoi."
+  },
+  {
+   "depart": "… scarpe (lei)",
+   "solution": "le sue scarpe",
+   "cat": "possessifs",
+   "cible": "Complète avec l'article et le possessif :",
+   "langueDepart": "it",
+   "note": "Féminin pluriel : le sue."
+  },
+  {
+   "depart": "… città (noi)",
+   "solution": "la nostra città",
+   "cat": "possessifs",
+   "cible": "Complète avec l'article et le possessif :",
+   "langueDepart": "it",
+   "note": "Féminin singulier : la nostra."
+  },
+  {
+   "depart": "… studenti (voi)",
+   "solution": "i vostri studenti",
+   "cat": "possessifs",
+   "cible": "Complète avec l'article et le possessif :",
+   "langueDepart": "it",
+   "note": "Masculin pluriel : i vostri."
+  },
+  {
+   "depart": "… macchina (loro)",
+   "solution": "la loro macchina",
+   "cat": "possessifs",
+   "cible": "Complète avec l'article et le possessif :",
+   "langueDepart": "it",
+   "note": "loro est invariable : la loro."
+  },
+  {
+   "depart": "… cani (loro)",
+   "solution": "i loro cani",
+   "cat": "possessifs",
+   "cible": "Complète avec l'article et le possessif :",
+   "langueDepart": "it",
+   "note": "loro est invariable : i loro."
+  },
+  {
+   "depart": "… padre (io)",
+   "solution": "mio padre",
+   "cat": "famille",
+   "cible": "Complète (avec ou sans article) :",
+   "langueDepart": "it",
+   "note": "Famille au singulier : pas d'article."
+  },
+  {
+   "depart": "… sorella (tu)",
+   "solution": "tua sorella",
+   "cat": "famille",
+   "cible": "Complète (avec ou sans article) :",
+   "langueDepart": "it",
+   "note": "Famille au singulier : pas d'article."
+  },
+  {
+   "depart": "… fratelli (io)",
+   "solution": "i miei fratelli",
+   "cat": "famille",
+   "cible": "Complète (avec ou sans article) :",
+   "langueDepart": "it",
+   "note": "Au pluriel, l'article revient : i miei."
+  },
+  {
+   "depart": "… nonni (noi)",
+   "solution": "i nostri nonni",
+   "cat": "famille",
+   "cible": "Complète (avec ou sans article) :",
+   "langueDepart": "it",
+   "note": "Au pluriel, l'article revient : i nostri."
+  },
+  {
+   "depart": "… madre (loro)",
+   "solution": "la loro madre",
+   "cat": "famille",
+   "cible": "Complète (avec ou sans article) :",
+   "langueDepart": "it",
+   "note": "Avec loro, l'article est toujours obligatoire."
+  },
+  {
+   "depart": "… mamma (io)",
+   "solution": "la mia mamma",
+   "cat": "famille",
+   "cible": "Complète (avec ou sans article) :",
+   "langueDepart": "it",
+   "note": "Avec un terme affectueux/diminutif : article obligatoire."
+  },
+  {
+   "depart": "… fratello minore (lui)",
+   "solution": "il suo fratello minore",
+   "cat": "famille",
+   "cible": "Complète (avec ou sans article) :",
+   "langueDepart": "it",
+   "note": "Accompagné d'un adjectif : article obligatoire."
+  },
+  {
+   "depart": "… zio (voi)",
+   "solution": "vostro zio",
+   "cat": "famille",
+   "cible": "Complète (avec ou sans article) :",
+   "langueDepart": "it",
+   "note": "Famille au singulier : pas d'article."
+  },
+  {
+   "depart": "(questo) ragazza",
+   "solution": "questa ragazza",
+   "cat": "demonstratifs",
+   "cible": "Accorde le démonstratif :",
+   "langueDepart": "it",
+   "note": "Féminin singulier : questa."
+  },
+  {
+   "depart": "(questo) ragazzi",
+   "solution": "questi ragazzi",
+   "cat": "demonstratifs",
+   "cible": "Accorde le démonstratif :",
+   "langueDepart": "it",
+   "note": "Masculin pluriel : questi."
+  },
+  {
+   "depart": "(questo) amica",
+   "solution": "quest'amica",
+   "cat": "demonstratifs",
+   "cible": "Accorde le démonstratif :",
+   "langueDepart": "it",
+   "note": "Élision devant voyelle au singulier : quest'."
+  },
+  {
+   "depart": "(quello) libro",
+   "solution": "quel libro",
+   "cat": "demonstratifs",
+   "cible": "Accorde le démonstratif :",
+   "langueDepart": "it",
+   "note": "Comme il libro → quel libro."
+  },
+  {
+   "depart": "(quello) studente",
+   "solution": "quello studente",
+   "cat": "demonstratifs",
+   "cible": "Accorde le démonstratif :",
+   "langueDepart": "it",
+   "note": "Comme lo studente → quello studente."
+  },
+  {
+   "depart": "(quello) amici",
+   "solution": "quegli amici",
+   "cat": "demonstratifs",
+   "cible": "Accorde le démonstratif :",
+   "langueDepart": "it",
+   "note": "Comme gli amici → quegli amici."
+  },
+  {
+   "depart": "(quello) case",
+   "solution": "quelle case",
+   "cat": "demonstratifs",
+   "cible": "Accorde le démonstratif :",
+   "langueDepart": "it",
+   "note": "Comme le case → quelle case."
+  },
+  {
+   "depart": "ma maison",
+   "solution": "la mia casa",
+   "cat": "traduction",
+   "cible": "Traduis en italien :",
+   "langueDepart": "fr",
+   "note": "Article obligatoire devant casa."
+  },
+  {
+   "depart": "ma mère",
+   "solution": "mia madre",
+   "cat": "traduction",
+   "cible": "Traduis en italien :",
+   "langueDepart": "fr",
+   "note": "Famille au singulier : pas d'article."
+  },
+  {
+   "depart": "mes sœurs",
+   "solution": "le mie sorelle",
+   "cat": "traduction",
+   "cible": "Traduis en italien :",
+   "langueDepart": "fr",
+   "note": "Famille au pluriel : article obligatoire."
+  },
+  {
+   "depart": "leur père",
+   "solution": "il loro padre",
+   "cat": "traduction",
+   "cible": "Traduis en italien :",
+   "langueDepart": "fr",
+   "note": "loro prend toujours l'article."
+  },
+  {
+   "depart": "ce sac à dos (là-bas)",
+   "solution": "quello zaino",
+   "cat": "traduction",
+   "cible": "Traduis en italien :",
+   "langueDepart": "fr",
+   "note": "zaino → quello."
+  },
+  {
+   "depart": "La mia sorella abita a Roma.",
+   "solution": "Mia sorella abita a Roma.",
+   "cat": "correction",
+   "cible": "Corrige l'erreur :",
+   "langueDepart": "it",
+   "note": "Pas d'article devant sorella au singulier."
+  },
+  {
+   "depart": "Mio libro è sul tavolo.",
+   "solution": "Il mio libro è sul tavolo.",
+   "cat": "correction",
+   "cible": "Corrige l'erreur :",
+   "langueDepart": "it",
+   "note": "Article obligatoire devant libro."
+  },
+  {
+   "depart": "I lori amici sono simpatici.",
+   "solution": "I loro amici sono simpatici.",
+   "cat": "correction",
+   "cible": "Corrige l'erreur :",
+   "langueDepart": "it",
+   "note": "loro est toujours invariable."
+  },
+  {
+   "depart": "Quel zaino è pesante.",
+   "solution": "Quello zaino è pesante.",
+   "cat": "correction",
+   "cible": "Corrige l'erreur :",
+   "langueDepart": "it",
+   "note": "Devant z : quello."
+  }
+ ]
+}
