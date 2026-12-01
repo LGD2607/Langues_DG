@@ -1,0 +1,290 @@
+{
+ "id": "hypotheses_congiuntivo_imperfetto_B1_B2",
+ "activite": "grammaire",
+ "niveau": "B1-B2",
+ "theme": "Subjonctif imparfait/plus-que-parfait et système hypothétique",
+ "themeOrdre": 16,
+ "ordre": 1,
+ "titre": "Le congiuntivo imperfetto/trapassato et la phrase hypothétique (periodo ipotetico)",
+ "description": "Formation du subjonctif imparfait (fossi, avessi, andassi) et plus-que-parfait, conditionnel passé, et les 3 types de phrases hypothétiques (réalité, possibilité, irréel du passé).",
+ "consigne": "Réponds en italien.",
+ "placeholder": "Écris la réponse en italien...",
+ "cours": {
+  "titre": "Cours : subjonctif imparfait et système hypothétique",
+  "sections": [
+   {
+    "titre": "Formation du congiuntivo imperfetto",
+    "texte": "Il se forme très régulièrement en remplaçant le **-re** de l'infinitif par **-ssi, -ssi, -sse, -ssimo, -ste, -ssero**.",
+    "tableau": {
+     "entetes": [
+      "Personne",
+      "parlare",
+      "prendere",
+      "partire",
+      "essere (irrég.)",
+      "fare (irrég.)"
+     ],
+     "lignes": [
+      [
+       "che io",
+       "parlassi",
+       "prendessi",
+       "partissi",
+       "fossi",
+       "facessi"
+      ],
+      [
+       "che tu",
+       "parlassi",
+       "prendessi",
+       "partissi",
+       "fossi",
+       "facessi"
+      ],
+      [
+       "che lui / lei",
+       "parlasse",
+       "prendesse",
+       "partisse",
+       "fosse",
+       "facesse"
+      ],
+      [
+       "che noi",
+       "parlassimo",
+       "prendessimo",
+       "partissimo",
+       "fossimo",
+       "facessimo"
+      ],
+      [
+       "che voi",
+       "parlaste",
+       "prendeste",
+       "partiste",
+       "foste",
+       "faceste"
+      ],
+      [
+       "che loro",
+       "parlassero",
+       "prendessero",
+       "partissero",
+       "fossero",
+       "facessero"
+      ]
+     ]
+    },
+    "astuce": "Seuls 4 verbes ont un radical particulier : **essere** (*fossi*), **stare** (*stessi*), **dare** (*dessi*) et **fare / dire / bere** qui reprennent leur radical latin (*facessi, dicessi, bevessi*). **avere** est 100 % régulier (*avessi*)."
+   },
+   {
+    "titre": "Les 3 types de phrases hypothétiques (Periodo ipotetico)",
+    "texte": "En italien (contrairement au français qui utilise l'indicatif après *si*), la proposition introduite par **se** (si) demande le **subjonctif** dès que l'hypothèse n'est pas une certitude réelle !",
+    "tableau": {
+     "entetes": [
+      "Type",
+      "Proposition avec SE (condition)",
+      "Proposition principale (conséquence)",
+      "Exemple"
+     ],
+     "lignes": [
+      [
+       "1er type : Réalité",
+       "Indicatif présent ou futur",
+       "Indicatif présent, futur ou impératif",
+       "Se piove, resto a casa."
+      ],
+      [
+       "2e type : Possibilité / Irréel du présent",
+       "Congiuntivo imperfetto (fossi, avessi)",
+       "Condizionale presente (sarei, avrei)",
+       "Se avessi tempo, viaggerei di più."
+      ],
+      [
+       "3e type : Irréel du passé",
+       "Congiuntivo trapassato (fossi stato, avessi avuto)",
+       "Condizionale passato (sarei stato, avrei avuto)",
+       "Se l'avessi saputo, non sarei venuto."
+      ]
+     ]
+    }
+   },
+   {
+    "titre": "Le conditionnel passé (Condizionale passato)",
+    "texte": "Il se forme avec **essere ou avere au conditionnel présent** (*sarei / avrei*) + **participe passé**. Outre l'hypothèse du 3e type, il exprime le **regret** (*Avrei voluto venire* = J'aurais voulu venir) et le **futur dans le passé** (*Ha detto che sarebbe venuto* = Il a dit qu'il viendrait).",
+    "astuce": "Attention au piège majeur des francophones : en italien, le futur dans le passé s'exprime toujours par le **conditionnel passé** (et jamais par le conditionnel présent) : *Sapevo che avrebbe piovuto* (Je savais qu'il pleuvrait)."
+   },
+   {
+    "titre": "À retenir",
+    "points": [
+     "Jamais d'imparfait de l'indicatif après **se** dans une hypothèse : *Se **avessi** soldi* (et non *Se avevo*).",
+     "2e type : **Se + congiuntivo imperfetto** → **condizionale presente**.",
+     "3e type : **Se + congiuntivo trapassato** → **condizionale passato**.",
+     "Futur dans le passé = **condizionale passato** (*Ha promesso che mi avrebbe chiamato*)."
+    ]
+   }
+  ]
+ },
+ "categories": [
+  {
+   "valeur": "cong_imp",
+   "label": "Congiuntivo imperfetto",
+   "rappel": "**-ssi, -ssi, -sse, -ssimo, -ste, -ssero**. Irréguliers : **fossi, stessi, dessi, facessi, dicessi**.",
+   "rappelOral": "Le subjonctif imparfait prend ssi, ssi, sse, ssimo, ste, ssero. Essere donne fossi."
+  },
+  {
+   "valeur": "hyp2",
+   "label": "Hypothèse 2e type (présent)",
+   "rappel": "**Se + congiuntivo imperfetto** (*fossi, avessi, potessi*) → **condizionale presente** (*sarei, avrei, potrei*).",
+   "rappelOral": "Hypothèse du deuxième type : se plus subjonctif imparfait, suivi du conditionnel présent."
+  },
+  {
+   "valeur": "hyp3",
+   "label": "Hypothèse 3e type (passé)",
+   "rappel": "**Se + congiuntivo trapassato** (*fossi stato, avessi avuto*) → **condizionale passato** (*sarei stato, avrei avuto*).",
+   "rappelOral": "Hypothèse du troisième type : se plus subjonctif plus-que-parfait, suivi du conditionnel passé."
+  },
+  {
+   "valeur": "traduction",
+   "label": "Traduction",
+   "rappel": "Remplace l'imparfait français après *si* par le **subjonctif imparfait** (*Se fossi in te...*).",
+   "rappelOral": "Traduis si plus imparfait par se plus subjonctif imparfait."
+  },
+  {
+   "valeur": "correction",
+   "label": "Correction d'erreurs",
+   "rappel": "Corriger *Se avevo / Se avrei* en **Se avessi**.",
+   "rappelOral": "On n'utilise jamais le conditionnel ni l'imparfait de l'indicatif après se dans une hypothèse."
+  }
+ ],
+ "items": [
+  {
+   "depart": "Pensavo che lui (essere) a casa.",
+   "solution": "Pensavo che lui fosse a casa.",
+   "cat": "cong_imp",
+   "cible": "Conjugue au congiuntivo imperfetto :",
+   "langueDepart": "it",
+   "note": "essere → fosse."
+  },
+  {
+   "depart": "Credevo che voi (avere) tempo.",
+   "solution": "Credevo che voi aveste tempo.",
+   "cat": "cong_imp",
+   "variantes": [
+    "Credevo che aveste tempo."
+   ],
+   "cible": "Conjugue au congiuntivo imperfetto :",
+   "langueDepart": "it",
+   "note": "avere (voi) → aveste."
+  },
+  {
+   "depart": "Volevo che loro (venire) con noi.",
+   "solution": "Volevo che loro venissero con noi.",
+   "cat": "cong_imp",
+   "variantes": [
+    "Volevo che venissero con noi."
+   ],
+   "cible": "Conjugue au congiuntivo imperfetto :",
+   "langueDepart": "it",
+   "note": "venire → venissero."
+  },
+  {
+   "depart": "Se io (avere) più soldi, comprerei una casa.",
+   "solution": "Se io avessi più soldi, comprerei una casa.",
+   "cat": "hyp2",
+   "variantes": [
+    "Se avessi più soldi, comprerei una casa."
+   ],
+   "cible": "Complète l'hypothèse du 2e type :",
+   "langueDepart": "it",
+   "note": "Se + congiuntivo imperfetto : avessi."
+  },
+  {
+   "depart": "Se lui (essere) qui, ci aiuterebbe.",
+   "solution": "Se lui fosse qui, ci aiuterebbe.",
+   "cat": "hyp2",
+   "variantes": [
+    "Se fosse qui, ci aiuterebbe."
+   ],
+   "cible": "Complète l'hypothèse du 2e type :",
+   "langueDepart": "it",
+   "note": "essere → fosse."
+  },
+  {
+   "depart": "Se potessi, (partire - io) subito.",
+   "solution": "Se potessi, partirei subito.",
+   "cat": "hyp2",
+   "cible": "Complète la principale (condizionale presente) :",
+   "langueDepart": "it",
+   "note": "partire → partirei."
+  },
+  {
+   "depart": "Se ieri (fare) bel tempo, saremmo andati al mare.",
+   "solution": "Se ieri avesse fatto bel tempo, saremmo andati al mare.",
+   "cat": "hyp3",
+   "cible": "Complète l'hypothèse du 3e type :",
+   "langueDepart": "it",
+   "note": "fare → avesse fatto (congiuntivo trapassato)."
+  },
+  {
+   "depart": "Se tu me lo (dire) prima, ti avrei aiutato.",
+   "solution": "Se tu me l'avessi detto prima, ti avrei aiutato.",
+   "cat": "hyp3",
+   "variantes": [
+    "Se me l'avessi detto prima, ti avrei aiutato.",
+    "Se tu me lo avessi detto prima, ti avrei aiutato."
+   ],
+   "cible": "Complète l'hypothèse du 3e type :",
+   "langueDepart": "it",
+   "note": "dire → avessi detto."
+  },
+  {
+   "depart": "Se fossi arrivato in orario, non (perdere - tu) il treno.",
+   "solution": "Se fossi arrivato in orario, non avresti perso il treno.",
+   "cat": "hyp3",
+   "cible": "Complète la principale (condizionale passato) :",
+   "langueDepart": "it",
+   "note": "perdere → avresti perso."
+  },
+  {
+   "depart": "Si j'étais à ta place, j'accepterais.",
+   "solution": "Se fossi in te, accetterei.",
+   "cat": "traduction",
+   "variantes": [
+    "Se io fossi in te, accetterei.",
+    "Se fossi al tuo posto, accetterei."
+   ],
+   "cible": "Traduis en italien :",
+   "langueDepart": "fr",
+   "note": "Se fossi in te + condizionale presente."
+  },
+  {
+   "depart": "Si j'avais su, je ne serais pas venu.",
+   "solution": "Se l'avessi saputo, non sarei venuto.",
+   "cat": "traduction",
+   "variantes": [
+    "Se lo avessi saputo, non sarei venuto.",
+    "Se l'avessi saputo, non sarei venuta."
+   ],
+   "cible": "Traduis en italien :",
+   "langueDepart": "fr",
+   "note": "Hypothèse 3e type : se l'avessi saputo + non sarei venuto."
+  },
+  {
+   "depart": "Se avevo tempo, andavo al cinema (hypothèse).",
+   "solution": "Se avessi tempo, andrei al cinema.",
+   "cat": "correction",
+   "cible": "Corrige l'hypothèse en italien standard :",
+   "langueDepart": "it",
+   "note": "Se + congiuntivo imperfetto → condizionale presente."
+  },
+  {
+   "depart": "Se sarei ricco, viaggerei molto.",
+   "solution": "Se fossi ricco, viaggerei molto.",
+   "cat": "correction",
+   "cible": "Corrige l'erreur :",
+   "langueDepart": "it",
+   "note": "Jamais de conditionnel après se : se fossi."
+  }
+ ]
+}

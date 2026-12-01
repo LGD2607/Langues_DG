@@ -1,0 +1,419 @@
+{
+ "id": "futur_conditionnel_A2",
+ "activite": "grammaire",
+ "niveau": "A2",
+ "theme": "Futur simple et conditionnel présent",
+ "themeOrdre": 12,
+ "ordre": 1,
+ "titre": "Le futur simple et le conditionnel présent",
+ "description": "Formation régulière et radicaux irréguliers (sarò/sarei, avrò/avrei, andrò/andrei, farò/farei, potrò/potrei, vorrò/vorrei, dovrò/dovrei) et emplois.",
+ "consigne": "Réponds en italien.",
+ "placeholder": "Écris la réponse en italien...",
+ "cours": {
+  "titre": "Cours : futur simple et conditionnel présent",
+  "sections": [
+   {
+    "titre": "Formation régulière : deux temps, mêmes radicaux !",
+    "texte": "En italien, le **futur simple** (*futuro semplice*) et le **conditionnel présent** (*condizionale presente*) utilisent **exactement le même radical**. Les verbes en **-are** changent le *-a-* en **-e-** (*parler-*).",
+    "tableau": {
+     "entetes": [
+      "Personne",
+      "Futur (-are / -ere)",
+      "Futur (-ire)",
+      "Conditionnel (-are / -ere)",
+      "Conditionnel (-ire)"
+     ],
+     "lignes": [
+      [
+       "io",
+       "parlerò / prenderò",
+       "partirò",
+       "parlerei / prenderei",
+       "partirei"
+      ],
+      [
+       "tu",
+       "parlerai / prenderai",
+       "partirai",
+       "parleresti / prenderesti",
+       "partiresti"
+      ],
+      [
+       "lui / lei",
+       "parlerà / prenderà",
+       "partirà",
+       "parlerebbe / prenderebbe",
+       "partirebbe"
+      ],
+      [
+       "noi",
+       "parleremo / prenderemo",
+       "partiremo",
+       "parleremmo / prenderemmo",
+       "partiremmo"
+      ],
+      [
+       "voi",
+       "parlerete / prenderete",
+       "partirete",
+       "parlereste / prendereste",
+       "partireste"
+      ],
+      [
+       "loro",
+       "parleranno / prenderanno",
+       "partiranno",
+       "parlerebbero / prenderebbero",
+       "partirebbero"
+      ]
+     ]
+    },
+    "astuce": "Au futur, **io** (*-ò*) et **lui/lei** (*-à*) portent toujours un **accent grave**. Au conditionnel, **noi** s'écrit avec **deux m** (*parleremmo*)."
+   },
+   {
+    "titre": "Les radicaux irréguliers communs aux deux temps",
+    "tableau": {
+     "entetes": [
+      "Infinitif",
+      "Radical",
+      "Futur (io / lui)",
+      "Conditionnel (io / lui)"
+     ],
+     "lignes": [
+      [
+       "essere",
+       "sar-",
+       "sarò / sarà",
+       "sarei / sarebbe"
+      ],
+      [
+       "avere",
+       "avr-",
+       "avrò / avrà",
+       "avrei / avrebbe"
+      ],
+      [
+       "andare",
+       "andr-",
+       "andrò / andrà",
+       "andrei / andrebbe"
+      ],
+      [
+       "venire",
+       "verr-",
+       "verrò / verrà",
+       "verrei / verrebbe"
+      ],
+      [
+       "volere",
+       "vorr-",
+       "vorrò / vorrà",
+       "vorrei / vorrebbe"
+      ],
+      [
+       "potere",
+       "potr-",
+       "potrò / potrà",
+       "potrei / potrebbe"
+      ],
+      [
+       "dovere",
+       "dovr-",
+       "dovrò / dovrà",
+       "dovrei / dovrebbe"
+      ],
+      [
+       "sapere",
+       "sapr-",
+       "saprò / saprà",
+       "saprei / saprebbe"
+      ],
+      [
+       "vedere",
+       "vedr-",
+       "vedrò / vedrà",
+       "vedrei / vedrebbe"
+      ],
+      [
+       "fare",
+       "far-",
+       "farò / farà",
+       "farei / farebbe"
+      ],
+      [
+       "dire",
+       "dir-",
+       "dirò / dirà",
+       "direi / direbbe"
+      ],
+      [
+       "stare",
+       "star-",
+       "starò / starà",
+       "starei / starebbe"
+      ]
+     ]
+    }
+   },
+   {
+    "titre": "Emplois principaux",
+    "points": [
+     "**Futur simple** : action à venir (*Domani partirò per Roma*), promesse, ou **hypothèse/supposition** dans le présent (*Che ore sono? — Saranno le cinque* = Il doit être cinq heures).",
+     "**Conditionnel présent** : demande polie (*Vorrei un caffè*), conseil (*Dovresti studiare di più*), souhait (*Mi piacerebbe viaggiare*), information non confirmée."
+    ]
+   },
+   {
+    "titre": "Pièges fréquents",
+    "points": [
+     "Les verbes en **-care / -gare** prennent un **h** au futur et au conditionnel : *pagherò, pagherei, cercherò, cercherei*.",
+     "Les verbes en **-ciare / -giare** perdent le **i** devant le *-e-* : *mangerò, mangerei, comincerò*.",
+     "**fare, dare, stare** gardent le **-a-** (*farò, darò, starò* — jamais *ferò*)."
+    ]
+   },
+   {
+    "titre": "À retenir",
+    "points": [
+     "Même radical au futur et au conditionnel (-are → **-er-**).",
+     "Accents obligatoires au futur : **io -ò**, **lui/lei -à**.",
+     "Double **m** à **noi** au conditionnel : **-emmo** (*saremmo, vorremmo*)."
+    ]
+   }
+  ]
+ },
+ "categories": [
+  {
+   "valeur": "futur",
+   "label": "Futur simple",
+   "rappel": "Terminaisons : **-ò, -ai, -à, -emo, -ete, -anno**. (-are → -er-, sauf farò/darò/starò).",
+   "rappelOral": "Au futur simple : ò, ai, à, emo, ete, anno. Les verbes en are changent le a en e."
+  },
+  {
+   "valeur": "cond",
+   "label": "Conditionnel présent",
+   "rappel": "Terminaisons : **-ei, -esti, -ebbe, -emmo, -este, -ebbero** sur le même radical que le futur.",
+   "rappelOral": "Au conditionnel présent : ei, esti, ebbe, emmo avec deux m, este, ebbero."
+  },
+  {
+   "valeur": "irreg",
+   "label": "Radicaux irréguliers",
+   "rappel": "sar-, avr-, andr-, verr-, vorr-, potr-, dovr-, sapr-, vedr-, far-, dir-, star-.",
+   "rappelOral": "Radicaux irréguliers clés : sar, avr, andr, verr, vorr, potr, dovr, far."
+  },
+  {
+   "valeur": "traduction",
+   "label": "Traduction",
+   "rappel": "Politesse/souhait → **conditionnel** (*vorrei, potresti*). Projet/supposition → **futur**.",
+   "rappelOral": "Utilise le conditionnel pour la politesse ou le souhait, et le futur pour un projet."
+  },
+  {
+   "valeur": "correction",
+   "label": "Correction d'erreurs",
+   "rappel": "Vérifie les accents (**-ò, -à**), l'orthographe (**-cher-, -gher-, -ger-**) et **farò**.",
+   "rappelOral": "Repère l'erreur sur les accents du futur, l'orthographe devant e, ou le double m de noi au conditionnel."
+  }
+ ],
+ "items": [
+  {
+   "depart": "Domani io (parlare) con il direttore.",
+   "solution": "Domani io parlerò con il direttore.",
+   "cat": "futur",
+   "variantes": [
+    "Domani parlerò con il direttore."
+   ],
+   "cible": "Conjugue au futur simple :",
+   "langueDepart": "it",
+   "note": "parlare → parlerò."
+  },
+  {
+   "depart": "L'anno prossimo noi (partire) in agosto.",
+   "solution": "L'anno prossimo noi partiremo in agosto.",
+   "cat": "futur",
+   "variantes": [
+    "L'anno prossimo partiremo in agosto."
+   ],
+   "cible": "Conjugue au futur simple :",
+   "langueDepart": "it",
+   "note": "partire → partiremo."
+  },
+  {
+   "depart": "Tu (pagare) il conto domani.",
+   "solution": "Tu pagherai il conto domani.",
+   "cat": "futur",
+   "variantes": [
+    "Pagherai il conto domani."
+   ],
+   "cible": "Conjugue au futur simple :",
+   "langueDepart": "it",
+   "note": "pagare → pagherai (avec h)."
+  },
+  {
+   "depart": "Stasera noi (mangiare) fuori.",
+   "solution": "Stasera noi mangeremo fuori.",
+   "cat": "futur",
+   "variantes": [
+    "Stasera mangeremo fuori."
+   ],
+   "cible": "Conjugue au futur simple :",
+   "langueDepart": "it",
+   "note": "mangiare → mangeremo (sans i)."
+  },
+  {
+   "depart": "Loro (arrivare) alle otto.",
+   "solution": "Loro arriveranno alle otto.",
+   "cat": "futur",
+   "variantes": [
+    "Arriveranno alle otto."
+   ],
+   "cible": "Conjugue au futur simple :",
+   "langueDepart": "it",
+   "note": "arrivare → arriveranno."
+  },
+  {
+   "depart": "Io (volere) un bicchiere d'acqua.",
+   "solution": "Io vorrei un bicchiere d'acqua.",
+   "cat": "cond",
+   "variantes": [
+    "Vorrei un bicchiere d'acqua."
+   ],
+   "cible": "Conjugue au conditionnel présent :",
+   "langueDepart": "it",
+   "note": "volere → vorrei."
+  },
+  {
+   "depart": "Tu (potere) aiutarmi?",
+   "solution": "Tu potresti aiutarmi?",
+   "cat": "cond",
+   "variantes": [
+    "Potresti aiutarmi?"
+   ],
+   "cible": "Conjugue au conditionnel présent :",
+   "langueDepart": "it",
+   "note": "potere → potresti."
+  },
+  {
+   "depart": "Noi (essere) felici di venire.",
+   "solution": "Noi saremmo felici di venire.",
+   "cat": "cond",
+   "variantes": [
+    "Saremmo felici di venire."
+   ],
+   "cible": "Conjugue au conditionnel présent :",
+   "langueDepart": "it",
+   "note": "essere → saremmo (avec deux m)."
+  },
+  {
+   "depart": "Loro (preferire) restare a casa.",
+   "solution": "Loro preferirebbero restare a casa.",
+   "cat": "cond",
+   "variantes": [
+    "Preferirebbero restare a casa."
+   ],
+   "cible": "Conjugue au conditionnel présent :",
+   "langueDepart": "it",
+   "note": "preferire → preferirebbero."
+  },
+  {
+   "depart": "Domani (fare) bel tempo.",
+   "solution": "Domani farà bel tempo.",
+   "cat": "irreg",
+   "cible": "Conjugue au futur simple :",
+   "langueDepart": "it",
+   "note": "fare → farà (garde le a)."
+  },
+  {
+   "depart": "Io (andare) volentieri in Italia.",
+   "solution": "Io andrei volentieri in Italia.",
+   "cat": "irreg",
+   "variantes": [
+    "Andrei volentieri in Italia."
+   ],
+   "cible": "Conjugue au conditionnel présent :",
+   "langueDepart": "it",
+   "note": "andare → andrei."
+  },
+  {
+   "depart": "Loro (venire) alla festa sabato.",
+   "solution": "Loro verranno alla festa sabato.",
+   "cat": "irreg",
+   "variantes": [
+    "Verranno alla festa sabato."
+   ],
+   "cible": "Conjugue au futur simple :",
+   "langueDepart": "it",
+   "note": "venire → verranno (double r)."
+  },
+  {
+   "depart": "Tu (dovere) studiare di più.",
+   "solution": "Tu dovresti studiare di più.",
+   "cat": "irreg",
+   "variantes": [
+    "Dovresti studiare di più."
+   ],
+   "cible": "Conjugue au conditionnel présent :",
+   "langueDepart": "it",
+   "note": "dovere → dovresti."
+  },
+  {
+   "depart": "Je voudrais un café, s'il vous plaît.",
+   "solution": "Vorrei un caffè, per favore.",
+   "cat": "traduction",
+   "cible": "Traduis en italien :",
+   "langueDepart": "fr",
+   "note": "volere au conditionnel : vorrei."
+  },
+  {
+   "depart": "Nous irons à Rome demain.",
+   "solution": "Andremo a Roma domani.",
+   "cat": "traduction",
+   "variantes": [
+    "Noi andremo a Roma domani."
+   ],
+   "cible": "Traduis en italien :",
+   "langueDepart": "fr",
+   "note": "andare au futur : andremo."
+  },
+  {
+   "depart": "Il fera chaud cet été.",
+   "solution": "Farà caldo quest'estate.",
+   "cat": "traduction",
+   "cible": "Traduis en italien :",
+   "langueDepart": "fr",
+   "note": "fare au futur : farà."
+  },
+  {
+   "depart": "Domani ferò i compiti.",
+   "solution": "Domani farò i compiti.",
+   "cat": "correction",
+   "cible": "Corrige l'erreur :",
+   "langueDepart": "it",
+   "note": "fare garde le a : farò."
+  },
+  {
+   "depart": "Io parlerò → Lui parlera.",
+   "solution": "Lui parlerà.",
+   "cat": "correction",
+   "cible": "Corrige l'erreur :",
+   "langueDepart": "it",
+   "note": "Accent obligatoire à la 3e pers. du futur : parlerà."
+  },
+  {
+   "depart": "Noi vorremo venire (conditionnel).",
+   "solution": "Noi vorremmo venire.",
+   "cat": "correction",
+   "cible": "Corrige l'erreur :",
+   "langueDepart": "it",
+   "note": "Double m au conditionnel avec noi : vorremmo."
+  },
+  {
+   "depart": "Io pagerò domani.",
+   "solution": "Io pagherò domani.",
+   "cat": "correction",
+   "variantes": [
+    "Pagherò domani."
+   ],
+   "cible": "Corrige l'erreur :",
+   "langueDepart": "it",
+   "note": "pagare prend un h devant e : pagherò."
+  }
+ ]
+}

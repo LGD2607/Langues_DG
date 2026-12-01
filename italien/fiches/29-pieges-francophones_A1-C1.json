@@ -1,0 +1,74 @@
+{
+ "id": "pieges_francophones_A1_C1",
+ "activite": "grammaire",
+ "niveau": "A1-C1",
+ "theme": "Interférences du français et pièges grammaticaux récurrents",
+ "themeOrdre": 29,
+ "ordre": 1,
+ "titre": "Déjouer les pièges du français en italien",
+ "description": "Correction des calques syntaxiques fréquents (sapere vs conoscere, chiedere vs domandare, andare vs venire, tempo vs volta, essere vs stare).",
+ "consigne": "Réponds en italien.",
+ "placeholder": "Écris la réponse en italien...",
+ "cours": {
+  "titre": "Cours : éviter les calques du français",
+  "sections": [
+   {
+    "titre": "Paires lexicales-grammaticales à distinguer",
+    "points": [
+     "**sapere** (savoir un fait / savoir faire quelque chose) vs **conoscere** (connaître une personne, un lieu, une œuvre) : *So parlare italiano* ; *Conosci Roma?*.",
+     "**tempo** (le temps qui passe / la météo) vs **volta** (une fois, la première fois) : *Due **volte** alla settimana* ; *Non ho **tempo***.",
+     "**andare** (mouvement vers un lieu où l'on n'est pas) vs **venire** (mouvement vers le lieu où l'on se trouve ou où se trouve l'interlocuteur) : *Vieni anche tu alla festa?*."
+    ]
+   }
+  ]
+ },
+ "categories": [
+  {
+   "valeur": "sapere_conoscere",
+   "label": "Sapere vs conoscere",
+   "rappel": "**sapere** = savoir / savoir faire ; **conoscere** = connaître une personne ou un lieu.",
+   "rappelOral": "Utilise sapere pour savoir ou savoir faire, et conoscere pour connaître quelqu'un ou un endroit."
+  },
+  {
+   "valeur": "tempo_volta",
+   "label": "Tempo vs volta",
+   "rappel": "**volta** = fois (*una volta, due volte*) ; **tempo** = temps / météo.",
+   "rappelOral": "Une fois se dit una volta, jamais un tempo."
+  },
+  {
+   "valeur": "correction",
+   "label": "Correction de calques",
+   "rappel": "Corrige les calques directs du français.",
+   "rappelOral": "Corrige l'erreur due à l'influence du français."
+  }
+ ],
+ "items": [
+  {
+   "depart": "Non (conoscere - io) la risposta.",
+   "solution": "Non so la risposta.",
+   "cat": "sapere_conoscere",
+   "variantes": [
+    "Io non so la risposta."
+   ],
+   "cible": "Choisis le bon verbe au présent :",
+   "langueDepart": "it",
+   "note": "Savoir une réponse → sapere (so)."
+  },
+  {
+   "depart": "Vado in Italia due (fois) all'anno.",
+   "solution": "Vado in Italia due volte all'anno.",
+   "cat": "tempo_volta",
+   "cible": "Traduis « fois » en italien :",
+   "langueDepart": "fr",
+   "note": "fois → volte (pluriel de volta)."
+  },
+  {
+   "depart": "Conosco fare questo dolce.",
+   "solution": "So fare questo dolce.",
+   "cat": "correction",
+   "cible": "Corrige l'erreur :",
+   "langueDepart": "it",
+   "note": "Savoir faire quelque chose → sapere (so fare)."
+  }
+ ]
+}

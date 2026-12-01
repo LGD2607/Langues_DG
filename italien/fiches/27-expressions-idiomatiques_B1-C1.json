@@ -1,0 +1,107 @@
+{
+ "id": "expressions_idiomatiques_B1_C1",
+ "activite": "grammaire",
+ "niveau": "B1-C1",
+ "theme": "Expressions idiomatiques, locutions verbales et métaphores courantes",
+ "themeOrdre": 27,
+ "ordre": 1,
+ "titre": "Expressions idiomatiques et locutions verbales courantes",
+ "description": "Maîtrise des expressions idiomatiques italiennes (avere voglia di, fare colpo, prendere in giro, non avere idea, in bocca al lupo) et de leur emploi en contexte.",
+ "consigne": "Réponds en italien.",
+ "placeholder": "Écris la réponse en italien...",
+ "cours": {
+  "titre": "Cours : expressions idiomatiques courantes",
+  "sections": [
+   {
+    "titre": "Locutions verbales essentielles",
+    "tableau": {
+     "entetes": [
+      "Expression",
+      "Sens en français",
+      "Exemple en contexte"
+     ],
+     "lignes": [
+      [
+       "avere voglia di + inf./nom",
+       "avoir envie de",
+       "Ho voglia di una pizza."
+      ],
+      [
+       "prendere in giro qualcuno",
+       "se moquer de / taquiner",
+       "Non mi prendere in giro!"
+      ],
+      [
+       "non avere idea",
+       "ne pas avoir la moindre idée",
+       "Non ho idea di che ora sia."
+      ],
+      [
+       "in bocca al lupo! / Crepi!",
+       "bonne chance ! / merci !",
+       "In bocca al lupo per l'esame! — Crepi!"
+      ],
+      [
+       "fare a meno di",
+       "se passer de",
+       "Non posso fare a meno del caffè."
+      ]
+     ]
+    },
+    "astuce": "À *In bocca al lupo!* (« Dans la gueule du loup ! »), on répond traditionnellement ***Crepi (il lupo)!*** (ou *Grazie!* / *Viva il lupo!*)."
+   }
+  ]
+ },
+ "categories": [
+  {
+   "valeur": "locutions",
+   "label": "Locutions courantes",
+   "rappel": "**avere voglia di, prendere in giro, fare a meno di, in bocca al lupo**.",
+   "rappelOral": "Utilise avere voglia di pour avoir envie, prendere in giro pour taquiner, et fare a meno di pour se passer de."
+  },
+  {
+   "valeur": "traduction",
+   "label": "Traduction idiomatique",
+   "rappel": "Évite le mot-à-mot francophone (*avoir envie* → *avere voglia di*, *se passer de* → *fare a meno di*).",
+   "rappelOral": "Traduis les expressions figées par leur équivalent idiomatique italien."
+  }
+ ],
+ "items": [
+  {
+   "depart": "Stasera non (avere voglia di - io) uscire.",
+   "solution": "Stasera non ho voglia di uscire.",
+   "cat": "locutions",
+   "cible": "Complète avec la locution conjuguée :",
+   "langueDepart": "it",
+   "note": "avere voglia di + infinitif : non ho voglia di uscire."
+  },
+  {
+   "depart": "Non posso (fare a meno di) il mio telefono.",
+   "solution": "Non posso fare a meno del mio telefono.",
+   "cat": "locutions",
+   "cible": "Complète avec la préposition articulée :",
+   "langueDepart": "it",
+   "note": "fare a meno di + il = fare a meno del."
+  },
+  {
+   "depart": "Bonne chance pour ton examen !",
+   "solution": "In bocca al lupo per il tuo esame!",
+   "cat": "traduction",
+   "cible": "Traduis en italien :",
+   "langueDepart": "fr",
+   "note": "Expression idiomatique : in bocca al lupo."
+  },
+  {
+   "depart": "Tu te moques de moi ?",
+   "solution": "Mi prendi in giro?",
+   "cat": "traduction",
+   "variantes": [
+    "Stai prendendo in giro me?",
+    "Mi stai prendendo in giro?"
+   ],
+   "cible": "Traduis en italien :",
+   "langueDepart": "fr",
+   "note": "prendere in giro : mi prendi in giro ?"
+  }
+ ]
+}

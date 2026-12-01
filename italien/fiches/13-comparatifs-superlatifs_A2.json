@@ -1,0 +1,299 @@
+{
+ "id": "comparatifs_superlatifs_A2",
+ "activite": "grammaire",
+ "niveau": "A2",
+ "theme": "Comparatifs et superlatifs",
+ "themeOrdre": 13,
+ "ordre": 1,
+ "titre": "Les comparatifs et les superlatifs",
+ "description": "Comparatifs de supériorité, d'infériorité et d'égalité (di vs che, quanto/come), superlatif relatif et absolu (-issimo), et formes irrégulières (migliore, peggiore, maggiore, minore).",
+ "consigne": "Réponds en italien.",
+ "placeholder": "Écris la réponse en italien...",
+ "cours": {
+  "titre": "Cours : comparatifs et superlatifs",
+  "sections": [
+   {
+    "titre": "Les trois comparatifs",
+    "tableau": {
+     "entetes": [
+      "Type",
+      "Structure",
+      "Exemple"
+     ],
+     "lignes": [
+      [
+       "Supériorité",
+       "più + adjectif/adverbe/nom + di / che",
+       "Marco è più alto di Luca."
+      ],
+      [
+       "Infériorité",
+       "meno + adjectif/adverbe/nom + di / che",
+       "Questo treno è meno veloce dell'altro."
+      ],
+      [
+       "Égalité",
+       "(tanto) + adjectif + quanto / come",
+       "Anna è (tanto) simpatica quanto Giulia."
+      ]
+     ]
+    },
+    "astuce": "Pour l'égalité : avec un **adjectif ou adverbe**, *quanto* et *come* sont interchangeables (*è alto come te = è alto quanto te*). Avec un **nom** (quantité), on accorde **tanto... quanto** : *Ho tanti libri quanti te*."
+   },
+   {
+    "titre": "Quand utiliser di ou che pour « que » ?",
+    "points": [
+     "On utilise **di** (suivi de l'article défini si nécessaire : *del, della, dei...*) quand on compare **deux éléments différents** par rapport à une même qualité : *Roma è più grande **di** Milano* ; *Sono più alto **di** te*.",
+     "On utilise **che** quand on compare **deux qualités d'un même sujet**, **deux verbes**, **deux adverbes**, ou deux éléments précédés d'une **préposition** : *È più facile parlare **che** scrivere* ; *Il caffè è più amaro **che** dolce* ; *C'è più gente a Roma **che** a Siena*."
+    ]
+   },
+   {
+    "titre": "Superlatif relatif et superlatif absolu",
+    "points": [
+     "**Superlatif relatif** (« le plus... de ») : **article + più / meno + adjectif + di** (*È il ragazzo più simpatico della classe*).",
+     "**Superlatif absolu** (« très... / extrêmement... ») : on remplace la voyelle finale de l'adjectif par **-issimo / -issima / -issimi / -issime** (*bello → bellissimo*, *facile → facilissimo*). On peut aussi utiliser *molto*."
+    ]
+   },
+   {
+    "titre": "Les 4 comparatifs et superlatifs irréguliers",
+    "tableau": {
+     "entetes": [
+      "Adjectif",
+      "Comparatif",
+      "Superlatif relatif",
+      "Superlatif absolu"
+     ],
+     "lignes": [
+      [
+       "buono (bon)",
+       "migliore (meilleur)",
+       "il migliore",
+       "ottimo (excellent)"
+      ],
+      [
+       "cattivo (mauvais)",
+       "peggiore (pire)",
+       "il peggiore",
+       "pessimo (exécrable)"
+      ],
+      [
+       "grande (grand)",
+       "maggiore (plus grand/aîné)",
+       "il maggiore",
+       "massimo (maximal)"
+      ],
+      [
+       "piccolo (petit)",
+       "minore (plus petit/cadet)",
+       "il minore",
+       "minimo (minimal)"
+      ]
+     ]
+    },
+    "astuce": "Les formes régulières (*più buono, più cattivo, più grande, più piccolo*) existent aussi et s'emploient surtout au sens concret/physique (*una casa più grande*), tandis que *maggiore/minore* s'emploient souvent au sens abstrait ou pour l'âge (*mio fratello maggiore*)."
+   },
+   {
+    "titre": "À retenir",
+    "points": [
+     "**di** devant un nom ou un pronom comparé (*più alto di me*) ; **che** entre deux adjectifs, deux verbes ou avec préposition (*più bello che intelligente*).",
+     "Superlatif relatif : **il più ... di** (jamais *in*).",
+     "Superlatif absolu : **-issimo/a/i/e** ; irréguliers : **ottimo, pessimo, massimo, minimo**."
+    ]
+   }
+  ]
+ },
+ "categories": [
+  {
+   "valeur": "di_che",
+   "label": "Choix entre di et che",
+   "rappel": "**di** devant nom/pronom (*più alto di me*) · **che** entre deux adjectifs, deux verbes ou après préposition (*più facile a dire che a fare*).",
+   "rappelOral": "Utilise di devant un nom ou un pronom, et che entre deux adjectifs, deux verbes ou après une préposition."
+  },
+  {
+   "valeur": "egalite",
+   "label": "Comparatif d'égalité",
+   "rappel": "**(tanto) + adj. + quanto / come** (*Marco è alto come / quanto Luigi*).",
+   "rappelOral": "Pour l'égalité : tanto adjectif quanto ou come."
+  },
+  {
+   "valeur": "superlatif",
+   "label": "Superlatifs relatif et absolu",
+   "rappel": "Relatif : **article + più + adj. + di** · Absolu : **-issimo/a/i/e** (ou *ottimo, pessimo, massimo, minimo*).",
+   "rappelOral": "Superlatif relatif avec l'article, più et di. Superlatif absolu en issimo."
+  },
+  {
+   "valeur": "traduction",
+   "label": "Traduction",
+   "rappel": "Attention : en italien « le plus grand **du** monde » se dit *il più grande **del** mondo* (toujours **di**, pas *in*).",
+   "rappelOral": "Après un superlatif relatif, traduis de ou dans par di."
+  },
+  {
+   "valeur": "correction",
+   "label": "Correction d'erreurs",
+   "rappel": "Vérifie **di vs che**, **di** (et non *in*) après un superlatif relatif, et les formes **ottimo / migliore**.",
+   "rappelOral": "Repère l'erreur entre di et che, ou l'emploi de in au lieu de di après un superlatif."
+  }
+ ],
+ "items": [
+  {
+   "depart": "Marco è più alto … Luca.",
+   "solution": "Marco è più alto di Luca.",
+   "cat": "di_che",
+   "cible": "Complète avec di (ou préposition articulée) ou che :",
+   "langueDepart": "it",
+   "note": "Comparaison entre deux personnes : di."
+  },
+  {
+   "depart": "Il treno è più veloce … macchina.",
+   "solution": "Il treno è più veloce della macchina.",
+   "cat": "di_che",
+   "cible": "Complète avec di (ou préposition articulée) ou che :",
+   "langueDepart": "it",
+   "note": "di + la = della."
+  },
+  {
+   "depart": "È più facile parlare … scrivere.",
+   "solution": "È più facile parlare che scrivere.",
+   "cat": "di_che",
+   "cible": "Complète avec di (ou préposition articulée) ou che :",
+   "langueDepart": "it",
+   "note": "Comparaison entre deux verbes : che."
+  },
+  {
+   "depart": "Questo libro è più interessante … lungo.",
+   "solution": "Questo libro è più interessante che lungo.",
+   "cat": "di_che",
+   "cible": "Complète avec di (ou préposition articulée) ou che :",
+   "langueDepart": "it",
+   "note": "Comparaison entre deux adjectifs : che."
+  },
+  {
+   "depart": "Tu sei meno stanco … me.",
+   "solution": "Tu sei meno stanco di me.",
+   "cat": "di_che",
+   "cible": "Complète avec di (ou préposition articulée) ou che :",
+   "langueDepart": "it",
+   "note": "Devant un pronom personnel : di."
+  },
+  {
+   "depart": "Ci sono più turisti a Roma … a Torino.",
+   "solution": "Ci sono più turisti a Roma che a Torino.",
+   "cat": "di_che",
+   "cible": "Complète avec di (ou préposition articulée) ou che :",
+   "langueDepart": "it",
+   "note": "Comparaison entre deux compléments avec préposition : che."
+  },
+  {
+   "depart": "Anna è simpatica … Giulia. (égalité)",
+   "solution": "Anna è simpatica come Giulia.",
+   "cat": "egalite",
+   "variantes": [
+    "Anna è simpatica quanto Giulia.",
+    "Anna è tanto simpatica quanto Giulia."
+   ],
+   "cible": "Complète au comparatif d'égalité :",
+   "langueDepart": "it",
+   "note": "Égalité avec adjectif : come ou quanto."
+  },
+  {
+   "depart": "Questo esercizio è facile … l'altro. (égalité)",
+   "solution": "Questo esercizio è facile come l'altro.",
+   "cat": "egalite",
+   "variantes": [
+    "Questo esercizio è facile quanto l'altro."
+   ],
+   "cible": "Complète au comparatif d'égalité :",
+   "langueDepart": "it",
+   "note": "come ou quanto."
+  },
+  {
+   "depart": "Questa pizza è (buono - superlatif absolu).",
+   "solution": "Questa pizza è buonissima.",
+   "cat": "superlatif",
+   "variantes": [
+    "Questa pizza è ottima."
+   ],
+   "cible": "Mets au superlatif absolu :",
+   "langueDepart": "it",
+   "note": "buono → buonissima (ou ottima)."
+  },
+  {
+   "depart": "Questi esercizi sono (facile - superlatif absolu).",
+   "solution": "Questi esercizi sono facilissimi.",
+   "cat": "superlatif",
+   "cible": "Mets au superlatif absolu :",
+   "langueDepart": "it",
+   "note": "Masculin pluriel : facilissimi."
+  },
+  {
+   "depart": "Milano è la città più grande … Italia.",
+   "solution": "Milano è la città più grande d'Italia.",
+   "cat": "superlatif",
+   "variantes": [
+    "Milano è la città più grande di Italia."
+   ],
+   "cible": "Complète le superlatif relatif :",
+   "langueDepart": "it",
+   "note": "Après un superlatif relatif : di (d'Italia)."
+  },
+  {
+   "depart": "Questo vino è (buono - comparatif irrégulier) dell'altro.",
+   "solution": "Questo vino è migliore dell'altro.",
+   "cat": "superlatif",
+   "cible": "Complète avec le comparatif irrégulier :",
+   "langueDepart": "it",
+   "note": "Comparatif irrégulier de buono : migliore."
+  },
+  {
+   "depart": "Elle est plus jeune que moi.",
+   "solution": "È più giovane di me.",
+   "cat": "traduction",
+   "variantes": [
+    "Lei è più giovane di me."
+   ],
+   "cible": "Traduis en italien :",
+   "langueDepart": "fr",
+   "note": "Devant un pronom : di me."
+  },
+  {
+   "depart": "C'est le film le plus intéressant de l'année.",
+   "solution": "È il film più interessante dell'anno.",
+   "cat": "traduction",
+   "cible": "Traduis en italien :",
+   "langueDepart": "fr",
+   "note": "Superlatif relatif + di (dell'anno)."
+  },
+  {
+   "depart": "Cette ville est très belle (superlatif absolu).",
+   "solution": "Questa città è bellissima.",
+   "cat": "traduction",
+   "cible": "Traduis en italien :",
+   "langueDepart": "fr",
+   "note": "Féminin singulier : bellissima."
+  },
+  {
+   "depart": "Marco è più alto che me.",
+   "solution": "Marco è più alto di me.",
+   "cat": "correction",
+   "cible": "Corrige l'erreur :",
+   "langueDepart": "it",
+   "note": "Devant un pronom personnel, on utilise di."
+  },
+  {
+   "depart": "È il ragazzo più simpatico nella classe.",
+   "solution": "È il ragazzo più simpatico della classe.",
+   "cat": "correction",
+   "cible": "Corrige l'erreur :",
+   "langueDepart": "it",
+   "note": "Après un superlatif relatif, on utilise di (della classe), pas in."
+  },
+  {
+   "depart": "Questo libro è più migliore.",
+   "solution": "Questo libro è migliore.",
+   "cat": "correction",
+   "cible": "Corrige l'erreur :",
+   "langueDepart": "it",
+   "note": "migliore est déjà un comparatif (jamais più migliore)."
+  }
+ ]
+}

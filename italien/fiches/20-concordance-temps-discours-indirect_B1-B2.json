@@ -1,0 +1,132 @@
+{
+ "id": "concordance_temps_discours_indirect_B1_B2",
+ "activite": "grammaire",
+ "niveau": "B1-B2",
+ "theme": "Concordance des temps (concordanza dei tempi) et discours indirect",
+ "themeOrdre": 20,
+ "ordre": 1,
+ "titre": "La concordance des temps et le discours indirect",
+ "description": "Passage du discours direct au discours indirect (pronoms, temps verbaux) et concordance des temps à l'indicatif et au subjonctif (simultanéité, antériorité, postériorité).",
+ "consigne": "Réponds en italien.",
+ "placeholder": "Écris la réponse en italien...",
+ "cours": {
+  "titre": "Cours : concordance des temps et discours indirect",
+  "sections": [
+   {
+    "titre": "Le discours indirect : principes de base",
+    "texte": "Quand le verbe introducteur (*dire, chiedere, spiegare, rispondere*) est au **présent ou au futur**, les temps du discours direct ne changent généralement pas (on adapte seulement les pronoms et possessifs). Quand il est au **passé**, les temps se décalent vers le passé.",
+    "tableau": {
+     "entetes": [
+      "Discours direct",
+      "Verbe introducteur au passé",
+      "Exemple"
+     ],
+     "lignes": [
+      [
+       "Présent (Vengo domani)",
+       "Imperfetto (Ha detto che veniva...)",
+       "Ha detto che veniva il giorno dopo."
+      ],
+      [
+       "Passato prossimo (Ho finito)",
+       "Trapassato prossimo (Ha detto che aveva finito)",
+       "Ha detto che aveva finito."
+      ],
+      [
+       "Futur simple (Partirò)",
+       "Conditionnel passé (Ha detto che sarebbe partito)",
+       "Ha detto che sarebbe partito."
+      ]
+     ]
+    },
+    "astuce": "Pour transformer une question directe en interrogation indirecte, on utilise **se** (pour les questions fermées oui/non) ou le **mot interrogatif** (*perché, dove, quando, come*), sans point d'interrogation : *Mi ha chiesto **se** venivo*."
+   },
+   {
+    "titre": "Concordance des temps avec le subjonctif",
+    "points": [
+     "Principale au **présent / futur** : **subjonctif présent** (simultanéité/postériorité : *Penso che **sia** qui*) ; **subjonctif passé** (antériorité : *Penso che **sia stato** qui*).",
+     "Principale au **passé** (*pensavo, credevo, temevo*) : **subjonctif imparfait** (simultanéité/postériorité : *Pensavo che **fosse** qui*) ; **subjonctif plus-que-parfait** (antériorité : *Pensavo che **fosse stato** qui*)."
+    ]
+   }
+  ]
+ },
+ "categories": [
+  {
+   "valeur": "discours_ind",
+   "label": "Discours indirect",
+   "rappel": "Introducteur au passé : présent → **imperfetto**, passato prossimo → **trapassato prossimo**, futur → **condizionale passato**.",
+   "rappelOral": "Au discours indirect avec un verbe au passé, le présent devient imparfait, le passé composé devient plus-que-parfait, et le futur devient conditionnel passé."
+  },
+  {
+   "valeur": "concordance",
+   "label": "Concordance des temps",
+   "rappel": "Principale au passé + subjonctif : simultanéité → **congiuntivo imperfetto** ; antériorité → **congiuntivo trapassato**.",
+   "rappelOral": "Si la proposition principale est au passé, utilise le subjonctif imparfait ou plus-que-parfait."
+  },
+  {
+   "valeur": "traduction",
+   "label": "Traduction",
+   "rappel": "Question fermée indirecte : **chiedere + se** (*Mi ha chiesto se...*).",
+   "rappelOral": "Traduis demander si par chiedere se."
+  }
+ ],
+ "items": [
+  {
+   "depart": "Marco dice : « Studio italiano. » → Marco dice che …",
+   "solution": "Marco dice che studia italiano.",
+   "cat": "discours_ind",
+   "cible": "Passe au discours indirect (introducteur au présent) :",
+   "langueDepart": "it",
+   "note": "Présent introducteur : pas de changement de temps (studia)."
+  },
+  {
+   "depart": "Maria ha detto : « Sono stanca. » → Maria ha detto che …",
+   "solution": "Maria ha detto che era stanca.",
+   "cat": "discours_ind",
+   "cible": "Passe au discours indirect (introducteur au passé) :",
+   "langueDepart": "it",
+   "note": "Introducteur au passé : è → era."
+  },
+  {
+   "depart": "Paolo ha promesso : « Ti chiamerò. » → Paolo ha promesso che …",
+   "solution": "Paolo ha promesso che mi avrebbe chiamato.",
+   "cat": "discours_ind",
+   "variantes": [
+    "Paolo ha promesso che ti avrebbe chiamato."
+   ],
+   "cible": "Passe au discours indirect (futur dans le passé) :",
+   "langueDepart": "it",
+   "note": "Futur dans le passé = conditionnel passé (avrebbe chiamato)."
+  },
+  {
+   "depart": "Pensavo che lui (avere) ragione.",
+   "solution": "Pensavo che lui avesse ragione.",
+   "cat": "concordance",
+   "variantes": [
+    "Pensavo che avesse ragione."
+   ],
+   "cible": "Complète la concordance au passé :",
+   "langueDepart": "it",
+   "note": "Principale au passé (pensavo) + simultanéité → congiuntivo imperfetto (avesse)."
+  },
+  {
+   "depart": "Temevo che loro (partire) già.",
+   "solution": "Temevo che loro fossero già partiti.",
+   "cat": "concordance",
+   "variantes": [
+    "Temevo che fossero già partiti."
+   ],
+   "cible": "Complète la concordance au passé :",
+   "langueDepart": "it",
+   "note": "Principale au passé + antériorité → congiuntivo trapassato (fossero partiti)."
+  },
+  {
+   "depart": "Il m'a demandé si je venais.",
+   "solution": "Mi ha chiesto se venivo.",
+   "cat": "traduction",
+   "cible": "Traduis en italien :",
+   "langueDepart": "fr",
+   "note": "chiedere + se + imperfetto."
+  }
+ ]
+}

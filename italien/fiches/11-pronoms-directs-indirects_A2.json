@@ -1,0 +1,388 @@
+{
+ "id": "pronoms_directs_indirects_A2",
+ "activite": "grammaire",
+ "niveau": "A2",
+ "theme": "Pronoms compléments (COD, COI, ci, ne)",
+ "themeOrdre": 11,
+ "ordre": 1,
+ "titre": "Les pronoms directs, indirects et les particules ci et ne",
+ "description": "Pronoms COD (mi, ti, lo, la, ci, vi, li, le) avec accord au passé, pronoms COI (mi, ti, gli, le, ci, vi, gli), et emploi des particules ci (lieu) et ne (quantité/partitif).",
+ "consigne": "Réponds en italien.",
+ "placeholder": "Écris la réponse en italien...",
+ "cours": {
+  "titre": "Cours : pronoms directs, indirects, ci et ne",
+  "sections": [
+   {
+    "titre": "Pronoms directs (COD) et indirects (COI)",
+    "texte": "En italien, les pronoms compléments se placent en général **avant le verbe conjugué**, ou **soudés à la fin de l'infinitif** (après suppression du *-e* final : *vederlo*, *parlargli*). La seule différence entre COD et COI se situe à la **3e personne**.",
+    "tableau": {
+     "entetes": [
+      "Personne",
+      "Pronom COD (qui ? quoi ?)",
+      "Pronom COI (à qui ?)"
+     ],
+     "lignes": [
+      [
+       "io",
+       "mi (me / m')",
+       "mi (me / m' / à moi)"
+      ],
+      [
+       "tu",
+       "ti (te / t')",
+       "ti (te / t' / à toi)"
+      ],
+      [
+       "lui (masculin)",
+       "lo (le / l')",
+       "gli (lui / à lui)"
+      ],
+      [
+       "lei (féminin)",
+       "la (la / l')",
+       "le (lui / à elle)"
+      ],
+      [
+       "Lei (politesse)",
+       "La (vous)",
+       "Le (à vous)"
+      ],
+      [
+       "noi",
+       "ci (nous)",
+       "ci (nous / à nous)"
+      ],
+      [
+       "voi",
+       "vi (vous)",
+       "vi (vous / à vous)"
+      ],
+      [
+       "loro (masc. / fém.)",
+       "li (masc.) / le (fém.)",
+       "gli (leur / à eux / à elles)"
+      ]
+     ]
+    },
+    "astuce": "À la 3e personne du pluriel, l'italien moderne utilise **gli** pour « leur » (masculin et féminin) avant le verbe : *Gli parlo* (Je leur parle)."
+   },
+   {
+    "titre": "Accord obligatoire avec les pronoms COD au passato prossimo",
+    "texte": "Quand un verbe conjugué avec **avere** au *passato prossimo* est précédé d'un pronom COD de 3e personne (**lo, la, li, le**), le participe passé s'accorde **obligatoirement** en genre et en nombre avec ce pronom.",
+    "exemples": [
+     {
+      "it": "Hai comprato il pane? — Sì, l'ho comprato.",
+      "fr": "Tu as acheté le pain ? — Oui, je l'ai acheté."
+     },
+     {
+      "it": "Hai visto Maria? — Sì, l'ho vista.",
+      "fr": "Tu as vu Maria ? — Oui, je l'ai vue."
+     },
+     {
+      "it": "Hai letto i libri? — Sì, li ho letti.",
+      "fr": "Tu as lu les livres ? — Oui, je les ai lus."
+     },
+     {
+      "it": "Hai mangiato le mele? — Sì, le ho mangiate.",
+      "fr": "Tu as mangé les pommes ? — Oui, je les ai mangées."
+     }
+    ],
+    "astuce": "Avec **li** et **le** au pluriel, on ne fait **jamais d'élision** devant une voyelle : *li ho visti*, *le ho comprate* (jamais *l'ho* au pluriel). Avec un pronom **COI** (*gli, le*), le participe passé ne s'accorde **jamais** : *Le ho telefonato* (Je lui ai téléphoné, à elle)."
+   },
+   {
+    "titre": "Les particules ci et ne",
+    "points": [
+     "**ci** remplace un complément de **lieu** (« y », « là-bas ») : *Vai a Roma? — Sì, **ci** vado domani.* (Tu vas à Rome ? — Oui, j'y vais demain.)",
+     "**ne** remplace une **quantité** ou un complément introduit par **di** (« en ») : *Quanti caffè bevi? — **Ne** bevo due.* (Combien de cafés bois-tu ? — J'en bois deux.) / *Parli di questo libro? — Sì, **ne** parlo.* (Oui, j'en parle.)",
+     "Au *passato prossimo*, le participe passé s'accorde avec le nom remplacé par **ne** : *Quante mele hai comprato? — **Ne** ho comprat**e** tre.*"
+    ]
+   },
+   {
+    "titre": "Pièges fréquents",
+    "points": [
+     "Ne pas confondre **le** (COI féminin singulier = « à elle » : *Le scrivo*) et **le** (COD féminin pluriel = « les » : *Le compro*).",
+     "Avec le verbe **telefonare** (téléphoner à quelqu'un) et **piacere** (plaire à quelqu'un), l'italien utilise toujours un pronom **COI** : *Gli telefono* (Je lui téléphone), *Le piace il caffè* (Le café lui plaît, à elle).",
+     "Oublier **ne** quand la quantité est exprimée : en italien, on ne peut pas dire *Ho due* pour « J'en ai deux », il faut dire **Ne ho due**."
+    ]
+   },
+   {
+    "titre": "À retenir",
+    "points": [
+     "COD 3e pers. : **lo, la, li, le** (accord obligatoire au *passato prossimo* : *li ho visti, le ho viste*).",
+     "COI 3e pers. : **gli** (à lui / à eux / à elles), **le** (à elle), jamais d'accord au *passato prossimo*.",
+     "**ci** = lieu (y) · **ne** = quantité ou *di + nom* (en, avec accord du participe passé)."
+    ]
+   }
+  ]
+ },
+ "categories": [
+  {
+   "valeur": "cod",
+   "label": "Pronoms directs (COD)",
+   "rappel": "**mi, ti, lo, la, ci, vi, li, le** avant le verbe (ou soudés à l'infinitif). Accord obligatoire au passé avec **lo, la, li, le**.",
+   "rappelOral": "Les pronoms directs sont mi, ti, lo, la, ci, vi, li, le. Au passé composé, accorde le participe passé avec lo, la, li et le."
+  },
+  {
+   "valeur": "coi",
+   "label": "Pronoms indirects (COI)",
+   "rappel": "**mi, ti, gli (à lui / leur), le (à elle), ci, vi**. Pas d'accord au *passato prossimo* (*Le ho parlato*).",
+   "rappelOral": "Les pronoms indirects sont mi, ti, gli pour lui ou leur, le pour elle, ci et vi. Pas d'accord au passé composé."
+  },
+  {
+   "valeur": "ci_ne",
+   "label": "Particules ci et ne",
+   "rappel": "**ci** = lieu (y) · **ne** = quantité ou *di* (en). Avec *ne* au passé, accord avec le nom remplacé (*Ne ho comprate due*).",
+   "rappelOral": "Ci remplace un lieu, ne remplace une quantité ou un complément avec di. Accorde le participe après ne."
+  },
+  {
+   "valeur": "traduction",
+   "label": "Traduction",
+   "rappel": "Distingue COD (voir, acheter, manger) et COI (parler à, téléphoner à, donner à, plaire à). N'oublie pas **ne** devant un nombre.",
+   "rappelOral": "Pour traduire, vérifie si le verbe demande un pronom direct ou indirect, et n'oublie pas ne devant une quantité."
+  },
+  {
+   "valeur": "correction",
+   "label": "Correction d'erreurs",
+   "rappel": "Vérifie l'accord du participe avec **lo/la/li/le/ne**, l'absence d'élision sur **li/le**, et le choix **gli/le**.",
+   "rappelOral": "Repère l'erreur sur l'accord du participe passé, le choix entre gli et le, ou l'oubli de ne."
+  }
+ ],
+ "items": [
+  {
+   "depart": "Compri il giornale? — Sì, … compro.",
+   "solution": "Sì, lo compro.",
+   "cat": "cod",
+   "variantes": [
+    "Compri il giornale? — Sì, lo compro."
+   ],
+   "cible": "Remplace le COD par un pronom :",
+   "langueDepart": "it",
+   "note": "il giornale (masc. sing.) → lo."
+  },
+  {
+   "depart": "Mangi la pizza? — Sì, … mangio.",
+   "solution": "Sì, la mangio.",
+   "cat": "cod",
+   "cible": "Remplace le COD par un pronom :",
+   "langueDepart": "it",
+   "note": "la pizza (fém. sing.) → la."
+  },
+  {
+   "depart": "Inviti Marco e Luca? — Sì, … invito.",
+   "solution": "Sì, li invito.",
+   "cat": "cod",
+   "cible": "Remplace le COD par un pronom :",
+   "langueDepart": "it",
+   "note": "Marco e Luca (masc. plur.) → li (pas d'élision)."
+  },
+  {
+   "depart": "Prendi le chiavi? — Sì, … prendo.",
+   "solution": "Sì, le prendo.",
+   "cat": "cod",
+   "cible": "Remplace le COD par un pronom :",
+   "langueDepart": "it",
+   "note": "le chiavi (fém. plur.) → le."
+  },
+  {
+   "depart": "Hai visto Maria? — Sì, … (vedere).",
+   "solution": "Sì, l'ho vista.",
+   "cat": "cod",
+   "cible": "Réponds au passato prossimo avec le pronom COD :",
+   "langueDepart": "it",
+   "note": "la + ho = l'ho + accord féminin : vista."
+  },
+  {
+   "depart": "Hai comprato i biglietti? — Sì, … (comprare).",
+   "solution": "Sì, li ho comprati.",
+   "cat": "cod",
+   "cible": "Réponds au passato prossimo avec le pronom COD :",
+   "langueDepart": "it",
+   "note": "li (sans élision) + ho comprati."
+  },
+  {
+   "depart": "Hai letto queste lettere? — Sì, … (leggere).",
+   "solution": "Sì, le ho lette.",
+   "cat": "cod",
+   "cible": "Réponds au passato prossimo avec le pronom COD :",
+   "langueDepart": "it",
+   "note": "le (sans élision) + ho lette."
+  },
+  {
+   "depart": "Voglio vedere questo film. → Voglio …",
+   "solution": "Voglio vederlo.",
+   "cat": "cod",
+   "variantes": [
+    "Lo voglio vedere."
+   ],
+   "cible": "Soude le pronom à l'infinitif :",
+   "langueDepart": "it",
+   "note": "vedere + lo → vederlo (on enlève le -e final)."
+  },
+  {
+   "depart": "Telefono a Marco. → … telefono.",
+   "solution": "Gli telefono.",
+   "cat": "coi",
+   "cible": "Remplace le COI par un pronom :",
+   "langueDepart": "it",
+   "note": "a Marco (à lui) → gli."
+  },
+  {
+   "depart": "Scrivo una mail a Giulia. → … scrivo una mail.",
+   "solution": "Le scrivo una mail.",
+   "cat": "coi",
+   "cible": "Remplace le COI par un pronom :",
+   "langueDepart": "it",
+   "note": "a Giulia (à elle) → le."
+  },
+  {
+   "depart": "Parlo ai miei genitori. → … parlo.",
+   "solution": "Gli parlo.",
+   "cat": "coi",
+   "cible": "Remplace le COI par un pronom :",
+   "langueDepart": "it",
+   "note": "ai miei genitori (à eux) → gli."
+  },
+  {
+   "depart": "Hai telefonato a Anna? — Sì, … (telefonare).",
+   "solution": "Sì, le ho telefonato.",
+   "cat": "coi",
+   "cible": "Réponds au passato prossimo avec le pronom COI :",
+   "langueDepart": "it",
+   "note": "COI (le) : pas d'accord du participe passé (telefonato)."
+  },
+  {
+   "depart": "A Paolo piace la musica. → … piace la musica.",
+   "solution": "Gli piace la musica.",
+   "cat": "coi",
+   "cible": "Remplace le COI par un pronom :",
+   "langueDepart": "it",
+   "note": "a Paolo → gli."
+  },
+  {
+   "depart": "A Lucia piacciono i gatti. → … piacciono i gatti.",
+   "solution": "Le piacciono i gatti.",
+   "cat": "coi",
+   "cible": "Remplace le COI par un pronom :",
+   "langueDepart": "it",
+   "note": "a Lucia → le."
+  },
+  {
+   "depart": "Vai in Italia quest'estate? — Sì, … vado.",
+   "solution": "Sì, ci vado.",
+   "cat": "ci_ne",
+   "cible": "Complète avec ci ou ne :",
+   "langueDepart": "it",
+   "note": "in Italia (lieu) → ci."
+  },
+  {
+   "depart": "Quanti fratelli hai? — … ho due.",
+   "solution": "Ne ho due.",
+   "cat": "ci_ne",
+   "cible": "Complète avec ci ou ne :",
+   "langueDepart": "it",
+   "note": "Quantité (due) → ne."
+  },
+  {
+   "depart": "Parlate spesso di lavoro? — Sì, … parliamo spesso.",
+   "solution": "Sì, ne parliamo spesso.",
+   "cat": "ci_ne",
+   "cible": "Complète avec ci ou ne :",
+   "langueDepart": "it",
+   "note": "di lavoro → ne."
+  },
+  {
+   "depart": "Quante arance hai mangiato? — … (mangiare) tre.",
+   "solution": "Ne ho mangiate tre.",
+   "cat": "ci_ne",
+   "cible": "Réponds au passato prossimo avec ne :",
+   "langueDepart": "it",
+   "note": "Accord avec arance (fém. plur.) : mangiate."
+  },
+  {
+   "depart": "Sei stato a Firenze? — Sì, … (essere) l'anno scorso.",
+   "solution": "Sì, ci sono stato l'anno scorso.",
+   "cat": "ci_ne",
+   "variantes": [
+    "Sì, ci sono stata l'anno scorso."
+   ],
+   "cible": "Réponds au passato prossimo avec ci :",
+   "langueDepart": "it",
+   "note": "a Firenze (lieu) → ci."
+  },
+  {
+   "depart": "Je la vois souvent.",
+   "solution": "La vedo spesso.",
+   "cat": "traduction",
+   "cible": "Traduis en italien :",
+   "langueDepart": "fr",
+   "note": "COD féminin singulier : la."
+  },
+  {
+   "depart": "Je lui parle (à elle).",
+   "solution": "Le parlo.",
+   "cat": "traduction",
+   "cible": "Traduis en italien :",
+   "langueDepart": "fr",
+   "note": "COI féminin singulier : le."
+  },
+  {
+   "depart": "J'en ai trois (des livres).",
+   "solution": "Ne ho tre.",
+   "cat": "traduction",
+   "cible": "Traduis en italien :",
+   "langueDepart": "fr",
+   "note": "Quantité → ne obligatoire."
+  },
+  {
+   "depart": "Nous les avons achetées (les fleurs, fém. en fr. / masc. en it. : i fiori).",
+   "solution": "Li abbiamo comprati.",
+   "cat": "traduction",
+   "cible": "Traduis en italien (i fiori = masc. plur.) :",
+   "langueDepart": "fr",
+   "note": "i fiori est masculin pluriel → li + comprati."
+  },
+  {
+   "depart": "J'y vais demain.",
+   "solution": "Ci vado domani.",
+   "cat": "traduction",
+   "cible": "Traduis en italien :",
+   "langueDepart": "fr",
+   "note": "Lieu → ci."
+  },
+  {
+   "depart": "L'ho visti ieri.",
+   "solution": "Li ho visti ieri.",
+   "cat": "correction",
+   "cible": "Corrige l'erreur :",
+   "langueDepart": "it",
+   "note": "Pas d'élision avec le pronom pluriel li."
+  },
+  {
+   "depart": "Ho due macchine → Ho due.",
+   "solution": "Ne ho due.",
+   "cat": "correction",
+   "cible": "Corrige l'erreur :",
+   "langueDepart": "it",
+   "note": "Le pronom ne est obligatoire devant une quantité."
+  },
+  {
+   "depart": "Telefono a Maria → Gli telefono.",
+   "solution": "Le telefono.",
+   "cat": "correction",
+   "cible": "Corrige l'erreur (a Maria = féminin) :",
+   "langueDepart": "it",
+   "note": "COI féminin singulier : le."
+  },
+  {
+   "depart": "Le ho vista stamattina.",
+   "solution": "L'ho vista stamattina.",
+   "cat": "correction",
+   "variantes": [
+    "Le ho viste stamattina."
+   ],
+   "cible": "Corrige l'erreur (au singulier) :",
+   "langueDepart": "it",
+   "note": "Au féminin singulier devant voyelle : la + ho = l'ho vista."
+  }
+ ]
+}

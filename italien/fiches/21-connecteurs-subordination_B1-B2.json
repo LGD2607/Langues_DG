@@ -1,0 +1,119 @@
+{
+ "id": "connecteurs_subordination_B1_B2",
+ "activite": "grammaire",
+ "niveau": "B1-B2",
+ "theme": "Connecteurs logiques et propositions circonstancielles (cause, but, concession, temps)",
+ "themeOrdre": 21,
+ "ordre": 1,
+ "titre": "Connecteurs logiques et modes dans les subordonnées",
+ "description": "Choix de l'indicatif ou du subjonctif selon les conjonctions : perché/poiché, affinché/perché (but), benché/sebbene/nonostante (concession), prima che (temps).",
+ "consigne": "Réponds en italien.",
+ "placeholder": "Écris la réponse en italien...",
+ "cours": {
+  "titre": "Cours : connecteurs logiques et modes",
+  "sections": [
+   {
+    "titre": "Conjonctions suivies de l'indicatif",
+    "points": [
+     "**Cause** : *perché, poiché, siccome, dato che* + indicatif (*Non esco **perché** piove* ; *Siccome è tardi, partiamo*)."
+    ]
+   },
+   {
+    "titre": "Conjonctions toujours suivies du subjonctif",
+    "tableau": {
+     "entetes": [
+      "Valeur",
+      "Connecteurs",
+      "Exemple"
+     ],
+     "lignes": [
+      [
+       "But",
+       "affinché, perché (+ but)",
+       "Ti spiego tutto affinché tu capisca."
+      ],
+      [
+       "Concession / opposition",
+       "benché, sebbene, nonostante, malgrado",
+       "Benché sia stanco, esce lo stesso."
+      ],
+      [
+       "Temps (antériorité)",
+       "prima che",
+       "Chiamami prima che tu parta."
+      ]
+     ]
+    },
+    "astuce": "Attention à **perché** : suivi de l'indicatif, il signifie « parce que » ; suivi du subjonctif, il peut exprimer le **but** (« afin que / pour que ») : *Parlo lentamente **perché** tu capisca*."
+   }
+  ]
+ },
+ "categories": [
+  {
+   "valeur": "indicatif",
+   "label": "Cause et indicatif",
+   "rappel": "**perché (parce que), poiché, siccome** + indicatif.",
+   "rappelOral": "Après perché au sens de parce que, poiché et siccome, utilise l'indicatif."
+  },
+  {
+   "valeur": "subjonctif",
+   "label": "But, concession, prima che + subjonctif",
+   "rappel": "**benché, sebbene, nonostante, affinché, prima che** imposent le subjonctif.",
+   "rappelOral": "Après benché, sebbene, nonostante, affinché et prima che, utilise toujours le subjonctif."
+  },
+  {
+   "valeur": "correction",
+   "label": "Correction d'erreurs",
+   "rappel": "Vérifie le mode après **benché / sebbene / prima che** (jamais l'indicatif).",
+   "rappelOral": "N'utilise jamais l'indicatif après benché, sebbene ou prima che."
+  }
+ ],
+ "items": [
+  {
+   "depart": "Benché lui (essere) molto giovane, ha molta esperienza.",
+   "solution": "Benché lui sia molto giovane, ha molta esperienza.",
+   "cat": "subjonctif",
+   "variantes": [
+    "Benché sia molto giovane, ha molta esperienza."
+   ],
+   "cible": "Complète avec le mode approprié :",
+   "langueDepart": "it",
+   "note": "benché + subjonctif présent : sia."
+  },
+  {
+   "depart": "Esco prima che (piovere).",
+   "solution": "Esco prima che piova.",
+   "cat": "subjonctif",
+   "cible": "Complète avec le mode approprié :",
+   "langueDepart": "it",
+   "note": "prima che + subjonctif présent : piova."
+  },
+  {
+   "depart": "Ti do il mio numero affinché tu (potere) chiamarmi.",
+   "solution": "Ti do il mio numero affinché tu possa chiamarmi.",
+   "cat": "subjonctif",
+   "variantes": [
+    "Ti do il mio numero affinché possa chiamarmi."
+   ],
+   "cible": "Complète avec le mode approprié :",
+   "langueDepart": "it",
+   "note": "affinché + subjonctif présent : possa."
+  },
+  {
+   "depart": "Siccome non (avere) la macchina, prendo il treno.",
+   "solution": "Siccome non ho la macchina, prendo il treno.",
+   "cat": "indicatif",
+   "cible": "Complète avec le mode approprié :",
+   "langueDepart": "it",
+   "note": "siccome + indicatif présent : ho."
+  },
+  {
+   "depart": "Sebbene è tardi, usciamo.",
+   "solution": "Sebbene sia tardi, usciamo.",
+   "cat": "correction",
+   "cible": "Corrige l'erreur de mode :",
+   "langueDepart": "it",
+   "note": "sebbene impose le subjonctif : sia."
+  }
+ ]
+}

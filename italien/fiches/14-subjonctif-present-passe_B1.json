@@ -1,0 +1,411 @@
+{
+ "id": "subjonctif_present_passe_B1",
+ "activite": "grammaire",
+ "niveau": "B1",
+ "theme": "Subjonctif (Congiuntivo presente e passato)",
+ "themeOrdre": 14,
+ "ordre": 1,
+ "titre": "Le subjonctif présent et passé",
+ "description": "Formation du congiuntivo presente et passato, verbes irréguliers (sia, abbia, vada, faccia, venga, possa, voglia, deva) et emplois obligatoires (opinion, volonté, doute, sentiment).",
+ "consigne": "Réponds en italien.",
+ "placeholder": "Écris la réponse en italien...",
+ "cours": {
+  "titre": "Cours : le subjonctif présent et passé",
+  "sections": [
+   {
+    "titre": "Formation du congiuntivo presente",
+    "texte": "Au subjonctif présent, les terminaisons sont **inversées** par rapport à l'indicatif : les verbes en **-are** prennent **-i**, et les verbes en **-ere / -ire** prennent **-a**. Les trois personnes du singulier (*io, tu, lui/lei*) sont **identiques**.",
+    "tableau": {
+     "entetes": [
+      "Personne",
+      "-are (parlare)",
+      "-ere (prendere)",
+      "-ire (partire)",
+      "-ire -isc- (capire)"
+     ],
+     "lignes": [
+      [
+       "che io",
+       "parli",
+       "prenda",
+       "parta",
+       "capisca"
+      ],
+      [
+       "che tu",
+       "parli",
+       "prenda",
+       "parta",
+       "capisca"
+      ],
+      [
+       "che lui / lei",
+       "parli",
+       "prenda",
+       "parta",
+       "capisca"
+      ],
+      [
+       "che noi",
+       "parliamo",
+       "prendiamo",
+       "partiamo",
+       "capiamo"
+      ],
+      [
+       "che voi",
+       "parliate",
+       "prendiate",
+       "partiate",
+       "capiate"
+      ],
+      [
+       "che loro",
+       "parlino",
+       "prendano",
+       "partano",
+       "capiscano"
+      ]
+     ]
+    },
+    "astuce": "Parce que les 3 personnes du singulier sont identiques (*che io parli, che tu parli, che lui parli*), on exprime souvent le **pronom sujet** au subjonctif pour éviter toute ambiguïté !"
+   },
+   {
+    "titre": "Les principaux verbes irréguliers au congiuntivo presente",
+    "tableau": {
+     "entetes": [
+      "Infinitif",
+      "io / tu / lui",
+      "noi",
+      "voi",
+      "loro"
+     ],
+     "lignes": [
+      [
+       "essere",
+       "sia",
+       "siamo",
+       "siate",
+       "siano"
+      ],
+      [
+       "avere",
+       "abbia",
+       "abbiamo",
+       "abbiate",
+       "abbiano"
+      ],
+      [
+       "andare",
+       "vada",
+       "andiamo",
+       "andiate",
+       "vadano"
+      ],
+      [
+       "fare",
+       "faccia",
+       "facciamo",
+       "facciate",
+       "facciano"
+      ],
+      [
+       "venire",
+       "venga",
+       "veniamo",
+       "veniate",
+       "vengano"
+      ],
+      [
+       "uscire",
+       "esca",
+       "usciamo",
+       "usciate",
+       "escano"
+      ],
+      [
+       "dire",
+       "dica",
+       "diciamo",
+       "diciate",
+       "dicano"
+      ],
+      [
+       "stare",
+       "stia",
+       "stiamo",
+       "stiate",
+       "stiano"
+      ],
+      [
+       "dare",
+       "dia",
+       "diamo",
+       "diate",
+       "diano"
+      ],
+      [
+       "potere",
+       "possa",
+       "possiamo",
+       "possiate",
+       "possano"
+      ],
+      [
+       "volere",
+       "voglia",
+       "vogliamo",
+       "vogliate",
+       "ogliano / vogliano"
+      ],
+      [
+       "dovere",
+       "deva / debba",
+       "dobbiamo",
+       "dobbiate",
+       "devano / debbano"
+      ],
+      [
+       "sapere",
+       "sappia",
+       "sappiamo",
+       "sappiate",
+       "sappiano"
+      ]
+     ]
+    }
+   },
+   {
+    "titre": "Quand utiliser le subjonctif en italien ?",
+    "texte": "Contrairement au français, l'italien utilise obligatoirement le subjonctif après les **verbes d'opinion** à la forme affirmative !",
+    "points": [
+     "**Opinion / pensée** : *Penso che, credo che, ritengo che, mi sembra che* + subjonctif (*Penso che Marco **sia** stanco*).",
+     "**Volonté / souhait / nécessité** : *Voglio che, spero che, preferisco che, bisogna che, è necessario che* + subjonctif.",
+     "**Doute / incertitude** : *Dubito che, non sono sicuro che* + subjonctif.",
+     "**Sentiment / émotion** : *Sono contento che, mi dispiace che, ho paura che* + subjonctif."
+    ],
+    "astuce": "Si le sujet de la principale et de la subordonnée est **identique**, on n'utilise **pas** *che + subjonctif*, mais **di + infinitif** : *Penso di partire domani* (et non *Penso che io parta*)."
+   },
+   {
+    "titre": "Le congiuntivo passato (antériorité)",
+    "texte": "Il exprime une action passée par rapport au verbe principal. Il se forme avec **essere ou avere au subjonctif présent** (*sia / abbia*) + **participe passé** : *Penso che Maria **sia già partita*** ; *Credo che loro **abbiano capito***."
+   },
+   {
+    "titre": "À retenir",
+    "points": [
+     "Terminaisons inversées : -are → **-i**, -ere/-ire → **-a** (3 personnes du singulier identiques).",
+     "**Penso che / Credo che** demandent toujours le **subjonctif** en italien.",
+     "Même sujet = **di + infinitif** (*Spero di venire*) ; sujets différents = **che + subjonctif** (*Spero che tu venga*)."
+    ]
+   }
+  ]
+ },
+ "categories": [
+  {
+   "valeur": "reguliers",
+   "label": "Subjonctif présent régulier",
+   "rappel": "-are → **-i, -i, -i, -iamo, -iate, -ino** · -ere/-ire → **-a, -a, -a, -iamo, -iate, -ano**.",
+   "rappelOral": "Au subjonctif présent, les terminaisons sont inversées : i pour les verbes en are, a pour les verbes en ere et ire."
+  },
+  {
+   "valeur": "irreguliers",
+   "label": "Subjonctif irrégulier",
+   "rappel": "**sia, abbia, vada, faccia, venga, esca, dica, stia, dia, possa, voglia, deva/debba, sappia**.",
+   "rappelOral": "Irréguliers essentiels : sia, abbia, vada, faccia, venga, possa, voglia, sappia."
+  },
+  {
+   "valeur": "passe",
+   "label": "Subjonctif passé",
+   "rappel": "**sia / abbia** + participe passé (*Penso che sia partito*, *Credo che abbiano finito*).",
+   "rappelOral": "Le subjonctif passé se forme avec sia ou abbia suivi du participe passé."
+  },
+  {
+   "valeur": "infinitif_vs_subj",
+   "label": "Subjonctif ou di + infinitif ?",
+   "rappel": "Même sujet → **di + infinitif** (*Credo di avere ragione*). Sujets différents → **che + subjonctif** (*Credo che tu abbia ragione*).",
+   "rappelOral": "Si c'est le même sujet, utilise di plus l'infinitif. Si les sujets sont différents, utilise che plus le subjonctif."
+  },
+  {
+   "valeur": "correction",
+   "label": "Correction d'erreurs",
+   "rappel": "En italien, **penso che / credo che** imposent le subjonctif (jamais l'indicatif).",
+   "rappelOral": "N'oublie pas qu'en italien, penso che et credo che exigent le subjonctif."
+  }
+ ],
+ "items": [
+  {
+   "depart": "Penso che lui (parlare) bene italiano.",
+   "solution": "Penso che lui parli bene italiano.",
+   "cat": "reguliers",
+   "variantes": [
+    "Penso che parli bene italiano."
+   ],
+   "cible": "Conjugue au congiuntivo presente :",
+   "langueDepart": "it",
+   "note": "parlare → parli."
+  },
+  {
+   "depart": "Credo che Maria (prendere) il treno.",
+   "solution": "Credo che Maria prenda il treno.",
+   "cat": "reguliers",
+   "cible": "Conjugue au congiuntivo presente :",
+   "langueDepart": "it",
+   "note": "prendere → prenda."
+  },
+  {
+   "depart": "Spero che voi (partire) in orario.",
+   "solution": "Spero che voi partiate in orario.",
+   "cat": "reguliers",
+   "variantes": [
+    "Spero che partiate in orario."
+   ],
+   "cible": "Conjugue au congiuntivo presente :",
+   "langueDepart": "it",
+   "note": "partire (voi) → partiate."
+  },
+  {
+   "depart": "Voglio che loro (finire) questo lavoro.",
+   "solution": "Voglio che loro finiscano questo lavoro.",
+   "cat": "reguliers",
+   "variantes": [
+    "Voglio che finiscano questo lavoro."
+   ],
+   "cible": "Conjugue au congiuntivo presente :",
+   "langueDepart": "it",
+   "note": "finire (-isc-) → finiscano."
+  },
+  {
+   "depart": "Mi sembra che tu (capire) tutto.",
+   "solution": "Mi sembra che tu capisca tutto.",
+   "cat": "reguliers",
+   "cible": "Conjugue au congiuntivo presente :",
+   "langueDepart": "it",
+   "note": "capire (-isc-) → capisca."
+  },
+  {
+   "depart": "Penso che Marco (essere) a casa.",
+   "solution": "Penso che Marco sia a casa.",
+   "cat": "irreguliers",
+   "cible": "Conjugue au congiuntivo presente :",
+   "langueDepart": "it",
+   "note": "essere → sia."
+  },
+  {
+   "depart": "Credo che loro (avere) ragione.",
+   "solution": "Credo che loro abbiano ragione.",
+   "cat": "irreguliers",
+   "variantes": [
+    "Credo che abbiano ragione."
+   ],
+   "cible": "Conjugue au congiuntivo presente :",
+   "langueDepart": "it",
+   "note": "avere → abbiano."
+  },
+  {
+   "depart": "Spero che tu (venire) alla festa.",
+   "solution": "Spero che tu venga alla festa.",
+   "cat": "irreguliers",
+   "cible": "Conjugue au congiuntivo presente :",
+   "langueDepart": "it",
+   "note": "venire → venga."
+  },
+  {
+   "depart": "Bisogna che noi (andare) subito.",
+   "solution": "Bisogna che noi andiamo subito.",
+   "cat": "irreguliers",
+   "variantes": [
+    "Bisogna che andiamo subito."
+   ],
+   "cible": "Conjugue au congiuntivo presente :",
+   "langueDepart": "it",
+   "note": "andare (noi) → andiamo."
+  },
+  {
+   "depart": "Dubito che lui (sapere) la verità.",
+   "solution": "Dubito che lui sappia la verità.",
+   "cat": "irreguliers",
+   "variantes": [
+    "Dubito che sappia la verità."
+   ],
+   "cible": "Conjugue au congiuntivo presente :",
+   "langueDepart": "it",
+   "note": "sapere → sappia."
+  },
+  {
+   "depart": "Penso che Giulia (fare) un buon lavoro.",
+   "solution": "Penso che Giulia faccia un buon lavoro.",
+   "cat": "irreguliers",
+   "cible": "Conjugue au congiuntivo presente :",
+   "langueDepart": "it",
+   "note": "fare → faccia."
+  },
+  {
+   "depart": "Credo che ieri lui (partire) presto.",
+   "solution": "Credo che ieri lui sia partito presto.",
+   "cat": "passe",
+   "variantes": [
+    "Credo che ieri sia partito presto."
+   ],
+   "cible": "Conjugue au congiuntivo passato :",
+   "langueDepart": "it",
+   "note": "partire + essere → sia partito."
+  },
+  {
+   "depart": "Penso che loro (capire) il problema.",
+   "solution": "Penso che loro abbiano capito il problema.",
+   "cat": "passe",
+   "variantes": [
+    "Penso che abbiano capito il problema."
+   ],
+   "cible": "Conjugue au congiuntivo passato :",
+   "langueDepart": "it",
+   "note": "capire + avere → abbiano capito."
+  },
+  {
+   "depart": "Io penso che io (essere) in ritardo. (même sujet)",
+   "solution": "Penso di essere in ritardo.",
+   "cat": "infinitif_vs_subj",
+   "variantes": [
+    "Io penso di essere in ritardo."
+   ],
+   "cible": "Transforme avec di + infinitif (même sujet) :",
+   "langueDepart": "it",
+   "note": "Même sujet → di + infinitif."
+  },
+  {
+   "depart": "Noi speriamo che noi (vincere). (même sujet)",
+   "solution": "Speriamo di vincere.",
+   "cat": "infinitif_vs_subj",
+   "variantes": [
+    "Noi speriamo di vincere."
+   ],
+   "cible": "Transforme avec di + infinitif (même sujet) :",
+   "langueDepart": "it",
+   "note": "Même sujet → di + infinitif."
+  },
+  {
+   "depart": "Penso che Marco è stanco.",
+   "solution": "Penso che Marco sia stanco.",
+   "cat": "correction",
+   "cible": "Corrige l'erreur :",
+   "langueDepart": "it",
+   "note": "Après penso che, le subjonctif est obligatoire (sia)."
+  },
+  {
+   "depart": "Credo che tu hai ragione.",
+   "solution": "Credo che tu abbia ragione.",
+   "cat": "correction",
+   "cible": "Corrige l'erreur :",
+   "langueDepart": "it",
+   "note": "Après credo che : subjonctif (abbia)."
+  },
+  {
+   "depart": "Voglio che lui viene domani.",
+   "solution": "Voglio che lui venga domani.",
+   "cat": "correction",
+   "cible": "Corrige l'erreur :",
+   "langueDepart": "it",
+   "note": "venire au subjonctif : venga."
+  }
+ ]
+}

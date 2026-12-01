@@ -1,0 +1,67 @@
+{
+ "id": "index_modules_CECRL_A1_C2",
+ "activite": "grammaire",
+ "niveau": "A1-C2",
+ "theme": "Index et cartographie complète de la progression grammaticale",
+ "themeOrdre": 30,
+ "ordre": 1,
+ "titre": "Index complet des modules de grammaire (A1 à C2)",
+ "description": "Table de référence récapitulant l'ensemble des modules de la progression (01 à 29), leurs niveaux CECRL et les notions associées.",
+ "consigne": "Réponds en italien.",
+ "placeholder": "Écris la réponse en italien...",
+ "cours": {
+  "titre": "Cartographie complète de la progression (A1 → C2)",
+  "sections": [
+   {
+    "titre": "Vue d'ensemble des niveaux",
+    "tableau": {
+     "entetes": [
+      "Plage de modules",
+      "Niveau CECRL",
+      "Axes grammaticaux couverts"
+     ],
+     "lignes": [
+      [
+       "01 – 08",
+       "A1",
+       "Articles, accords, prépositions, possessifs/démonstratifs, présent régulier/irrégulier/modaux"
+      ],
+      [
+       "09 – 13",
+       "A2",
+       "Passato prossimo, imperfetto, pronoms COD/COI/ci/ne, futur, conditionnel, comparatifs/superlatifs"
+      ],
+      [
+       "14 – 17",
+       "B1 – B2",
+       "Subjonctif présent/passé/imparfait/trapassato, pronoms combinés, hypothèses, passif, si passivant, relatifs, gérondif"
+      ],
+      [
+       "18 – 29",
+       "A1 – C2",
+       "Nuances C1, verbi procomplementari, alterati, dislocation/frase scissa, orthographe, concordance, connecteurs, impératif, prépositions, idiomes, irréguliers, pièges"
+      ]
+     ]
+    }
+   }
+  ]
+ },
+ "categories": [
+  {
+   "valeur": "bilan",
+   "label": "Checkpoint final",
+   "rappel": "Vérifie l'accord, le mode et le pronom appropriés à la phrase.",
+   "rappelOral": "Dernière vérification de maîtrise grammaticale."
+  }
+ ],
+ "items": [
+  {
+   "depart": "Se (potere - io), verrei volentieri.",
+   "solution": "Se potessi, verrei volentieri.",
+   "cat": "bilan",
+   "cible": "Complète l'hypothèse du 2e type :",
+   "langueDepart": "it",
+   "note": "Se + congiuntivo imperfetto (potessi) → condizionale presente (verrei)."
+  }
+ ]
+}

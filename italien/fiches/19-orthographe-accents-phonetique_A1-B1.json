@@ -1,0 +1,168 @@
+{
+ "id": "orthographe_accents_phonetique_A1_B1",
+ "activite": "grammaire",
+ "niveau": "A1-B1",
+ "theme": "Orthographe, accents graphiques, consonnes doubles et phonétique",
+ "themeOrdre": 19,
+ "ordre": 1,
+ "titre": "Orthographe italienne : accents, consonnes doubles et h muet",
+ "description": "Règles de l'accent grave et aigu en fin de mot, importance des consonnes doubles (doppie), rôle du h diacritique et graphies pi/gi/ci.",
+ "consigne": "Réponds en italien.",
+ "placeholder": "Écris la réponse en italien...",
+ "cours": {
+  "titre": "Cours : orthographe, accents et consonnes doubles",
+  "sections": [
+   {
+    "titre": "Les accents en fin de mot",
+    "texte": "En italien, on n'écrit pas d'accent sur les mots polysyllabiques sauf sur la **dernière voyelle accentuée** (mots tronqués / *parole tronche*). La règle générale est l'**accent grave** (**à, è, ì, ò, ù**), avec quelques exceptions d'accent aigu (**é**, comme *perché, poiché, benché*).",
+    "points": [
+     "Monosyllabes : **è** (verbe essere) vs **e** (et) ; **dì** (jour) vs **di** (de) ; **sì** (oui) vs **si** (se/on) ; **lì / là** (là) vs **li / la** (pronoms).",
+     "Ne pas écrire d'accent sur **fa, sta, da, sa, do, so, va, fu** (sauf *dà* = il donne, pour le distinguer de *da* préposition)."
+    ]
+   },
+   {
+    "titre": "Consonnes doubles (le doppie) et sens",
+    "texte": "La gémination (prononciation appuyée et allongée de la consonne) est **distinctive** en italien : changer une consonne simple en consonne double peut changer complètement le sens du mot.",
+    "tableau": {
+     "entetes": [
+      "Consonne simple",
+      "Sens",
+      "Consonne double",
+      "Sens"
+     ],
+     "lignes": [
+      [
+       "pala",
+       "pelle",
+       "palla",
+       "balle / ballon"
+      ],
+      [
+       "casa",
+       "maison",
+       "cassa",
+       "caisse"
+      ],
+      [
+       "fato",
+       "destin",
+       "fatto",
+       "fait"
+      ],
+      [
+       "pena",
+       "peine",
+       "penna",
+       "stylo / plume"
+      ],
+      [
+       "ano",
+       "anus",
+       "anno",
+       "année"
+      ]
+     ]
+    }
+   },
+   {
+    "titre": "Le rôle du h et les groupes c / g + i / e",
+    "points": [
+     "**h** est toujours muet en italien. Il sert à durcir **c** et **g** devant **e / i** (*che, chi, ghe, ghi*) et à distinguer *ho, hai, ha, hanno* de *o, ai, a, anno*.",
+     "Devant **a, o, u**, **c** et **g** sont déjà durs : on n'ajoute **pas** de **h** (*casa, gomma, pagare, cercare*), sauf au futur/conditionnel (*pagherò, cercherò*)."
+    ]
+   }
+  ]
+ },
+ "categories": [
+  {
+   "valeur": "accents",
+   "label": "Accents graphiques",
+   "rappel": "Distingue **è** (est) de **e** (et), **sì** (oui) de **si**, **dà** (donne) de **da**, et accentue la finale tronquée (*città, università, perché*).",
+   "rappelOral": "Vérifie l'accent sur è verbe être, sì oui, dà il donne, et sur la dernière voyelle des mots accentués à la fin."
+  },
+  {
+   "valeur": "doppie",
+   "label": "Consonnes doubles",
+   "rappel": "Attention aux paires fréquentes : **anno** (année), **fatto** (fait), **cassa** (caisse), **palla** (balle).",
+   "rappelOral": "N'oublie pas les consonnes doubles dans anno, fatto, cassa ou palla."
+  },
+  {
+   "valeur": "h_graphie",
+   "label": "Graphie et h",
+   "rappel": "**h** uniquement dans *ho, hai, ha, hanno* et pour durcir *c/g* devant *e/i* (*chi, che, ghi, ghe*).",
+   "rappelOral": "N'utilise h que dans avoir et devant e ou i pour garder un son dur c ou g."
+  },
+  {
+   "valeur": "correction",
+   "label": "Correction d'erreurs",
+   "rappel": "Repère l'oubli d'accent sur **è / perché / città** ou l'absence de consonne double.",
+   "rappelOral": "Corrige l'orthographe en vérifiant accents et consonnes doubles."
+  }
+ ],
+ "items": [
+  {
+   "depart": "Marco … (essere) italiano e Maria … (essere) francese.",
+   "solution": "Marco è italiano e Maria è francese.",
+   "cat": "accents",
+   "cible": "Complète avec è ou e :",
+   "langueDepart": "it",
+   "note": "è = verbe essere ; e = et."
+  },
+  {
+   "depart": "Andiamo al mare? — … (oui), andiamo!",
+   "solution": "Sì, andiamo!",
+   "cat": "accents",
+   "cible": "Complète avec sì ou si :",
+   "langueDepart": "it",
+   "note": "sì (oui) porte un accent grave."
+  },
+  {
+   "depart": "Studio l'italiano … (parce que) mi piace molto.",
+   "solution": "Studio l'italiano perché mi piace molto.",
+   "cat": "accents",
+   "cible": "Complète avec perché :",
+   "langueDepart": "it",
+   "note": "perché s'écrit avec un accent aigu final."
+  },
+  {
+   "depart": "Ho venti … (année) di esperienza.",
+   "solution": "Ho venti anni di esperienza.",
+   "cat": "doppie",
+   "cible": "Complète avec le bon mot (singulier/pluriel) :",
+   "langueDepart": "it",
+   "note": "anno → anni (avec deux n)."
+  },
+  {
+   "depart": "Non ho … (fait) i compiti.",
+   "solution": "Non ho fatto i compiti.",
+   "cat": "doppie",
+   "cible": "Complète avec le participe passé :",
+   "langueDepart": "it",
+   "note": "fatto prend deux t."
+  },
+  {
+   "depart": "Chi … (avoir - 3e pers. sing.) la chiave?",
+   "solution": "Chi ha la chiave?",
+   "cat": "h_graphie",
+   "cible": "Complète avec ha ou a :",
+   "langueDepart": "it",
+   "note": "avoir à la 3e personne : ha (avec h)."
+  },
+  {
+   "depart": "Lui a venti ani.",
+   "solution": "Lui ha venti anni.",
+   "cat": "correction",
+   "cible": "Corrige l'orthographe :",
+   "langueDepart": "it",
+   "note": "ha (verbe avere) + anni (deux n)."
+  },
+  {
+   "depart": "E molto bello, perche studio sempre.",
+   "solution": "È molto bello, perché studio sempre.",
+   "cat": "correction",
+   "cible": "Corrige les accents :",
+   "langueDepart": "it",
+   "note": "È (verbe essere) et perché (accent aigu)."
+  }
+ ]
+}

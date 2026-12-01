@@ -1,0 +1,297 @@
+{
+ "id": "pronoms_combines_temps_composes_B1",
+ "activite": "grammaire",
+ "niveau": "B1",
+ "theme": "Pronoms combinés et temps composés (Trapassato & Futuro anteriore)",
+ "themeOrdre": 15,
+ "ordre": 1,
+ "titre": "Les pronoms combinés, le trapassato prossimo et le futuro anteriore",
+ "description": "Combinaison COI + COD/ne (me lo, te la, glielo, ce ne), plus-que-parfait (trapassato prossimo) et futur antérieur (futuro anteriore).",
+ "consigne": "Réponds en italien.",
+ "placeholder": "Écris la réponse en italien...",
+ "cours": {
+  "titre": "Cours : pronoms combinés, trapassato et futuro anteriore",
+  "sections": [
+   {
+    "titre": "Les pronoms combinés (COI + COD / ne)",
+    "texte": "Quand un verbe a à la fois un pronom indirect (**mi, ti, gli, le, ci, vi**) et un pronom direct (**lo, la, li, le**) ou **ne**, le pronom indirect se place **en premier** et change son **-i** en **-e**. À la 3e personne, **gli** et **le** deviennent tous deux **glie-** et se soudent en **un seul mot** avec le second pronom.",
+    "tableau": {
+     "entetes": [
+      "COI",
+      "+ lo",
+      "+ la",
+      "+ li",
+      "+ le",
+      "+ ne"
+     ],
+     "lignes": [
+      [
+       "mi",
+       "me lo",
+       "me la",
+       "me li",
+       "me le",
+       "me ne"
+      ],
+      [
+       "ti",
+       "te lo",
+       "te la",
+       "te li",
+       "te le",
+       "te ne"
+      ],
+      [
+       "gli / le (lui / elle / leur)",
+       "glielo",
+       "gliela",
+       "glieli",
+       "gliele",
+       "gliene"
+      ],
+      [
+       "ci",
+       "ce lo",
+       "ce la",
+       "ce li",
+       "ce le",
+       "ce ne"
+      ],
+      [
+       "vi",
+       "ve lo",
+       "ve la",
+       "ve li",
+       "ve le",
+       "ve ne"
+      ]
+     ]
+    },
+    "exemples": [
+     {
+      "it": "Mi dai il libro? — Sì, te lo do subito.",
+      "fr": "Tu me donnes le livre ? — Oui, je te le donne tout de suite."
+     },
+     {
+      "it": "Hai mandato la mail a Maria? — Sì, gliel'ho mandata.",
+      "fr": "Tu as envoyé le mail à Maria ? — Oui, je le lui ai envoyé."
+     }
+    ],
+    "astuce": "Au *passato prossimo*, le participe passé s'accorde toujours avec le pronom COD (**lo, la, li, le**) : *Me **li** ha portat**i*** ; *Glie**le** ho dat**e***."
+   },
+   {
+    "titre": "Le trapassato prossimo (plus-que-parfait)",
+    "texte": "Il exprime une action passée **antérieure** à une autre action passée. Il se forme avec **essere ou avere à l'imperfetto** (*ero / avevo*) + **participe passé**.",
+    "exemples": [
+     {
+      "it": "Quando sono arrivato alla stazione, il treno era già partito.",
+      "fr": "Quand je suis arrivé à la gare, le train était déjà parti."
+     },
+     {
+      "it": "Non ho mangiato perché avevo già cenato.",
+      "fr": "Je n'ai pas mangé parce que j'avais déjà dîné."
+     }
+    ]
+   },
+   {
+    "titre": "Le futuro anteriore (futur antérieur)",
+    "texte": "Il se forme avec **essere ou avere au futur simple** (*sarò / avrò*) + **participe passé**. Il a deux emplois majeurs en italien :",
+    "points": [
+     "**Antériorité dans le futur** (après *quando, appena, dopo che*) : *Quando **avrò finito** il lavoro, uscirò.* (Quand j'aurai fini le travail, je sortirai.)",
+     "**Supposition / probabilité dans le passé** : *Perché Marco non è venuto? — **Avrà perso** il treno.* (Il aura raté / Il a dû rater le train.)"
+    ]
+   },
+   {
+    "titre": "À retenir",
+    "points": [
+     "Pronoms combinés : **me lo, te la, ce ne**, et **glielo / gliela / glieli / gliele / gliene** soudés en un seul mot (pour lui, elle et leur).",
+     "**Trapassato prossimo** = *ero / avevo* + participe passé.",
+     "**Futuro anteriore** = *sarò / avrò* + participe passé (futur antérieur + supposition dans le passé)."
+    ]
+   }
+  ]
+ },
+ "categories": [
+  {
+   "valeur": "combines",
+   "label": "Pronoms combinés",
+   "rappel": "mi/ti/ci/vi → **me/te/ce/ve** + lo/la/li/le/ne. 3e pers. (lui, elle, leur) → **glielo, gliela, glieli, gliele, gliene** en un mot.",
+   "rappelOral": "Dans les pronoms combinés, mi devient me, ti devient te, et à la troisième personne glielo s'écrit en un seul mot."
+  },
+  {
+   "valeur": "trapassato",
+   "label": "Trapassato prossimo",
+   "rappel": "**ero / avevo** + participe passé (action passée avant une autre action passée).",
+   "rappelOral": "Le trapassato prossimo se forme avec ero ou avevo suivi du participe passé."
+  },
+  {
+   "valeur": "futuro_ant",
+   "label": "Futuro anteriore",
+   "rappel": "**sarò / avrò** + participe passé (antériorité dans le futur ou supposition dans le passé).",
+   "rappelOral": "Le futuro anteriore se forme avec sarò ou avrò suivi du participe passé."
+  },
+  {
+   "valeur": "traduction",
+   "label": "Traduction",
+   "rappel": "Attention à l'ordre en italien : toujours **COI + COD** (*me lo*, *glielo*, jamais *lo mi*).",
+   "rappelOral": "En italien, l'ordre est toujours pronom indirect puis pronom direct : me lo, glielo."
+  },
+  {
+   "valeur": "correction",
+   "label": "Correction d'erreurs",
+   "rappel": "Vérifie la soudure de **glielo**, le changement **i → e** (*me lo*), et l'auxiliaire *essere/avere*.",
+   "rappelOral": "Repère l'erreur sur glielo en un mot, me lo avec un e, ou le choix de l'auxiliaire."
+  }
+ ],
+ "items": [
+  {
+   "depart": "Mi presti la macchina? — Sì, … presto.",
+   "solution": "Sì, te la presto.",
+   "cat": "combines",
+   "cible": "Remplace par les pronoms combinés :",
+   "langueDepart": "it",
+   "note": "a te (ti → te) + la macchina (la) = te la."
+  },
+  {
+   "depart": "Porti il caffè a Marco? — Sì, … porto.",
+   "solution": "Sì, glielo porto.",
+   "cat": "combines",
+   "cible": "Remplace par les pronoms combinés :",
+   "langueDepart": "it",
+   "note": "a Marco (gli) + il caffè (lo) = glielo."
+  },
+  {
+   "depart": "Dai le chiavi a Maria? — Sì, … do.",
+   "solution": "Sì, gliele do.",
+   "cat": "combines",
+   "cible": "Remplace par les pronoms combinés :",
+   "langueDepart": "it",
+   "note": "a Maria (le → glie-) + le chiavi (le) = gliele."
+  },
+  {
+   "depart": "Ci mandi queste foto? — Sì, … mando.",
+   "solution": "Sì, ve le mando.",
+   "cat": "combines",
+   "cible": "Remplace par les pronoms combinés :",
+   "langueDepart": "it",
+   "note": "a voi (vi → ve) + queste foto (le) = ve le."
+  },
+  {
+   "depart": "Hai comprato i biglietti per noi? — Sì, … (comprare).",
+   "solution": "Sì, ve li ho comprati.",
+   "cat": "combines",
+   "variantes": [
+    "Sì, ce li ho comprati."
+   ],
+   "cible": "Réponds au passato prossimo avec les pronoms :",
+   "langueDepart": "it",
+   "note": "ve li + ho comprati (accord masculin pluriel)."
+  },
+  {
+   "depart": "Quando sono arrivato, Maria (uscire) già.",
+   "solution": "Quando sono arrivato, Maria era già uscita.",
+   "cat": "trapassato",
+   "cible": "Conjugue au trapassato prossimo :",
+   "langueDepart": "it",
+   "note": "uscire + essere (imperfetto) → era uscita."
+  },
+  {
+   "depart": "Non avevo fame perché (mangiare) prima.",
+   "solution": "Non avevo fame perché avevo mangiato prima.",
+   "cat": "trapassato",
+   "cible": "Conjugue au trapassato prossimo :",
+   "langueDepart": "it",
+   "note": "mangiare + avere (imperfetto) → avevo mangiato."
+  },
+  {
+   "depart": "I ragazzi non c'erano perché (andare) al mare.",
+   "solution": "I ragazzi non c'erano perché erano andati al mare.",
+   "cat": "trapassato",
+   "cible": "Conjugue au trapassato prossimo :",
+   "langueDepart": "it",
+   "note": "andare + essere → erano andati."
+  },
+  {
+   "depart": "Appena io (finire) di studiare, ti chiamerò.",
+   "solution": "Appena io avrò finito di studiare, ti chiamerò.",
+   "cat": "futuro_ant",
+   "variantes": [
+    "Appena avrò finito di studiare, ti chiamerò."
+   ],
+   "cible": "Conjugue au futuro anteriore :",
+   "langueDepart": "it",
+   "note": "finire + avere (futur) → avrò finito."
+  },
+  {
+   "depart": "Marco non risponde: forse (partire) già.",
+   "solution": "Marco non risponde: forse sarà già partito.",
+   "cat": "futuro_ant",
+   "variantes": [
+    "Marco non risponde: sarà già partito."
+   ],
+   "cible": "Exprime la supposition au futuro anteriore :",
+   "langueDepart": "it",
+   "note": "partire + essere (futur) → sarà partito."
+  },
+  {
+   "depart": "Quando voi (arrivare) a casa, avvisatemi.",
+   "solution": "Quando voi sarete arrivati a casa, avvisatemi.",
+   "cat": "futuro_ant",
+   "variantes": [
+    "Quando sarete arrivati a casa, avvisatemi.",
+    "Quando sarete arrivate a casa, avvisatemi."
+   ],
+   "cible": "Conjugue au futuro anteriore :",
+   "langueDepart": "it",
+   "note": "arrivare + essere → sarete arrivati/e."
+  },
+  {
+   "depart": "Je te le dis.",
+   "solution": "Te lo dico.",
+   "cat": "traduction",
+   "cible": "Traduis en italien :",
+   "langueDepart": "fr",
+   "note": "ti → te + lo = te lo."
+  },
+  {
+   "depart": "Je le lui ai donné (à elle).",
+   "solution": "Gliel'ho dato.",
+   "cat": "traduction",
+   "cible": "Traduis en italien :",
+   "langueDepart": "fr",
+   "note": "le → glie- + lo + ho = gliel'ho dato."
+  },
+  {
+   "depart": "Quand je suis arrivé, il était déjà parti.",
+   "solution": "Quando sono arrivato, era già partito.",
+   "cat": "traduction",
+   "cible": "Traduis en italien :",
+   "langueDepart": "fr",
+   "note": "trapassato prossimo : era già partito."
+  },
+  {
+   "depart": "Mi lo dai domani.",
+   "solution": "Me lo dai domani.",
+   "cat": "correction",
+   "cible": "Corrige l'erreur :",
+   "langueDepart": "it",
+   "note": "mi devient me devant lo : me lo."
+  },
+  {
+   "depart": "Gli lo porto subito.",
+   "solution": "Glielo porto subito.",
+   "cat": "correction",
+   "cible": "Corrige l'erreur :",
+   "langueDepart": "it",
+   "note": "gli + lo s'écrit en un seul mot : glielo."
+  },
+  {
+   "depart": "Quando sono arrivato, il treno aveva partito.",
+   "solution": "Quando sono arrivato, il treno era partito.",
+   "cat": "correction",
+   "cible": "Corrige l'erreur :",
+   "langueDepart": "it",
+   "note": "partire se conjugue avec essere : era partito."
+  }
+ ]
+}

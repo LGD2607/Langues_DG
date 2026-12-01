@@ -1,0 +1,230 @@
+{
+ "id": "nuances_alterati_focalisation_C1_C2",
+ "activite": "grammaire",
+ "niveau": "C1-C2",
+ "theme": "Nuances modales, verbes pronominaux/phraséologiques, alterati et focalisation",
+ "themeOrdre": 18,
+ "ordre": 1,
+ "titre": "Nuances avancées, verbi procomplementari, alterati et syntaxe expressive",
+ "description": "Conditionnel de dissociation, subjonctif indépendant, verbes pronominaux idiomatiques (farcela, andarsene, cavarsela), suffixes d'altération (-ino, -one, -accio) et dislocation / frase scissa.",
+ "consigne": "Réponds en italien.",
+ "placeholder": "Écris la réponse en italien...",
+ "cours": {
+  "titre": "Cours : nuances C1-C2, idiomatismes et syntaxe expressive",
+  "sections": [
+   {
+    "titre": "Nuances modales avancées (C1)",
+    "points": [
+     "**Conditionnel de dissociation (journalistique)** : exprime une information non confirmée par le locuteur (*Secondo i giornali, il presidente **avrebbe deciso** di dimettersi* = aurait décidé).",
+     "**Subjonctif indépendant (optatif / dubitatif)** : employé sans proposition principale avec *magari, che, chissà che* (*Magari **fosse** vero!* = Si seulement c'était vrai ! ; *Che **sia** già arrivato?* = Serait-il déjà arrivé ?).",
+     "**Imparfait contrefactuel (familier)** : remplace le 3e type d'hypothèse à l'oral (*Se me lo **dicevi** prima, **venivo** anch'io*)."
+    ]
+   },
+   {
+    "titre": "Les verbes pronominaux idiomatiques (Verbi procomplementari)",
+    "tableau": {
+     "entetes": [
+      "Verbe",
+      "Sens",
+      "Exemple"
+     ],
+     "lignes": [
+      [
+       "farcela",
+       "réussir, y arriver",
+       "Non ce la faccio più! (Je n'en peux plus !)"
+      ],
+      [
+       "andarsene",
+       "s'en aller, partir",
+       "Me ne vado. / Se n'è andato."
+      ],
+      [
+       "cavarsela",
+       "s'en sortir, se débrouiller",
+       "Me la cavo bene in italiano."
+      ],
+      [
+       "prendersela",
+       "se vexer, le prendre mal",
+       "Non te la prendere!"
+      ],
+      [
+       "avercela con qualcuno",
+       "en vouloir à quelqu'un",
+       "Ce l'hai con me?"
+      ]
+     ]
+    }
+   },
+   {
+    "titre": "Les noms et adjectifs altérés (Alterati)",
+    "points": [
+     "**Diminutifs** : **-ino, -etto, -ello** (*un attimino, una casetta, un alberello*). Atténuation : *un po' carino, freschetto*.",
+     "**Augmentatifs** : **-one** (*un librone, un omone*). Attention : certains noms féminins deviennent **masculins** en *-one* (*la donna → il donnone*, *la porta → il portone*). Faux altérés (*finti alterati*) : *il mattone* (la brique, pas un grand fou !), *il burrone* (le ravin).",
+     "**Péjoratifs / affectueux** : **-accio** (*un tempaccio, una parolaccia*), **-uccio** (*calduccio, cavalluccio*)."
+    ]
+   },
+   {
+    "titre": "Focalisation : dislocation et phrase clivée (Frase scissa)",
+    "points": [
+     "**Dislocation à gauche (avec reprise pronominale obligatoire)** : *Il caffè, **lo** prendo senza zucchero* ; *A Marco, **gli** ho già parlato*.",
+     "**Phrase clivée (*frase scissa*)** : **È / Sono + élément focalisé + che / a + verbe** (*È Marco che ha telefonato* ; *Sei tu a dover decidere*)."
+    ]
+   }
+  ]
+ },
+ "categories": [
+  {
+   "valeur": "nuances",
+   "label": "Nuances modales (C1)",
+   "rappel": "Conditionnel journalistique (*avrebbe detto*), subjonctif indépendant (*Magari fosse vero!*), passif avec *andare* (*va fatto*).",
+   "rappelOral": "Maîtrise le conditionnel journalistique, le subjonctif indépendant après magari, et le passif d'obligation avec andare."
+  },
+  {
+   "valeur": "procomp",
+   "label": "Verbi procomplementari",
+   "rappel": "**farcela, andarsene, cavarsela, prendersela, avercela con** (attention à la place des pronoms).",
+   "rappelOral": "Conjugue les verbes idiomatiques comme farcela, andarsene et cavarsela avec les deux pronoms."
+  },
+  {
+   "valeur": "alterati",
+   "label": "Alterati (suffixes)",
+   "rappel": "**-ino/-etto** (diminutif), **-one** (augmentatif), **-accio** (péjoratif). Attention aux *finti alterati* (*mattone*).",
+   "rappelOral": "Utilise les suffixes ino et etto pour diminuer, one pour augmenter, et accio pour le péjoratif."
+  },
+  {
+   "valeur": "syntaxe",
+   "label": "Dislocation et frase scissa",
+   "rappel": "Dislocation à gauche = reprise pronominale obligatoire (*Il pane, **l'**ho comprato*). Clivée = **È ... che / a**.",
+   "rappelOral": "Dans une dislocation à gauche, reprends toujours le complément par un pronom."
+  },
+  {
+   "valeur": "correction",
+   "label": "Correction d'erreurs",
+   "rappel": "Vérifie la reprise pronominale dans la dislocation, l'accord de *andarsene* (*se n'è andata*) et *magari + subjonctif imparfait*.",
+   "rappelOral": "Repère l'erreur sur la reprise pronominale, l'accord de andarsene ou le mode après magari."
+  }
+ ],
+ "items": [
+  {
+   "depart": "Magari (essere) vero! (souhait irréalisable)",
+   "solution": "Magari fosse vero!",
+   "cat": "nuances",
+   "cible": "Conjugue au subjonctif indépendant :",
+   "langueDepart": "it",
+   "note": "magari + congiuntivo imperfetto : fosse."
+  },
+  {
+   "depart": "Secondo la stampa, il ministro (dimettersi - cond. passé).",
+   "solution": "Secondo la stampa, il ministro si sarebbe dimesso.",
+   "cat": "nuances",
+   "cible": "Exprime la réserve journalistique :",
+   "langueDepart": "it",
+   "note": "Conditionnel passé de dissociation : si sarebbe dimesso."
+  },
+  {
+   "depart": "Questo modulo (andare - devoir) compilato in stampatello.",
+   "solution": "Questo modulo va compilato in stampatello.",
+   "cat": "nuances",
+   "cible": "Exprime l'obligation passive avec andare :",
+   "langueDepart": "it",
+   "note": "andare + participe passé = devoir être + participe."
+  },
+  {
+   "depart": "Io (andarsene) subito.",
+   "solution": "Me ne vado subito.",
+   "cat": "procomp",
+   "variantes": [
+    "Io me ne vado subito."
+   ],
+   "cible": "Conjugue au présent :",
+   "langueDepart": "it",
+   "note": "andarsene (io) → me ne vado."
+  },
+  {
+   "depart": "Maria (andarsene) ieri sera.",
+   "solution": "Maria se n'è andata ieri sera.",
+   "cat": "procomp",
+   "cible": "Conjugue au passato prossimo :",
+   "langueDepart": "it",
+   "note": "andarsene au féminin singulier : se n'è andata."
+  },
+  {
+   "depart": "Non preoccuparti, noi (cavarsela) sempre.",
+   "solution": "Non preoccuparti, noi ce la caviamo sempre.",
+   "cat": "procomp",
+   "variantes": [
+    "Non preoccuparti, ce la caviamo sempre."
+   ],
+   "cible": "Conjugue au présent :",
+   "langueDepart": "it",
+   "note": "cavarsela (noi) → ce la caviamo."
+  },
+  {
+   "depart": "Non (prendersela - tu, impératif négatif)!",
+   "solution": "Non te la prendere!",
+   "cat": "procomp",
+   "variantes": [
+    "Non prendertela!"
+   ],
+   "cible": "Conjugue à l'impératif négatif (tu) :",
+   "langueDepart": "it",
+   "note": "Impératif négatif tu : non te la prendere / non prendertela."
+  },
+  {
+   "depart": "Che brutto tempo! → Che (tempo - péjoratif)!",
+   "solution": "Che tempaccio!",
+   "cat": "alterati",
+   "cible": "Forme le nom altéré péjoratif :",
+   "langueDepart": "it",
+   "note": "tempo + -accio → tempaccio."
+  },
+  {
+   "depart": "Un piccolo momento → Un (momento - diminutif) / Un attimo → Un (attimo - diminutif).",
+   "solution": "Un attimino.",
+   "cat": "alterati",
+   "variantes": [
+    "Un momentino."
+   ],
+   "cible": "Forme le diminutif courant :",
+   "langueDepart": "it",
+   "note": "attimo → attimino (ou momento → momentino)."
+  },
+  {
+   "depart": "Ho già comprato il pane. → Il pane, … (dislocation à gauche).",
+   "solution": "Il pane, l'ho già comprato.",
+   "cat": "syntaxe",
+   "cible": "Transforme avec une dislocation à gauche :",
+   "langueDepart": "it",
+   "note": "Reprise obligatoire du COD par l'."
+  },
+  {
+   "depart": "Marco ha rotto il vaso. → … (frase scissa sur Marco).",
+   "solution": "È Marco che ha rotto il vaso.",
+   "cat": "syntaxe",
+   "variantes": [
+    "È stato Marco a rompere il vaso."
+   ],
+   "cible": "Mets en relief avec une frase scissa :",
+   "langueDepart": "it",
+   "note": "È Marco che..."
+  },
+  {
+   "depart": "Il caffè, prendo amaro (dislocation).",
+   "solution": "Il caffè, lo prendo amaro.",
+   "cat": "correction",
+   "cible": "Corrige la dislocation à gauche :",
+   "langueDepart": "it",
+   "note": "En italien, le pronom de reprise (lo) est obligatoire dans une dislocation à gauche."
+  },
+  {
+   "depart": "Magari sarebbe vero!",
+   "solution": "Magari fosse vero!",
+   "cat": "correction",
+   "cible": "Corrige l'erreur :",
+   "langueDepart": "it",
+   "note": "Après magari (souhait), on utilise le subjonctif imparfait (fosse), jamais le conditionnel."
+  }
+ ]
+}
