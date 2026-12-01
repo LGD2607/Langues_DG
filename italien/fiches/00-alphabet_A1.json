@@ -1,0 +1,538 @@
+{
+ "id": "alphabet_italien_A1",
+ "activite": "alphabet",
+ "niveau": "A1",
+ "theme": "Alphabet italien, son de chaque lettre seule et exemples de prononciation",
+ "themeOrdre": 0,
+ "ordre": 1,
+ "titre": "L'alphabet italien : nom, son de la lettre seule et exemples",
+ "description": "Prononciation de toutes les lettres de l'alphabet (21 lettres traditionnelles + 5 lettres étrangères), son de la lettre seule et mots exemples pour chaque lettre.",
+ "consigne": "Réponds en italien.",
+ "placeholder": "Écris la réponse en italien...",
+ "cours": {
+  "titre": "Cours : toutes les lettres, leur son isolé et des exemples",
+  "sections": [
+   {
+    "titre": "Les 21 lettres traditionnelles : nom, son isolé et exemples",
+    "texte": "Chaque lettre de l'alphabet italien possède un **nom** (utilisé pour épeler) et un **son** quand elle est prononcée seule ou dans un mot. Certaines consonnes changent de son selon la voyelle qui suit.",
+    "tableau": {
+     "entetes": [
+      "Lettre",
+      "Nom",
+      "Son de la lettre seule / de base",
+      "Exemples de mots"
+     ],
+     "lignes": [
+      [
+       "A",
+       "a",
+       "[a] voyelle ouverte et nette",
+       "amico, casa, pasta"
+      ],
+      [
+       "B",
+       "bi",
+       "[b] consonne labiale voisée",
+       "bello, barca, libro"
+      ],
+      [
+       "C",
+       "ci",
+       "[k] devant a/o/u (son de base/dur) ; [tʃ] devant e/i (son doux)",
+       "casa, cane, cena, città"
+      ],
+      [
+       "D",
+       "di",
+       "[d] consonne dentale voisée",
+       "domani, dado, strada"
+      ],
+      [
+       "E",
+       "e",
+       "[e] ou [ɛ] voyelle claire/ouverte",
+       "estate, erba, caffè"
+      ],
+      [
+       "F",
+       "effe",
+       "[f] consonne labio-dentale sourde",
+       "festa, foglio, caffè"
+      ],
+      [
+       "G",
+       "gi",
+       "[ɡ] devant a/o/u (son de base/dur) ; [dʒ] devant e/i (son doux)",
+       "gatto, gola, gelato, giro"
+      ],
+      [
+       "H",
+       "acca",
+       "Muet [∅] (ne produit aucun son isolé)",
+       "ho, hai, ha, hanno, che, ghiro"
+      ],
+      [
+       "I",
+       "i",
+       "[i] voyelle fermée (« i »)",
+       "isola, idea, amici"
+      ],
+      [
+       "L",
+       "elle",
+       "[l] consonne latérale claire",
+       "luna, latte, tavolo"
+      ],
+      [
+       "M",
+       "emme",
+       "[m] consonne bilabiale nasale",
+       "mare, mano, mamma"
+      ],
+      [
+       "N",
+       "enne",
+       "[n] consonne dentale nasale",
+       "notte, nave, luna"
+      ],
+      [
+       "O",
+       "o",
+       "[o] ou [ɔ] voyelle arrondie",
+       "ora, occhio, porto"
+      ],
+      [
+       "P",
+       "pi",
+       "[p] consonne bilabiale sourde",
+       "pane, porta, mappa"
+      ],
+      [
+       "Q",
+       "cu",
+       "[k] toujours suivi de u + voyelle ([kw])",
+       "quadro, qui, quanto"
+      ],
+      [
+       "R",
+       "erre",
+       "[r] consonne vibrante (roulée/battue)",
+       "roma, rosa, treno"
+      ],
+      [
+       "S",
+       "esse",
+       "[s] sourd (sole, casa) ou [z] sonore (rosa, sbaglio)",
+       "sole, sale, rosa, scala"
+      ],
+      [
+       "T",
+       "ti",
+       "[t] consonne dentale sourde",
+       "tavolo, treno, notte"
+      ],
+      [
+       "U",
+       "u",
+       "[u] voyelle fermée arrondie (« ou »)",
+       "uva, ultimo, musica"
+      ],
+      [
+       "V",
+       "vu / vi",
+       "[v] consonne labio-dentale voisée",
+       "vino, vento, tavola"
+      ],
+      [
+       "Z",
+       "zeta",
+       "[ts] sourd (pizza, grazie) ou [dz] sonore (zero, zona)",
+       "zero, zaino, pizza, grazie"
+      ]
+     ]
+    }
+   },
+   {
+    "titre": "Les 5 lettres étrangères (j, k, w, x, y)",
+    "texte": "Utilisées dans les emprunts linguistiques, sigles et noms propres, elles ont chacune un nom et une prononciation associée.",
+    "tableau": {
+     "entetes": [
+      "Lettre",
+      "Nom",
+      "Son de la lettre seule / de base",
+      "Exemples de mots"
+     ],
+     "lignes": [
+      [
+       "J",
+       "i lunga",
+       "[j] semi-consonne (« y ») ou [dʒ] selon l'emprunt",
+       "jeans, jolly, jesolo"
+      ],
+      [
+       "K",
+       "cappa",
+       "[k] consonne vélaire sourde",
+       "kiwi, karaoke, koala"
+      ],
+      [
+       "W",
+       "doppia vu / doppia vi",
+       "[w] ou [v] selon l'origine du mot",
+       "weekend, web, wafer"
+      ],
+      [
+       "X",
+       "ics",
+       "[ks] (ou [ɡz] selon le contexte)",
+       "taxi, xilofono, extra"
+      ],
+      [
+       "Y",
+       "ipsilon / i greca",
+       "[i] ou [j] selon le mot",
+       "yogurt, yacht, yoga"
+      ]
+     ]
+    }
+   },
+   {
+    "titre": "Rappels sur c, g, h, gl, gn, sc",
+    "points": [
+     "**h** est muet seul et sert à durcir **c** et **g** devant **e / i** (*che, chi, ghe, ghi*).",
+     "**gn** = « gn » (*gnocchi, bagno*) ; **gli** = « l » mouillé (*famiglia, figlio*) ; **sce / sci** = son doux [ʃ] (*pesce, sciare*)."
+    ]
+   }
+  ]
+ },
+ "categories": [
+  {
+   "valeur": "voyelles_consonnes",
+   "label": "Son de la lettre seule (voyelles et consonnes)",
+   "rappel": "Les voyelles **a, e, i, o, u** gardent un timbre net ; **h** est toujours muet ; les consonnes se prononcent clairement.",
+   "rappelOral": "Prononce chaque voyelle nettement, garde h muet, et vérifie le son de base de chaque consonne."
+  },
+  {
+   "valeur": "c_g_s_z",
+   "label": "Variations de C, G, S, Z et groupes",
+   "rappel": "**c / g** : durs devant *a, o, u* ou *h*, doux devant *e, i*. **s / z** : sourds ou sonores selon le mot.",
+   "rappelOral": "Vérifie si c et g ont un son dur ou doux et si s ou z est sourd ou sonore."
+  },
+  {
+   "valeur": "lettres_etrangeres",
+   "label": "Lettres étrangères (J, K, W, X, Y)",
+   "rappel": "**j** (i lunga), **k** (cappa), **w** (doppia vu/vi), **x** (ics), **y** (ipsilon / i greca).",
+   "rappelOral": "Identifie le son et l'exemple associé aux lettres étrangères j, k, w, x et y."
+  }
+ ],
+ "items": [
+  {
+   "depart": "Qual è il suono della lettera « a » da sola e una parola con « a »?",
+   "solution": "Suono [a] aperto; esempio: amico.",
+   "cat": "voyelles_consonnes",
+   "variantes": [
+    "[a], come in amico.",
+    "Suono a, ad esempio amico."
+   ],
+   "cible": "Indique le son de la lettre seule et un exemple :",
+   "langueDepart": "it",
+   "note": "« a » se prononce [a] (comme dans « amico », « casa »)."
+  },
+  {
+   "depart": "Qual è il suono della lettera « b » da sola e una parola con « b »?",
+   "solution": "Suono [b]; esempio: bello.",
+   "cat": "voyelles_consonnes",
+   "variantes": [
+    "[b], come in bello.",
+    "Suono b, ad esempio barca."
+   ],
+   "cible": "Indique le son de la lettre seule et un exemple :",
+   "langueDepart": "it",
+   "note": "« b » se prononce [b] (comme dans « bello »)."
+  },
+  {
+   "depart": "Quali sono i suoni di « c » (duro e dolce) con esempi?",
+   "solution": "Duro [k] in casa; dolce [tʃ] in cena.",
+   "cat": "c_g_s_z",
+   "variantes": [
+    "[k] come in casa e [tʃ] come in cena."
+   ],
+   "cible": "Donne les deux sons de « c » avec un exemple chacun :",
+   "langueDepart": "it",
+   "note": "« c » est dur [k] devant a/o/u (casa) et doux [tʃ] devant e/i (cena)."
+  },
+  {
+   "depart": "Qual è il suono della lettera « d » da sola e una parola con « d »?",
+   "solution": "Suono [d]; esempio: domani.",
+   "cat": "voyelles_consonnes",
+   "variantes": [
+    "[d], come in domani.",
+    "Suono d, ad esempio dado."
+   ],
+   "cible": "Indique le son de la lettre seule et un exemple :",
+   "langueDepart": "it",
+   "note": "« d » se prononce [d] (comme dans « domani »)."
+  },
+  {
+   "depart": "Qual è il suono della lettera « e » e una parola con « e »?",
+   "solution": "Suono [e] o [ɛ]; esempio: estate / caffè.",
+   "cat": "voyelles_consonnes",
+   "variantes": [
+    "[e] o [ɛ], come in estate.",
+    "Suono e, ad esempio erba."
+   ],
+   "cible": "Indique le son de la lettre et un exemple :",
+   "langueDepart": "it",
+   "note": "« e » peut être fermée [e] (estate) ou ouverte [ɛ] (caffè)."
+  },
+  {
+   "depart": "Qual è il suono della lettera « f » da sola e una parola con « f »?",
+   "solution": "Suono [f]; esempio: festa.",
+   "cat": "voyelles_consonnes",
+   "variantes": [
+    "[f], come in festa.",
+    "Suono f, ad esempio foglio."
+   ],
+   "cible": "Indique le son de la lettre seule et un exemple :",
+   "langueDepart": "it",
+   "note": "« f » se prononce [f] (comme dans « festa »)."
+  },
+  {
+   "depart": "Quali sono i suoni di « g » (duro e dolce) con esempi?",
+   "solution": "Duro [ɡ] in gatto; dolce [dʒ] in gelato.",
+   "cat": "c_g_s_z",
+   "variantes": [
+    "[ɡ] come in gatto e [dʒ] come in gelato."
+   ],
+   "cible": "Donne les deux sons de « g » avec un exemple chacun :",
+   "langueDepart": "it",
+   "note": "« g » est dur [ɡ] devant a/o/u (gatto) et doux [dʒ] devant e/i (gelato)."
+  },
+  {
+   "depart": "Qual è il suono della lettera « h » da sola e un esempio?",
+   "solution": "È muta (nessun suono); esempio: ho / che.",
+   "cat": "voyelles_consonnes",
+   "variantes": [
+    "Muta, come in ho.",
+    "Nessun suono, ad esempio ha."
+   ],
+   "cible": "Indique le son de « h » et un exemple :",
+   "langueDepart": "it",
+   "note": "« h » ne produit aucun son seul (ho, ha, che)."
+  },
+  {
+   "depart": "Qual è il suono della lettera « i » da sola e una parola con « i »?",
+   "solution": "Suono [i]; esempio: isola.",
+   "cat": "voyelles_consonnes",
+   "variantes": [
+    "[i], come in isola.",
+    "Suono i, ad esempio idea."
+   ],
+   "cible": "Indique le son de la lettre et un exemple :",
+   "langueDepart": "it",
+   "note": "« i » se prononce [i] (comme dans « isola »)."
+  },
+  {
+   "depart": "Qual è il suono della lettera « l » da sola e una parola con « l »?",
+   "solution": "Suono [l]; esempio: luna.",
+   "cat": "voyelles_consonnes",
+   "variantes": [
+    "[l], come in luna.",
+    "Suono l, ad esempio latte."
+   ],
+   "cible": "Indique le son de la lettre et un exemple :",
+   "langueDepart": "it",
+   "note": "« l » se prononce [l] (comme dans « luna »)."
+  },
+  {
+   "depart": "Qual è il suono della lettera « m » da sola e una parola con « m »?",
+   "solution": "Suono [m]; esempio: mare.",
+   "cat": "voyelles_consonnes",
+   "variantes": [
+    "[m], come in mare.",
+    "Suono m, ad esempio mano."
+   ],
+   "cible": "Indique le son de la lettre et un exemple :",
+   "langueDepart": "it",
+   "note": "« m » se prononce [m] (comme dans « mare »)."
+  },
+  {
+   "depart": "Qual è il suono della lettera « n » da sola e una parola con « n »?",
+   "solution": "Suono [n]; esempio: notte.",
+   "cat": "voyelles_consonnes",
+   "variantes": [
+    "[n], come in notte.",
+    "Suono n, ad esempio nave."
+   ],
+   "cible": "Indique le son de la lettre et un exemple :",
+   "langueDepart": "it",
+   "note": "« n » se prononce [n] (comme dans « notte »)."
+  },
+  {
+   "depart": "Qual è il suono della lettera « o » e una parola con « o »?",
+   "solution": "Suono [o] o [ɔ]; esempio: ora / porto.",
+   "cat": "voyelles_consonnes",
+   "variantes": [
+    "[o] o [ɔ], come in ora.",
+    "Suono o, ad esempio occhio."
+   ],
+   "cible": "Indique le son de la lettre et un exemple :",
+   "langueDepart": "it",
+   "note": "« o » peut être fermée [o] ou ouverte [ɔ] (ora, porto)."
+  },
+  {
+   "depart": "Qual è il suono della lettera « p » da sola e una parola con « p »?",
+   "solution": "Suono [p]; esempio: pane.",
+   "cat": "voyelles_consonnes",
+   "variantes": [
+    "[p], come in pane.",
+    "Suono p, ad esempio porta."
+   ],
+   "cible": "Indique le son de la lettre et un exemple :",
+   "langueDepart": "it",
+   "note": "« p » se prononce [p] (comme dans « pane »)."
+  },
+  {
+   "depart": "Come si pronuncia « q » e qual è una parola con « q »?",
+   "solution": "Suono [k] con u ([kw]); esempio: quadro.",
+   "cat": "c_g_s_z",
+   "variantes": [
+    "[kw], come in quadro.",
+    "Come « cu » in qui."
+   ],
+   "cible": "Indique la prononciation de « q » et un exemple :",
+   "langueDepart": "it",
+   "note": "« q » est toujours suivie de « u » + voyelle (quadro, qui)."
+  },
+  {
+   "depart": "Qual è il suono della lettera « r » da sola e una parola con « r »?",
+   "solution": "Suono [r]; esempio: rosa.",
+   "cat": "voyelles_consonnes",
+   "variantes": [
+    "[r], come in rosa.",
+    "Suono r, ad esempio treno."
+   ],
+   "cible": "Indique le son de la lettre et un exemple :",
+   "langueDepart": "it",
+   "note": "« r » se prononce [r] (comme dans « rosa », « treno »)."
+  },
+  {
+   "depart": "Quali sono i suoni di « s » (sorda e sonora) con esempi?",
+   "solution": "Sorda [s] in sole; sonora [z] in rosa.",
+   "cat": "c_g_s_z",
+   "variantes": [
+    "[s] come in sole e [z] come in rosa."
+   ],
+   "cible": "Donne les deux sons de « s » avec un exemple chacun :",
+   "langueDepart": "it",
+   "note": "« s » peut être sourde [s] (sole) ou sonore [z] (rosa)."
+  },
+  {
+   "depart": "Qual è il suono della lettera « t » da sola e una parola con « t »?",
+   "solution": "Suono [t]; esempio: tavolo.",
+   "cat": "voyelles_consonnes",
+   "variantes": [
+    "[t], come in tavolo.",
+    "Suono t, ad esempio treno."
+   ],
+   "cible": "Indique le son de la lettre et un exemple :",
+   "langueDepart": "it",
+   "note": "« t » se prononce [t] (comme dans « tavolo »)."
+  },
+  {
+   "depart": "Qual è il suono della lettera « u » da sola e una parola con « u »?",
+   "solution": "Suono [u]; esempio: uva.",
+   "cat": "voyelles_consonnes",
+   "variantes": [
+    "[u], come in uva.",
+    "Suono u, ad esempio ultimo."
+   ],
+   "cible": "Indique le son de la lettre et un exemple :",
+   "langueDepart": "it",
+   "note": "« u » se prononce [u] (comme dans « uva »)."
+  },
+  {
+   "depart": "Qual è il suono della lettera « v » da sola e una parola con « v »?",
+   "solution": "Suono [v]; esempio: vino.",
+   "cat": "voyelles_consonnes",
+   "variantes": [
+    "[v], come in vino.",
+    "Suono v, ad esempio vento."
+   ],
+   "cible": "Indique le son de la lettre et un exemple :",
+   "langueDepart": "it",
+   "note": "« v » se prononce [v] (comme dans « vino »)."
+  },
+  {
+   "depart": "Quali sono i suoni di « z » (sorda e sonora) con esempi?",
+   "solution": "Sorda [ts] in pizza; sonora [dz] in zero.",
+   "cat": "c_g_s_z",
+   "variantes": [
+    "[ts] come in pizza e [dz] come in zero."
+   ],
+   "cible": "Donne les deux sons de « z » avec un exemple chacun :",
+   "langueDepart": "it",
+   "note": "« z » peut être sourde [ts] (pizza) ou sonore [dz] (zero)."
+  },
+  {
+   "depart": "Qual è il suono di « j » e una parola con « j »?",
+   "solution": "Suono [j] o [dʒ]; esempio: jeans.",
+   "cat": "lettres_etrangeres",
+   "variantes": [
+    "[j] come in jeans.",
+    "Suono j, ad esempio jolly."
+   ],
+   "cible": "Indique le son de « j » et un exemple :",
+   "langueDepart": "it",
+   "note": "Lettre étrangère « j » (i lunga) : ex. jeans, jolly."
+  },
+  {
+   "depart": "Qual è il suono di « k » e una parola con « k »?",
+   "solution": "Suono [k]; esempio: kiwi.",
+   "cat": "lettres_etrangeres",
+   "variantes": [
+    "[k] come in kiwi.",
+    "Suono k, ad esempio karaoke."
+   ],
+   "cible": "Indique le son de « k » et un exemple :",
+   "langueDepart": "it",
+   "note": "Lettre étrangère « k » (cappa) : ex. kiwi, karaoke."
+  },
+  {
+   "depart": "Qual è il suono di « w » e una parola con « w »?",
+   "solution": "Suono [w] o [v]; esempio: weekend.",
+   "cat": "lettres_etrangeres",
+   "variantes": [
+    "[w] come in weekend.",
+    "Suono w, ad esempio web."
+   ],
+   "cible": "Indique le son de « w » et un exemple :",
+   "langueDepart": "it",
+   "note": "Lettre étrangère « w » (doppia vu/vi) : ex. weekend, web."
+  },
+  {
+   "depart": "Qual è il suono di « x » e una parola con « x »?",
+   "solution": "Suono [ks]; esempio: taxi.",
+   "cat": "lettres_etrangeres",
+   "variantes": [
+    "[ks] come in taxi.",
+    "Suono x, ad esempio extra."
+   ],
+   "cible": "Indique le son de « x » et un exemple :",
+   "langueDepart": "it",
+   "note": "Lettre étrangère « x » (ics) : ex. taxi, extra."
+  },
+  {
+   "depart": "Qual è il suono di « y » e una parola con « y »?",
+   "solution": "Suono [i] o [j]; esempio: yogurt.",
+   "cat": "lettres_etrangeres",
+   "variantes": [
+    "[j] come in yogurt.",
+    "Suono y, ad esempio yacht."
+   ],
+   "cible": "Indique le son de « y » et un exemple :",
+   "langueDepart": "it",
+   "note": "Lettre étrangère « y » (ipsilon / i greca) : ex. yogurt, yacht."
+  }
+ ]
+}
