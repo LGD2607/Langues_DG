@@ -1,0 +1,704 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#1f4e9c">
+<link rel="apple-touch-icon" href="icon-192.png">
+<title>Atelier Anglais — GitHub, PC &amp; Tablette</title>
+
+<style>
+:root {
+    --bleu-fonce: #003366;
+    --bleu-clair: #eef4fb;
+    --vert-italie: #1f4e9c;
+    --ambre: #8a5300;
+    --ambre-fond: #fff6df;
+    --fond: #f4f6f9;
+    --carte: #ffffff;
+    --bordure: #d5dde6;
+}
+
+body {
+    font-family: 'Segoe UI', Arial, sans-serif;
+    background: var(--fond);
+    margin: 0;
+    padding: 0;
+    color: #222;
+}
+
+header {
+    background: var(--bleu-fonce);
+    color: white;
+    padding: 14px 20px;
+    border-bottom: 4px solid var(--vert-italie);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+header h1 {
+    margin: 0;
+    font-size: 20px;
+}
+
+.header-sub {
+    font-size: 13px;
+    opacity: 0.9;
+}
+
+.seance-bar {
+    background: #fffdf5;
+    border-bottom: 1px solid #e6d79c;
+    padding: 11px 16px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 9px;
+    flex-wrap: wrap;
+    font-size: 14px;
+}
+
+button.btn-ouverture {
+    background: var(--bleu-fonce);
+    color: white;
+    border: none;
+    padding: 9px 14px;
+    border-radius: 8px;
+    font-size: 13px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+button.btn-ouverture:hover {
+    background: #004c99;
+}
+
+button.btn-save {
+    background: var(--vert-italie);
+    color: white;
+    border: none;
+    padding: 9px 14px;
+    border-radius: 8px;
+    font-size: 13px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+button.btn-save:hover {
+    background: #007036;
+}
+
+button.btn-ajout-dico {
+    background: #ffffff;
+    color: var(--bleu-fonce);
+    border: 1px solid var(--bleu-fonce);
+    padding: 8px 13px;
+    border-radius: 8px;
+    font-size: 13px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+button.btn-ajout-dico:hover {
+    background: var(--bleu-clair);
+}
+
+.statut-seance {
+    font-size: 13px;
+    color: #4a3b00;
+    width: 100%;
+    text-align: center;
+    margin-top: 2px;
+}
+
+select, input[type="text"], input[type="password"], input[type="date"], textarea {
+    padding: 8px 11px;
+    font-size: 15px;
+    border-radius: 7px;
+    border: 1px solid #99aabb;
+    background: #fff;
+    font-family: inherit;
+}
+
+.fiche-meta {
+    max-width: 960px;
+    margin: 12px auto 0 auto;
+    padding: 0 16px;
+    text-align: center;
+    font-size: 14px;
+    color: #445;
+}
+
+.drawer-box {
+    display: none;
+    background: white;
+    border: 1px solid var(--bordure);
+    border-radius: 10px;
+    padding: 16px 20px;
+    max-width: 960px;
+    margin: 14px auto;
+    box-shadow: 0 2px 10px rgba(0,0,0,.08);
+    line-height: 1.5;
+}
+
+.auto-fill-box {
+    background: #f0f6ff;
+    border: 1px solid #b8d0eb;
+    border-radius: 8px;
+    padding: 12px;
+    margin-top: 12px;
+}
+
+.form-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+    gap: 12px;
+    margin-top: 12px;
+}
+
+.form-champ {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    font-size: 13px;
+}
+
+.form-champ.full {
+    grid-column: 1 / -1;
+}
+
+.inline-add-row {
+    display: flex;
+    gap: 6px;
+    align-items: center;
+}
+
+.inline-add-row select {
+    flex: 1;
+    min-width: 0;
+}
+
+.btn-mini {
+    background: var(--bleu-clair);
+    color: var(--bleu-fonce);
+    border: 1px solid #9ab4cf;
+    border-radius: 6px;
+    padding: 7px 10px;
+    font-size: 12px;
+    font-weight: bold;
+    cursor: pointer;
+    white-space: nowrap;
+}
+
+.btn-mini:hover {
+    background: #dce8f7;
+}
+
+.pill-check {
+    background: #f5f7fa;
+    border: 1px solid var(--bordure);
+    padding: 6px 12px;
+    border-radius: 20px;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.pill-check input {
+    width: auto;
+    margin: 0;
+}
+
+.nav-bar {
+    background: white;
+    padding: 12px 16px;
+    border-bottom: 1px solid var(--bordure);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 10px;
+    flex-wrap: wrap;
+}
+
+#selectFiche {
+    font-weight: bold;
+    color: var(--bleu-fonce);
+    background: var(--bleu-clair);
+    min-width: 260px;
+    max-width: 100%;
+}
+
+.filtres {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    align-items: center;
+    background: white;
+    padding: 14px 18px;
+    border-radius: 10px;
+    box-shadow: 0 1px 6px rgba(0,0,0,.08);
+    max-width: 960px;
+    margin: 14px auto;
+}
+
+.filtres-ligne {
+    display: flex;
+    gap: 12px;
+    justify-content: center;
+    align-items: center;
+    flex-wrap: wrap;
+}
+
+#score {
+    text-align: center;
+    font-size: 20px;
+    margin: 12px 0;
+    font-weight: bold;
+}
+
+.container {
+    display: flex;
+    gap: 20px;
+    justify-content: center;
+    align-items: flex-start;
+    flex-wrap: wrap;
+    padding: 0 14px 40px 14px;
+}
+
+.panel {
+    background: white;
+    padding: 20px;
+    border-radius: 12px;
+    box-shadow: 0 2px 10px rgba(0,0,0,.1);
+    width: 480px;
+    max-width: 100%;
+    box-sizing: border-box;
+}
+
+#phraseDepart {
+    font-size: 23px;
+    font-weight: bold;
+    color: var(--bleu-fonce);
+    text-align: center;
+    background: var(--bleu-clair);
+    padding: 14px;
+    border-radius: 8px;
+    margin-bottom: 10px;
+}
+
+.forme-cible-box {
+    text-align: center;
+    background: #fff4d6;
+    border: 1px solid #f0d080;
+    color: #5c3d00;
+    padding: 8px 12px;
+    border-radius: 8px;
+    font-size: 14px;
+    font-weight: bold;
+    margin-bottom: 10px;
+}
+
+input#reponse {
+    width: 100%;
+    box-sizing: border-box;
+    padding: 12px;
+    margin-top: 6px;
+    margin-bottom: 16px;
+    font-size: 16px;
+    border-radius: 6px;
+    border: 1px solid #bbb;
+}
+
+button.action-btn {
+    padding: 10px 15px;
+    margin: 4px 6px 4px 0;
+    cursor: pointer;
+    border-radius: 6px;
+    border: 1px solid #ccc;
+    background: #f9f9f9;
+    font-size: 14px;
+}
+
+button.primary-btn {
+    background: var(--vert-italie);
+    color: white;
+    border: none;
+    font-weight: bold;
+}
+
+#message {
+    min-height: 80px;
+    margin-top: 16px;
+    line-height: 1.45;
+}
+
+.success { color: #0b6e29; }
+.error { color: #b00000; }
+
+.btn-voir-rep {
+    font-size: 12px;
+    padding: 4px 9px;
+    margin: 0;
+    background: #fff;
+    border: 1px solid #d4be74;
+    border-radius: 5px;
+    cursor: pointer;
+}
+.barre-rapide{position:sticky;top:0;z-index:50;display:flex;gap:6px;flex-wrap:wrap;align-items:center;background:#fff;padding:8px 12px;border-bottom:2px solid #003366;box-shadow:0 2px 6px rgba(0,0,0,.12)}
+.barre-rapide input{flex:1;min-width:160px;padding:10px;font-size:16px}
+.barre-rapide button,.audio-bar button{padding:10px 14px;font-size:15px;min-height:44px;border:1px solid #003366;background:#eef3fa;border-radius:8px;cursor:pointer}
+.audio-bar{display:flex;gap:6px;flex-wrap:wrap;align-items:center;margin:8px 0}
+.voix-box{margin:6px 0;font-size:14px}.voix-box select{max-width:100%;margin:2px 0}
+@media (max-width:700px){input,select,textarea{font-size:16px!important}button{min-height:44px}header{flex-wrap:wrap;gap:8px}.panel{padding:12px}#phraseDepart{font-size:1.3em}}
+body.simple header, body.simple .seance-bar, body.simple #ajoutDicoBox, body.simple .voix-box{display:none !important}
+.barre-rapide #btnMode{margin-left:auto}
+.onglets{flex-basis:100%;display:flex;gap:6px}
+.onglets button{flex:1;font-weight:bold}
+.barre-rapide .onglets button.actif{background:#003366;color:#fff}
+.barre-rapide{padding:6px 10px}
+.barre-rapide input{min-width:110px;padding:8px}
+@media (max-width:700px){.lib{display:none}.barre-rapide button{padding:6px 10px}}
+@media (max-width:700px){
+.nav-bar,.filtres,#filtres{display:flex;flex-wrap:wrap;gap:6px;padding:6px 10px;align-items:center}
+.nav-bar label,.filtres label,#filtres label{display:none}
+.nav-bar select,.filtres select,#filtres select{flex:1 1 140px;min-width:0}
+body.simple .fiche-meta,body.simple #fiche-meta{display:none}
+}
+#vueDico{display:none}
+body.vue-dico #vueDico{display:block}
+body.vue-dico .nav-bar, body.vue-dico .container, body.vue-dico #score{display:none !important}
+.dico-outils{display:flex;gap:6px;flex-wrap:wrap;align-items:center;padding:8px 12px}
+.dico-outils input[type=search]{flex:1;min-width:180px;padding:10px;font-size:16px}
+.carte-dico{background:#fff;border:1px solid #cfd8e3;border-left:4px solid #003366;border-radius:8px;padding:10px 12px;margin:8px 12px}
+.cd-it{font-size:1.15em;font-weight:bold;color:#003366}.cd-fr{font-size:1.05em;margin-top:2px}
+.cd-meta{font-size:12px;color:#666;margin-top:2px}.cd-phrase{font-style:italic;margin-top:6px}.cd-note{font-size:13px;color:#444;margin-top:4px}
+.carte-dico button{border:1px solid #003366;background:#eef3fa;border-radius:6px;cursor:pointer;min-height:36px;padding:2px 10px}
+.cd-attente{border-left-color:#b36b00;background:#fff8ec}
+#dicoListe.masquer .cd-fr{filter:blur(7px);cursor:pointer}
+#dicoListe.masquer .carte-dico.revele .cd-fr{filter:none}
+.cd-actions{float:right}
+.carte-dico input,.carte-dico select[data-f]{width:100%;box-sizing:border-box;margin:3px 0;padding:8px;font-size:16px}
+.cd-meta select{width:auto;font-size:13px;padding:2px;max-width:60%}
+#vueVoiture{display:none}body.vue-voiture #vueVoiture{display:block}
+body:is(.vue-dico,.vue-voiture) :is(#coursBox,.nav-bar,.fiche-meta,#fiche-meta,.filtres,#filtres,.container,#score){display:none !important}
+.voiture-reglages{display:flex;flex-wrap:wrap;gap:8px 14px;padding:10px 12px;font-size:14px;align-items:center}
+.voiture-reglages input[type=number]{width:56px;padding:6px;font-size:16px}
+.voiture-aff{text-align:center;padding:18px 12px;min-height:170px}
+#vMain{font-size:2.2em;font-weight:bold;color:#003366;margin:8px 0}#vSub{font-size:1.3em;font-style:italic}#vEtat{font-size:14px;color:#666}
+.voiture-btns{display:flex;gap:10px;padding:0 12px 16px}
+.voiture-btns button{flex:1;font-size:2em;min-height:72px;border-radius:12px;border:2px solid #003366;background:#eef3fa;cursor:pointer}
+#vPlay{background:#003366;color:#fff}
+.onglets button{padding-left:4px;padding-right:4px}
+.cours-box{margin:8px 12px;border:1px solid #cfd8e3;border-radius:8px;background:#fbfcfe}
+.cours-box>summary{padding:10px 12px;font-weight:bold;color:#003366;cursor:pointer}
+#coursContenu{padding:0 12px 12px}#coursContenu h4{margin:14px 0 4px;color:#003366}
+.cours-table{overflow-x:auto}.cours-table table{border-collapse:collapse;font-size:14px;margin:6px 0;min-width:100%}
+.cours-table th,.cours-table td{border:1px solid #cfd8e3;padding:5px 8px;text-align:left}.cours-table th{background:#eef3fa}
+.cours-ex{margin:6px 0}.ex-it{font-weight:bold}.ex-fr{font-size:13px;color:#555}
+.cours-ex button{border:1px solid #003366;background:#eef3fa;border-radius:6px;min-height:32px;cursor:pointer}
+.cours-astuce{background:#fff8ec;border-left:4px solid #b36b00;padding:6px 10px;margin:8px 0;border-radius:4px}
+</style>
+</head>
+
+<body>
+
+<header>
+    <div>
+        <h1>Atelier Anglais</h1>
+        <div class="header-sub">Chargement auto des JSON depuis GitHub • Dictionnaire FR ↔ EN &amp; séquence `:free`</div>
+    </div>
+    <div style="font-size:13px; background:rgba(255,255,255,0.12); padding:6px 12px; border-radius:8px;">
+        Cadre CECRL (A1–C2)
+    </div>
+</header>
+
+<div class="barre-rapide">
+    <input id="rapideMot" placeholder="Mot entendu ou à retenir…" autocomplete="off" autocapitalize="none" autocorrect="off">
+    <button type="button" onclick="ajoutRapide()" title="Noter le mot">＋<span class="lib"> Noter</span></button>
+    <button type="button" onclick="completerEnAttente()" title="Compléter les mots en attente">✨<span class="lib"> Compléter</span> (<span id="nbAttente">0</span>)</button>
+    <span id="statutRapide" style="font-size:13px;"></span>
+    <span id="syncMini" style="font-size:15px;" title=""></span>
+    <button type="button" id="btnMode" onclick="basculerMode()" title="Réglages / mode simple">⚙<span class="lib"> Réglages</span></button>
+    <div class="onglets">
+        <button type="button" id="ongQuiz" class="actif" onclick="afficherVue('quiz')">🎯 Quiz</button>
+        <button type="button" id="ongDico" onclick="afficherVue('dico')">📖 Dictionnaire</button>
+        <button type="button" id="ongVoiture" onclick="afficherVue('voiture')">🚗 Écoute</button>
+    </div>
+</div>
+<details class="voix-box" style="padding:6px 12px;"><summary>☁ Synchronisation entre appareils</summary>
+    <input type="password" id="ghTokenInput" placeholder="Jeton GitHub (droit « gist » uniquement)" autocomplete="off" style="width:100%;padding:8px;box-sizing:border-box;">
+    <button type="button" class="btn-mini" onclick="memoriserTokenGh()">Activer</button>
+    <button type="button" class="btn-mini" onclick="syncGist()">Synchroniser maintenant</button>
+    <button type="button" class="btn-mini" onclick="oublierSync()">Oublier le jeton</button>
+    <div id="statutSync" style="font-size:13px;"></div>
+</details>
+
+<div class="seance-bar">
+    <button type="button" class="btn-ouverture" onclick="chargerJsonDepuisGitHub()">Sync GitHub (.json)</button>
+    <button type="button" class="btn-ajout-dico" onclick="ouvertureSeanceFichiers()">Charger local (.json)</button>
+    <button type="button" class="btn-save" onclick="enregistrerSauvegarde()">Enregistrer sauvegarde (.json)</button>
+    <button type="button" class="btn-ajout-dico" onclick="ouvrirFormulaireAjoutDico()">+ Ajouter un mot</button>
+    <input type="file" id="inputOuvertureJson" accept=".json,application/json" multiple style="display:none" onchange="traiterOuvertureJson(event)">
+    <span id="statutSeance" class="statut-seance">Initialisation...</span>
+</div>
+
+<div id="ajoutDicoBox" class="drawer-box">
+    <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;">
+        <h3 style="margin:0;">Ajouter une entrée au Vocabulaire &amp; Dictionnaire personnel (FR ↔ EN)</h3>
+        <button type="button" class="btn-voir-rep" onclick="toggleDrawer('ajoutDicoBox')">Fermer</button>
+    </div>
+
+    <div class="auto-fill-box">
+        <div style="display:flex; gap:8px; flex-wrap:wrap; align-items:center;">
+            <input type="text" id="dicoMotAuto" placeholder="Saisir un mot en français OU en anglais..." style="flex:1; min-width:210px;">
+            <select id="dicoSensAuto">
+                <option value="AUTO">Détection auto (FR ↔ EN)</option>
+                <option value="FR_IT">Français → Anglais</option>
+                <option value="IT_FR">Anglais → Français</option>
+            </select>
+            <button type="button" class="action-btn primary-btn" style="margin:0;" onclick="preremplirFicheAuto()">Préremplir la fiche</button>
+        </div>
+
+        <details style="margin-top:8px; font-size:13px;" open>
+            <summary style="cursor:pointer; color:#003366; font-weight:bold;">Configuration API (Tokens, Modèles gratuits enchaînés &amp; Diagnostic)</summary>
+            <div style="display:grid; gap:8px; margin-top:8px;">
+                <div style="display:flex; gap:6px; flex-wrap:wrap; align-items:center;">
+                    <select id="apiTokenSelect" onchange="changerTokenSelectionne()" style="flex:1; min-width:180px;">
+                        <option value="">-- Clé saisie manuellement --</option>
+                    </select>
+                    <button type="button" class="btn-mini" onclick="supprimerTokenSelectionne()">Supprimer token</button>
+                </div>
+
+                <div style="display:flex; gap:6px; flex-wrap:wrap; align-items:center;">
+                    <input type="text" id="apiTokenNom" placeholder="Libellé (ex: OpenRouter principal)" style="flex:1; min-width:150px;">
+                    <input type="password" id="apiTokenInput" placeholder="Clé API (sk-or-v1-...)" style="flex:2; min-width:200px;" onchange="sauvegarderConfigApi()">
+                    <button type="button" class="btn-mini" onclick="enregistrerNouveauToken()">+ Mémoriser token</button>
+                </div>
+
+                <div style="display:flex; gap:6px; flex-wrap:wrap; align-items:center;">
+                    <input type="text" id="apiUrlInput" value="https://openrouter.ai/api/v1/chat/completions" style="flex:1; min-width:230px;" onchange="sauvegarderConfigApi()">
+                    <select id="apiModelSelect" onchange="onChangementSelectModele()" style="min-width:220px;">
+                        <option value="openrouter/free">openrouter/free (routeur auto gratuit)</option>
+                        <option value="meta-llama/llama-3.3-70b-instruct:free">meta-llama/llama-3.3-70b-instruct:free</option>
+                        <option value="mistralai/mistral-small-3.1-24b-instruct:free">mistralai/mistral-small-3.1-24b-instruct:free</option>
+                        <option value="google/gemma-3-27b-it:free">google/gemma-3-27b-it:free</option>
+                        <option value="qwen/qwen3-coder:free">qwen/qwen3-coder:free</option>
+                        <option value="google/gemma-4-31b-it:free">google/gemma-4-31b-it:free</option>
+                        <option value="google/gemma-4-26b-a4b-it:free">google/gemma-4-26b-a4b-it:free</option>
+                        <option value="__CUSTOM__">Autre modèle (saisie manuelle)</option>
+                    </select>
+                    <input type="text" id="apiModelInput" value="openrouter/free" placeholder="Identifiant du modèle" style="min-width:200px;" onchange="onChangementChampModeleManuel()">
+                    <button type="button" class="btn-mini" onclick="testerConnexionApi()">Tester API</button>
+                    <button type="button" class="btn-mini" onclick="actualiserModelesFree()">Actualiser les modèles gratuits</button>
+                </div>
+
+                <div style="display:flex; gap:10px; flex-wrap:wrap; align-items:center;">
+                    <label class="pill-check">
+                        <input type="checkbox" id="apiFallbackAuto" checked onchange="sauvegarderConfigApi()">
+                        Tester la liste complète `:free` à la suite en cas d'erreur / 429
+                    </label>
+                    <label class="pill-check">
+                        Pause entre essais :
+                        <select id="apiDelaiFallback" onchange="sauvegarderConfigApi()" style="padding:3px 6px; font-size:12px;">
+                            <option value="0">0 s</option>
+                            <option value="1000" selected>1 s</option>
+                            <option value="2000">2 s</option>
+                        </select>
+                    </label>
+                </div>
+
+                <div class="form-champ" style="margin-top:2px;">
+                    <label for="apiListeFreeTextarea"><b>Liste ordonnée de modèles `:free` testés à la suite (un par ligne) :</b></label>
+                    <textarea id="apiListeFreeTextarea" rows="6" style="font-size:12px; font-family:monospace;" onchange="sauvegarderConfigApi()"></textarea>
+                    <div style="display:flex; gap:8px; flex-wrap:wrap; margin-top:4px;">
+                        <button type="button" class="btn-mini" onclick="reinitialiserListeFree()">Réinitialiser la liste `:free`</button>
+                        <button type="button" class="btn-mini" onclick="testerSequenceFree()">Tester la séquence `:free`</button>
+                    </div>
+                </div>
+            </div>
+        </details>
+        <div id="statutAutoFill" style="font-size:12px; color:#003366; margin-top:6px;"></div>
+    </div>
+
+    <div class="form-grid">
+        <div class="form-champ">
+            <label for="dicoMotIt"><b>Mot / expression en anglais *</b></label>
+            <input type="text" id="dicoMotIt" placeholder="Ex : il preventivo, rimandare...">
+        </div>
+        <div class="form-champ">
+            <label for="dicoTradFr"><b>Traduction en français *</b></label>
+            <input type="text" id="dicoTradFr" placeholder="Ex : le devis, reporter...">
+        </div>
+        <div class="form-champ">
+            <label for="dicoCat"><b>Catégorie *</b></label>
+            <div class="inline-add-row">
+                <select id="dicoCat" onchange="actualiserSelectSousCatFormulaire()"></select>
+            </div>
+        </div>
+        <div class="form-champ">
+            <label for="dicoSousCat"><b>Sous-catégorie</b></label>
+            <div class="inline-add-row">
+                <select id="dicoSousCat"></select>
+            </div>
+        </div>
+        <div class="form-champ">
+            <label for="dicoDateAjout"><b>Date d'ajout</b></label>
+            <input type="date" id="dicoDateAjout">
+        </div>
+        <div class="form-champ">
+            <label for="dicoAccords"><b>Pluriel / formes particulières</b></label>
+            <input type="text" id="dicoAccords" placeholder="Ex : pl. : mice • UK : colour / US : color">
+        </div>
+        <div class="form-champ full">
+            <label for="dicoPhraseIt"><b>Petite phrase d'exemple en anglais</b></label>
+            <input type="text" id="dicoPhraseIt">
+        </div>
+        <div class="form-champ full">
+            <label for="dicoPhraseFr"><b>Traduction de la phrase (français)</b></label>
+            <input type="text" id="dicoPhraseFr">
+        </div>
+        <div class="form-champ">
+            <label for="dicoIrregConj"><b>Verbe irrégulier : prétérit et participe passé</b></label>
+            <input type="text" id="dicoIrregConj">
+        </div>
+        <div class="form-champ">
+            <label for="dicoNote"><b>Note personnelle</b></label>
+            <input type="text" id="dicoNote">
+        </div>
+        <div class="form-champ full" style="flex-direction:row; align-items:center; gap:14px; flex-wrap:wrap;">
+            <label class="pill-check"><input type="checkbox" id="dicoEstIrreg"> <b>Forme irrégulière</b></label>
+            <button type="button" class="action-btn primary-btn" onclick="ajouterEntreeDictionnaire()">Ajouter au dictionnaire</button>
+            <span id="msgAjoutDico" style="font-size:13px; color:#0b6e29; font-weight:bold;"></span>
+        </div>
+    </div>
+</div>
+
+<div id="vueVoiture">
+    <div class="voiture-reglages">
+        <label>Source <select id="vSource"><option value="dico">Dictionnaire</option><option value="gram">Grammaire</option></select></label>
+        <label class="opt-gram" style="display:none">Fiche <select id="vFiche"></select></label>
+        <label>Rubrique / catégorie <select id="vCat"></select></label>
+        <label>Ordre <select id="vOrdre"><option value="alea">Aléatoire</option><option value="recent">Plus récents d'abord</option><option value="az">Alphabétique</option></select></label>
+        <label>Pause pour répondre <input type="number" id="vPauseRep" value="4" min="1" max="30"> s</label>
+        <label>Pause pour répéter <input type="number" id="vPauseRepet" value="5" min="1" max="30"> s</label>
+        <label>Vitesse <select id="vVitesse"><option value="0.7">Lente</option><option value="0.9" selected>Normale</option><option value="1.05">Rapide</option></select></label>
+        <label class="opt-dico"><input type="checkbox" id="vMotIt" checked> dire le mot anglais avant la phrase</label>
+        <label><input type="checkbox" id="vBoucle" checked> en boucle</label>
+        <label class="opt-gram" style="display:none"><input type="checkbox" id="vRappel" checked> lire le rappel de chaque rubrique</label>
+        <label class="opt-gram" style="display:none"><input type="checkbox" id="vNote"> lire la note après la réponse</label>
+    </div>
+    <div class="voiture-aff">
+        <div id="vEtat">Prêt</div>
+        <div id="vMain">—</div>
+        <div id="vSub"></div>
+        <div id="vCompteur" style="font-size:13px;color:#666;margin-top:8px;"></div>
+    </div>
+    <div class="voiture-btns">
+        <button type="button" id="vPrec" onclick="precedentVoiture()">⏮</button>
+        <button type="button" id="vPlay" onclick="basculerLectureVoiture()">▶</button>
+        <button type="button" id="vSuiv" onclick="suivantVoiture()">⏭</button>
+    </div>
+    <div style="padding:0 12px 16px;font-size:12px;color:#666;">Réglez tout à l'arrêt, puis lancez la lecture : écoute seule, sans toucher l'écran en roulant. L'écran reste allumé pendant la lecture. Utilisez le haut-parleur ou le Bluetooth de la voiture ; vérifiez la réglementation sur les écouteurs.</div>
+</div>
+
+<div id="vueDico">
+    <div class="dico-outils">
+        <input type="search" id="dicoRecherche" placeholder="Rechercher (français ou anglais)…" oninput="rendreDico()">
+        <select id="dicoFiltreCat" onchange="rendreDico()"></select>
+        <select id="dicoTri" onchange="rendreDico()">
+            <option value="recent">Plus récents</option>
+            <option value="az">A → Z (anglais)</option>
+            <option value="fr">A → Z (français)</option>
+        </select>
+        <label style="font-size:14px;"><input type="checkbox" id="dicoMasquer" onchange="rendreDico()"> masquer le français (toucher pour révéler)</label>
+        <button type="button" class="btn-mini" onclick="ouvrirDoublons()">🧹 Doublons (<span id="nbDoublons">0</span>)</button>
+    </div>
+    <div id="panneauDoublons" style="display:none;"></div>
+    <div id="dicoCompte" style="padding:0 12px;font-size:13px;color:#555;"></div>
+    <div id="dicoListe"></div>
+</div>
+
+<div class="nav-bar">
+    <label for="filtreCecrl"><b>Niveau CECRL :</b></label>
+    <select id="filtreCecrl" onchange="filtrerParCecrl()">
+        <option value="TOUS">Tous les niveaux (A1–C2)</option>
+        <option value="A1">A1</option>
+        <option value="A2">A2</option>
+        <option value="B1">B1</option>
+        <option value="B2">B2</option>
+        <option value="C1">C1</option>
+        <option value="C2">C2</option>
+    </select>
+    <label for="selectFiche"><b>Activité :</b></label>
+    <select id="selectFiche" onchange="changerFiche()"></select>
+</div>
+
+<div class="fiche-meta">
+    <div id="ficheDescription"></div>
+</div>
+<details id="coursBox" class="cours-box" style="display:none">
+    <summary id="coursTitre">📘 Cours</summary>
+    <div id="coursContenu"></div>
+</details>
+
+<div class="filtres">
+    <div class="filtres-ligne">
+        <div>
+            <label for="filtreType"><b>Catégorie :</b></label>
+            <select id="filtreType" onchange="onChangementCategorieFiltre()"></select>
+        </div>
+        <div id="blocSousCategorie" style="display:none;">
+            <label for="filtreSousType"><b>Sous-catégorie :</b></label>
+            <select id="filtreSousType" onchange="appliquerFiltres()"></select>
+        </div>
+        <div>
+            <label for="filtreSens"><b>Sens :</b></label>
+            <select id="filtreSens" onchange="appliquerFiltres()">
+                <option value="FR_IT">Français → Anglais</option>
+                <option value="IT_FR">Anglais → Français</option>
+                <option value="MIXTE">Aléatoire (FR ↔ EN)</option>
+            </select>
+        </div>
+        <span id="compteurFiltre" style="font-size:13px; color:#555; font-weight:bold;"></span>
+    </div>
+</div>
+
+<div id="score"><span id="bonnes">0</span> / <span id="total">0</span></div>
+
+<div class="container">
+    <div class="panel">
+        <div id="phraseDepart"></div>
+        <div id="formeCible" class="forme-cible-box"></div>
+        <div id="zoneRappel" style="display:none;margin:4px 0;">
+            <button type="button" class="btn-mini" onclick="basculerRappel()">💡 Rappel</button>
+            <label style="font-size:13px;"><input type="checkbox" id="rappelAuto" onchange="majRappelAuto()"> toujours afficher</label>
+            <div id="rappelBox" class="cours-astuce" style="display:none"></div>
+        </div>
+        <div class="audio-bar">
+            <button type="button" onclick="parler('mot')">🔊 Mot</button>
+            <button type="button" onclick="parler('phrase')">🔊 Phrase</button>
+            <button type="button" onclick="parler('fr')">🔊 FR</button>
+            <button type="button" id="btnVoix" onclick="basculerVoix()">Voix 1</button>
+            <label style="font-size:14px;"><input type="checkbox" id="audioAuto"> lecture auto</label>
+        </div>
+        <details class="voix-box"><summary>Réglages des voix</summary>
+            <div>Anglais : <select id="voix_it_1" onchange="memoVoix()"></select> <select id="voix_it_2" onchange="memoVoix()"></select></div>
+            <div>Français : <select id="voix_fr_1" onchange="memoVoix()"></select> <select id="voix_fr_2" onchange="memoVoix()"></select></div>
+            <small>Voix 1 = féminine, Voix 2 = masculine quand l'appareil les propose ; sinon choisissez-les ici.</small>
+        </details>
+        <input id="reponse" autocomplete="off" placeholder="Écris la réponse attendue...">
+        <button class="action-btn primary-btn" onclick="verifier()">Valider</button>
+        <button class="action-btn" onclick="nouvelleQuestion(true)">Suivante</button>
+        <div id="message"></div>
+    </div>
+</div>
+
+<script src="config.js"></script>
+<script src="../moteur.js"></script>
+
+</body>
+</html>
