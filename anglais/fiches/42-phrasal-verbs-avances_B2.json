@@ -1,0 +1,149 @@
+{
+  "id": "42_phrasal_verbs_avances_B2",
+  "activite": "grammaire",
+  "niveau": "B2",
+  "theme": "Phrasal verbs avancés et à trois éléments (put up with, come up with, look forward to...)",
+  "themeOrdre": 42,
+  "ordre": 1,
+  "titre": "Phrasal verbs avancés et à trois éléments (put up with, come up with, look forward to...)",
+  "description": "Maîtrise des phrasal verbs idiomatiques et prépositionnels de niveau B2 (put up with, come up with, get away with, look down on, cut down on, live up to).",
+  "consigne": "Réponds en anglais.",
+  "placeholder": "Écris la réponse en anglais...",
+  "cours": {
+    "titre": "Cours : Phrasal verbs avancés et à trois éléments (put up with, come up with, look forward to...)",
+    "sections": [
+      {
+        "titre": "Phrasal verbs à 3 éléments (Verbe + particule + préposition)",
+        "texte": "Ils sont **toujours inséparables** et suivis d'un nom ou de **V-ing** :\n• **look forward to** + V-ing/nom (avoir hâte de)\n• **put up with** (tolérer / supporter)\n• **come up with** (trouver une idée / solution)\n• **cut down on** (réduire sa consommation de)\n• **live up to** (être à la hauteur de)"
+      },
+      {
+        "titre": "Pièges fréquents",
+        "points": [
+          "Vérifie l'ordre des mots (auxiliaire, sujet, verbe, adverbes et pronoms).",
+          "Distinction entre forme de base, prétérit et participe passé pour les verbes irréguliers.",
+          "Attention aux faux amis syntaxiques entre le français et l'anglais."
+        ]
+      },
+      {
+        "titre": "À retenir",
+        "points": [
+          "Maîtrise des phrasal verbs idiomatiques et prépositionnels de niveau B2 (put up with, come up with, get away with, look down on, cut down on, live up to).",
+          "Relis la note explicative en cas d'hésitation."
+        ]
+      }
+    ]
+  },
+  "categories": [
+    {
+      "valeur": "pv_b2",
+      "label": "Phrasal verbs à 3 éléments",
+      "rappel": "Inséparables et suivis de **V-ing** après *to* dans *look forward to* (*I look forward to **hearing** from you*).",
+      "rappelOral": "Utilise le bon phrasal verb à trois éléments et pense au gérondif après to."
+    },
+    {
+      "valeur": "traduction",
+      "label": "Traduction",
+      "rappel": "Applique la règle grammaticale de la fiche.",
+      "rappelOral": "Traduis la phrase en anglais."
+    },
+    {
+      "valeur": "correction",
+      "label": "Correction d'erreurs",
+      "rappel": "Repère et corrige l'irrégularité ou l'erreur syntaxique.",
+      "rappelOral": "Corrige l'erreur dans la phrase."
+    }
+  ],
+  "items": [
+    {
+      "depart": "I'm really looking forward to … (meet) you next week.",
+      "solution": "I'm really looking forward to meeting you next week.",
+      "cat": "pv_b2",
+      "cible": "Mets le verbe à la bonne forme :",
+      "langueDepart": "en",
+      "note": "Dans look forward to, « to » est une préposition → V-ing (meeting)."
+    },
+    {
+      "depart": "How do you … (supporter / tolérer) all that noise? (put up with)",
+      "solution": "How do you put up with all that noise?",
+      "cat": "pv_b2",
+      "cible": "Complète avec le phrasal verb :",
+      "langueDepart": "en",
+      "note": "Supporter → put up with."
+    },
+    {
+      "depart": "We need to … (trouver) a new marketing strategy. (come up with)",
+      "solution": "We need to come up with a new marketing strategy.",
+      "cat": "pv_b2",
+      "cible": "Complète avec le phrasal verb :",
+      "langueDepart": "en",
+      "note": "Trouver une idée/solution → come up with."
+    },
+    {
+      "depart": "The film didn't … (être à la hauteur de) our expectations. (live up to)",
+      "solution": "The film didn't live up to our expectations.",
+      "cat": "pv_b2",
+      "cible": "Complète avec le phrasal verb :",
+      "langueDepart": "en",
+      "note": "Être à la hauteur de → live up to."
+    },
+    {
+      "depart": "You should … (réduire ta consommation de) sugar if you want to feel healthier. (cut down on)",
+      "solution": "You should cut down on sugar if you want to feel healthier.",
+      "cat": "pv_b2",
+      "cible": "Complète avec le phrasal verb :",
+      "langueDepart": "en",
+      "note": "Réduire sa consommation → cut down on."
+    },
+    {
+      "depart": "He cheated on the test and … (s'en tirer sans punition). (get away with + it au passé)",
+      "solution": "He cheated on the test and got away with it.",
+      "cat": "pv_b2",
+      "cible": "Complète au Past Simple :",
+      "langueDepart": "en",
+      "note": "S'en tirer impunément → get away with it (got away with it)."
+    },
+    {
+      "depart": "She tends to … (prendre de haut / mépriser) people who don't have a degree. (look down on)",
+      "solution": "She tends to look down on people who don't have a degree.",
+      "cat": "pv_b2",
+      "cible": "Complète avec le phrasal verb :",
+      "langueDepart": "en",
+      "note": "Mépriser / prendre de haut → look down on."
+    },
+    {
+      "depart": "I can't ___ (put up with) his constant complaining anymore.",
+      "solution": "I can't put up with his constant complaining anymore.",
+      "cat": "pv_b2",
+      "cible": "Complète avec put up with :",
+      "langueDepart": "en",
+      "variantes": [
+        "I cannot put up with his constant complaining anymore."
+      ]
+    },
+    {
+      "depart": "She ___ (come up with) a brilliant idea during the meeting.",
+      "solution": "She came up with a brilliant idea during the meeting.",
+      "cat": "pv_b2",
+      "cible": "Conjugue come up with au Past Simple :",
+      "langueDepart": "en"
+    },
+    {
+      "depart": "J'ai hâte de te revoir.",
+      "solution": "I look forward to seeing you again.",
+      "cat": "traduction",
+      "cible": "Traduis en anglais :",
+      "langueDepart": "fr",
+      "variantes": [
+        "I'm looking forward to seeing you again.",
+        "I look forward to seeing you."
+      ]
+    },
+    {
+      "depart": "I look forward to see you.",
+      "solution": "I look forward to seeing you.",
+      "cat": "correction",
+      "cible": "Corrige :",
+      "langueDepart": "en"
+    }
+  ]
+}

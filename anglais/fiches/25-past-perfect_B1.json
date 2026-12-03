@@ -1,0 +1,176 @@
+{
+  "id": "25_past_perfect_B1",
+  "activite": "grammaire",
+  "niveau": "B1",
+  "theme": "Le Past Perfect (HAD + participe passé) : l'antériorité dans le passé",
+  "themeOrdre": 25,
+  "ordre": 1,
+  "titre": "Le Past Perfect (HAD + participe passé) : l'antériorité dans le passé",
+  "description": "Exprimer qu'une action passée s'est produite avant une autre action passée (when, after, before, by the time, because).",
+  "consigne": "Réponds en anglais.",
+  "placeholder": "Écris la réponse en anglais...",
+  "cours": {
+    "titre": "Cours : Le Past Perfect (HAD + participe passé) : l'antériorité dans le passé",
+    "sections": [
+      {
+        "titre": "Formation et valeur d'antériorité",
+        "texte": "**had ('d) / hadn't + participe passé** à toutes les personnes. Il exprime le « passé du passé » : *When we arrived at the station, the train **had already left**.*"
+      },
+      {
+        "titre": "Pièges fréquents",
+        "points": [
+          "Vérifie l'ordre des mots (auxiliaire, sujet, verbe, adverbes et pronoms).",
+          "Distinction entre forme de base, prétérit et participe passé pour les verbes irréguliers.",
+          "Attention aux faux amis syntaxiques entre le français et l'anglais."
+        ]
+      },
+      {
+        "titre": "À retenir",
+        "points": [
+          "Exprimer qu'une action passée s'est produite avant une autre action passée (when, after, before, by the time, because).",
+          "Relis la note explicative en cas d'hésitation."
+        ]
+      }
+    ]
+  },
+  "categories": [
+    {
+      "valeur": "past_perf",
+      "label": "Past Perfect vs Past Simple",
+      "rappel": "Action la plus ancienne → **had + participe passé** ; action suivante → **Past Simple**.",
+      "rappelOral": "Utilise had suivi du participe passé pour l'action antérieure dans le passé."
+    },
+    {
+      "valeur": "traduction",
+      "label": "Traduction",
+      "rappel": "Applique la règle grammaticale de la fiche.",
+      "rappelOral": "Traduis la phrase en anglais."
+    },
+    {
+      "valeur": "correction",
+      "label": "Correction d'erreurs",
+      "rappel": "Repère et corrige l'irrégularité ou l'erreur syntaxique.",
+      "rappelOral": "Corrige l'erreur dans la phrase."
+    }
+  ],
+  "items": [
+    {
+      "depart": "When I got home, I realized I … (forget) my keys at the office.",
+      "solution": "When I got home, I realized I had forgotten my keys at the office.",
+      "cat": "past_perf",
+      "cible": "Conjugue au Past Perfect :",
+      "langueDepart": "en",
+      "note": "Oubli antérieur au fait de rentrer → had forgotten.",
+      "variantes": [
+        "When I got home, I realized I'd forgotten my keys at the office."
+      ]
+    },
+    {
+      "depart": "She wasn't hungry because she … (already / eat).",
+      "solution": "She wasn't hungry because she had already eaten.",
+      "cat": "past_perf",
+      "cible": "Conjugue au Past Perfect :",
+      "langueDepart": "en",
+      "note": "had already eaten.",
+      "variantes": [
+        "She wasn't hungry because she'd already eaten."
+      ]
+    },
+    {
+      "depart": "By the time we arrived, the film … (start).",
+      "solution": "By the time we arrived, the film had started.",
+      "cat": "past_perf",
+      "cible": "Conjugue au Past Perfect :",
+      "langueDepart": "en",
+      "note": "had started.",
+      "variantes": [
+        "By the time we arrived, the film'd started."
+      ]
+    },
+    {
+      "depart": "After they … (finish) their dinner, they went for a walk.",
+      "solution": "After they had finished their dinner, they went for a walk.",
+      "cat": "past_perf",
+      "cible": "Conjugue au Past Perfect :",
+      "langueDepart": "en",
+      "note": "Action antérieure après After → had finished.",
+      "variantes": [
+        "After they'd finished their dinner, they went for a walk."
+      ]
+    },
+    {
+      "depart": "I didn't recognize him because he … (change) so much.",
+      "solution": "I didn't recognize him because he had changed so much.",
+      "cat": "past_perf",
+      "cible": "Conjugue au Past Perfect :",
+      "langueDepart": "en",
+      "note": "had changed.",
+      "variantes": [
+        "I didn't recognize him because he'd changed so much."
+      ]
+    },
+    {
+      "depart": "She told me she … (never / fly) before.",
+      "solution": "She told me she had never flown before.",
+      "cat": "past_perf",
+      "cible": "Conjugue au Past Perfect :",
+      "langueDepart": "en",
+      "note": "fly → flown ; had never flown.",
+      "variantes": [
+        "She told me she'd never flown before."
+      ]
+    },
+    {
+      "depart": "Had you already left when Paul … (arrive)?",
+      "solution": "Had you already left when Paul arrived?",
+      "cat": "past_perf",
+      "cible": "Conjugue la seconde action au Past Simple :",
+      "langueDepart": "en",
+      "note": "La seconde action (postérieure au départ) est au Past Simple : arrived."
+    },
+    {
+      "depart": "The train ___ (already / leave) when we reached the platform.",
+      "solution": "The train had already left when we reached the platform.",
+      "cat": "past_perf",
+      "cible": "Conjugue au Past Perfect :",
+      "langueDepart": "en",
+      "variantes": [
+        "The train'd already left when we reached the platform."
+      ]
+    },
+    {
+      "depart": "I was tired because I ___ (not / sleep) well.",
+      "solution": "I was tired because I hadn't slept well.",
+      "cat": "past_perf",
+      "cible": "Conjugue au Past Perfect :",
+      "langueDepart": "en",
+      "variantes": [
+        "I was tired because I had not slept well."
+      ]
+    },
+    {
+      "depart": "___ they ___ (finish) before the deadline?",
+      "solution": "Had they finished before the deadline?",
+      "cat": "past_perf",
+      "cible": "Conjugue au Past Perfect :",
+      "langueDepart": "en"
+    },
+    {
+      "depart": "Quand je suis arrivé, elle était déjà partie.",
+      "solution": "When I arrived, she had already left.",
+      "cat": "traduction",
+      "cible": "Traduis en anglais :",
+      "langueDepart": "fr",
+      "variantes": [
+        "When I arrived, she'd already left."
+      ]
+    },
+    {
+      "depart": "When I got home, I realize I forgot my keys.",
+      "solution": "When I got home, I realized I had forgotten my keys.",
+      "cat": "correction",
+      "cible": "Corrige :",
+      "langueDepart": "en"
+    }
+  ]
+}

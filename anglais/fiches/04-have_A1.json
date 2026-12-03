@@ -9,22 +9,53 @@
   "description": "Le verbe have au présent : affirmatif, négatif, questions et contractions.",
   "consigne": "Réponds en anglais.",
   "placeholder": "Écris la réponse en anglais...",
-
   "cours": {
     "titre": "Cours : le verbe HAVE",
     "sections": [
       {
         "titre": "Le présent du verbe HAVE",
         "tableau": {
-          "entetes": ["Sujet", "Forme", "Exemple"],
+          "entetes": [
+            "Sujet",
+            "Forme",
+            "Exemple"
+          ],
           "lignes": [
-            ["I", "have", "I have a dog."],
-            ["You", "have", "You have a car."],
-            ["He", "has", "He has a bike."],
-            ["She", "has", "She has a cat."],
-            ["It", "has", "It has four legs."],
-            ["We", "have", "We have a house."],
-            ["They", "have", "They have friends."]
+            [
+              "I",
+              "have",
+              "I have a dog."
+            ],
+            [
+              "You",
+              "have",
+              "You have a car."
+            ],
+            [
+              "He",
+              "has",
+              "He has a bike."
+            ],
+            [
+              "She",
+              "has",
+              "She has a cat."
+            ],
+            [
+              "It",
+              "has",
+              "It has four legs."
+            ],
+            [
+              "We",
+              "have",
+              "We have a house."
+            ],
+            [
+              "They",
+              "have",
+              "They have friends."
+            ]
           ]
         }
       },
@@ -71,7 +102,6 @@
       }
     ]
   },
-
   "categories": [
     {
       "valeur": "affirmatif",
@@ -110,7 +140,6 @@
       "rappelOral": "Corrige la phrase."
     }
   ],
-
   "items": [
     {
       "depart": "I ___ a car.",
@@ -182,50 +211,66 @@
       "cible": "Complète :",
       "langueDepart": "en"
     },
-
     {
       "depart": "I have a car.",
       "solution": "I do not have a car.",
       "cat": "negatif",
       "cible": "Mets à la forme négative :",
-      "langueDepart": "en"
+      "langueDepart": "en",
+      "variantes": [
+        "I don't have a car."
+      ]
     },
     {
       "depart": "You have a bike.",
       "solution": "You do not have a bike.",
       "cat": "negatif",
       "cible": "Mets à la forme négative :",
-      "langueDepart": "en"
+      "langueDepart": "en",
+      "variantes": [
+        "You don't have a bike."
+      ]
     },
     {
       "depart": "He has a dog.",
       "solution": "He does not have a dog.",
       "cat": "negatif",
       "cible": "Mets à la forme négative :",
-      "langueDepart": "en"
+      "langueDepart": "en",
+      "variantes": [
+        "He doesn't have a dog."
+      ]
     },
     {
       "depart": "She has a cat.",
       "solution": "She does not have a cat.",
       "cat": "negatif",
       "cible": "Mets à la forme négative :",
-      "langueDepart": "en"
+      "langueDepart": "en",
+      "variantes": [
+        "She doesn't have a cat."
+      ]
     },
     {
       "depart": "We have a garden.",
       "solution": "We do not have a garden.",
       "cat": "negatif",
       "cible": "Mets à la forme négative :",
-      "langueDepart": "en"
+      "langueDepart": "en",
+      "variantes": [
+        "We don't have a garden."
+      ]
     },
     {
       "depart": "They have time.",
       "solution": "They do not have time.",
       "cat": "negatif",
       "cible": "Mets à la forme négative :",
-      "langueDepart": "en"
+      "langueDepart": "en",
+      "variantes": [
+        "They don't have time."
+      ]
     },
-
     {
       "depart": "You have a dog.",
       "solution": "Do you have a dog?",
@@ -268,20 +313,25 @@
       "cible": "Transforme en question :",
       "langueDepart": "en"
     },
-
     {
       "depart": "I have two brothers.",
       "solution": "I've two brothers.",
       "cat": "contraction",
       "cible": "Utilise une contraction :",
-      "langueDepart": "en"
+      "langueDepart": "en",
+      "variantes": [
+        "I've got two brothers."
+      ]
     },
     {
       "depart": "You have a new phone.",
       "solution": "You've a new phone.",
       "cat": "contraction",
       "cible": "Utilise une contraction :",
-      "langueDepart": "en"
+      "langueDepart": "en",
+      "variantes": [
+        "You've got a new phone."
+      ]
     },
     {
       "depart": "I do not have a car.",
@@ -297,7 +347,6 @@
       "cible": "Utilise une contraction :",
       "langueDepart": "en"
     },
-
     {
       "depart": "J'ai une voiture.",
       "solution": "I have a car.",
@@ -340,7 +389,6 @@
       "cible": "Traduis en anglais :",
       "langueDepart": "fr"
     },
-
     {
       "depart": "He have a dog.",
       "solution": "He has a dog.",

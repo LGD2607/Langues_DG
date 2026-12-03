@@ -1,0 +1,144 @@
+{
+  "id": "35_mixed_conditionals_B2",
+  "activite": "grammaire",
+  "niveau": "B2",
+  "theme": "Les conditionnels mixtes (Mixed Conditionals)",
+  "themeOrdre": 35,
+  "ordre": 1,
+  "titre": "Les conditionnels mixtes (Mixed Conditionals)",
+  "description": "Combiner une condition passée avec une conséquence présente (If + Past Perfect, would + V) ou une condition générale avec un résultat passé.",
+  "consigne": "Réponds en anglais.",
+  "placeholder": "Écris la réponse en anglais...",
+  "cours": {
+    "titre": "Cours : Les conditionnels mixtes (Mixed Conditionals)",
+    "sections": [
+      {
+        "titre": "Les deux combinaisons principales",
+        "texte": "1) **Cause passée → Conséquence présente** : **If + Past Perfect** , **would + base verbale** (*If I **had taken** that job, I **would live** in Tokyo now*).\n2) **Situation permanente → Conséquence passée** : **If + Past Simple** , **would have + participe passé** (*If she **spoke** better English, she **would have got** the job last week*)."
+      },
+      {
+        "titre": "Pièges fréquents",
+        "points": [
+          "Vérifie l'ordre des mots (auxiliaire, sujet, verbe, adverbes et pronoms).",
+          "Distinction entre forme de base, prétérit et participe passé pour les verbes irréguliers.",
+          "Attention aux faux amis syntaxiques entre le français et l'anglais."
+        ]
+      },
+      {
+        "titre": "À retenir",
+        "points": [
+          "Combiner une condition passée avec une conséquence présente (If + Past Perfect, would + V) ou une condition générale avec un résultat passé.",
+          "Relis la note explicative en cas d'hésitation."
+        ]
+      }
+    ]
+  },
+  "categories": [
+    {
+      "valeur": "mixed_cond",
+      "label": "Conditionnels mixtes",
+      "rappel": "Repère les marqueurs temporels (*now/today* vs *yesterday/last week*) pour choisir chaque moitié.",
+      "rappelOral": "Adapte le temps de chaque proposition selon qu'elle porte sur le passé ou le présent."
+    },
+    {
+      "valeur": "traduction",
+      "label": "Traduction",
+      "rappel": "Applique la règle grammaticale de la fiche.",
+      "rappelOral": "Traduis la phrase en anglais."
+    },
+    {
+      "valeur": "correction",
+      "label": "Correction d'erreurs",
+      "rappel": "Repère et corrige l'irrégularité ou l'erreur syntaxique.",
+      "rappelOral": "Corrige l'erreur dans la phrase."
+    }
+  ],
+  "items": [
+    {
+      "depart": "If I … (not / spend) all my money yesterday, I … (be) able to buy this jacket now.",
+      "solution": "If I hadn't spent all my money yesterday, I would be able to buy this jacket now.",
+      "cat": "mixed_cond",
+      "cible": "Complète le conditionnel mixte (passé → présent) :",
+      "langueDepart": "en",
+      "note": "Condition passée (hadn't spent) → résultat présent (would be).",
+      "variantes": [
+        "If I had not spent all my money yesterday, I would be able to buy this jacket now."
+      ]
+    },
+    {
+      "depart": "If he … (be) more organized, he … (not / lose) the documents yesterday.",
+      "solution": "If he were more organized, he wouldn't have lost the documents yesterday.",
+      "cat": "mixed_cond",
+      "cible": "Complète le conditionnel mixte (général → passé) :",
+      "langueDepart": "en",
+      "note": "Trait permanent (were) → conséquence passée (wouldn't have lost).",
+      "variantes": [
+        "If he was more organized, he wouldn't have lost the documents yesterday."
+      ]
+    },
+    {
+      "depart": "If she … (accept) that promotion last year, she … (earn) twice as much today.",
+      "solution": "If she had accepted that promotion last year, she would earn twice as much today.",
+      "cat": "mixed_cond",
+      "cible": "Complète le conditionnel mixte (passé → présent) :",
+      "langueDepart": "en",
+      "note": "Condition passée (had accepted) → résultat actuel (would earn).",
+      "variantes": [
+        "If she'd accepted that promotion last year, she'd earn twice as much today.",
+        "If she had accepted that promotion last year, she would be earning twice as much today."
+      ]
+    },
+    {
+      "depart": "If we … (not / live) so far from the city centre, we … (go) to that concert last night.",
+      "solution": "If we didn't live so far from the city centre, we would have gone to that concert last night.",
+      "cat": "mixed_cond",
+      "cible": "Complète le conditionnel mixte (général → passé) :",
+      "langueDepart": "en",
+      "note": "Situation générale (didn't live) → conséquence passée (would have gone).",
+      "variantes": [
+        "If we did not live so far from the city centre, we would have gone to that concert last night."
+      ]
+    },
+    {
+      "depart": "You … (not / feel) so sick right now if you … (not / eat) all that cake earlier!",
+      "solution": "You wouldn't feel so sick right now if you hadn't eaten all that cake earlier!",
+      "cat": "mixed_cond",
+      "cible": "Complète le conditionnel mixte (passé → présent) :",
+      "langueDepart": "en",
+      "note": "Résultat présent (wouldn't feel) + cause passée (hadn't eaten).",
+      "variantes": [
+        "You wouldn't be feeling so sick right now if you hadn't eaten all that cake earlier!"
+      ]
+    },
+    {
+      "depart": "If I ___ (listen) to your advice last year, I ___ (not / be) in trouble now.",
+      "solution": "If I had listened to your advice last year, I wouldn't be in trouble now.",
+      "cat": "mixed_cond",
+      "cible": "Complète le conditionnel mixte :",
+      "langueDepart": "en",
+      "variantes": [
+        "If I'd listened to your advice last year, I would not be in trouble now."
+      ]
+    },
+    {
+      "depart": "If he ___ (not / be) so lazy, he ___ (finish) the project on time yesterday.",
+      "solution": "If he weren't so lazy, he would have finished the project on time yesterday.",
+      "cat": "mixed_cond",
+      "cible": "Complète le conditionnel mixte :",
+      "langueDepart": "en",
+      "variantes": [
+        "If he wasn't so lazy, he would have finished the project on time yesterday."
+      ]
+    },
+    {
+      "depart": "Si j'avais dormi davantage cette nuit, je ne serais pas fatigué aujourd'hui.",
+      "solution": "If I had slept more last night, I wouldn't be tired today.",
+      "cat": "traduction",
+      "cible": "Traduis en anglais :",
+      "langueDepart": "fr",
+      "variantes": [
+        "If I had slept more tonight, I wouldn't be tired today."
+      ]
+    }
+  ]
+}

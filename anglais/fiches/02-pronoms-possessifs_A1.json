@@ -9,7 +9,6 @@
   "description": "My, your, his, her, its, our, their ; adjectifs et pronoms possessifs.",
   "consigne": "Réponds en anglais.",
   "placeholder": "Écris la réponse en anglais...",
-
   "cours": {
     "titre": "Cours : les possessifs anglais",
     "sections": [
@@ -17,15 +16,47 @@
         "titre": "Les adjectifs possessifs",
         "texte": "L'adjectif possessif se place devant le nom. Il indique à qui appartient une personne, un objet ou un animal.",
         "tableau": {
-          "entetes": ["Sujet", "Possessif", "Exemple"],
+          "entetes": [
+            "Sujet",
+            "Possessif",
+            "Exemple"
+          ],
           "lignes": [
-            ["I", "my", "my book"],
-            ["you", "your", "your car"],
-            ["he", "his", "his house"],
-            ["she", "her", "her bag"],
-            ["it", "its", "its tail"],
-            ["we", "our", "our school"],
-            ["they", "their", "their friends"]
+            [
+              "I",
+              "my",
+              "my book"
+            ],
+            [
+              "you",
+              "your",
+              "your car"
+            ],
+            [
+              "he",
+              "his",
+              "his house"
+            ],
+            [
+              "she",
+              "her",
+              "her bag"
+            ],
+            [
+              "it",
+              "its",
+              "its tail"
+            ],
+            [
+              "we",
+              "our",
+              "our school"
+            ],
+            [
+              "they",
+              "their",
+              "their friends"
+            ]
           ]
         }
       },
@@ -33,14 +64,35 @@
         "titre": "Les pronoms possessifs",
         "texte": "Le pronom possessif remplace le nom déjà connu.",
         "tableau": {
-          "entetes": ["Adjectif possessif", "Pronom possessif"],
+          "entetes": [
+            "Adjectif possessif",
+            "Pronom possessif"
+          ],
           "lignes": [
-            ["my", "mine"],
-            ["your", "yours"],
-            ["his", "his"],
-            ["her", "hers"],
-            ["our", "ours"],
-            ["their", "theirs"]
+            [
+              "my",
+              "mine"
+            ],
+            [
+              "your",
+              "yours"
+            ],
+            [
+              "his",
+              "his"
+            ],
+            [
+              "her",
+              "hers"
+            ],
+            [
+              "our",
+              "ours"
+            ],
+            [
+              "their",
+              "theirs"
+            ]
           ]
         },
         "exemples": [
@@ -73,7 +125,6 @@
       }
     ]
   },
-
   "categories": [
     {
       "valeur": "adj",
@@ -100,7 +151,6 @@
       "rappelOral": "Corrige l'erreur."
     }
   ],
-
   "items": [
     {
       "depart": "I have a book.",
@@ -172,7 +222,6 @@
       "cible": "Complète avec l'adjectif possessif :",
       "langueDepart": "en"
     },
-
     {
       "depart": "This book is my book.",
       "solution": "This book is mine.",
@@ -229,7 +278,6 @@
       "cible": "Remplace par un pronom possessif :",
       "langueDepart": "en"
     },
-
     {
       "depart": "mon livre",
       "solution": "my book",
@@ -250,7 +298,9 @@
       "cat": "traduction",
       "cible": "Traduis en anglais :",
       "langueDepart": "fr",
-      "variantes": ["her dog"]
+      "variantes": [
+        "her dog"
+      ]
     },
     {
       "depart": "notre maison",
@@ -301,7 +351,6 @@
       "cible": "Traduis en anglais :",
       "langueDepart": "fr"
     },
-
     {
       "depart": "This is it's tail.",
       "solution": "This is its tail.",

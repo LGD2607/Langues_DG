@@ -1,0 +1,177 @@
+{
+  "id": "20_superlatifs_A2",
+  "activite": "grammaire",
+  "niveau": "A2",
+  "theme": "Les superlatifs : the -est, the most, irréguliers et préposition in/of",
+  "themeOrdre": 20,
+  "ordre": 1,
+  "titre": "Les superlatifs : the -est, the most, irréguliers et préposition in/of",
+  "description": "Formation du superlatif de supériorité (the + adj-est / the most + adj), formes irrégulières (the best, the worst) et emploi de in devant un lieu ou un groupe.",
+  "consigne": "Réponds en anglais.",
+  "placeholder": "Écris la réponse en anglais...",
+  "cours": {
+    "titre": "Cours : Les superlatifs : the -est, the most, irréguliers et préposition in/of",
+    "sections": [
+      {
+        "titre": "Formation du superlatif",
+        "texte": "• **Adjectifs courts** : **the + adj + -est** (*the tallest, the biggest, the happiest*).\n• **Adjectifs longs** : **the most + adj** (*the most interesting*).\n• **Irréguliers** : **the best** (good), **the worst** (bad), **the furthest/farthest** (far).\n• **Complément** : on utilise **in** devant un lieu ou un groupe (*the best student **in** the class*, *the highest mountain **in** the world*)."
+      },
+      {
+        "titre": "Pièges fréquents",
+        "points": [
+          "Vérifie l'ordre des mots (auxiliaire, sujet, verbe, adverbes et pronoms).",
+          "Distinction entre forme de base, prétérit et participe passé pour les verbes irréguliers.",
+          "Attention aux faux amis syntaxiques entre le français et l'anglais."
+        ]
+      },
+      {
+        "titre": "À retenir",
+        "points": [
+          "Formation du superlatif de supériorité (the + adj-est / the most + adj), formes irrégulières (the best, the worst) et emploi de in devant un lieu ou un groupe.",
+          "Relis la note explicative en cas d'hésitation."
+        ]
+      }
+    ]
+  },
+  "categories": [
+    {
+      "valeur": "superlatif",
+      "label": "Formation du superlatif",
+      "rappel": "N'oublie jamais **the** devant le superlatif, et utilise **in** devant un lieu ou un groupe.",
+      "rappelOral": "Utilise the suivi de l'adjectif en est ou de most, et in devant un lieu."
+    },
+    {
+      "valeur": "traduction",
+      "label": "Traduction",
+      "rappel": "Applique la règle grammaticale de la fiche.",
+      "rappelOral": "Traduis la phrase en anglais."
+    },
+    {
+      "valeur": "correction",
+      "label": "Correction d'erreurs",
+      "rappel": "Repère et corrige l'irrégularité ou l'erreur syntaxique.",
+      "rappelOral": "Corrige l'erreur dans la phrase."
+    }
+  ],
+  "items": [
+    {
+      "depart": "Mount Everest is … (high) mountain in the world.",
+      "solution": "Mount Everest is the highest mountain in the world.",
+      "cat": "superlatif",
+      "cible": "Complète au superlatif :",
+      "langueDepart": "en",
+      "note": "high (court) → the highest."
+    },
+    {
+      "depart": "This is … (expensive) hotel in the city.",
+      "solution": "This is the most expensive hotel in the city.",
+      "cat": "superlatif",
+      "cible": "Complète au superlatif :",
+      "langueDepart": "en",
+      "note": "expensive (long) → the most expensive."
+    },
+    {
+      "depart": "Today was … (bad) day of my life.",
+      "solution": "Today was the worst day of my life.",
+      "cat": "superlatif",
+      "cible": "Complète au superlatif irrégulier :",
+      "langueDepart": "en",
+      "note": "bad → the worst."
+    },
+    {
+      "depart": "She is the smartest girl … (in / of) the school.",
+      "solution": "She is the smartest girl in the school.",
+      "cat": "superlatif",
+      "cible": "Choisis in ou of :",
+      "langueDepart": "en",
+      "note": "Devant un lieu/groupe (the school) → in."
+    },
+    {
+      "depart": "This is … (good) coffee I have ever tasted!",
+      "solution": "This is the best coffee I have ever tasted!",
+      "cat": "superlatif",
+      "cible": "Complète au superlatif irrégulier :",
+      "langueDepart": "en",
+      "note": "good → the best."
+    },
+    {
+      "depart": "Which is … (far) planet from the Sun?",
+      "solution": "Which is the furthest planet from the Sun?",
+      "cat": "superlatif",
+      "cible": "Complète au superlatif irrégulier :",
+      "langueDepart": "en",
+      "note": "far → the furthest / the farthest.",
+      "variantes": [
+        "Which is the farthest planet from the Sun?"
+      ]
+    },
+    {
+      "depart": "He is the fastest runner … (in / of) the team.",
+      "solution": "He is the fastest runner in the team.",
+      "cat": "superlatif",
+      "cible": "Choisis in ou of :",
+      "langueDepart": "en",
+      "note": "Devant un groupe/organisation (the team) → in."
+    },
+    {
+      "depart": "That was … (boring) film of the festival.",
+      "solution": "That was the most boring film of the festival.",
+      "cat": "superlatif",
+      "cible": "Complète au superlatif :",
+      "langueDepart": "en",
+      "note": "boring (2 syllabes en -ing) → the most boring."
+    },
+    {
+      "depart": "He is ___ (tall) boy in the class.",
+      "solution": "He is the tallest boy in the class.",
+      "cat": "superlatif",
+      "cible": "Complète au superlatif :",
+      "langueDepart": "en"
+    },
+    {
+      "depart": "That was ___ (good) meal ever.",
+      "solution": "That was the best meal ever.",
+      "cat": "superlatif",
+      "cible": "Complète au superlatif :",
+      "langueDepart": "en"
+    },
+    {
+      "depart": "This is ___ (difficult) exercise in the book.",
+      "solution": "This is the most difficult exercise in the book.",
+      "cat": "superlatif",
+      "cible": "Complète au superlatif :",
+      "langueDepart": "en"
+    },
+    {
+      "depart": "It is ___ (bad) hotel in town.",
+      "solution": "It is the worst hotel in town.",
+      "cat": "superlatif",
+      "cible": "Complète au superlatif :",
+      "langueDepart": "en"
+    },
+    {
+      "depart": "C'est la plus grande maison de la rue.",
+      "solution": "It is the biggest house in the street.",
+      "cat": "traduction",
+      "cible": "Traduis en anglais :",
+      "langueDepart": "fr",
+      "variantes": [
+        "That is the biggest house in the street."
+      ]
+    },
+    {
+      "depart": "She is most intelligent girl in class.",
+      "solution": "She is the most intelligent girl in the class.",
+      "cat": "correction",
+      "cible": "Corrige :",
+      "langueDepart": "en"
+    },
+    {
+      "depart": "He is the bestest player.",
+      "solution": "He is the best player.",
+      "cat": "correction",
+      "cible": "Corrige :",
+      "langueDepart": "en"
+    }
+  ]
+}

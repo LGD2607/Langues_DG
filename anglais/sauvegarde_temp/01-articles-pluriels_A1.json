@@ -1,0 +1,638 @@
+{
+ "id": "articles_pluriels_en_A1",
+ "activite": "grammaire",
+ "niveau": "A1",
+ "theme": "Articles, noms et pluriels",
+ "themeOrdre": 1,
+ "ordre": 1,
+ "titre": "Articles et pluriels",
+ "description": "A, an, the ; pluriels réguliers et irréguliers ; noms indénombrables.",
+ "consigne": "Réponds en anglais.",
+ "placeholder": "Écris la réponse en anglais...",
+ "cours": {
+  "titre": "Cours : articles et pluriels",
+  "sections": [
+   {
+    "titre": "A, an, the",
+    "texte": "L'anglais a trois articles. **a** et **an** (un, une) s'emploient avec un nom **singulier** : **a** devant un **son consonne** (a book), **an** devant un **son voyelle** (an apple). **the** (le, la, les) sert au singulier comme au pluriel.",
+    "tableau": {
+     "entetes": [
+      "Article",
+      "Quand ?",
+      "Exemples"
+     ],
+     "lignes": [
+      [
+       "a",
+       "son consonne",
+       "a book · a house · a university"
+      ],
+      [
+       "an",
+       "son voyelle",
+       "an apple · an hour · an umbrella"
+      ],
+      [
+       "the",
+       "chose précise ou unique",
+       "the sun · the door · the children"
+      ]
+     ]
+    },
+    "astuce": "Le choix a / an dépend du **son**, pas de la lettre : **an hour** (le h est muet) mais **a university** (on prononce « you »).",
+    "exemples": [
+     {
+      "it": "I have a book and an apple.",
+      "fr": "J'ai un livre et une pomme."
+     },
+     {
+      "it": "She is an engineer.",
+      "fr": "Elle est ingénieure."
+     }
+    ]
+   },
+   {
+    "titre": "Quand mettre « the » ou rien ?",
+    "points": [
+     "**a / an** : première mention, profession, « un(e) » : She is **a** doctor.",
+     "**the** : chose connue ou unique : Close **the** door. **The** sun is hot. Les instruments : play **the** piano.",
+     "**Pas d'article** : généralités au pluriel ou indénombrables (Dogs are friendly. I like music.), langues (He speaks French.), repas (We have lunch at noon)."
+    ]
+   },
+   {
+    "titre": "Le pluriel régulier",
+    "tableau": {
+     "entetes": [
+      "Règle",
+      "Exemple"
+     ],
+     "lignes": [
+      [
+       "+ s",
+       "book → books · key → keys · day → days"
+      ],
+      [
+       "-s, -x, -ch, -sh → + es",
+       "bus → buses · box → boxes · watch → watches · dish → dishes"
+      ],
+      [
+       "consonne + y → -ies",
+       "city → cities · baby → babies"
+      ],
+      [
+       "-f / -fe → -ves",
+       "knife → knives · leaf → leaves (roof → roofs)"
+      ],
+      [
+       "consonne + o → + es",
+       "potato → potatoes · tomato → tomatoes (photo → photos)"
+      ]
+     ]
+    }
+   },
+   {
+    "titre": "Les pluriels irréguliers",
+    "tableau": {
+     "entetes": [
+      "Singulier",
+      "Pluriel"
+     ],
+     "lignes": [
+      [
+       "man",
+       "men"
+      ],
+      [
+       "woman",
+       "women"
+      ],
+      [
+       "child",
+       "children"
+      ],
+      [
+       "person",
+       "people"
+      ],
+      [
+       "foot",
+       "feet"
+      ],
+      [
+       "tooth",
+       "teeth"
+      ],
+      [
+       "mouse",
+       "mice"
+      ],
+      [
+       "sheep",
+       "sheep"
+      ],
+      [
+       "fish",
+       "fish"
+      ]
+     ]
+    },
+    "astuce": "**people** est déjà un pluriel : « the people are nice », jamais « peoples » (sauf pour des « peuples »)."
+   },
+   {
+    "titre": "Dénombrables et indénombrables",
+    "texte": "Certains noms ne se comptent pas : **water, milk, bread, money, information, advice, news, furniture**. Ils n'ont **pas de pluriel** et ne prennent **pas a / an** : on dit **some information**, **a piece of advice**, **a glass of water**."
+   },
+   {
+    "titre": "Pièges fréquents",
+    "points": [
+     "**information, advice, news, furniture** sont singuliers, contrairement à « informations », « conseils » en français : some information, **the news is** good.",
+     "**an hour**, **an honest man** (h muet) mais **a university**, **a European city** (son « you »).",
+     "Pas de **-s** après un pluriel irrégulier : **children**, pas childrens."
+    ]
+   },
+   {
+    "titre": "À retenir",
+    "points": [
+     "a + son consonne, an + son voyelle, the = précis ; pas d'article pour les généralités.",
+     "Pluriel : +s ; +es (s, x, ch, sh) ; consonne+y → -ies ; -f(e) → -ves.",
+     "Irréguliers : men, women, children, people, feet, teeth, mice.",
+     "Indénombrables : pas de pluriel, pas de a / an."
+    ]
+   }
+  ]
+ },
+ "categories": [
+  {
+   "valeur": "aan",
+   "label": "A ou an",
+   "rappel": "**a** devant un son **consonne**, **an** devant un son **voyelle** (an hour, a university).",
+   "rappelOral": "Utilise a devant un son consonne et an devant un son voyelle. C'est le son qui compte, pas la lettre."
+  },
+  {
+   "valeur": "the",
+   "label": "The ou rien",
+   "rappel": "**the** = précis ou unique ; **pas d'article** pour les généralités, les langues et les repas.",
+   "rappelOral": "Utilise the pour une chose précise ou unique, et pas d'article pour les généralités, les langues et les repas."
+  },
+  {
+   "valeur": "plreg",
+   "label": "Pluriel régulier",
+   "rappel": "+s · +es (s, x, ch, sh) · consonne+y → **-ies** · -f/-fe → **-ves**.",
+   "rappelOral": "Le pluriel régulier : s, es après s, x, ch ou sh, ies après une consonne plus y, et ves pour les mots en f ou fe."
+  },
+  {
+   "valeur": "plirr",
+   "label": "Pluriel irrégulier",
+   "rappel": "man → men · woman → women · child → children · person → people · foot → feet · tooth → teeth · mouse → mice.",
+   "rappelOral": "Les pluriels irréguliers : men, women, children, people, feet, teeth, mice."
+  },
+  {
+   "valeur": "traduction",
+   "label": "Traduction",
+   "rappel": "Choisir **a / an / the** ; les indénombrables (information, advice) n'ont pas de pluriel.",
+   "rappelOral": "Pour traduire, choisis a, an ou the, et rappelle-toi que information et advice ne se mettent pas au pluriel."
+  },
+  {
+   "valeur": "correction",
+   "label": "Correction d'erreurs",
+   "rappel": "Vérifier a / an (le **son**), le pluriel irrégulier et les indénombrables.",
+   "rappelOral": "Repère l'erreur : a ou an, pluriel irrégulier, ou nom indénombrable."
+  }
+ ],
+ "items": [
+  {
+   "depart": "… apple",
+   "solution": "an apple",
+   "cat": "aan",
+   "cible": "Complète avec a ou an (écris le groupe) :",
+   "langueDepart": "en",
+   "note": "an devant un son voyelle, a devant un son consonne."
+  },
+  {
+   "depart": "… book",
+   "solution": "a book",
+   "cat": "aan",
+   "cible": "Complète avec a ou an (écris le groupe) :",
+   "langueDepart": "en",
+   "note": "an devant un son voyelle, a devant un son consonne."
+  },
+  {
+   "depart": "… umbrella",
+   "solution": "an umbrella",
+   "cat": "aan",
+   "cible": "Complète avec a ou an (écris le groupe) :",
+   "langueDepart": "en",
+   "note": "an devant un son voyelle, a devant un son consonne."
+  },
+  {
+   "depart": "… university",
+   "solution": "a university",
+   "cat": "aan",
+   "cible": "Complète avec a ou an (écris le groupe) :",
+   "langueDepart": "en",
+   "note": "an devant un son voyelle, a devant un son consonne."
+  },
+  {
+   "depart": "… hour",
+   "solution": "an hour",
+   "cat": "aan",
+   "cible": "Complète avec a ou an (écris le groupe) :",
+   "langueDepart": "en",
+   "note": "an devant un son voyelle, a devant un son consonne."
+  },
+  {
+   "depart": "… house",
+   "solution": "a house",
+   "cat": "aan",
+   "cible": "Complète avec a ou an (écris le groupe) :",
+   "langueDepart": "en",
+   "note": "an devant un son voyelle, a devant un son consonne."
+  },
+  {
+   "depart": "… egg",
+   "solution": "an egg",
+   "cat": "aan",
+   "cible": "Complète avec a ou an (écris le groupe) :",
+   "langueDepart": "en",
+   "note": "an devant un son voyelle, a devant un son consonne."
+  },
+  {
+   "depart": "… European city",
+   "solution": "a European city",
+   "cat": "aan",
+   "cible": "Complète avec a ou an (écris le groupe) :",
+   "langueDepart": "en",
+   "note": "an devant un son voyelle, a devant un son consonne."
+  },
+  {
+   "depart": "… orange",
+   "solution": "an orange",
+   "cat": "aan",
+   "cible": "Complète avec a ou an (écris le groupe) :",
+   "langueDepart": "en",
+   "note": "an devant un son voyelle, a devant un son consonne."
+  },
+  {
+   "depart": "… uniform",
+   "solution": "a uniform",
+   "cat": "aan",
+   "cible": "Complète avec a ou an (écris le groupe) :",
+   "langueDepart": "en",
+   "note": "an devant un son voyelle, a devant un son consonne."
+  },
+  {
+   "depart": "I like … music.",
+   "solution": "I like music.",
+   "cat": "the",
+   "cible": "Complète avec the ou rien (écris la phrase) :",
+   "langueDepart": "en",
+   "note": "Généralité : pas d'article."
+  },
+  {
+   "depart": "… sun is hot.",
+   "solution": "The sun is hot.",
+   "cat": "the",
+   "cible": "Complète avec the ou rien (écris la phrase) :",
+   "langueDepart": "en",
+   "note": "Unique : the."
+  },
+  {
+   "depart": "She plays … piano.",
+   "solution": "She plays the piano.",
+   "cat": "the",
+   "cible": "Complète avec the ou rien (écris la phrase) :",
+   "langueDepart": "en",
+   "note": "Instrument : the."
+  },
+  {
+   "depart": "We have … lunch at noon.",
+   "solution": "We have lunch at noon.",
+   "cat": "the",
+   "cible": "Complète avec the ou rien (écris la phrase) :",
+   "langueDepart": "en",
+   "note": "Repas : pas d'article."
+  },
+  {
+   "depart": "Close … door, please.",
+   "solution": "Close the door, please.",
+   "cat": "the",
+   "cible": "Complète avec the ou rien (écris la phrase) :",
+   "langueDepart": "en",
+   "note": "Chose précise : the."
+  },
+  {
+   "depart": "… dogs are friendly.",
+   "solution": "Dogs are friendly.",
+   "cat": "the",
+   "cible": "Complète avec the ou rien (écris la phrase) :",
+   "langueDepart": "en",
+   "note": "Généralité : pas d'article."
+  },
+  {
+   "depart": "He speaks … French.",
+   "solution": "He speaks French.",
+   "cat": "the",
+   "cible": "Complète avec the ou rien (écris la phrase) :",
+   "langueDepart": "en",
+   "note": "Langue : pas d'article."
+  },
+  {
+   "depart": "Where is … bathroom?",
+   "solution": "Where is the bathroom?",
+   "cat": "the",
+   "cible": "Complète avec the ou rien (écris la phrase) :",
+   "langueDepart": "en",
+   "note": "Chose connue : the."
+  },
+  {
+   "depart": "book",
+   "solution": "books",
+   "cat": "plreg",
+   "cible": "Mets au pluriel :",
+   "langueDepart": "en",
+   "note": "book → books."
+  },
+  {
+   "depart": "box",
+   "solution": "boxes",
+   "cat": "plreg",
+   "cible": "Mets au pluriel :",
+   "langueDepart": "en",
+   "note": "box → boxes."
+  },
+  {
+   "depart": "city",
+   "solution": "cities",
+   "cat": "plreg",
+   "cible": "Mets au pluriel :",
+   "langueDepart": "en",
+   "note": "city → cities."
+  },
+  {
+   "depart": "day",
+   "solution": "days",
+   "cat": "plreg",
+   "cible": "Mets au pluriel :",
+   "langueDepart": "en",
+   "note": "day → days."
+  },
+  {
+   "depart": "watch",
+   "solution": "watches",
+   "cat": "plreg",
+   "cible": "Mets au pluriel :",
+   "langueDepart": "en",
+   "note": "watch → watches."
+  },
+  {
+   "depart": "baby",
+   "solution": "babies",
+   "cat": "plreg",
+   "cible": "Mets au pluriel :",
+   "langueDepart": "en",
+   "note": "baby → babies."
+  },
+  {
+   "depart": "knife",
+   "solution": "knives",
+   "cat": "plreg",
+   "cible": "Mets au pluriel :",
+   "langueDepart": "en",
+   "note": "knife → knives."
+  },
+  {
+   "depart": "leaf",
+   "solution": "leaves",
+   "cat": "plreg",
+   "cible": "Mets au pluriel :",
+   "langueDepart": "en",
+   "note": "leaf → leaves."
+  },
+  {
+   "depart": "potato",
+   "solution": "potatoes",
+   "cat": "plreg",
+   "cible": "Mets au pluriel :",
+   "langueDepart": "en",
+   "note": "potato → potatoes."
+  },
+  {
+   "depart": "photo",
+   "solution": "photos",
+   "cat": "plreg",
+   "cible": "Mets au pluriel :",
+   "langueDepart": "en",
+   "note": "photo → photos."
+  },
+  {
+   "depart": "bus",
+   "solution": "buses",
+   "cat": "plreg",
+   "cible": "Mets au pluriel :",
+   "langueDepart": "en",
+   "note": "bus → buses."
+  },
+  {
+   "depart": "roof",
+   "solution": "roofs",
+   "cat": "plreg",
+   "cible": "Mets au pluriel :",
+   "langueDepart": "en",
+   "note": "roof → roofs."
+  },
+  {
+   "depart": "man",
+   "solution": "men",
+   "cat": "plirr",
+   "cible": "Donne le pluriel irrégulier :",
+   "langueDepart": "en",
+   "note": "man → men."
+  },
+  {
+   "depart": "woman",
+   "solution": "women",
+   "cat": "plirr",
+   "cible": "Donne le pluriel irrégulier :",
+   "langueDepart": "en",
+   "note": "woman → women."
+  },
+  {
+   "depart": "child",
+   "solution": "children",
+   "cat": "plirr",
+   "cible": "Donne le pluriel irrégulier :",
+   "langueDepart": "en",
+   "note": "child → children."
+  },
+  {
+   "depart": "person",
+   "solution": "people",
+   "cat": "plirr",
+   "cible": "Donne le pluriel irrégulier :",
+   "langueDepart": "en",
+   "note": "person → people."
+  },
+  {
+   "depart": "foot",
+   "solution": "feet",
+   "cat": "plirr",
+   "cible": "Donne le pluriel irrégulier :",
+   "langueDepart": "en",
+   "note": "foot → feet."
+  },
+  {
+   "depart": "tooth",
+   "solution": "teeth",
+   "cat": "plirr",
+   "cible": "Donne le pluriel irrégulier :",
+   "langueDepart": "en",
+   "note": "tooth → teeth."
+  },
+  {
+   "depart": "mouse",
+   "solution": "mice",
+   "cat": "plirr",
+   "cible": "Donne le pluriel irrégulier :",
+   "langueDepart": "en",
+   "note": "mouse → mice."
+  },
+  {
+   "depart": "sheep",
+   "solution": "sheep",
+   "cat": "plirr",
+   "cible": "Donne le pluriel irrégulier :",
+   "langueDepart": "en",
+   "note": "sheep → sheep."
+  },
+  {
+   "depart": "fish",
+   "solution": "fish",
+   "cat": "plirr",
+   "cible": "Donne le pluriel irrégulier :",
+   "langueDepart": "en",
+   "note": "fish → fish."
+  },
+  {
+   "depart": "un livre",
+   "solution": "a book",
+   "cat": "traduction",
+   "cible": "Traduis en anglais :",
+   "langueDepart": "fr",
+   "note": "Singulier : a."
+  },
+  {
+   "depart": "une pomme",
+   "solution": "an apple",
+   "cat": "traduction",
+   "cible": "Traduis en anglais :",
+   "langueDepart": "fr",
+   "note": "Son voyelle : an."
+  },
+  {
+   "depart": "les enfants",
+   "solution": "the children",
+   "cat": "traduction",
+   "cible": "Traduis en anglais :",
+   "langueDepart": "fr",
+   "note": "Pluriel irrégulier : children."
+  },
+  {
+   "depart": "deux hommes",
+   "solution": "two men",
+   "cat": "traduction",
+   "cible": "Traduis en anglais :",
+   "langueDepart": "fr",
+   "note": "Pluriel irrégulier : men."
+  },
+  {
+   "depart": "une heure",
+   "solution": "an hour",
+   "cat": "traduction",
+   "cible": "Traduis en anglais :",
+   "langueDepart": "fr",
+   "note": "h muet : an."
+  },
+  {
+   "depart": "des informations",
+   "solution": "some information",
+   "cat": "traduction",
+   "cible": "Traduis en anglais :",
+   "langueDepart": "fr",
+   "variantes": [
+    "information"
+   ],
+   "note": "Indénombrable : pas de pluriel."
+  },
+  {
+   "depart": "le soleil",
+   "solution": "the sun",
+   "cat": "traduction",
+   "cible": "Traduis en anglais :",
+   "langueDepart": "fr",
+   "note": "Unique : the."
+  },
+  {
+   "depart": "She has an university degree.",
+   "solution": "She has a university degree.",
+   "cat": "correction",
+   "cible": "Corrige l'erreur :",
+   "langueDepart": "en",
+   "note": "university : son « you » → a."
+  },
+  {
+   "depart": "I need an advice.",
+   "solution": "I need some advice.",
+   "cat": "correction",
+   "cible": "Corrige l'erreur :",
+   "langueDepart": "en",
+   "variantes": [
+    "I need advice.",
+    "I need a piece of advice."
+   ],
+   "note": "advice est indénombrable."
+  },
+  {
+   "depart": "The childs are happy.",
+   "solution": "The children are happy.",
+   "cat": "correction",
+   "cible": "Corrige l'erreur :",
+   "langueDepart": "en",
+   "note": "Pluriel irrégulier : children."
+  },
+  {
+   "depart": "Two mans are here.",
+   "solution": "Two men are here.",
+   "cat": "correction",
+   "cible": "Corrige l'erreur :",
+   "langueDepart": "en",
+   "note": "Pluriel irrégulier : men."
+  },
+  {
+   "depart": "He gave me informations.",
+   "solution": "He gave me information.",
+   "cat": "correction",
+   "cible": "Corrige l'erreur :",
+   "langueDepart": "en",
+   "note": "information : pas de pluriel."
+  },
+  {
+   "depart": "She is teacher.",
+   "solution": "She is a teacher.",
+   "cat": "correction",
+   "cible": "Corrige l'erreur :",
+   "langueDepart": "en",
+   "variantes": [
+    "She's a teacher."
+   ],
+   "note": "Profession : a."
+  },
+  {
+   "depart": "I eat a apple.",
+   "solution": "I eat an apple.",
+   "cat": "correction",
+   "cible": "Corrige l'erreur :",
+   "langueDepart": "en",
+   "note": "apple : son voyelle → an."
+  }
+ ]
+}

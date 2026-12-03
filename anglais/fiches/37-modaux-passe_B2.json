@@ -1,0 +1,166 @@
+{
+  "id": "37_modaux_passe_B2",
+  "activite": "grammaire",
+  "niveau": "B2",
+  "theme": "Les modaux au passé (Modal + HAVE + Past Participle)",
+  "themeOrdre": 37,
+  "ordre": 1,
+  "titre": "Les modaux au passé (Modal + HAVE + Past Participle)",
+  "description": "Déduction sur le passé (must have, can't have, might have), regret et reproche (should have, shouldn't have, could have).",
+  "consigne": "Réponds en anglais.",
+  "placeholder": "Écris la réponse en anglais...",
+  "cours": {
+    "titre": "Cours : Les modaux au passé (Modal + HAVE + Past Participle)",
+    "sections": [
+      {
+        "titre": "Déduction dans le passé",
+        "texte": "• **must have + PP** : certitude sur le passé (*The ground is wet; it **must have rained** last night*).\n• **can't / couldn't have + PP** : impossibilité dans le passé (*He **can't have forgotten**; I reminded him twice*).\n• **might / may / could have + PP** : hypothèse passée (*She **might have missed** the train*)."
+      },
+      {
+        "titre": "Regret et critique sur le passé",
+        "texte": "• **should have + PP** : aurait dû (*You **should have told** me the truth*).\n• **shouldn't have + PP** : n'aurait pas dû (*I **shouldn't have eaten** so much*)."
+      },
+      {
+        "titre": "Pièges fréquents",
+        "points": [
+          "Vérifie l'ordre des mots (auxiliaire, sujet, verbe, adverbes et pronoms).",
+          "Distinction entre forme de base, prétérit et participe passé pour les verbes irréguliers.",
+          "Attention aux faux amis syntaxiques entre le français et l'anglais."
+        ]
+      },
+      {
+        "titre": "À retenir",
+        "points": [
+          "Déduction sur le passé (must have, can't have, might have), regret et reproche (should have, shouldn't have, could have).",
+          "Relis la note explicative en cas d'hésitation."
+        ]
+      }
+    ]
+  },
+  "categories": [
+    {
+      "valeur": "mod_passe",
+      "label": "Modal + have + participe passé",
+      "rappel": "Déduction → **must/can't/might have + PP** ; regret/reproche → **should(n't) have + PP**.",
+      "rappelOral": "Utilise le modal suivi de have et du participe passé."
+    },
+    {
+      "valeur": "traduction",
+      "label": "Traduction",
+      "rappel": "Applique la règle grammaticale de la fiche.",
+      "rappelOral": "Traduis la phrase en anglais."
+    },
+    {
+      "valeur": "correction",
+      "label": "Correction d'erreurs",
+      "rappel": "Repère et corrige l'irrégularité ou l'erreur syntaxique.",
+      "rappelOral": "Corrige l'erreur dans la phrase."
+    }
+  ],
+  "items": [
+    {
+      "depart": "I didn't study enough and I failed. I … (study) harder.",
+      "solution": "I should have studied harder.",
+      "cat": "mod_passe",
+      "cible": "Exprime le regret avec should have :",
+      "langueDepart": "en",
+      "note": "Regret → should have studied."
+    },
+    {
+      "depart": "Nobody answered the door. They … (go) out.",
+      "solution": "They must have gone out.",
+      "cat": "mod_passe",
+      "cible": "Exprime une déduction logique sur le passé :",
+      "langueDepart": "en",
+      "note": "Déduction forte → must have gone."
+    },
+    {
+      "depart": "You … (not / say) that to her! She is really upset now.",
+      "solution": "You shouldn't have said that to her!",
+      "cat": "mod_passe",
+      "cible": "Exprime un reproche sur le passé :",
+      "langueDepart": "en",
+      "note": "Reproche → shouldn't have said.",
+      "variantes": [
+        "You should not have said that to her!"
+      ]
+    },
+    {
+      "depart": "I can't find my umbrella anywhere. I … (must / leave) it on the bus.",
+      "solution": "I must have left it on the bus.",
+      "cat": "mod_passe",
+      "cible": "Exprime une quasi-certitude sur le passé :",
+      "langueDepart": "en",
+      "note": "leave → left ; must have left."
+    },
+    {
+      "depart": "She … (can't / see) you yesterday because she was in Paris all day.",
+      "solution": "She can't have seen you yesterday because she was in Paris all day.",
+      "cat": "mod_passe",
+      "cible": "Exprime une impossibilité dans le passé :",
+      "langueDepart": "en",
+      "note": "Impossibilité passée → can't / couldn't have seen.",
+      "variantes": [
+        "She couldn't have seen you yesterday because she was in Paris all day."
+      ]
+    },
+    {
+      "depart": "Why didn't you ask me? I … (could / lend) you the money!",
+      "solution": "I could have lent you the money!",
+      "cat": "mod_passe",
+      "cible": "Exprime une capacité/possibilité passée non utilisée :",
+      "langueDepart": "en",
+      "note": "lend → lent ; could have lent."
+    },
+    {
+      "depart": "We … (might / take) the wrong exit; I don't recognize this road.",
+      "solution": "We might have taken the wrong exit.",
+      "cat": "mod_passe",
+      "cible": "Exprime une hypothèse sur le passé :",
+      "langueDepart": "en",
+      "note": "take → taken ; might/may/could have taken.",
+      "variantes": [
+        "We may have taken the wrong exit.",
+        "We could have taken the wrong exit."
+      ]
+    },
+    {
+      "depart": "You ___ (should / not / eat) so much before swimming.",
+      "solution": "You shouldn't have eaten so much before swimming.",
+      "cat": "mod_passe",
+      "cible": "Complète avec shouldn't have :",
+      "langueDepart": "en",
+      "variantes": [
+        "You should not have eaten so much before swimming."
+      ]
+    },
+    {
+      "depart": "The keys are on the table, so he ___ (can't / take) them.",
+      "solution": "He can't have taken them.",
+      "cat": "mod_passe",
+      "cible": "Exprime une impossibilité passée :",
+      "langueDepart": "en",
+      "variantes": [
+        "He couldn't have taken them."
+      ]
+    },
+    {
+      "depart": "Tu aurais dû me prévenir !",
+      "solution": "You should have told me!",
+      "cat": "traduction",
+      "cible": "Traduis en anglais :",
+      "langueDepart": "fr",
+      "variantes": [
+        "You should have warned me!",
+        "You should have let me know!"
+      ]
+    },
+    {
+      "depart": "He must has forgotten.",
+      "solution": "He must have forgotten.",
+      "cat": "correction",
+      "cible": "Corrige :",
+      "langueDepart": "en"
+    }
+  ]
+}

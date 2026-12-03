@@ -1,0 +1,192 @@
+{
+  "id": "29_discours_rapporte_B1",
+  "activite": "grammaire",
+  "niveau": "B1",
+  "theme": "Le discours rapporté (Reported Speech) : statements, questions et ordres",
+  "themeOrdre": 29,
+  "ordre": 1,
+  "titre": "Le discours rapporté (Reported Speech) : statements, questions et ordres",
+  "description": "Concordance des temps (backshift) après said / told, distinction say vs tell, questions rapportées (if/whether) et ordres (told/asked to).",
+  "consigne": "Réponds en anglais.",
+  "placeholder": "Écris la réponse en anglais...",
+  "cours": {
+    "titre": "Cours : Le discours rapporté (Reported Speech) : statements, questions et ordres",
+    "sections": [
+      {
+        "titre": "Say vs Tell et recul des temps (Backshift)",
+        "texte": "• **say (that)...** (sans COI) vs **tell + personne (that)...** (*He **said** he was tired* / *He **told me** he was tired*).\n• Après un verbe introducteur au passé : *Present Simple → Past Simple*, *Past Simple / Present Perfect → Past Perfect*, *will → would*, *can → could*."
+      },
+      {
+        "titre": "Questions et ordres rapportés",
+        "texte": "• Question fermée : **asked + if / whether** + ordre affirmatif (*He asked me **if I lived** there* — sans *do/did*).\n• Ordre / demande : **told / asked + personne + (not) to + base verbale** (*She told me **to wait***)."
+      },
+      {
+        "titre": "Pièges fréquents",
+        "points": [
+          "Vérifie l'ordre des mots (auxiliaire, sujet, verbe, adverbes et pronoms).",
+          "Distinction entre forme de base, prétérit et participe passé pour les verbes irréguliers.",
+          "Attention aux faux amis syntaxiques entre le français et l'anglais."
+        ]
+      },
+      {
+        "titre": "À retenir",
+        "points": [
+          "Concordance des temps (backshift) après said / told, distinction say vs tell, questions rapportées (if/whether) et ordres (told/asked to).",
+          "Relis la note explicative en cas d'hésitation."
+        ]
+      }
+    ]
+  },
+  "categories": [
+    {
+      "valeur": "reported_stat",
+      "label": "Discours rapporté : say/tell et backshift",
+      "rappel": "**say** sans objet ; **tell + personne**. Recule d'un cran dans le passé.",
+      "rappelOral": "Utilise told devant une personne et recule le temps verbal d'un cran dans le passé."
+    },
+    {
+      "valeur": "reported_q_ord",
+      "label": "Questions et ordres rapportés",
+      "rappel": "Question indirecte : ordre sujet + verbe (sans *do/did*). Ordre : **told + objet + to + V**.",
+      "rappelOral": "Dans une question rapportée, rétablis l'ordre sujet verbe sans auxiliaire do."
+    },
+    {
+      "valeur": "traduction",
+      "label": "Traduction",
+      "rappel": "Applique la règle grammaticale de la fiche.",
+      "rappelOral": "Traduis la phrase en anglais."
+    },
+    {
+      "valeur": "correction",
+      "label": "Correction d'erreurs",
+      "rappel": "Repère et corrige l'irrégularité ou l'erreur syntaxique.",
+      "rappelOral": "Corrige l'erreur dans la phrase."
+    }
+  ],
+  "items": [
+    {
+      "depart": "« I am tired. » → She said (that) she …",
+      "solution": "She said that she was tired.",
+      "cat": "reported_stat",
+      "cible": "Passe au discours rapporté :",
+      "langueDepart": "en",
+      "note": "am → was.",
+      "variantes": [
+        "She said she was tired."
+      ]
+    },
+    {
+      "depart": "« I will call you tomorrow. » → He … me he … call me the next day.",
+      "solution": "He told me he would call me the next day.",
+      "cat": "reported_stat",
+      "cible": "Complète avec told et le bon modal :",
+      "langueDepart": "en",
+      "note": "Devant me → told ; will → would.",
+      "variantes": [
+        "He told me he'd call me the next day."
+      ]
+    },
+    {
+      "depart": "« Do you like jazz? » → She asked me … I … jazz.",
+      "solution": "She asked me if I liked jazz.",
+      "cat": "reported_q_ord",
+      "cible": "Passe la question au discours rapporté :",
+      "langueDepart": "en",
+      "note": "if/whether + Past Simple (liked, sans did).",
+      "variantes": [
+        "She asked me whether I liked jazz."
+      ]
+    },
+    {
+      "depart": "« Don't be late! » → The teacher told us … late.",
+      "solution": "The teacher told us not to be late.",
+      "cat": "reported_q_ord",
+      "cible": "Passe l'ordre négatif au discours rapporté :",
+      "langueDepart": "en",
+      "note": "told + objet + not to + base verbale."
+    },
+    {
+      "depart": "« We have bought a new house. » → They said they … a new house.",
+      "solution": "They said they had bought a new house.",
+      "cat": "reported_stat",
+      "cible": "Passe au discours rapporté :",
+      "langueDepart": "en",
+      "note": "Present Perfect (have bought) → Past Perfect (had bought).",
+      "variantes": [
+        "They said they'd bought a new house."
+      ]
+    },
+    {
+      "depart": "« I can't come to the meeting. » → Mark told me he … to the meeting.",
+      "solution": "Mark told me he couldn't come to the meeting.",
+      "cat": "reported_stat",
+      "cible": "Passe au discours rapporté :",
+      "langueDepart": "en",
+      "note": "can't → couldn't.",
+      "variantes": [
+        "Mark told me he could not come to the meeting."
+      ]
+    },
+    {
+      "depart": "« Where did you put the keys? » → She asked me where I … the keys.",
+      "solution": "She asked me where I had put the keys.",
+      "cat": "reported_q_ord",
+      "cible": "Passe la question ouverte au discours rapporté :",
+      "langueDepart": "en",
+      "note": "Ordre sujet + verbe, suppression de did, recul au Past Perfect : where I had put.",
+      "variantes": [
+        "She asked me where I put the keys."
+      ]
+    },
+    {
+      "depart": "« Please open the window. » → He asked me … the window.",
+      "solution": "He asked me to open the window.",
+      "cat": "reported_q_ord",
+      "cible": "Passe la demande polie au discours rapporté :",
+      "langueDepart": "en",
+      "note": "asked + personne + to + base verbale (to open)."
+    },
+    {
+      "depart": "« I like chocolate. » → She said she ___ chocolate.",
+      "solution": "She said she liked chocolate.",
+      "cat": "reported_stat",
+      "cible": "Passe au discours rapporté :",
+      "langueDepart": "en"
+    },
+    {
+      "depart": "« Are you ready? » → He asked me ___ ready.",
+      "solution": "He asked me if I was ready.",
+      "cat": "reported_q_ord",
+      "cible": "Passe la question au discours rapporté :",
+      "langueDepart": "en",
+      "variantes": [
+        "He asked me whether I was ready."
+      ]
+    },
+    {
+      "depart": "« Close the door! » → She told me ___ the door.",
+      "solution": "She told me to close the door.",
+      "cat": "reported_q_ord",
+      "cible": "Passe l'ordre au discours rapporté :",
+      "langueDepart": "en"
+    },
+    {
+      "depart": "Elle m'a dit qu'elle était fatiguée.",
+      "solution": "She told me (that) she was tired.",
+      "cat": "traduction",
+      "cible": "Traduis en anglais :",
+      "langueDepart": "fr",
+      "variantes": [
+        "She told me she was tired.",
+        "She told me that she was tired."
+      ]
+    },
+    {
+      "depart": "She asked me where did I live.",
+      "solution": "She asked me where I lived.",
+      "cat": "correction",
+      "cible": "Corrige :",
+      "langueDepart": "en"
+    }
+  ]
+}

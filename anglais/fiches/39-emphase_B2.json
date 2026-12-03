@@ -1,0 +1,151 @@
+{
+  "id": "39_emphase_B2",
+  "activite": "grammaire",
+  "niveau": "B2",
+  "theme": "Les structures d'emphase (Cleft sentences : It is ... that / What ... is)",
+  "themeOrdre": 39,
+  "ordre": 1,
+  "titre": "Les structures d'emphase (Cleft sentences : It is ... that / What ... is)",
+  "description": "Mettre en relief un élément de la phrase avec It is/was ... that/who et les pseudo-clivées en What ... is/was.",
+  "consigne": "Réponds en anglais.",
+  "placeholder": "Écris la réponse en anglais...",
+  "cours": {
+    "titre": "Cours : Les structures d'emphase (Cleft sentences : It is ... that / What ... is)",
+    "sections": [
+      {
+        "titre": "Clivées en It is/was... et What...",
+        "texte": "• **It is / was + élément mis en relief + that / who** : *It was **John** who broke the window* (C'est John qui a cassé la fenêtre).\n• **What + sujet + verbe + is / was + élément mis en relief** : ***What** I need **is** a long holiday* (Ce dont j'ai besoin, c'est de longues vacances)."
+      },
+      {
+        "titre": "Pièges fréquents",
+        "points": [
+          "Vérifie l'ordre des mots (auxiliaire, sujet, verbe, adverbes et pronoms).",
+          "Distinction entre forme de base, prétérit et participe passé pour les verbes irréguliers.",
+          "Attention aux faux amis syntaxiques entre le français et l'anglais."
+        ]
+      },
+      {
+        "titre": "À retenir",
+        "points": [
+          "Mettre en relief un élément de la phrase avec It is/was ... that/who et les pseudo-clivées en What ... is/was.",
+          "Relis la note explicative en cas d'hésitation."
+        ]
+      }
+    ]
+  },
+  "categories": [
+    {
+      "valeur": "emphase_b2",
+      "label": "Cleft sentences (It is... / What...)",
+      "rappel": "**It is/was X that/who...** pour isoler un élément ; **What ... is/was...** pour « ce que / ce qui ... c'est ».",
+      "rappelOral": "Utilise It was ... who ou What ... is pour mettre l'élément en relief."
+    },
+    {
+      "valeur": "traduction",
+      "label": "Traduction",
+      "rappel": "Applique la règle grammaticale de la fiche.",
+      "rappelOral": "Traduis la phrase en anglais."
+    },
+    {
+      "valeur": "correction",
+      "label": "Correction d'erreurs",
+      "rappel": "Repère et corrige l'irrégularité ou l'erreur syntaxique.",
+      "rappelOral": "Corrige l'erreur dans la phrase."
+    }
+  ],
+  "items": [
+    {
+      "depart": "I really need a cup of coffee. → … a cup of coffee.",
+      "solution": "What I really need is a cup of coffee.",
+      "cat": "emphase_b2",
+      "cible": "Transforme avec une structure en What :",
+      "langueDepart": "en",
+      "note": "What I really need is..."
+    },
+    {
+      "depart": "Sarah organized the whole event. → It was … the whole event.",
+      "solution": "It was Sarah who organized the whole event.",
+      "cat": "emphase_b2",
+      "cible": "Mets Sarah en relief avec It was :",
+      "langueDepart": "en",
+      "note": "It was Sarah who/that organized...",
+      "variantes": [
+        "It was Sarah that organized the whole event."
+      ]
+    },
+    {
+      "depart": "The noise from the street woke me up. → It was … woke me up.",
+      "solution": "It was the noise from the street that woke me up.",
+      "cat": "emphase_b2",
+      "cible": "Mets la cause en relief avec It was :",
+      "langueDepart": "en",
+      "note": "It was + chose + that/which...",
+      "variantes": [
+        "It was the noise from the street which woke me up."
+      ]
+    },
+    {
+      "depart": "You need to speak to the manager. → The person … is the manager.",
+      "solution": "The person you need to speak to is the manager.",
+      "cat": "emphase_b2",
+      "cible": "Complète la phrase clivée :",
+      "langueDepart": "en",
+      "note": "Pseudo-clivée : The person (that) you need to speak to is...",
+      "variantes": [
+        "The person whom you need to speak to is the manager.",
+        "The person that you need to speak to is the manager."
+      ]
+    },
+    {
+      "depart": "I love her honesty most of all. → What … her honesty.",
+      "solution": "What I love most of all is her honesty.",
+      "cat": "emphase_b2",
+      "cible": "Transforme avec What ... is :",
+      "langueDepart": "en",
+      "note": "What I love most of all is..."
+    },
+    {
+      "depart": "Did you meet him in Paris? — No, it was in Rome … I met him.",
+      "solution": "No, it was in Rome that I met him.",
+      "cat": "emphase_b2",
+      "cible": "Complète la structure emphatique :",
+      "langueDepart": "en",
+      "note": "Après un complément de lieu (in Rome), on utilise that (et non where) dans une clivée : It was in Rome that..."
+    },
+    {
+      "depart": "We need time and patience. → What ___ time and patience.",
+      "solution": "What we need is time and patience.",
+      "cat": "emphase_b2",
+      "cible": "Transforme avec What ... is :",
+      "langueDepart": "en"
+    },
+    {
+      "depart": "Tom broke the vase, not me. → It was ___ broke the vase.",
+      "solution": "It was Tom who broke the vase.",
+      "cat": "emphase_b2",
+      "cible": "Mets Tom en relief avec It was :",
+      "langueDepart": "en",
+      "variantes": [
+        "It was Tom that broke the vase."
+      ]
+    },
+    {
+      "depart": "C'est lundi que nous partirons.",
+      "solution": "It is on Monday that we will leave.",
+      "cat": "traduction",
+      "cible": "Traduis en anglais :",
+      "langueDepart": "fr",
+      "variantes": [
+        "It's on Monday that we'll leave.",
+        "It is on Monday that we'll leave."
+      ]
+    },
+    {
+      "depart": "It was in Paris where we met.",
+      "solution": "It was in Paris that we met.",
+      "cat": "correction",
+      "cible": "Corrige :",
+      "langueDepart": "en"
+    }
+  ]
+}

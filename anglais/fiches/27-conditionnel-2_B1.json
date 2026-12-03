@@ -1,0 +1,172 @@
+{
+  "id": "27_conditionnel_2_B1",
+  "activite": "grammaire",
+  "niveau": "B1",
+  "theme": "Le Second Conditional (If + Past Simple, would + V) : irréel du présent",
+  "themeOrdre": 27,
+  "ordre": 1,
+  "titre": "Le Second Conditional (If + Past Simple, would + V) : irréel du présent",
+  "description": "Hypothèse imaginaire ou peu probable au présent/futur et emploi de If I were you pour le conseil.",
+  "consigne": "Réponds en anglais.",
+  "placeholder": "Écris la réponse en anglais...",
+  "cours": {
+    "titre": "Cours : Le Second Conditional (If + Past Simple, would + V) : irréel du présent",
+    "sections": [
+      {
+        "titre": "Structure du Second Conditional",
+        "texte": "**If + Past Simple** , **would ('d) / wouldn't + base verbale** : *If I **won** the lottery, I **would travel** around the world.*"
+      },
+      {
+        "titre": "If I were you",
+        "texte": "Avec le verbe *be*, on privilégie **were** à toutes les personnes dans un registre soigné : ***If I were you**, I would accept the offer.*"
+      },
+      {
+        "titre": "Pièges fréquents",
+        "points": [
+          "Vérifie l'ordre des mots (auxiliaire, sujet, verbe, adverbes et pronoms).",
+          "Distinction entre forme de base, prétérit et participe passé pour les verbes irréguliers.",
+          "Attention aux faux amis syntaxiques entre le français et l'anglais."
+        ]
+      },
+      {
+        "titre": "À retenir",
+        "points": [
+          "Hypothèse imaginaire ou peu probable au présent/futur et emploi de If I were you pour le conseil.",
+          "Relis la note explicative en cas d'hésitation."
+        ]
+      }
+    ]
+  },
+  "categories": [
+    {
+      "valeur": "cond_2",
+      "label": "Second Conditional (irréel du présent)",
+      "rappel": "**If + Past Simple** → **would + base verbale** (jamais *would* après *if*).",
+      "rappelOral": "Utilise le Past Simple après if et would suivi de la base verbale dans la principale."
+    },
+    {
+      "valeur": "traduction",
+      "label": "Traduction",
+      "rappel": "Applique la règle grammaticale de la fiche.",
+      "rappelOral": "Traduis la phrase en anglais."
+    },
+    {
+      "valeur": "correction",
+      "label": "Correction d'erreurs",
+      "rappel": "Repère et corrige l'irrégularité ou l'erreur syntaxique.",
+      "rappelOral": "Corrige l'erreur dans la phrase."
+    }
+  ],
+  "items": [
+    {
+      "depart": "If I … (have) more free time, I … (learn) Japanese.",
+      "solution": "If I had more free time, I would learn Japanese.",
+      "cat": "cond_2",
+      "cible": "Complète au Second Conditional :",
+      "langueDepart": "en",
+      "note": "If + Past Simple (had) → would learn.",
+      "variantes": [
+        "If I had more free time, I'd learn Japanese."
+      ]
+    },
+    {
+      "depart": "If I … (be) you, I … (not / buy) that car.",
+      "solution": "If I were you, I wouldn't buy that car.",
+      "cat": "cond_2",
+      "cible": "Complète avec If I were you :",
+      "langueDepart": "en",
+      "note": "If I were you, I wouldn't buy...",
+      "variantes": [
+        "If I was you, I wouldn't buy that car."
+      ]
+    },
+    {
+      "depart": "What … you … (do) if you … (find) a wallet in the street?",
+      "solution": "What would you do if you found a wallet in the street?",
+      "cat": "cond_2",
+      "cible": "Complète la question au Second Conditional :",
+      "langueDepart": "en",
+      "note": "would you do + if + found."
+    },
+    {
+      "depart": "If we … (live) closer to the sea, we … (go) swimming every day.",
+      "solution": "If we lived closer to the sea, we would go swimming every day.",
+      "cat": "cond_2",
+      "cible": "Complète au Second Conditional :",
+      "langueDepart": "en",
+      "note": "If + lived → would go.",
+      "variantes": [
+        "If we lived closer to the sea, we'd go swimming every day."
+      ]
+    },
+    {
+      "depart": "She … (travel) more if she … (not / be) afraid of flying.",
+      "solution": "She would travel more if she weren't afraid of flying.",
+      "cat": "cond_2",
+      "cible": "Complète au Second Conditional :",
+      "langueDepart": "en",
+      "note": "would travel + if + weren't / wasn't.",
+      "variantes": [
+        "She'd travel more if she wasn't afraid of flying.",
+        "She would travel more if she wasn't afraid of flying."
+      ]
+    },
+    {
+      "depart": "If I … (know) his address, I … (send) him a postcard.",
+      "solution": "If I knew his address, I would send him a postcard.",
+      "cat": "cond_2",
+      "cible": "Complète au Second Conditional :",
+      "langueDepart": "en",
+      "note": "know → knew ; would send.",
+      "variantes": [
+        "If I knew his address, I'd send him a postcard."
+      ]
+    },
+    {
+      "depart": "He wouldn't be so stressed if he … (sleep) more.",
+      "solution": "He wouldn't be so stressed if he slept more.",
+      "cat": "cond_2",
+      "cible": "Complète au Second Conditional :",
+      "langueDepart": "en",
+      "note": "sleep → slept."
+    },
+    {
+      "depart": "If I ___ (win) a million euros, I ___ (buy) a boat.",
+      "solution": "If I won a million euros, I would buy a boat.",
+      "cat": "cond_2",
+      "cible": "Complète au Second Conditional :",
+      "langueDepart": "en",
+      "variantes": [
+        "If I won a million euros, I'd buy a boat."
+      ]
+    },
+    {
+      "depart": "If she ___ (speak) French, she ___ (understand) him.",
+      "solution": "If she spoke French, she would understand him.",
+      "cat": "cond_2",
+      "cible": "Complète au Second Conditional :",
+      "langueDepart": "en",
+      "variantes": [
+        "If she spoke French, she'd understand him."
+      ]
+    },
+    {
+      "depart": "Si j'étais toi, je n'accepterais pas.",
+      "solution": "If I were you, I wouldn't accept.",
+      "cat": "traduction",
+      "cible": "Traduis en anglais :",
+      "langueDepart": "fr",
+      "variantes": [
+        "If I were you, I would not accept.",
+        "If I were you, I wouldn't accept it."
+      ]
+    },
+    {
+      "depart": "If I would have more time, I would travel.",
+      "solution": "If I had more time, I would travel.",
+      "cat": "correction",
+      "cible": "Corrige :",
+      "langueDepart": "en"
+    }
+  ]
+}

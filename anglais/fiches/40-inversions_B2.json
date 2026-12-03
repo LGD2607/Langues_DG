@@ -1,0 +1,137 @@
+{
+  "id": "40_inversions_B2",
+  "activite": "grammaire",
+  "niveau": "B2",
+  "theme": "Les inversions stylistiques après adverbes négatifs ou restrictifs",
+  "themeOrdre": 40,
+  "ordre": 1,
+  "titre": "Les inversions stylistiques après adverbes négatifs ou restrictifs",
+  "description": "Inversion sujet-auxiliaire en registre soutenu après Never, Rarely, Seldom, Not only ... but also, Under no circumstances, No sooner ... than.",
+  "consigne": "Réponds en anglais.",
+  "placeholder": "Écris la réponse en anglais...",
+  "cours": {
+    "titre": "Cours : Les inversions stylistiques après adverbes négatifs ou restrictifs",
+    "sections": [
+      {
+        "titre": "Règle d'inversion en tête de phrase",
+        "texte": "Lorsqu'un adverbe négatif ou restrictif est placé en début de phrase pour insister, on applique **l'ordre interrogatif (Auxiliaire + Sujet + Verbe)** :\n• ***Never have I** seen such a beautiful sunset.*\n• ***Not only did he** arrive late, **but** he **also** forgot the tickets.*\n• ***Under no circumstances should you** open this door.*"
+      },
+      {
+        "titre": "Pièges fréquents",
+        "points": [
+          "Vérifie l'ordre des mots (auxiliaire, sujet, verbe, adverbes et pronoms).",
+          "Distinction entre forme de base, prétérit et participe passé pour les verbes irréguliers.",
+          "Attention aux faux amis syntaxiques entre le français et l'anglais."
+        ]
+      },
+      {
+        "titre": "À retenir",
+        "points": [
+          "Inversion sujet-auxiliaire en registre soutenu après Never, Rarely, Seldom, Not only ... but also, Under no circumstances, No sooner ... than.",
+          "Relis la note explicative en cas d'hésitation."
+        ]
+      }
+    ]
+  },
+  "categories": [
+    {
+      "valeur": "inversion_b2",
+      "label": "Inversion après adverbes négatifs",
+      "rappel": "Place **l'auxiliaire avant le sujet** (*Never have I...*, *Not only did he...*).",
+      "rappelOral": "Inverse l'auxiliaire et le sujet après l'adverbe négatif en tête de phrase."
+    },
+    {
+      "valeur": "traduction",
+      "label": "Traduction",
+      "rappel": "Applique la règle grammaticale de la fiche.",
+      "rappelOral": "Traduis la phrase en anglais."
+    },
+    {
+      "valeur": "correction",
+      "label": "Correction d'erreurs",
+      "rappel": "Repère et corrige l'irrégularité ou l'erreur syntaxique.",
+      "rappelOral": "Corrige l'erreur dans la phrase."
+    }
+  ],
+  "items": [
+    {
+      "depart": "I have never heard such a ridiculous excuse. → Never … such a ridiculous excuse.",
+      "solution": "Never have I heard such a ridiculous excuse.",
+      "cat": "inversion_b2",
+      "cible": "Réécris avec inversion après Never :",
+      "langueDepart": "en",
+      "note": "Never + have + I + heard."
+    },
+    {
+      "depart": "He not only lost his keys, he also missed the train. → Not only … his keys, he also missed the train.",
+      "solution": "Not only did he lose his keys, he also missed the train.",
+      "cat": "inversion_b2",
+      "cible": "Réécris avec inversion après Not only :",
+      "langueDepart": "en",
+      "note": "Past Simple inversé : Not only + did + he + lose."
+    },
+    {
+      "depart": "You should under no circumstances share your password. → Under no circumstances … your password.",
+      "solution": "Under no circumstances should you share your password.",
+      "cat": "inversion_b2",
+      "cible": "Réécris avec inversion :",
+      "langueDepart": "en",
+      "note": "Under no circumstances + should + you + share."
+    },
+    {
+      "depart": "She rarely goes to bed before midnight. → Rarely … to bed before midnight.",
+      "solution": "Rarely does she go to bed before midnight.",
+      "cat": "inversion_b2",
+      "cible": "Réécris avec inversion au Present Simple :",
+      "langueDepart": "en",
+      "note": "Insertion de l'auxiliaire does : Rarely + does + she + go."
+    },
+    {
+      "depart": "As soon as I had sat down, the phone rang. → No sooner … down than the phone rang.",
+      "solution": "No sooner had I sat down than the phone rang.",
+      "cat": "inversion_b2",
+      "cible": "Complète avec No sooner + inversion :",
+      "langueDepart": "en",
+      "note": "No sooner + had + I + sat down + than..."
+    },
+    {
+      "depart": "We didn't realize how serious the problem was until later. → Not until later … how serious the problem was.",
+      "solution": "Not until later did we realize how serious the problem was.",
+      "cat": "inversion_b2",
+      "cible": "Réécris avec inversion après Not until :",
+      "langueDepart": "en",
+      "note": "Not until later + did + we + realize."
+    },
+    {
+      "depart": "I have seldom seen such a skilled pianist. → Seldom ___ such a skilled pianist.",
+      "solution": "Seldom have I seen such a skilled pianist.",
+      "cat": "inversion_b2",
+      "cible": "Réécris avec inversion :",
+      "langueDepart": "en"
+    },
+    {
+      "depart": "She had no sooner entered than the phone rang. → No sooner ___ than the phone rang.",
+      "solution": "No sooner had she entered than the phone rang.",
+      "cat": "inversion_b2",
+      "cible": "Réécris avec inversion :",
+      "langueDepart": "en"
+    },
+    {
+      "depart": "En aucun cas vous ne devez signer ce contrat.",
+      "solution": "Under no circumstances must you sign this contract.",
+      "cat": "traduction",
+      "cible": "Traduis en anglais :",
+      "langueDepart": "fr",
+      "variantes": [
+        "Under no circumstances should you sign this contract."
+      ]
+    },
+    {
+      "depart": "Never I have seen that.",
+      "solution": "Never have I seen that.",
+      "cat": "correction",
+      "cible": "Corrige :",
+      "langueDepart": "en"
+    }
+  ]
+}

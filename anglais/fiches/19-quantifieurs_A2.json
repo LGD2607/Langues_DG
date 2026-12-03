@@ -1,0 +1,197 @@
+{
+  "id": "19_quantifieurs_A2",
+  "activite": "grammaire",
+  "niveau": "A2",
+  "theme": "Quantifieurs : much, many, a lot of, a few, a little, too, enough",
+  "themeOrdre": 19,
+  "ordre": 1,
+  "titre": "Quantifieurs : much, many, a lot of, a few, a little, too, enough",
+  "description": "Distinction entre noms dénombrables (many, a few) et indénombrables (much, a little), emploi de a lot of et place de enough.",
+  "consigne": "Réponds en anglais.",
+  "placeholder": "Écris la réponse en anglais...",
+  "cours": {
+    "titre": "Cours : Quantifieurs : much, many, a lot of, a few, a little, too, enough",
+    "sections": [
+      {
+        "titre": "Dénombrables vs Indénombrables",
+        "texte": "• **Dénombrables pluriels** (*books, friends, apples*) : **many**, **a few** (quelques), **few** (peu).\n• **Indénombrables singuliers** (*water, time, money, information*) : **much**, **a little** (un peu), **little** (peu).\n• **Les deux** : **a lot of / lots of** (surtout à l'affirmatif)."
+      },
+      {
+        "titre": "Too much / too many et enough",
+        "texte": "**too much** + indénombrable ; **too many** + pluriel. **enough** se place **avant un nom** (*enough money*) mais **après un adjectif** (*old enough*)."
+      },
+      {
+        "titre": "Pièges fréquents",
+        "points": [
+          "Vérifie l'ordre des mots (auxiliaire, sujet, verbe, adverbes et pronoms).",
+          "Distinction entre forme de base, prétérit et participe passé pour les verbes irréguliers.",
+          "Attention aux faux amis syntaxiques entre le français et l'anglais."
+        ]
+      },
+      {
+        "titre": "À retenir",
+        "points": [
+          "Distinction entre noms dénombrables (many, a few) et indénombrables (much, a little), emploi de a lot of et place de enough.",
+          "Relis la note explicative en cas d'hésitation."
+        ]
+      }
+    ]
+  },
+  "categories": [
+    {
+      "valeur": "denom_indenom",
+      "label": "Much/many, a little/a few",
+      "rappel": "**many / a few** + pluriel ; **much / a little** + indénombrable.",
+      "rappelOral": "Vérifie si le nom est dénombrable au pluriel ou indénombrable au singulier."
+    },
+    {
+      "valeur": "too_enough",
+      "label": "Too et enough",
+      "rappel": "**enough + nom**, mais **adjectif + enough**.",
+      "rappelOral": "Place enough avant un nom et après un adjectif."
+    },
+    {
+      "valeur": "traduction",
+      "label": "Traduction",
+      "rappel": "Applique la règle grammaticale de la fiche.",
+      "rappelOral": "Traduis la phrase en anglais."
+    },
+    {
+      "valeur": "correction",
+      "label": "Correction d'erreurs",
+      "rappel": "Repère et corrige l'irrégularité ou l'erreur syntaxique.",
+      "rappelOral": "Corrige l'erreur dans la phrase."
+    }
+  ],
+  "items": [
+    {
+      "depart": "We don't have … (much / many) time.",
+      "solution": "We don't have much time.",
+      "cat": "denom_indenom",
+      "cible": "Choisis much ou many :",
+      "langueDepart": "en",
+      "note": "time (indénombrable) → much."
+    },
+    {
+      "depart": "There are … (a few / a little) eggs in the fridge.",
+      "solution": "There are a few eggs in the fridge.",
+      "cat": "denom_indenom",
+      "cible": "Choisis a few ou a little :",
+      "langueDepart": "en",
+      "note": "eggs (dénombrable pluriel) → a few."
+    },
+    {
+      "depart": "There is … (too much / too many) traffic today.",
+      "solution": "There is too much traffic today.",
+      "cat": "too_enough",
+      "cible": "Choisis too much ou too many :",
+      "langueDepart": "en",
+      "note": "traffic (indénombrable) → too much."
+    },
+    {
+      "depart": "He isn't … (assez grand / grand) to drive. (tall)",
+      "solution": "He isn't tall enough to drive.",
+      "cat": "too_enough",
+      "cible": "Complète avec tall et enough :",
+      "langueDepart": "en",
+      "note": "Adjectif + enough : tall enough.",
+      "variantes": [
+        "He is not tall enough to drive."
+      ]
+    },
+    {
+      "depart": "How … (much / many) luggage are you taking?",
+      "solution": "How much luggage are you taking?",
+      "cat": "denom_indenom",
+      "cible": "Choisis much ou many :",
+      "langueDepart": "en",
+      "note": "luggage (bagages) est toujours indénombrable en anglais → How much."
+    },
+    {
+      "depart": "Could you give me … (a few / a little) advice?",
+      "solution": "Could you give me a little advice?",
+      "cat": "denom_indenom",
+      "cible": "Choisis a few ou a little :",
+      "langueDepart": "en",
+      "note": "advice (conseils) est indénombrable en anglais → a little."
+    },
+    {
+      "depart": "We don't have … (assez d'argent) to buy a new car. (money)",
+      "solution": "We don't have enough money to buy a new car.",
+      "cat": "too_enough",
+      "cible": "Complète avec enough et money :",
+      "langueDepart": "en",
+      "note": "enough se place avant un nom : enough money."
+    },
+    {
+      "depart": "There were … (too much / too many) people at the concert.",
+      "solution": "There were too many people at the concert.",
+      "cat": "too_enough",
+      "cible": "Choisis too much ou too many :",
+      "langueDepart": "en",
+      "note": "people est un nom pluriel dénombrable → too many."
+    },
+    {
+      "depart": "How ___ (much / many) apples do you want?",
+      "solution": "How many apples do you want?",
+      "cat": "denom_indenom",
+      "cible": "Choisis much ou many :",
+      "langueDepart": "en"
+    },
+    {
+      "depart": "How ___ (much / many) water do you drink?",
+      "solution": "How much water do you drink?",
+      "cat": "denom_indenom",
+      "cible": "Choisis much ou many :",
+      "langueDepart": "en"
+    },
+    {
+      "depart": "I have ___ (a few / a little) friends in Paris.",
+      "solution": "I have a few friends in Paris.",
+      "cat": "denom_indenom",
+      "cible": "Choisis a few ou a little :",
+      "langueDepart": "en"
+    },
+    {
+      "depart": "There is ___ (a few / a little) milk left.",
+      "solution": "There is a little milk left.",
+      "cat": "denom_indenom",
+      "cible": "Choisis a few ou a little :",
+      "langueDepart": "en"
+    },
+    {
+      "depart": "This coffee is ___ (too / enough) hot.",
+      "solution": "This coffee is too hot.",
+      "cat": "too_enough",
+      "cible": "Choisis too ou enough :",
+      "langueDepart": "en"
+    },
+    {
+      "depart": "Il n'y a pas assez de chaises.",
+      "solution": "There aren't enough chairs.",
+      "cat": "too_enough",
+      "cible": "Traduis en anglais :",
+      "langueDepart": "fr",
+      "variantes": [
+        "There are not enough chairs."
+      ]
+    },
+    {
+      "depart": "How many money do you have?",
+      "solution": "How much money do you have?",
+      "cat": "correction",
+      "cible": "Corrige :",
+      "langueDepart": "en"
+    },
+    {
+      "depart": "She isn't enough old to drive.",
+      "solution": "She isn't old enough to drive.",
+      "cat": "correction",
+      "cible": "Corrige :",
+      "langueDepart": "en",
+      "variantes": [
+        "She is not old enough to drive."
+      ]
+    }
+  ]
+}

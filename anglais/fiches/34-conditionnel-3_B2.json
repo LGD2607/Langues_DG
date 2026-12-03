@@ -1,0 +1,170 @@
+{
+  "id": "34_conditionnel_3_B2",
+  "activite": "grammaire",
+  "niveau": "B2",
+  "theme": "Le Third Conditional (If + Past Perfect, would have + Past Participle)",
+  "themeOrdre": 34,
+  "ordre": 1,
+  "titre": "Le Third Conditional (If + Past Perfect, would have + Past Participle)",
+  "description": "Exprimer le regret ou l'irréel du passé (ce qui aurait pu se passer différemment).",
+  "consigne": "Réponds en anglais.",
+  "placeholder": "Écris la réponse en anglais...",
+  "cours": {
+    "titre": "Cours : Le Third Conditional (If + Past Perfect, would have + Past Participle)",
+    "sections": [
+      {
+        "titre": "Structure de l'irréel du passé",
+        "texte": "**If + Past Perfect (had + participe passé)** , **would / could / might + have + participe passé**.\nExemple : *If I **had known** you were in hospital, I **would have visited** you.*"
+      },
+      {
+        "titre": "Pièges fréquents",
+        "points": [
+          "Vérifie l'ordre des mots (auxiliaire, sujet, verbe, adverbes et pronoms).",
+          "Distinction entre forme de base, prétérit et participe passé pour les verbes irréguliers.",
+          "Attention aux faux amis syntaxiques entre le français et l'anglais."
+        ]
+      },
+      {
+        "titre": "À retenir",
+        "points": [
+          "Exprimer le regret ou l'irréel du passé (ce qui aurait pu se passer différemment).",
+          "Relis la note explicative en cas d'hésitation."
+        ]
+      }
+    ]
+  },
+  "categories": [
+    {
+      "valeur": "cond_3",
+      "label": "Third Conditional (irréel du passé)",
+      "rappel": "**If + had + participe passé** → **would have + participe passé**.",
+      "rappelOral": "Utilise had suivi du participe passé après if, et would have suivi du participe passé dans la principale."
+    },
+    {
+      "valeur": "traduction",
+      "label": "Traduction",
+      "rappel": "Applique la règle grammaticale de la fiche.",
+      "rappelOral": "Traduis la phrase en anglais."
+    },
+    {
+      "valeur": "correction",
+      "label": "Correction d'erreurs",
+      "rappel": "Repère et corrige l'irrégularité ou l'erreur syntaxique.",
+      "rappelOral": "Corrige l'erreur dans la phrase."
+    }
+  ],
+  "items": [
+    {
+      "depart": "If you … (tell) me earlier, I … (help) you.",
+      "solution": "If you had told me earlier, I would have helped you.",
+      "cat": "cond_3",
+      "cible": "Complète au Third Conditional :",
+      "langueDepart": "en",
+      "note": "If + had told → would have helped.",
+      "variantes": [
+        "If you'd told me earlier, I'd have helped you."
+      ]
+    },
+    {
+      "depart": "They … (not / miss) the flight if they … (leave) on time.",
+      "solution": "They wouldn't have missed the flight if they had left on time.",
+      "cat": "cond_3",
+      "cible": "Complète au Third Conditional :",
+      "langueDepart": "en",
+      "note": "wouldn't have missed + if + had left.",
+      "variantes": [
+        "They would not have missed the flight if they had left on time."
+      ]
+    },
+    {
+      "depart": "If she … (study) harder, she … (pass) the exam.",
+      "solution": "If she had studied harder, she would have passed the exam.",
+      "cat": "cond_3",
+      "cible": "Complète au Third Conditional :",
+      "langueDepart": "en",
+      "note": "had studied → would have passed.",
+      "variantes": [
+        "If she'd studied harder, she'd have passed the exam."
+      ]
+    },
+    {
+      "depart": "If we … (book) the tickets in advance, they … (be) much cheaper.",
+      "solution": "If we had booked the tickets in advance, they would have been much cheaper.",
+      "cat": "cond_3",
+      "cible": "Complète au Third Conditional :",
+      "langueDepart": "en",
+      "note": "had booked → would have been.",
+      "variantes": [
+        "If we'd booked the tickets in advance, they'd have been much cheaper."
+      ]
+    },
+    {
+      "depart": "What … you … (do) if you … (be) in my position yesterday?",
+      "solution": "What would you have done if you had been in my position yesterday?",
+      "cat": "cond_3",
+      "cible": "Complète la question au Third Conditional :",
+      "langueDepart": "en",
+      "note": "would you have done + if + had been."
+    },
+    {
+      "depart": "She … (might / win) the race if she … (not / fall) near the finish line.",
+      "solution": "She might have won the race if she hadn't fallen near the finish line.",
+      "cat": "cond_3",
+      "cible": "Complète avec might have :",
+      "langueDepart": "en",
+      "note": "Possibilité passée non réalisée → might have won + if + hadn't fallen.",
+      "variantes": [
+        "She might have won the race if she had not fallen near the finish line."
+      ]
+    },
+    {
+      "depart": "If I … (not / wake) up late, I … (catch) the 8 am train.",
+      "solution": "If I hadn't woken up late, I would have caught the 8 am train.",
+      "cat": "cond_3",
+      "cible": "Complète au Third Conditional :",
+      "langueDepart": "en",
+      "note": "wake → woken ; catch → caught.",
+      "variantes": [
+        "If I had not woken up late, I'd have caught the 8 am train."
+      ]
+    },
+    {
+      "depart": "If I ___ (know) about the meeting, I ___ (attend) it.",
+      "solution": "If I had known about the meeting, I would have attended it.",
+      "cat": "cond_3",
+      "cible": "Complète au Third Conditional :",
+      "langueDepart": "en",
+      "variantes": [
+        "If I'd known about the meeting, I'd have attended it."
+      ]
+    },
+    {
+      "depart": "If we ___ (not / take) that shortcut, we ___ (not / get) lost.",
+      "solution": "If we hadn't taken that shortcut, we wouldn't have got lost.",
+      "cat": "cond_3",
+      "cible": "Complète au Third Conditional :",
+      "langueDepart": "en",
+      "variantes": [
+        "If we hadn't taken that shortcut, we wouldn't have gotten lost."
+      ]
+    },
+    {
+      "depart": "Si j'avais su, je ne serais pas venu.",
+      "solution": "If I had known, I wouldn't have come.",
+      "cat": "traduction",
+      "cible": "Traduis en anglais :",
+      "langueDepart": "fr",
+      "variantes": [
+        "If I'd known, I wouldn't have come.",
+        "If I had known, I would not have come."
+      ]
+    },
+    {
+      "depart": "If I would have studied, I would have passed.",
+      "solution": "If I had studied, I would have passed.",
+      "cat": "correction",
+      "cible": "Corrige :",
+      "langueDepart": "en"
+    }
+  ]
+}

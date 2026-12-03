@@ -1,0 +1,197 @@
+{
+  "id": "21_pronoms_relatifs_A2",
+  "activite": "grammaire",
+  "niveau": "A2",
+  "theme": "Les pronoms relatifs : who, which, that, where, whose",
+  "themeOrdre": 21,
+  "ordre": 1,
+  "titre": "Les pronoms relatifs : who, which, that, where, whose",
+  "description": "Relier deux propositions avec who (personnes), which (choses/animaux), that (personnes ou choses), where (lieu) et whose (possession).",
+  "consigne": "Réponds en anglais.",
+  "placeholder": "Écris la réponse en anglais...",
+  "cours": {
+    "titre": "Cours : Les pronoms relatifs : who, which, that, where, whose",
+    "sections": [
+      {
+        "titre": "Les pronoms relatifs essentiels",
+        "texte": "• **who** (ou *that*) : antécédent humain (*The woman **who** lives next door*).\n• **which** (ou *that*) : antécédent chose ou animal (*The book **which** I bought*).\n• **where** : lieu (*The city **where** I was born*).\n• **whose** : possession (« dont » : *The man **whose** car was stolen*)."
+      },
+      {
+        "titre": "Pièges fréquents",
+        "points": [
+          "Vérifie l'ordre des mots (auxiliaire, sujet, verbe, adverbes et pronoms).",
+          "Distinction entre forme de base, prétérit et participe passé pour les verbes irréguliers.",
+          "Attention aux faux amis syntaxiques entre le français et l'anglais."
+        ]
+      },
+      {
+        "titre": "À retenir",
+        "points": [
+          "Relier deux propositions avec who (personnes), which (choses/animaux), that (personnes ou choses), where (lieu) et whose (possession).",
+          "Relis la note explicative en cas d'hésitation."
+        ]
+      }
+    ]
+  },
+  "categories": [
+    {
+      "valeur": "relatifs_a2",
+      "label": "Choix du pronom relatif",
+      "rappel": "**who** = personne ; **which** = chose/animal ; **where** = lieu ; **whose** = possession.",
+      "rappelOral": "Choisis who pour une personne, which pour une chose, where pour un lieu et whose pour la possession."
+    },
+    {
+      "valeur": "traduction",
+      "label": "Traduction",
+      "rappel": "Applique la règle grammaticale de la fiche.",
+      "rappelOral": "Traduis la phrase en anglais."
+    },
+    {
+      "valeur": "correction",
+      "label": "Correction d'erreurs",
+      "rappel": "Repère et corrige l'irrégularité ou l'erreur syntaxique.",
+      "rappelOral": "Corrige l'erreur dans la phrase."
+    }
+  ],
+  "items": [
+    {
+      "depart": "The man … called you is my uncle.",
+      "solution": "The man who called you is my uncle.",
+      "cat": "relatifs_a2",
+      "cible": "Complète avec who ou which :",
+      "langueDepart": "en",
+      "note": "Antécédent humain (The man) → who / that.",
+      "variantes": [
+        "The man that called you is my uncle."
+      ]
+    },
+    {
+      "depart": "Where is the key … was on the desk?",
+      "solution": "Where is the key which was on the desk?",
+      "cat": "relatifs_a2",
+      "cible": "Complète avec who ou which :",
+      "langueDepart": "en",
+      "note": "Antécédent objet (the key) → which / that.",
+      "variantes": [
+        "Where is the key that was on the desk?"
+      ]
+    },
+    {
+      "depart": "That is the restaurant … we had dinner.",
+      "solution": "That is the restaurant where we had dinner.",
+      "cat": "relatifs_a2",
+      "cible": "Complète avec le pronom relatif de lieu :",
+      "langueDepart": "en",
+      "note": "Lieu où se passe l'action → where."
+    },
+    {
+      "depart": "I met a girl … brother is a famous actor.",
+      "solution": "I met a girl whose brother is a famous actor.",
+      "cat": "relatifs_a2",
+      "cible": "Complète avec le relatif de possession :",
+      "langueDepart": "en",
+      "note": "Possession (« dont le frère ») → whose."
+    },
+    {
+      "depart": "The hotel … we stayed last summer was fantastic.",
+      "solution": "The hotel where we stayed last summer was fantastic.",
+      "cat": "relatifs_a2",
+      "cible": "Complète avec le pronom relatif :",
+      "langueDepart": "en",
+      "note": "Lieu où l'on séjourne → where.",
+      "variantes": [
+        "The hotel in which we stayed last summer was fantastic."
+      ]
+    },
+    {
+      "depart": "Do you know the woman … car is blocking the driveway?",
+      "solution": "Do you know the woman whose car is blocking the driveway?",
+      "cat": "relatifs_a2",
+      "cible": "Complète avec le relatif de possession :",
+      "langueDepart": "en",
+      "note": "Sa voiture (« dont la voiture ») → whose."
+    },
+    {
+      "depart": "Everything … he said was completely true.",
+      "solution": "Everything that he said was completely true.",
+      "cat": "relatifs_a2",
+      "cible": "Complète avec that :",
+      "langueDepart": "en",
+      "note": "Après everything, something, nothing, all → on utilise that (ou omission).",
+      "variantes": [
+        "Everything he said was completely true."
+      ]
+    },
+    {
+      "depart": "A veterinarian is a doctor … treats animals.",
+      "solution": "A veterinarian is a doctor who treats animals.",
+      "cat": "relatifs_a2",
+      "cible": "Complète avec le pronom relatif :",
+      "langueDepart": "en",
+      "note": "Antécédent humain sujet → who / that.",
+      "variantes": [
+        "A veterinarian is a doctor that treats animals."
+      ]
+    },
+    {
+      "depart": "The book ___ I am reading is very interesting.",
+      "solution": "The book which I am reading is very interesting.",
+      "cat": "relatifs_a2",
+      "cible": "Complète avec which ou that :",
+      "langueDepart": "en",
+      "variantes": [
+        "The book that I am reading is very interesting.",
+        "The book I am reading is very interesting."
+      ]
+    },
+    {
+      "depart": "The woman ___ lives next door is a nurse.",
+      "solution": "The woman who lives next door is a nurse.",
+      "cat": "relatifs_a2",
+      "cible": "Complète avec who ou that :",
+      "langueDepart": "en",
+      "variantes": [
+        "The woman that lives next door is a nurse."
+      ]
+    },
+    {
+      "depart": "The town ___ I grew up is very quiet.",
+      "solution": "The town where I grew up is very quiet.",
+      "cat": "relatifs_a2",
+      "cible": "Complète avec where :",
+      "langueDepart": "en"
+    },
+    {
+      "depart": "The boy ___ bike was stolen is crying.",
+      "solution": "The boy whose bike was stolen is crying.",
+      "cat": "relatifs_a2",
+      "cible": "Complète avec whose :",
+      "langueDepart": "en"
+    },
+    {
+      "depart": "C'est l'homme qui a parlé.",
+      "solution": "That is the man who spoke.",
+      "cat": "traduction",
+      "cible": "Traduis en anglais :",
+      "langueDepart": "fr",
+      "variantes": [
+        "He is the man who spoke.",
+        "That's the man who spoke."
+      ]
+    },
+    {
+      "depart": "The man which called me was angry.",
+      "solution": "The man who called me was angry.",
+      "cat": "correction",
+      "cible": "Corrige :",
+      "langueDepart": "en"
+    },
+    {
+      "depart": "The city which I was born is Lyon.",
+      "solution": "The city where I was born is Lyon.",
+      "cat": "correction",
+      "cible": "Corrige :",
+      "langueDepart": "en"
+    }
+  ]
+}

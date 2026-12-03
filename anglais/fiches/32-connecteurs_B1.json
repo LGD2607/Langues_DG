@@ -1,0 +1,177 @@
+{
+  "id": "32_connecteurs_B1",
+  "activite": "grammaire",
+  "niveau": "B1",
+  "theme": "Connecteurs logiques : although, despite, however, therefore, so that",
+  "themeOrdre": 32,
+  "ordre": 1,
+  "titre": "Connecteurs logiques : although, despite, however, therefore, so that",
+  "description": "Articuler un raisonnement (concession, opposition, cause, conséquence, but) en respectant la construction grammaticale de chaque connecteur.",
+  "consigne": "Réponds en anglais.",
+  "placeholder": "Écris la réponse en anglais...",
+  "cours": {
+    "titre": "Cours : Connecteurs logiques : although, despite, however, therefore, so that",
+    "sections": [
+      {
+        "titre": "Concession et opposition",
+        "texte": "• **Although / Even though** + proposition (sujet + verbe) : ***Although** it was raining, we went out.*\n• **Despite / In spite of** + nom ou V-ing : ***Despite** the rain / **Despite** being tired, we went out.*\n• **However** (en début de phrase suivi d'une virgule) : *It was raining. **However**, we went out.*"
+      },
+      {
+        "titre": "Cause, conséquence et but",
+        "texte": "• **Because** + proposition vs **Because of** + nom.\n• **Therefore / As a result** (donc / par conséquent).\n• **So that** + sujet + modal (*can/could/will/would*) vs **in order to / to** + infinitif (*I left early **in order to** catch the train*)."
+      },
+      {
+        "titre": "Pièges fréquents",
+        "points": [
+          "Vérifie l'ordre des mots (auxiliaire, sujet, verbe, adverbes et pronoms).",
+          "Distinction entre forme de base, prétérit et participe passé pour les verbes irréguliers.",
+          "Attention aux faux amis syntaxiques entre le français et l'anglais."
+        ]
+      },
+      {
+        "titre": "À retenir",
+        "points": [
+          "Articuler un raisonnement (concession, opposition, cause, conséquence, but) en respectant la construction grammaticale de chaque connecteur.",
+          "Relis la note explicative en cas d'hésitation."
+        ]
+      }
+    ]
+  },
+  "categories": [
+    {
+      "valeur": "conn_gram",
+      "label": "Construction des connecteurs",
+      "rappel": "**Although** + sujet + verbe ; **Despite / In spite of** + nom ou V-ing.",
+      "rappelOral": "Vérifie si le connecteur est suivi d'une proposition complète ou d'un nom/gérondif."
+    },
+    {
+      "valeur": "traduction",
+      "label": "Traduction",
+      "rappel": "Applique la règle grammaticale de la fiche.",
+      "rappelOral": "Traduis la phrase en anglais."
+    },
+    {
+      "valeur": "correction",
+      "label": "Correction d'erreurs",
+      "rappel": "Repère et corrige l'irrégularité ou l'erreur syntaxique.",
+      "rappelOral": "Corrige l'erreur dans la phrase."
+    }
+  ],
+  "items": [
+    {
+      "depart": "… (Although / Despite) the traffic, we arrived on time.",
+      "solution": "Despite the traffic, we arrived on time.",
+      "cat": "conn_gram",
+      "cible": "Choisis Although ou Despite :",
+      "langueDepart": "en",
+      "note": "Suivi d'un groupe nominal (the traffic) → Despite.",
+      "variantes": [
+        "In spite of the traffic, we arrived on time."
+      ]
+    },
+    {
+      "depart": "… (Although / Despite) he was exhausted, he kept working.",
+      "solution": "Although he was exhausted, he kept working.",
+      "cat": "conn_gram",
+      "cible": "Choisis Although ou Despite :",
+      "langueDepart": "en",
+      "note": "Suivi d'une proposition (he was exhausted) → Although.",
+      "variantes": [
+        "Even though he was exhausted, he kept working."
+      ]
+    },
+    {
+      "depart": "The flight was cancelled … (because / because of) bad weather.",
+      "solution": "The flight was cancelled because of bad weather.",
+      "cat": "conn_gram",
+      "cible": "Choisis because ou because of :",
+      "langueDepart": "en",
+      "note": "Suivi d'un nom (bad weather) → because of."
+    },
+    {
+      "depart": "She studied very hard … (afin de / pour) pass the entrance exam. (in order to)",
+      "solution": "She studied very hard in order to pass the entrance exam.",
+      "cat": "conn_gram",
+      "cible": "Complète avec la locution de but :",
+      "langueDepart": "en",
+      "note": "Devant un infinitif → in order to / to.",
+      "variantes": [
+        "She studied very hard to pass the entrance exam."
+      ]
+    },
+    {
+      "depart": "I'll give you my map … (pour que) you can find the way easily. (so that)",
+      "solution": "I'll give you my map so that you can find the way easily.",
+      "cat": "conn_gram",
+      "cible": "Complète avec le connecteur de but :",
+      "langueDepart": "en",
+      "note": "Devant sujet + modal (you can) → so that."
+    },
+    {
+      "depart": "… (Despite / Although) feeling sick, she attended the meeting.",
+      "solution": "Despite feeling sick, she attended the meeting.",
+      "cat": "conn_gram",
+      "cible": "Choisis Despite ou Although :",
+      "langueDepart": "en",
+      "note": "Devant un gérondif (-ing) → Despite / In spite of.",
+      "variantes": [
+        "In spite of feeling sick, she attended the meeting."
+      ]
+    },
+    {
+      "depart": "It was freezing cold; … (cependant), they decided to go camping. (however)",
+      "solution": "It was freezing cold; however, they decided to go camping.",
+      "cat": "conn_gram",
+      "cible": "Complète avec le connecteur d'opposition :",
+      "langueDepart": "en",
+      "note": "Opposition entre deux propositions → however."
+    },
+    {
+      "depart": "___ (Although / Despite) it was cold, we went swimming.",
+      "solution": "Although it was cold, we went swimming.",
+      "cat": "conn_gram",
+      "cible": "Choisis Although ou Despite :",
+      "langueDepart": "en",
+      "variantes": [
+        "Even though it was cold, we went swimming."
+      ]
+    },
+    {
+      "depart": "___ (Although / Despite) the cold weather, we went swimming.",
+      "solution": "Despite the cold weather, we went swimming.",
+      "cat": "conn_gram",
+      "cible": "Choisis Although ou Despite :",
+      "langueDepart": "en",
+      "variantes": [
+        "In spite of the cold weather, we went swimming."
+      ]
+    },
+    {
+      "depart": "I stayed home ___ (because / because of) I had a headache.",
+      "solution": "I stayed home because I had a headache.",
+      "cat": "conn_gram",
+      "cible": "Choisis because ou because of :",
+      "langueDepart": "en"
+    },
+    {
+      "depart": "Bien qu'il soit tard, il travaille encore.",
+      "solution": "Although it is late, he is still working.",
+      "cat": "traduction",
+      "cible": "Traduis en anglais :",
+      "langueDepart": "fr",
+      "variantes": [
+        "Even though it is late, he is still working."
+      ]
+    },
+    {
+      "depart": "Despite it rained, we went out.",
+      "solution": "Although it rained, we went out.",
+      "cat": "correction",
+      "cible": "Corrige :",
+      "langueDepart": "en",
+      "variantes": [
+        "Despite the rain, we went out."
+      ]
+    }
+  ]
+}

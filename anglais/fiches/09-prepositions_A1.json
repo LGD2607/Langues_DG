@@ -1,0 +1,245 @@
+{
+  "id": "09_prepositions_A1",
+  "activite": "grammaire",
+  "niveau": "A1",
+  "theme": "Prépositions de temps (at, on, in) et de lieu (in, on, at, under, next to...)",
+  "themeOrdre": 9,
+  "ordre": 1,
+  "titre": "Prépositions de temps (at, on, in) et de lieu (in, on, at, under, next to...)",
+  "description": "Emploi de at, on, in pour le temps (heures, jours, mois/années) et l'espace, ainsi que les prépositions de position courantes.",
+  "consigne": "Réponds en anglais.",
+  "placeholder": "Écris la réponse en anglais...",
+  "cours": {
+    "titre": "Cours : Prépositions de temps (at, on, in) et de lieu (in, on, at, under, next to...)",
+    "sections": [
+      {
+        "titre": "Prépositions de temps : AT / ON / IN",
+        "texte": "**AT** + heure précise ou moment ponctuel (*at 8 o'clock, at night, at the weekend*). **ON** + jour ou date (*on Monday, on 15th May, on Christmas Day*). **IN** + mois, saison, année, partie de la journée (*in July, in summer, in 2026, in the morning*)."
+      },
+      {
+        "titre": "Prépositions de lieu courantes",
+        "texte": "**in** (dans un espace fermé / ville / pays : *in London, in the kitchen*), **on** (sur une surface / étage : *on the table, on the first floor*), **at** (à un point précis / adresse : *at the bus stop, at work, at home*), **under** (sous), **between** (entre), **next to** (à côté de)."
+      },
+      {
+        "titre": "Pièges fréquents",
+        "points": [
+          "Vérifie l'ordre des mots (auxiliaire, sujet, verbe, adverbes et pronoms).",
+          "Distinction entre forme de base, prétérit et participe passé pour les verbes irréguliers.",
+          "Attention aux faux amis syntaxiques entre le français et l'anglais."
+        ]
+      },
+      {
+        "titre": "À retenir",
+        "points": [
+          "Emploi de at, on, in pour le temps (heures, jours, mois/années) et l'espace, ainsi que les prépositions de position courantes.",
+          "Relis la note explicative en cas d'hésitation."
+        ]
+      }
+    ]
+  },
+  "categories": [
+    {
+      "valeur": "prep_temps",
+      "label": "Temps : at, on, in",
+      "rappel": "**at** + heure ; **on** + jour/date ; **in** + mois/année/saison/matin.",
+      "rappelOral": "Utilise at pour une heure, on pour un jour ou une date, et in pour un mois ou une année."
+    },
+    {
+      "valeur": "prep_lieu",
+      "label": "Lieu : in, on, at, under...",
+      "rappel": "**in** (intérieur/ville/pays), **on** (surface), **at** (point précis/activité).",
+      "rappelOral": "Choisis la préposition de lieu adaptée au contexte."
+    },
+    {
+      "valeur": "traduction",
+      "label": "Traduction",
+      "rappel": "Applique la règle grammaticale de la fiche.",
+      "rappelOral": "Traduis la phrase en anglais."
+    },
+    {
+      "valeur": "correction",
+      "label": "Correction d'erreurs",
+      "rappel": "Repère et corrige l'irrégularité ou l'erreur syntaxique.",
+      "rappelOral": "Corrige l'erreur dans la phrase."
+    }
+  ],
+  "items": [
+    {
+      "depart": "The meeting starts … 9:30.",
+      "solution": "The meeting starts at 9:30.",
+      "cat": "prep_temps",
+      "cible": "Complète avec at, on ou in :",
+      "langueDepart": "en",
+      "note": "Heure précise → at."
+    },
+    {
+      "depart": "My birthday is … October.",
+      "solution": "My birthday is in October.",
+      "cat": "prep_temps",
+      "cible": "Complète avec at, on ou in :",
+      "langueDepart": "en",
+      "note": "Mois → in."
+    },
+    {
+      "depart": "We have English class … Tuesday.",
+      "solution": "We have English class on Tuesday.",
+      "cat": "prep_temps",
+      "cible": "Complète avec at, on ou in :",
+      "langueDepart": "en",
+      "note": "Jour de la semaine → on."
+    },
+    {
+      "depart": "The keys are … (sur) the table.",
+      "solution": "The keys are on the table.",
+      "cat": "prep_lieu",
+      "cible": "Complète avec la préposition de lieu :",
+      "langueDepart": "en",
+      "note": "Sur une surface → on."
+    },
+    {
+      "depart": "She lives … Paris.",
+      "solution": "She lives in Paris.",
+      "cat": "prep_lieu",
+      "cible": "Complète avec la préposition de lieu :",
+      "langueDepart": "en",
+      "note": "Ville ou pays → in."
+    },
+    {
+      "depart": "We usually go skiing … winter.",
+      "solution": "We usually go skiing in winter.",
+      "cat": "prep_temps",
+      "cible": "Complète avec at, on ou in :",
+      "langueDepart": "en",
+      "note": "Saison → in."
+    },
+    {
+      "depart": "I never work … Sundays.",
+      "solution": "I never work on Sundays.",
+      "cat": "prep_temps",
+      "cible": "Complète avec at, on ou in :",
+      "langueDepart": "en",
+      "note": "Jour de la semaine → on."
+    },
+    {
+      "depart": "What do you usually do … the weekend?",
+      "solution": "What do you usually do at the weekend?",
+      "cat": "prep_temps",
+      "cible": "Complète avec la préposition de temps :",
+      "langueDepart": "en",
+      "note": "Britannique : at the weekend (américain : on the weekend).",
+      "variantes": [
+        "What do you usually do on the weekend?"
+      ]
+    },
+    {
+      "depart": "The bank is … (entre) the post office and the pharmacy.",
+      "solution": "The bank is between the post office and the pharmacy.",
+      "cat": "prep_lieu",
+      "cible": "Complète avec la préposition de lieu :",
+      "langueDepart": "en",
+      "note": "Entre deux éléments → between."
+    },
+    {
+      "depart": "I wake up ___ 7 o'clock.",
+      "solution": "I wake up at 7 o'clock.",
+      "cat": "prep_temps",
+      "cible": "Complète avec at, on ou in :",
+      "langueDepart": "en"
+    },
+    {
+      "depart": "We go to the beach ___ summer.",
+      "solution": "We go to the beach in summer.",
+      "cat": "prep_temps",
+      "cible": "Complète avec at, on ou in :",
+      "langueDepart": "en"
+    },
+    {
+      "depart": "The party is ___ Friday evening.",
+      "solution": "The party is on Friday evening.",
+      "cat": "prep_temps",
+      "cible": "Complète avec at, on ou in :",
+      "langueDepart": "en"
+    },
+    {
+      "depart": "She was born ___ 1995.",
+      "solution": "She was born in 1995.",
+      "cat": "prep_temps",
+      "cible": "Complète avec at, on ou in :",
+      "langueDepart": "en"
+    },
+    {
+      "depart": "We eat breakfast ___ the morning.",
+      "solution": "We eat breakfast in the morning.",
+      "cat": "prep_temps",
+      "cible": "Complète avec at, on ou in :",
+      "langueDepart": "en"
+    },
+    {
+      "depart": "The cat is sleeping ___ the bed.",
+      "solution": "The cat is sleeping under the bed.",
+      "cat": "prep_lieu",
+      "cible": "Complète avec under, on ou in :",
+      "langueDepart": "en",
+      "variantes": [
+        "The cat is sleeping on the bed."
+      ]
+    },
+    {
+      "depart": "The school is ___ the supermarket.",
+      "solution": "The school is next to the supermarket.",
+      "cat": "prep_lieu",
+      "cible": "Complète avec next to ou in :",
+      "langueDepart": "en"
+    },
+    {
+      "depart": "He is waiting ___ the bus stop.",
+      "solution": "He is waiting at the bus stop.",
+      "cat": "prep_lieu",
+      "cible": "Complète avec at, on ou in :",
+      "langueDepart": "en"
+    },
+    {
+      "depart": "Le rendez-vous est à 14 heures.",
+      "solution": "The meeting is at 2 pm.",
+      "cat": "traduction",
+      "cible": "Traduis en anglais :",
+      "langueDepart": "fr",
+      "variantes": [
+        "The appointment is at 2 pm.",
+        "The meeting is at 14:00."
+      ]
+    },
+    {
+      "depart": "Mon anniversaire est le 10 mai.",
+      "solution": "My birthday is on May 10th.",
+      "cat": "traduction",
+      "cible": "Traduis en anglais :",
+      "langueDepart": "fr",
+      "variantes": [
+        "My birthday is on the 10th of May.",
+        "My birthday is on 10th May."
+      ]
+    },
+    {
+      "depart": "I have class in Monday.",
+      "solution": "I have class on Monday.",
+      "cat": "correction",
+      "cible": "Corrige :",
+      "langueDepart": "en"
+    },
+    {
+      "depart": "The meeting starts on 8 o'clock.",
+      "solution": "The meeting starts at 8 o'clock.",
+      "cat": "correction",
+      "cible": "Corrige :",
+      "langueDepart": "en"
+    },
+    {
+      "depart": "I was born on July.",
+      "solution": "I was born in July.",
+      "cat": "correction",
+      "cible": "Corrige :",
+      "langueDepart": "en"
+    }
+  ]
+}

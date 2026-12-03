@@ -1,0 +1,253 @@
+{
+  "id": "10_present_continuous_A1",
+  "activite": "grammaire",
+  "niveau": "A1",
+  "theme": "Le Present Continuous (BE + V-ing) vs Present Simple",
+  "themeOrdre": 10,
+  "ordre": 1,
+  "titre": "Le Present Continuous (BE + V-ing) vs Present Simple",
+  "description": "Formation du Present Continuous (actions en cours au moment où l'on parle) et contraste avec le Present Simple (habitudes).",
+  "consigne": "Réponds en anglais.",
+  "placeholder": "Écris la réponse en anglais...",
+  "cours": {
+    "titre": "Cours : Le Present Continuous (BE + V-ing) vs Present Simple",
+    "sections": [
+      {
+        "titre": "Formation : BE + Verbe-ing",
+        "texte": "**am / is / are + V-ing**. Orthographe : *-e* muet tombe (*make → making*) ; consonne finale doublée après voyelle courte accentuée (*run → running, sit → sitting*)."
+      },
+      {
+        "titre": "Present Continuous vs Present Simple",
+        "texte": "**Present Continuous** : action en cours maintenant (*Look! It **is raining**.*). **Present Simple** : habitude, routine (*It **often rains** here.*). Certains verbes d'état (*like, love, want, know, understand*) ne s'utilisent pas en *-ing*."
+      },
+      {
+        "titre": "Pièges fréquents",
+        "points": [
+          "Vérifie l'ordre des mots (auxiliaire, sujet, verbe, adverbes et pronoms).",
+          "Distinction entre forme de base, prétérit et participe passé pour les verbes irréguliers.",
+          "Attention aux faux amis syntaxiques entre le français et l'anglais."
+        ]
+      },
+      {
+        "titre": "À retenir",
+        "points": [
+          "Formation du Present Continuous (actions en cours au moment où l'on parle) et contraste avec le Present Simple (habitudes).",
+          "Relis la note explicative en cas d'hésitation."
+        ]
+      }
+    ]
+  },
+  "categories": [
+    {
+      "valeur": "formation_ing",
+      "label": "Formation de BE + V-ing",
+      "rappel": "N'oublie pas l'auxiliaire **am/is/are** devant le verbe en **-ing**.",
+      "rappelOral": "Conjugue be au présent et ajoute ing au verbe."
+    },
+    {
+      "valeur": "choix_present",
+      "label": "Present Simple vs Continuous",
+      "rappel": "Maintenant (*now, look, at the moment*) → **BE + V-ing** ; habitude (*every day, usually*) → **Present Simple**.",
+      "rappelOral": "Distingue l'action en cours maintenant de l'habitude."
+    },
+    {
+      "valeur": "traduction",
+      "label": "Traduction",
+      "rappel": "Applique la règle grammaticale de la fiche.",
+      "rappelOral": "Traduis la phrase en anglais."
+    },
+    {
+      "valeur": "correction",
+      "label": "Correction d'erreurs",
+      "rappel": "Repère et corrige l'irrégularité ou l'erreur syntaxique.",
+      "rappelOral": "Corrige l'erreur dans la phrase."
+    }
+  ],
+  "items": [
+    {
+      "depart": "Listen! Someone … (play) the piano.",
+      "solution": "Listen! Someone is playing the piano.",
+      "cat": "formation_ing",
+      "cible": "Conjugue au Present Continuous :",
+      "langueDepart": "en",
+      "note": "Listen! → action en cours : is playing."
+    },
+    {
+      "depart": "They … (run) in the park right now.",
+      "solution": "They are running in the park right now.",
+      "cat": "formation_ing",
+      "cible": "Conjugue au Present Continuous :",
+      "langueDepart": "en",
+      "note": "run → running (doublement du n).",
+      "variantes": [
+        "They're running in the park right now."
+      ]
+    },
+    {
+      "depart": "She usually … (walk) to school, but today she … (take) the bus.",
+      "solution": "She usually walks to school, but today she is taking the bus.",
+      "cat": "choix_present",
+      "cible": "Choisis entre Present Simple et Present Continuous :",
+      "langueDepart": "en",
+      "note": "usually → walks (habitude) ; today → is taking (exception en cours).",
+      "variantes": [
+        "She usually walks to school, but today she's taking the bus."
+      ]
+    },
+    {
+      "depart": "I … (not / understand) this word.",
+      "solution": "I don't understand this word.",
+      "cat": "choix_present",
+      "cible": "Conjugue au présent :",
+      "langueDepart": "en",
+      "note": "understand est un verbe d'état → Present Simple (don't understand).",
+      "variantes": [
+        "I do not understand this word."
+      ]
+    },
+    {
+      "depart": "Why … you … (wear) a coat? It's warm today!",
+      "solution": "Why are you wearing a coat?",
+      "cat": "formation_ing",
+      "cible": "Conjugue au Present Continuous :",
+      "langueDepart": "en",
+      "note": "Question au Present Continuous : are you wearing."
+    },
+    {
+      "depart": "Be quiet! The baby … (sleep).",
+      "solution": "Be quiet! The baby is sleeping.",
+      "cat": "formation_ing",
+      "cible": "Conjugue au Present Continuous :",
+      "langueDepart": "en",
+      "note": "Action en cours → is sleeping.",
+      "variantes": [
+        "Be quiet! The baby's sleeping."
+      ]
+    },
+    {
+      "depart": "They … (have) lunch at the moment, so they can't answer.",
+      "solution": "They are having lunch at the moment, so they can't answer.",
+      "cat": "choix_present",
+      "cible": "Conjugue au présent :",
+      "langueDepart": "en",
+      "note": "have au sens de prendre un repas est un verbe d'action → are having.",
+      "variantes": [
+        "They're having lunch at the moment, so they can't answer."
+      ]
+    },
+    {
+      "depart": "She … (want) to become a doctor.",
+      "solution": "She wants to become a doctor.",
+      "cat": "choix_present",
+      "cible": "Conjugue au présent :",
+      "langueDepart": "en",
+      "note": "want est un verbe d'état (jamais en -ing) → wants."
+    },
+    {
+      "depart": "I ___ (write) an email right now.",
+      "solution": "I am writing an email right now.",
+      "cat": "formation_ing",
+      "cible": "Conjugue au Present Continuous :",
+      "langueDepart": "en",
+      "variantes": [
+        "I'm writing an email right now."
+      ]
+    },
+    {
+      "depart": "They ___ (not / listen) to the teacher.",
+      "solution": "They aren't listening to the teacher.",
+      "cat": "formation_ing",
+      "cible": "Conjugue au Present Continuous :",
+      "langueDepart": "en",
+      "variantes": [
+        "They are not listening to the teacher."
+      ]
+    },
+    {
+      "depart": "___ she ___ (make) coffee?",
+      "solution": "Is she making coffee?",
+      "cat": "formation_ing",
+      "cible": "Conjugue au Present Continuous :",
+      "langueDepart": "en"
+    },
+    {
+      "depart": "We ___ (sit) in the garden at the moment.",
+      "solution": "We are sitting in the garden at the moment.",
+      "cat": "formation_ing",
+      "cible": "Conjugue au Present Continuous :",
+      "langueDepart": "en",
+      "variantes": [
+        "We're sitting in the garden at the moment."
+      ]
+    },
+    {
+      "depart": "He usually ___ (wear) glasses, but he ___ (not / wear) them today.",
+      "solution": "He usually wears glasses, but he isn't wearing them today.",
+      "cat": "choix_present",
+      "cible": "Complète au présent :",
+      "langueDepart": "en",
+      "variantes": [
+        "He usually wears glasses, but he is not wearing them today."
+      ]
+    },
+    {
+      "depart": "I ___ (like) chocolate very much.",
+      "solution": "I like chocolate very much.",
+      "cat": "choix_present",
+      "cible": "Conjugue au présent :",
+      "langueDepart": "en"
+    },
+    {
+      "depart": "Look! It ___ (snow).",
+      "solution": "Look! It is snowing.",
+      "cat": "formation_ing",
+      "cible": "Conjugue au Present Continuous :",
+      "langueDepart": "en",
+      "variantes": [
+        "Look! It's snowing."
+      ]
+    },
+    {
+      "depart": "Il pleut en ce moment.",
+      "solution": "It is raining right now.",
+      "cat": "traduction",
+      "cible": "Traduis en anglais :",
+      "langueDepart": "fr",
+      "variantes": [
+        "It's raining right now.",
+        "It is raining at the moment."
+      ]
+    },
+    {
+      "depart": "Que fais-tu maintenant ?",
+      "solution": "What are you doing now?",
+      "cat": "traduction",
+      "cible": "Traduis en anglais :",
+      "langueDepart": "fr",
+      "variantes": [
+        "What are you doing right now?"
+      ]
+    },
+    {
+      "depart": "She is work at the moment.",
+      "solution": "She is working at the moment.",
+      "cat": "correction",
+      "cible": "Corrige :",
+      "langueDepart": "en"
+    },
+    {
+      "depart": "I am wanting a coffee.",
+      "solution": "I want a coffee.",
+      "cat": "correction",
+      "cible": "Corrige :",
+      "langueDepart": "en"
+    },
+    {
+      "depart": "They running in the park.",
+      "solution": "They are running in the park.",
+      "cat": "correction",
+      "cible": "Corrige :",
+      "langueDepart": "en"
+    }
+  ]
+}

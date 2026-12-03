@@ -1,0 +1,290 @@
+{
+  "id": "15_verbes_irreguliers_A2",
+  "activite": "grammaire",
+  "niveau": "A2",
+  "theme": "Tableau des verbes irréguliers : Base, Past Simple et Past Participle",
+  "themeOrdre": 15,
+  "ordre": 1,
+  "titre": "Tableau des verbes irréguliers : Base, Past Simple et Past Participle",
+  "description": "Mémorisation des 3 formes (infinitif, prétérit, participe passé) organisées par schémas phonétiques et morphologiques.",
+  "consigne": "Réponds en anglais.",
+  "placeholder": "Écris la réponse en anglais...",
+  "cours": {
+    "titre": "Cours : Tableau des verbes irréguliers : Base, Past Simple et Past Participle",
+    "sections": [
+      {
+        "titre": "Familles de verbes irréguliers",
+        "texte": "• **3 formes identiques** : *cut-cut-cut, put-put-put, cost-cost-cost, read-read-read*.\n• **Prétérit = Participe passé** : *buy-bought-bought, bring-brought-brought, think-thought-thought, find-found-found, tell-told-told, feel-felt-felt*.\n• **Alternance voyelle i - a - u** : *drink-drank-drunk, sing-sang-sung, swim-swam-swum, begin-began-begun*.\n• **Participe passé en -en / -n** : *write-wrote-written, speak-spoke-spoken, take-took-taken, give-gave-given, see-saw-seen, know-knew-known*."
+      },
+      {
+        "titre": "Pièges fréquents",
+        "points": [
+          "Vérifie l'ordre des mots (auxiliaire, sujet, verbe, adverbes et pronoms).",
+          "Distinction entre forme de base, prétérit et participe passé pour les verbes irréguliers.",
+          "Attention aux faux amis syntaxiques entre le français et l'anglais."
+        ]
+      },
+      {
+        "titre": "À retenir",
+        "points": [
+          "Mémorisation des 3 formes (infinitif, prétérit, participe passé) organisées par schémas phonétiques et morphologiques.",
+          "Relis la note explicative en cas d'hésitation."
+        ]
+      }
+    ]
+  },
+  "categories": [
+    {
+      "valeur": "trois_formes",
+      "label": "Les 3 formes des verbes irréguliers",
+      "rappel": "Distingue bien le **Past Simple** (2e forme) du **Past Participle** (3e forme).",
+      "rappelOral": "Vérifie la deuxième et la troisième forme du verbe irrégulier."
+    },
+    {
+      "valeur": "traduction",
+      "label": "Traduction",
+      "rappel": "Applique la règle grammaticale de la fiche.",
+      "rappelOral": "Traduis la phrase en anglais."
+    },
+    {
+      "valeur": "correction",
+      "label": "Correction d'erreurs",
+      "rappel": "Repère et corrige l'irrégularité ou l'erreur syntaxique.",
+      "rappelOral": "Corrige l'erreur dans la phrase."
+    }
+  ],
+  "items": [
+    {
+      "depart": "Donne le Past Simple et le Past Participle de : write",
+      "solution": "wrote, written",
+      "cat": "trois_formes",
+      "cible": "Complète les 2 formes manquantes :",
+      "langueDepart": "en",
+      "note": "write → wrote → written.",
+      "variantes": [
+        "wrote / written",
+        "wrote - written"
+      ]
+    },
+    {
+      "depart": "Donne le Past Simple et le Past Participle de : speak",
+      "solution": "spoke, spoken",
+      "cat": "trois_formes",
+      "cible": "Complète les 2 formes manquantes :",
+      "langueDepart": "en",
+      "note": "speak → spoke → spoken.",
+      "variantes": [
+        "spoke / spoken",
+        "spoke - spoken"
+      ]
+    },
+    {
+      "depart": "Donne le Past Simple et le Past Participle de : drink",
+      "solution": "drank, drunk",
+      "cat": "trois_formes",
+      "cible": "Complète les 2 formes manquantes :",
+      "langueDepart": "en",
+      "note": "drink → drank → drunk.",
+      "variantes": [
+        "drank / drunk",
+        "drank - drunk"
+      ]
+    },
+    {
+      "depart": "Donne le Past Simple et le Past Participle de : take",
+      "solution": "took, taken",
+      "cat": "trois_formes",
+      "cible": "Complète les 2 formes manquantes :",
+      "langueDepart": "en",
+      "note": "take → took → taken.",
+      "variantes": [
+        "took / taken",
+        "took - taken"
+      ]
+    },
+    {
+      "depart": "Donne le Past Simple et le Past Participle de : find",
+      "solution": "found, found",
+      "cat": "trois_formes",
+      "cible": "Complète les 2 formes manquantes :",
+      "langueDepart": "en",
+      "note": "find → found → found.",
+      "variantes": [
+        "found / found",
+        "found - found"
+      ]
+    },
+    {
+      "depart": "Donne le Past Simple et le Past Participle de : begin",
+      "solution": "began, begun",
+      "cat": "trois_formes",
+      "cible": "Complète les 2 formes manquantes :",
+      "langueDepart": "en",
+      "note": "Alternance i-a-u : begin → began → begun.",
+      "variantes": [
+        "began / begun",
+        "began - begun"
+      ]
+    },
+    {
+      "depart": "Donne le Past Simple et le Past Participle de : see",
+      "solution": "saw, seen",
+      "cat": "trois_formes",
+      "cible": "Complète les 2 formes manquantes :",
+      "langueDepart": "en",
+      "note": "see → saw → seen.",
+      "variantes": [
+        "saw / seen",
+        "saw - seen"
+      ]
+    },
+    {
+      "depart": "Donne le Past Simple et le Past Participle de : bring",
+      "solution": "brought, brought",
+      "cat": "trois_formes",
+      "cible": "Complète les 2 formes manquantes :",
+      "langueDepart": "en",
+      "note": "bring → brought → brought (attention à l'orthographe avec r).",
+      "variantes": [
+        "brought / brought",
+        "brought - brought"
+      ]
+    },
+    {
+      "depart": "Donne le Past Simple et le Past Participle de : know",
+      "solution": "knew, known",
+      "cat": "trois_formes",
+      "cible": "Complète les 2 formes manquantes :",
+      "langueDepart": "en",
+      "note": "know → knew → known.",
+      "variantes": [
+        "knew / known",
+        "knew - known"
+      ]
+    },
+    {
+      "depart": "Donne le Past Simple et le Past Participle de : go",
+      "solution": "went, gone",
+      "cat": "trois_formes",
+      "cible": "Complète les 2 formes manquantes :",
+      "langueDepart": "en",
+      "variantes": [
+        "went / gone",
+        "went - gone"
+      ]
+    },
+    {
+      "depart": "Donne le Past Simple et le Past Participle de : do",
+      "solution": "did, done",
+      "cat": "trois_formes",
+      "cible": "Complète les 2 formes manquantes :",
+      "langueDepart": "en",
+      "variantes": [
+        "did / done",
+        "did - done"
+      ]
+    },
+    {
+      "depart": "Donne le Past Simple et le Past Participle de : buy",
+      "solution": "bought, bought",
+      "cat": "trois_formes",
+      "cible": "Complète les 2 formes manquantes :",
+      "langueDepart": "en",
+      "variantes": [
+        "bought / bought",
+        "bought - bought"
+      ]
+    },
+    {
+      "depart": "Donne le Past Simple et le Past Participle de : make",
+      "solution": "made, made",
+      "cat": "trois_formes",
+      "cible": "Complète les 2 formes manquantes :",
+      "langueDepart": "en",
+      "variantes": [
+        "made / made",
+        "made - made"
+      ]
+    },
+    {
+      "depart": "Donne le Past Simple et le Past Participle de : eat",
+      "solution": "ate, eaten",
+      "cat": "trois_formes",
+      "cible": "Complète les 2 formes manquantes :",
+      "langueDepart": "en",
+      "variantes": [
+        "ate / eaten",
+        "ate - eaten"
+      ]
+    },
+    {
+      "depart": "Donne le Past Simple et le Past Participle de : give",
+      "solution": "gave, given",
+      "cat": "trois_formes",
+      "cible": "Complète les 2 formes manquantes :",
+      "langueDepart": "en",
+      "variantes": [
+        "gave / given",
+        "gave - given"
+      ]
+    },
+    {
+      "depart": "Donne le Past Simple et le Past Participle de : think",
+      "solution": "thought, thought",
+      "cat": "trois_formes",
+      "cible": "Complète les 2 formes manquantes :",
+      "langueDepart": "en",
+      "variantes": [
+        "thought / thought",
+        "thought - thought"
+      ]
+    },
+    {
+      "depart": "Donne le Past Simple et le Past Participle de : tell",
+      "solution": "told, told",
+      "cat": "trois_formes",
+      "cible": "Complète les 2 formes manquantes :",
+      "langueDepart": "en",
+      "variantes": [
+        "told / told",
+        "told - told"
+      ]
+    },
+    {
+      "depart": "Donne le Past Simple et le Past Participle de : put",
+      "solution": "put, put",
+      "cat": "trois_formes",
+      "cible": "Complète les 2 formes manquantes :",
+      "langueDepart": "en",
+      "variantes": [
+        "put / put",
+        "put - put"
+      ]
+    },
+    {
+      "depart": "Donne le Past Simple et le Past Participle de : read",
+      "solution": "read, read",
+      "cat": "trois_formes",
+      "cible": "Complète les 2 formes manquantes :",
+      "langueDepart": "en",
+      "variantes": [
+        "read / read",
+        "read - read"
+      ]
+    },
+    {
+      "depart": "Corrige la forme : write - wrote - writed",
+      "solution": "write - wrote - written",
+      "cat": "trois_formes",
+      "cible": "Corrige le participe passé :",
+      "langueDepart": "en"
+    },
+    {
+      "depart": "Corrige la forme : drink - drank - drinked",
+      "solution": "drink - drank - drunk",
+      "cat": "trois_formes",
+      "cible": "Corrige le participe passé :",
+      "langueDepart": "en"
+    }
+  ]
+}

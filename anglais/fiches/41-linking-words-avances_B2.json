@@ -1,0 +1,171 @@
+{
+  "id": "41_linking_words_avances_B2",
+  "activite": "grammaire",
+  "niveau": "B2",
+  "theme": "Connecteurs logiques avancés : néanmoins, en revanche, pourvu que, étant donné que",
+  "themeOrdre": 41,
+  "ordre": 1,
+  "titre": "Connecteurs logiques avancés : néanmoins, en revanche, pourvu que, étant donné que",
+  "description": "Enrichir l'argumentation écrite et orale avec nevertheless, nonetheless, whereas, provided that, given that, furthermore.",
+  "consigne": "Réponds en anglais.",
+  "placeholder": "Écris la réponse en anglais...",
+  "cours": {
+    "titre": "Cours : Connecteurs logiques avancés : néanmoins, en revanche, pourvu que, étant donné que",
+    "sections": [
+      {
+        "titre": "Connecteurs de niveau B2",
+        "texte": "• **Opposition / contraste** : *whereas / while* (tandis que / alors que), *on the other hand* (d'un autre côté), *nevertheless / nonetheless* (néanmoins).\n• **Condition restrictive** : *provided (that) / providing (that) / as long as* (pourvu que / à condition que + présent).\n• **Cause / prémisse** : *given that / seeing that* (étant donné que), *owing to / due to* (en raison de + nom).\n• **Addition soutenue** : *furthermore / moreover* (de plus / en outre)."
+      },
+      {
+        "titre": "Pièges fréquents",
+        "points": [
+          "Vérifie l'ordre des mots (auxiliaire, sujet, verbe, adverbes et pronoms).",
+          "Distinction entre forme de base, prétérit et participe passé pour les verbes irréguliers.",
+          "Attention aux faux amis syntaxiques entre le français et l'anglais."
+        ]
+      },
+      {
+        "titre": "À retenir",
+        "points": [
+          "Enrichir l'argumentation écrite et orale avec nevertheless, nonetheless, whereas, provided that, given that, furthermore.",
+          "Relis la note explicative en cas d'hésitation."
+        ]
+      }
+    ]
+  },
+  "categories": [
+    {
+      "valeur": "linking_b2",
+      "label": "Connecteurs argumentatifs B2",
+      "rappel": "**whereas** (contraste), **provided that / as long as** (+ présent), **nevertheless** (concession).",
+      "rappelOral": "Choisis le connecteur argumentatif adapté au lien logique."
+    },
+    {
+      "valeur": "traduction",
+      "label": "Traduction",
+      "rappel": "Applique la règle grammaticale de la fiche.",
+      "rappelOral": "Traduis la phrase en anglais."
+    },
+    {
+      "valeur": "correction",
+      "label": "Correction d'erreurs",
+      "rappel": "Repère et corrige l'irrégularité ou l'erreur syntaxique.",
+      "rappelOral": "Corrige l'erreur dans la phrase."
+    }
+  ],
+  "items": [
+    {
+      "depart": "You can borrow my car … (à condition que) you drive carefully. (as long as)",
+      "solution": "You can borrow my car as long as you drive carefully.",
+      "cat": "linking_b2",
+      "cible": "Complète avec le connecteur de condition :",
+      "langueDepart": "en",
+      "note": "as long as / provided (that) + Present Simple.",
+      "variantes": [
+        "You can borrow my car provided that you drive carefully.",
+        "You can borrow my car provided you drive carefully."
+      ]
+    },
+    {
+      "depart": "Tom loves city life, … (tandis que) his sister prefers the countryside. (whereas)",
+      "solution": "Tom loves city life, whereas his sister prefers the countryside.",
+      "cat": "linking_b2",
+      "cible": "Complète avec le connecteur de contraste :",
+      "langueDepart": "en",
+      "note": "Contraste entre deux faits → whereas."
+    },
+    {
+      "depart": "The match was postponed … (en raison de) heavy snow. (due to)",
+      "solution": "The match was postponed due to heavy snow.",
+      "cat": "linking_b2",
+      "cible": "Complète avec la locution prépositive :",
+      "langueDepart": "en",
+      "note": "due to / owing to + groupe nominal.",
+      "variantes": [
+        "The match was postponed owing to heavy snow."
+      ]
+    },
+    {
+      "depart": "The plan is risky; … (néanmoins), it is our best option. (nevertheless)",
+      "solution": "The plan is risky; nevertheless, it is our best option.",
+      "cat": "linking_b2",
+      "cible": "Complète avec le connecteur de concession :",
+      "langueDepart": "en",
+      "note": "Concession soutenue → nevertheless / nonetheless.",
+      "variantes": [
+        "The plan is risky; nonetheless, it is our best option."
+      ]
+    },
+    {
+      "depart": "… (Étant donné que) we have very little time, let's get straight to the point. (Given that)",
+      "solution": "Given that we have very little time, let's get straight to the point.",
+      "cat": "linking_b2",
+      "cible": "Complète avec la conjonction de cause :",
+      "langueDepart": "en",
+      "note": "Prémisse évidente → Given that / Seeing that.",
+      "variantes": [
+        "Seeing that we have very little time, let's get straight to the point."
+      ]
+    },
+    {
+      "depart": "The product is eco-friendly. … (De plus / En outre), it is very affordable. (Furthermore)",
+      "solution": "Furthermore, it is very affordable.",
+      "cat": "linking_b2",
+      "cible": "Complète avec le connecteur d'addition soutenu :",
+      "langueDepart": "en",
+      "note": "Addition soutenue → Furthermore / Moreover.",
+      "variantes": [
+        "Moreover, it is very affordable."
+      ]
+    },
+    {
+      "depart": "I'll lend you the book … (pourvu que) you return it by Monday. (provided that)",
+      "solution": "I'll lend you the book provided that you return it by Monday.",
+      "cat": "linking_b2",
+      "cible": "Complète avec le connecteur de condition :",
+      "langueDepart": "en",
+      "note": "provided (that) / as long as + Present Simple.",
+      "variantes": [
+        "I'll lend you the book provided you return it by Monday.",
+        "I'll lend you the book as long as you return it by Monday."
+      ]
+    },
+    {
+      "depart": "___ (Whereas / Nevertheless) the first test was easy, the second was very hard.",
+      "solution": "Whereas the first test was easy, the second was very hard.",
+      "cat": "linking_b2",
+      "cible": "Choisis Whereas ou Nevertheless :",
+      "langueDepart": "en",
+      "variantes": [
+        "While the first test was easy, the second was very hard."
+      ]
+    },
+    {
+      "depart": "We will go ahead with the project, ___ (provided that / owing to) the budget is approved.",
+      "solution": "We will go ahead with the project, provided that the budget is approved.",
+      "cat": "linking_b2",
+      "cible": "Complète avec provided that :",
+      "langueDepart": "en",
+      "variantes": [
+        "We will go ahead with the project, as long as the budget is approved."
+      ]
+    },
+    {
+      "depart": "Néanmoins, les résultats restent encourageants.",
+      "solution": "Nevertheless, the results remain encouraging.",
+      "cat": "traduction",
+      "cible": "Traduis en anglais :",
+      "langueDepart": "fr",
+      "variantes": [
+        "Nonetheless, the results remain encouraging."
+      ]
+    },
+    {
+      "depart": "Provided that it will rain, we'll stay.",
+      "solution": "Provided that it rains, we'll stay.",
+      "cat": "correction",
+      "cible": "Corrige :",
+      "langueDepart": "en"
+    }
+  ]
+}

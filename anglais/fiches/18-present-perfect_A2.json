@@ -1,0 +1,206 @@
+{
+  "id": "18_present_perfect_A2",
+  "activite": "grammaire",
+  "niveau": "A2",
+  "theme": "Le Present Perfect (HAVE/HAS + participe passé) : bilan, expérience, for/since",
+  "themeOrdre": 18,
+  "ordre": 1,
+  "titre": "Le Present Perfect (HAVE/HAS + participe passé) : bilan, expérience, for/since",
+  "description": "Formation du Present Perfect, valeur de bilan ou d'expérience de vie (ever, never, already, yet, just), et différence entre for (durée) et since (point de départ).",
+  "consigne": "Réponds en anglais.",
+  "placeholder": "Écris la réponse en anglais...",
+  "cours": {
+    "titre": "Cours : Le Present Perfect (HAVE/HAS + participe passé) : bilan, expérience, for/since",
+    "sections": [
+      {
+        "titre": "Formation : HAVE / HAS + Past Participle",
+        "texte": "**I/you/we/they have ('ve)** + participe passé ; **he/she/it has ('s)** + participe passé. Négation : *haven't / hasn't* ; question : *Have you...? Has she...?*"
+      },
+      {
+        "titre": "Adverbes clés et FOR vs SINCE",
+        "texte": "• **ever** (déjà, dans une question : *Have you **ever** been to Rome?*), **never** (jamais), **just** (venir de), **already** (déjà, affirmatif), **yet** (pas encore / déjà en fin de phrase négative ou interrogative).\n• **FOR** + durée (*for two years, for a long time*) vs **SINCE** + point de départ (*since 2020, since Monday*)."
+      },
+      {
+        "titre": "Pièges fréquents",
+        "points": [
+          "Vérifie l'ordre des mots (auxiliaire, sujet, verbe, adverbes et pronoms).",
+          "Distinction entre forme de base, prétérit et participe passé pour les verbes irréguliers.",
+          "Attention aux faux amis syntaxiques entre le français et l'anglais."
+        ]
+      },
+      {
+        "titre": "À retenir",
+        "points": [
+          "Formation du Present Perfect, valeur de bilan ou d'expérience de vie (ever, never, already, yet, just), et différence entre for (durée) et since (point de départ).",
+          "Relis la note explicative en cas d'hésitation."
+        ]
+      }
+    ]
+  },
+  "categories": [
+    {
+      "valeur": "pp_forme",
+      "label": "Present Perfect et adverbes (just, already, yet, ever)",
+      "rappel": "**have/has + participe passé** ; *yet* en fin de phrase négative ou interrogative.",
+      "rappelOral": "Conjugue have ou has suivi du participe passé."
+    },
+    {
+      "valeur": "for_since",
+      "label": "For vs Since",
+      "rappel": "**for** + durée ; **since** + date ou point de départ précis.",
+      "rappelOral": "Utilise for devant une durée et since devant un point de départ."
+    },
+    {
+      "valeur": "traduction",
+      "label": "Traduction",
+      "rappel": "Applique la règle grammaticale de la fiche.",
+      "rappelOral": "Traduis la phrase en anglais."
+    },
+    {
+      "valeur": "correction",
+      "label": "Correction d'erreurs",
+      "rappel": "Repère et corrige l'irrégularité ou l'erreur syntaxique.",
+      "rappelOral": "Corrige l'erreur dans la phrase."
+    }
+  ],
+  "items": [
+    {
+      "depart": "I … (never / see) that movie.",
+      "solution": "I have never seen that movie.",
+      "cat": "pp_forme",
+      "cible": "Conjugue au Present Perfect :",
+      "langueDepart": "en",
+      "note": "see → seen ; have never seen.",
+      "variantes": [
+        "I've never seen that movie."
+      ]
+    },
+    {
+      "depart": "Has she finished her homework … (already / yet)?",
+      "solution": "Has she finished her homework yet?",
+      "cat": "pp_forme",
+      "cible": "Choisis already ou yet :",
+      "langueDepart": "en",
+      "note": "Question en fin de phrase → yet."
+    },
+    {
+      "depart": "They have lived here … (for / since) ten years.",
+      "solution": "They have lived here for ten years.",
+      "cat": "for_since",
+      "cible": "Choisis for ou since :",
+      "langueDepart": "en",
+      "note": "ten years = durée → for."
+    },
+    {
+      "depart": "We have known each other … (for / since) 2018.",
+      "solution": "We have known each other since 2018.",
+      "cat": "for_since",
+      "cible": "Choisis for ou since :",
+      "langueDepart": "en",
+      "note": "2018 = point de départ → since."
+    },
+    {
+      "depart": "… you ever … (be) to Scotland?",
+      "solution": "Have you ever been to Scotland?",
+      "cat": "pp_forme",
+      "cible": "Complète la question d'expérience :",
+      "langueDepart": "en",
+      "note": "Expérience de vie → Have you ever been (et non gone, car la personne est revenue)."
+    },
+    {
+      "depart": "I have … (just / finish) reading the report.",
+      "solution": "I have just finished reading the report.",
+      "cat": "pp_forme",
+      "cible": "Place just correctement au Present Perfect :",
+      "langueDepart": "en",
+      "note": "just entre have et le participe passé.",
+      "variantes": [
+        "I've just finished reading the report."
+      ]
+    },
+    {
+      "depart": "She hasn't replied to my message … (already / yet).",
+      "solution": "She hasn't replied to my message yet.",
+      "cat": "pp_forme",
+      "cible": "Choisis already ou yet :",
+      "langueDepart": "en",
+      "note": "Phrase négative en fin de proposition → yet."
+    },
+    {
+      "depart": "He has worked in this bank … (for / since) he graduated.",
+      "solution": "He has worked in this bank since he graduated.",
+      "cat": "for_since",
+      "cible": "Choisis for ou since :",
+      "langueDepart": "en",
+      "note": "Point de départ (proposition au Past Simple) → since."
+    },
+    {
+      "depart": "She has ___ (already / arrive).",
+      "solution": "She has already arrived.",
+      "cat": "pp_forme",
+      "cible": "Complète au Present Perfect :",
+      "langueDepart": "en",
+      "variantes": [
+        "She's already arrived."
+      ]
+    },
+    {
+      "depart": "They haven't visited London ___ (yet / already).",
+      "solution": "They haven't visited London yet.",
+      "cat": "pp_forme",
+      "cible": "Choisis yet ou already :",
+      "langueDepart": "en"
+    },
+    {
+      "depart": "I have lived in this town ___ (for / since) five years.",
+      "solution": "I have lived in this town for five years.",
+      "cat": "for_since",
+      "cible": "Choisis for ou since :",
+      "langueDepart": "en"
+    },
+    {
+      "depart": "We have been married ___ (for / since) 2015.",
+      "solution": "We have been married since 2015.",
+      "cat": "for_since",
+      "cible": "Choisis for ou since :",
+      "langueDepart": "en"
+    },
+    {
+      "depart": "Je n'ai jamais mangé de sushis.",
+      "solution": "I have never eaten sushi.",
+      "cat": "traduction",
+      "cible": "Traduis en anglais :",
+      "langueDepart": "fr",
+      "variantes": [
+        "I've never eaten sushi."
+      ]
+    },
+    {
+      "depart": "Il habite ici depuis lundi.",
+      "solution": "He has lived here since Monday.",
+      "cat": "for_since",
+      "cible": "Traduis en anglais :",
+      "langueDepart": "fr",
+      "variantes": [
+        "He's lived here since Monday."
+      ]
+    },
+    {
+      "depart": "I have saw that film.",
+      "solution": "I have seen that film.",
+      "cat": "correction",
+      "cible": "Corrige :",
+      "langueDepart": "en",
+      "variantes": [
+        "I've seen that film."
+      ]
+    },
+    {
+      "depart": "She has lived here since two weeks.",
+      "solution": "She has lived here for two weeks.",
+      "cat": "correction",
+      "cible": "Corrige :",
+      "langueDepart": "en"
+    }
+  ]
+}

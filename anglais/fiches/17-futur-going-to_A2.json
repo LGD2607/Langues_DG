@@ -1,0 +1,210 @@
+{
+  "id": "17_futur_going_to_A2",
+  "activite": "grammaire",
+  "niveau": "A2",
+  "theme": "Le futur avec BE GOING TO vs WILL et Present Continuous",
+  "themeOrdre": 17,
+  "ordre": 1,
+  "titre": "Le futur avec BE GOING TO vs WILL et Present Continuous",
+  "description": "Expression de l'intention préalable et de la prédiction fondée sur un indice présent avec be going to + base verbale.",
+  "consigne": "Réponds en anglais.",
+  "placeholder": "Écris la réponse en anglais...",
+  "cours": {
+    "titre": "Cours : Le futur avec BE GOING TO vs WILL et Present Continuous",
+    "sections": [
+      {
+        "titre": "BE GOING TO : intention et indice visible",
+        "texte": "**am / is / are + going to + base verbale**.\n1) **Projet / intention déjà décidée** (*We **are going to buy** a new car next month*).\n2) **Prédiction évidente d'après un indice** (*Look at those black clouds! It **is going to rain**.*)."
+      },
+      {
+        "titre": "Pièges fréquents",
+        "points": [
+          "Vérifie l'ordre des mots (auxiliaire, sujet, verbe, adverbes et pronoms).",
+          "Distinction entre forme de base, prétérit et participe passé pour les verbes irréguliers.",
+          "Attention aux faux amis syntaxiques entre le français et l'anglais."
+        ]
+      },
+      {
+        "titre": "À retenir",
+        "points": [
+          "Expression de l'intention préalable et de la prédiction fondée sur un indice présent avec be going to + base verbale.",
+          "Relis la note explicative en cas d'hésitation."
+        ]
+      }
+    ]
+  },
+  "categories": [
+    {
+      "valeur": "going_to",
+      "label": "Structure de be going to",
+      "rappel": "Conjugue **be** (*am/is/are*) + **going to** + base verbale.",
+      "rappelOral": "N'oublie pas l'auxiliaire be devant going to suivi de la base verbale."
+    },
+    {
+      "valeur": "will_vs_going",
+      "label": "Will vs be going to",
+      "rappel": "Décision spontanée → **will** ; projet réfléchi ou indice visible → **be going to**.",
+      "rappelOral": "Choisis will pour une décision spontanée et be going to pour un projet ou un indice visible."
+    },
+    {
+      "valeur": "traduction",
+      "label": "Traduction",
+      "rappel": "Applique la règle grammaticale de la fiche.",
+      "rappelOral": "Traduis la phrase en anglais."
+    },
+    {
+      "valeur": "correction",
+      "label": "Correction d'erreurs",
+      "rappel": "Repère et corrige l'irrégularité ou l'erreur syntaxique.",
+      "rappelOral": "Corrige l'erreur dans la phrase."
+    }
+  ],
+  "items": [
+    {
+      "depart": "We … (visit) Italy next summer. Everything is planned.",
+      "solution": "We are going to visit Italy next summer.",
+      "cat": "going_to",
+      "cible": "Complète avec be going to :",
+      "langueDepart": "en",
+      "note": "Projet déjà décidé → are going to visit.",
+      "variantes": [
+        "We're going to visit Italy next summer."
+      ]
+    },
+    {
+      "depart": "Watch out! That glass … (fall)!",
+      "solution": "Watch out! That glass is going to fall!",
+      "cat": "going_to",
+      "cible": "Complète avec be going to :",
+      "langueDepart": "en",
+      "note": "Prédiction basée sur un indice immédiat → is going to fall.",
+      "variantes": [
+        "Watch out! That glass's going to fall!"
+      ]
+    },
+    {
+      "depart": "« J'ai soif. — Je vais te chercher un verre d'eau. » (traduire la réponse)",
+      "solution": "I'll get you a glass of water.",
+      "cat": "will_vs_going",
+      "cible": "Traduis la décision spontanée :",
+      "langueDepart": "fr",
+      "note": "Décision prise sur le moment → will ('ll get).",
+      "variantes": [
+        "I will get you a glass of water.",
+        "I'll bring you a glass of water."
+      ]
+    },
+    {
+      "depart": "What … you … (do) this weekend? Have you got any plans?",
+      "solution": "What are you going to do this weekend?",
+      "cat": "going_to",
+      "cible": "Complète la question sur un projet :",
+      "langueDepart": "en",
+      "note": "Projet / intention → are you going to do."
+    },
+    {
+      "depart": "He … (not / buy) that house; it's way too expensive.",
+      "solution": "He isn't going to buy that house.",
+      "cat": "going_to",
+      "cible": "Complète avec be going to au négatif :",
+      "langueDepart": "en",
+      "note": "Intention négative → isn't going to buy.",
+      "variantes": [
+        "He is not going to buy that house.",
+        "He's not going to buy that house."
+      ]
+    },
+    {
+      "depart": "Look at that driver! He … (crash) into the wall!",
+      "solution": "He is going to crash into the wall!",
+      "cat": "going_to",
+      "cible": "Complète avec be going to :",
+      "langueDepart": "en",
+      "note": "Indice visuel immédiat → is going to crash.",
+      "variantes": [
+        "He's going to crash into the wall!"
+      ]
+    },
+    {
+      "depart": "« Nous allons déménager à Lyon le mois prochain (c'est déjà organisé). » (traduire)",
+      "solution": "We are going to move to Lyon next month.",
+      "cat": "will_vs_going",
+      "cible": "Traduis en anglais :",
+      "langueDepart": "fr",
+      "note": "Projet planifié → are going to move (ou Present Continuous d'arrangement).",
+      "variantes": [
+        "We're going to move to Lyon next month.",
+        "We are moving to Lyon next month."
+      ]
+    },
+    {
+      "depart": "I ___ (start) a new course next month.",
+      "solution": "I am going to start a new course next month.",
+      "cat": "going_to",
+      "cible": "Complète avec be going to :",
+      "langueDepart": "en",
+      "variantes": [
+        "I'm going to start a new course next month."
+      ]
+    },
+    {
+      "depart": "They ___ (not / travel) by plane.",
+      "solution": "They aren't going to travel by plane.",
+      "cat": "going_to",
+      "cible": "Complète au négatif :",
+      "langueDepart": "en",
+      "variantes": [
+        "They're not going to travel by plane.",
+        "They are not going to travel by plane."
+      ]
+    },
+    {
+      "depart": "___ she ___ (study) law at university?",
+      "solution": "Is she going to study law at university?",
+      "cat": "going_to",
+      "cible": "Complète la question :",
+      "langueDepart": "en"
+    },
+    {
+      "depart": "Be careful! You ___ (spill) your coffee!",
+      "solution": "Be careful! You are going to spill your coffee!",
+      "cat": "going_to",
+      "cible": "Complète avec be going to :",
+      "langueDepart": "en",
+      "variantes": [
+        "Be careful! You're going to spill your coffee!"
+      ]
+    },
+    {
+      "depart": "Je vais regarder un film ce soir (c'est prévu).",
+      "solution": "I am going to watch a film tonight.",
+      "cat": "will_vs_going",
+      "cible": "Traduis en anglais :",
+      "langueDepart": "fr",
+      "variantes": [
+        "I'm going to watch a film tonight.",
+        "I'm going to watch a movie tonight."
+      ]
+    },
+    {
+      "depart": "I going to visit my aunt.",
+      "solution": "I am going to visit my aunt.",
+      "cat": "correction",
+      "cible": "Corrige :",
+      "langueDepart": "en",
+      "variantes": [
+        "I'm going to visit my aunt."
+      ]
+    },
+    {
+      "depart": "Look at the sky, it will rain soon (indice évident).",
+      "solution": "Look at the sky, it is going to rain soon.",
+      "cat": "will_vs_going",
+      "cible": "Reformule avec be going to :",
+      "langueDepart": "en",
+      "variantes": [
+        "Look at the sky, it's going to rain soon."
+      ]
+    }
+  ]
+}

@@ -1,0 +1,161 @@
+{
+  "id": "30_modaux_probabilite_B1",
+  "activite": "grammaire",
+  "niveau": "B1",
+  "theme": "Modaux de probabilité et de déduction : must, might, may, could, can't",
+  "themeOrdre": 30,
+  "ordre": 1,
+  "titre": "Modaux de probabilité et de déduction : must, might, may, could, can't",
+  "description": "Exprimer la certitude positive (must), l'incertitude (might, may, could) et l'impossibilité logique (can't) au présent.",
+  "consigne": "Réponds en anglais.",
+  "placeholder": "Écris la réponse en anglais...",
+  "cours": {
+    "titre": "Cours : Modaux de probabilité et de déduction : must, might, may, could, can't",
+    "sections": [
+      {
+        "titre": "Échelle de certitude au présent (+ base verbale)",
+        "texte": "• **must** (95-100 % sûr, déduction logique) : *His car is here, so he **must be** at home.*\n• **may / might / could** (30-50 % possible) : *Take an umbrella, it **might rain** later.*\n• **can't** (0 % impossible, déduction négative) : *She just ate a huge meal, so she **can't be** hungry!* (On n'utilise **pas** *mustn't* pour la déduction négative)."
+      },
+      {
+        "titre": "Pièges fréquents",
+        "points": [
+          "Vérifie l'ordre des mots (auxiliaire, sujet, verbe, adverbes et pronoms).",
+          "Distinction entre forme de base, prétérit et participe passé pour les verbes irréguliers.",
+          "Attention aux faux amis syntaxiques entre le français et l'anglais."
+        ]
+      },
+      {
+        "titre": "À retenir",
+        "points": [
+          "Exprimer la certitude positive (must), l'incertitude (might, may, could) et l'impossibilité logique (can't) au présent.",
+          "Relis la note explicative en cas d'hésitation."
+        ]
+      }
+    ]
+  },
+  "categories": [
+    {
+      "valeur": "deduction_b1",
+      "label": "Modaux de déduction (must, might, can't)",
+      "rappel": "Quasi-certitude → **must** ; possibilité → **might/may/could** ; impossibilité → **can't**.",
+      "rappelOral": "Utilise must pour une forte déduction, might ou could pour une possibilité, et can't pour une impossibilité."
+    },
+    {
+      "valeur": "traduction",
+      "label": "Traduction",
+      "rappel": "Applique la règle grammaticale de la fiche.",
+      "rappelOral": "Traduis la phrase en anglais."
+    },
+    {
+      "valeur": "correction",
+      "label": "Correction d'erreurs",
+      "rappel": "Repère et corrige l'irrégularité ou l'erreur syntaxique.",
+      "rappelOral": "Corrige l'erreur dans la phrase."
+    }
+  ],
+  "items": [
+    {
+      "depart": "The lights are on and music is playing. They … (must / can't) be at home.",
+      "solution": "They must be at home.",
+      "cat": "deduction_b1",
+      "cible": "Choisis le modal de déduction :",
+      "langueDepart": "en",
+      "note": "Indice fort de présence → must."
+    },
+    {
+      "depart": "That … (must / can't) be John! He is in New York right now.",
+      "solution": "That can't be John!",
+      "cat": "deduction_b1",
+      "cible": "Choisis le modal de déduction :",
+      "langueDepart": "en",
+      "note": "Impossibilité logique → can't."
+    },
+    {
+      "depart": "I'm not sure where Sarah is. She … (might / must) be in the library.",
+      "solution": "She might be in the library.",
+      "cat": "deduction_b1",
+      "cible": "Choisis le modal d'incertitude :",
+      "langueDepart": "en",
+      "note": "Incertitude → might / may / could.",
+      "variantes": [
+        "She may be in the library.",
+        "She could be in the library."
+      ]
+    },
+    {
+      "depart": "He has been working for 14 hours without stopping. He … (must / can't) be exhausted.",
+      "solution": "He must be exhausted.",
+      "cat": "deduction_b1",
+      "cible": "Choisis le modal de déduction :",
+      "langueDepart": "en",
+      "note": "Déduction quasi certaine → must."
+    },
+    {
+      "depart": "They have two Ferraris and a private jet. They … (must / might) be very wealthy.",
+      "solution": "They must be very wealthy.",
+      "cat": "deduction_b1",
+      "cible": "Choisis le modal de déduction :",
+      "langueDepart": "en",
+      "note": "Indices concordants → must."
+    },
+    {
+      "depart": "She hasn't decided yet; she … (could / can't) study medicine or biology.",
+      "solution": "She could study medicine or biology.",
+      "cat": "deduction_b1",
+      "cible": "Choisis le modal d'éventualité :",
+      "langueDepart": "en",
+      "note": "Possibilité ouverte → could / might / may.",
+      "variantes": [
+        "She might study medicine or biology.",
+        "She may study medicine or biology."
+      ]
+    },
+    {
+      "depart": "You just had lunch 20 minutes ago! You … (can't / mustn't) be hungry already!",
+      "solution": "You can't be hungry already!",
+      "cat": "deduction_b1",
+      "cible": "Choisis le modal d'impossibilité logique :",
+      "langueDepart": "en",
+      "note": "Impossibilité → can't (jamais mustn't)."
+    },
+    {
+      "depart": "She has been studying all day; she ___ (must / can't) know the lesson.",
+      "solution": "She must know the lesson.",
+      "cat": "deduction_b1",
+      "cible": "Choisis le modal de déduction :",
+      "langueDepart": "en"
+    },
+    {
+      "depart": "He doesn't speak a word of Italian; he ___ (must / can't) be Italian.",
+      "solution": "He can't be Italian.",
+      "cat": "deduction_b1",
+      "cible": "Choisis le modal de déduction :",
+      "langueDepart": "en"
+    },
+    {
+      "depart": "Take a coat; it ___ (might / mustn't) get cold tonight.",
+      "solution": "It might get cold tonight.",
+      "cat": "deduction_b1",
+      "cible": "Choisis le modal d'incertitude :",
+      "langueDepart": "en",
+      "variantes": [
+        "It may get cold tonight.",
+        "It could get cold tonight."
+      ]
+    },
+    {
+      "depart": "Il doit être à la maison (sa voiture est devant).",
+      "solution": "He must be at home.",
+      "cat": "traduction",
+      "cible": "Traduis en anglais :",
+      "langueDepart": "fr"
+    },
+    {
+      "depart": "He mustn't be 50; he looks like a teenager!",
+      "solution": "He can't be 50; he looks like a teenager!",
+      "cat": "correction",
+      "cible": "Corrige :",
+      "langueDepart": "en"
+    }
+  ]
+}

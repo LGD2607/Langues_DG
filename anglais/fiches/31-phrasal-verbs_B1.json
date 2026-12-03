@@ -1,0 +1,170 @@
+{
+  "id": "31_phrasal_verbs_B1",
+  "activite": "grammaire",
+  "niveau": "B1",
+  "theme": "Phrasal verbs courants : séparables et inséparables",
+  "themeOrdre": 31,
+  "ordre": 1,
+  "titre": "Phrasal verbs courants : séparables et inséparables",
+  "description": "Compréhension et syntaxe des verbes à particule essentiels (look for, look after, turn on/off, give up, find out, pick up, put off, run out of).",
+  "consigne": "Réponds en anglais.",
+  "placeholder": "Écris la réponse en anglais...",
+  "cours": {
+    "titre": "Cours : Phrasal verbs courants : séparables et inséparables",
+    "sections": [
+      {
+        "titre": "Sens et place du pronom complément",
+        "texte": "• **Verbes inséparables** : *look for* (chercher), *look after* (s'occuper de), *run out of* (ne plus avoir de).\n• **Verbes séparables** : *turn on/off* (allumer/éteindre), *pick up* (ramasser / aller chercher), *put off* (reporter), *give up* (abandonner). Si le complément est un **pronom** (*it, them*), il se place **obligatoirement entre le verbe et la particule** (*Turn **it** off!*, *Pick **them** up!*)."
+      },
+      {
+        "titre": "Pièges fréquents",
+        "points": [
+          "Vérifie l'ordre des mots (auxiliaire, sujet, verbe, adverbes et pronoms).",
+          "Distinction entre forme de base, prétérit et participe passé pour les verbes irréguliers.",
+          "Attention aux faux amis syntaxiques entre le français et l'anglais."
+        ]
+      },
+      {
+        "titre": "À retenir",
+        "points": [
+          "Compréhension et syntaxe des verbes à particule essentiels (look for, look after, turn on/off, give up, find out, pick up, put off, run out of).",
+          "Relis la note explicative en cas d'hésitation."
+        ]
+      }
+    ]
+  },
+  "categories": [
+    {
+      "valeur": "pv_sens",
+      "label": "Sens des phrasal verbs courants",
+      "rappel": "Maîtrise *look after, look for, find out, give up, put off, run out of*.",
+      "rappelOral": "Choisis le verbe à particule correspondant au sens demandé."
+    },
+    {
+      "valeur": "pv_pronom",
+      "label": "Place du pronom dans un phrasal verb séparable",
+      "rappel": "Pronom toujours **au milieu** : *turn **it** on*, *put **it** off*.",
+      "rappelOral": "Place le pronom complément entre le verbe et la particule."
+    },
+    {
+      "valeur": "traduction",
+      "label": "Traduction",
+      "rappel": "Applique la règle grammaticale de la fiche.",
+      "rappelOral": "Traduis la phrase en anglais."
+    },
+    {
+      "valeur": "correction",
+      "label": "Correction d'erreurs",
+      "rappel": "Repère et corrige l'irrégularité ou l'erreur syntaxique.",
+      "rappelOral": "Corrige l'erreur dans la phrase."
+    }
+  ],
+  "items": [
+    {
+      "depart": "Could you … (s'occuper de) my cat while I'm away?",
+      "solution": "Could you look after my cat while I'm away?",
+      "cat": "pv_sens",
+      "cible": "Complète avec le bon phrasal verb :",
+      "langueDepart": "en",
+      "note": "S'occuper de → look after."
+    },
+    {
+      "depart": "We have … (ne plus avoir de) milk. I'll buy some.",
+      "solution": "We have run out of milk.",
+      "cat": "pv_sens",
+      "cible": "Complète avec le bon phrasal verb :",
+      "langueDepart": "en",
+      "note": "Épuiser son stock → run out of.",
+      "variantes": [
+        "We've run out of milk."
+      ]
+    },
+    {
+      "depart": "The TV is too loud. Please … (turn off + it).",
+      "solution": "Please turn it off.",
+      "cat": "pv_pronom",
+      "cible": "Place correctement le pronom it :",
+      "langueDepart": "en",
+      "note": "Pronom entre le verbe et la particule : turn it off.",
+      "variantes": [
+        "Turn it off."
+      ]
+    },
+    {
+      "depart": "I need to … (découvrir / se renseigner sur) what time the museum opens. (find out)",
+      "solution": "I need to find out what time the museum opens.",
+      "cat": "pv_sens",
+      "cible": "Complète avec le phrasal verb :",
+      "langueDepart": "en",
+      "note": "Découvrir une information → find out."
+    },
+    {
+      "depart": "The doctor told him to … (arrêter / renoncer à) smoking. (give up)",
+      "solution": "The doctor told him to give up smoking.",
+      "cat": "pv_sens",
+      "cible": "Complète avec le phrasal verb :",
+      "langueDepart": "en",
+      "note": "Arrêter / abandonner → give up (+ V-ing)."
+    },
+    {
+      "depart": "Because of the bad weather, they had to … (reporter) the match. (put off)",
+      "solution": "Because of the bad weather, they had to put off the match.",
+      "cat": "pv_sens",
+      "cible": "Complète avec le phrasal verb :",
+      "langueDepart": "en",
+      "note": "Reporter à plus tard → put off."
+    },
+    {
+      "depart": "Here is the application form. Please … (fill in + it) and sign at the bottom.",
+      "solution": "Please fill it in and sign at the bottom.",
+      "cat": "pv_pronom",
+      "cible": "Place correctement le pronom it :",
+      "langueDepart": "en",
+      "note": "Pronom entre le verbe et la particule : fill it in.",
+      "variantes": [
+        "Fill it in and sign at the bottom."
+      ]
+    },
+    {
+      "depart": "I am ___ (chercher) my keys. (look for)",
+      "solution": "I am looking for my keys.",
+      "cat": "pv_sens",
+      "cible": "Complète avec look for :",
+      "langueDepart": "en",
+      "variantes": [
+        "I'm looking for my keys."
+      ]
+    },
+    {
+      "depart": "Please ___ (turn on + the light).",
+      "solution": "Please turn on the light.",
+      "cat": "pv_pronom",
+      "cible": "Complète :",
+      "langueDepart": "en",
+      "variantes": [
+        "Please turn the light on."
+      ]
+    },
+    {
+      "depart": "Don't forget to ___ (pick up + me) at 6.",
+      "solution": "Don't forget to pick me up at 6.",
+      "cat": "pv_pronom",
+      "cible": "Place correctement le pronom me :",
+      "langueDepart": "en"
+    },
+    {
+      "depart": "J'ai abandonné l'idée de partir aujourd'hui.",
+      "solution": "I gave up the idea of leaving today.",
+      "cat": "traduction",
+      "cible": "Traduis en anglais :",
+      "langueDepart": "fr"
+    },
+    {
+      "depart": "Please turn off it.",
+      "solution": "Please turn it off.",
+      "cat": "correction",
+      "cible": "Corrige :",
+      "langueDepart": "en"
+    }
+  ]
+}

@@ -1,0 +1,142 @@
+{
+  "id": "28_voix_passive_B1",
+  "activite": "grammaire",
+  "niveau": "B1",
+  "theme": "La voix passive (BE + participe passé) aux temps principaux",
+  "themeOrdre": 28,
+  "ordre": 1,
+  "titre": "La voix passive (BE + participe passé) aux temps principaux",
+  "description": "Transformation actif → passif au présent, passé, futur et Present Perfect, et introduction du complément d'agent avec by.",
+  "consigne": "Réponds en anglais.",
+  "placeholder": "Écris la réponse en anglais...",
+  "cours": {
+    "titre": "Cours : La voix passive (BE + participe passé) aux temps principaux",
+    "sections": [
+      {
+        "titre": "Formation : BE (au temps voulu) + Past Participle",
+        "texte": "• **Present Simple** : *English **is spoken** here.*\n• **Past Simple** : *This bridge **was built** in 1890.*\n• **Present Perfect** : *The letter **has been sent**.*\n• **Futur / Modaux** : *The project **will be finished** tomorrow* / *It **must be done**.*\n• **Agent** : introduit par **by** uniquement s'il est pertinent (*written **by** Shakespeare*)."
+      },
+      {
+        "titre": "Pièges fréquents",
+        "points": [
+          "Vérifie l'ordre des mots (auxiliaire, sujet, verbe, adverbes et pronoms).",
+          "Distinction entre forme de base, prétérit et participe passé pour les verbes irréguliers.",
+          "Attention aux faux amis syntaxiques entre le français et l'anglais."
+        ]
+      },
+      {
+        "titre": "À retenir",
+        "points": [
+          "Transformation actif → passif au présent, passé, futur et Present Perfect, et introduction du complément d'agent avec by.",
+          "Relis la note explicative en cas d'hésitation."
+        ]
+      }
+    ]
+  },
+  "categories": [
+    {
+      "valeur": "passif_b1",
+      "label": "Formation de la voix passive",
+      "rappel": "Conjugue **BE** au temps de la phrase + **participe passé** (+ **by** pour l'agent).",
+      "rappelOral": "Conjugue l'auxiliaire be au temps voulu suivi du participe passé."
+    },
+    {
+      "valeur": "traduction",
+      "label": "Traduction",
+      "rappel": "Applique la règle grammaticale de la fiche.",
+      "rappelOral": "Traduis la phrase en anglais."
+    },
+    {
+      "valeur": "correction",
+      "label": "Correction d'erreurs",
+      "rappel": "Repère et corrige l'irrégularité ou l'erreur syntaxique.",
+      "rappelOral": "Corrige l'erreur dans la phrase."
+    }
+  ],
+  "items": [
+    {
+      "depart": "Millions of people speak English. → English … by millions of people.",
+      "solution": "English is spoken by millions of people.",
+      "cat": "passif_b1",
+      "cible": "Transforme à la voix passive (présent) :",
+      "langueDepart": "en",
+      "note": "Present passive : is spoken."
+    },
+    {
+      "depart": "Someone stole my bike yesterday. → My bike … yesterday.",
+      "solution": "My bike was stolen yesterday.",
+      "cat": "passif_b1",
+      "cible": "Transforme à la voix passive (passé) :",
+      "langueDepart": "en",
+      "note": "Past passive : was stolen."
+    },
+    {
+      "depart": "They will announce the results tomorrow. → The results … tomorrow.",
+      "solution": "The results will be announced tomorrow.",
+      "cat": "passif_b1",
+      "cible": "Transforme à la voix passive (futur) :",
+      "langueDepart": "en",
+      "note": "Future passive : will be announced."
+    },
+    {
+      "depart": "The letter … (send) two days ago.",
+      "solution": "The letter was sent two days ago.",
+      "cat": "passif_b1",
+      "cible": "Conjugue au passif passé :",
+      "langueDepart": "en",
+      "note": "send → sent ; was sent."
+    },
+    {
+      "depart": "All the rooms … (clean) every morning.",
+      "solution": "All the rooms are cleaned every morning.",
+      "cat": "passif_b1",
+      "cible": "Conjugue au passif présent :",
+      "langueDepart": "en",
+      "note": "All the rooms (pluriel) → are cleaned."
+    },
+    {
+      "depart": "The new museum … (already / open) by the Mayor.",
+      "solution": "The new museum has already been opened by the Mayor.",
+      "cat": "passif_b1",
+      "cible": "Conjugue au passif Present Perfect :",
+      "langueDepart": "en",
+      "note": "has already been opened."
+    },
+    {
+      "depart": "This form must … (fill) in before Friday.",
+      "solution": "This form must be filled in before Friday.",
+      "cat": "passif_b1",
+      "cible": "Complète avec le modal passif :",
+      "langueDepart": "en",
+      "note": "Modal + be + participe passé : must be filled in."
+    },
+    {
+      "depart": "They make these cars in Japan. → These cars ___ in Japan.",
+      "solution": "These cars are made in Japan.",
+      "cat": "passif_b1",
+      "cible": "Transforme au passif présent :",
+      "langueDepart": "en"
+    },
+    {
+      "depart": "Alexander Fleming discovered penicillin. → Penicillin ___ by Alexander Fleming.",
+      "solution": "Penicillin was discovered by Alexander Fleming.",
+      "cat": "passif_b1",
+      "cible": "Transforme au passif passé :",
+      "langueDepart": "en"
+    },
+    {
+      "depart": "Ces maisons ont été construites en 1920.",
+      "solution": "These houses were built in 1920.",
+      "cat": "traduction",
+      "cible": "Traduis en anglais :",
+      "langueDepart": "fr"
+    },
+    {
+      "depart": "The letter was send yesterday.",
+      "solution": "The letter was sent yesterday.",
+      "cat": "correction",
+      "cible": "Corrige :",
+      "langueDepart": "en"
+    }
+  ]
+}

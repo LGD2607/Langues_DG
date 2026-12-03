@@ -1,0 +1,197 @@
+{
+  "id": "43_nominalisation_B2",
+  "activite": "grammaire",
+  "niveau": "B2",
+  "theme": "La nominalisation et le style formel/académique",
+  "themeOrdre": 43,
+  "ordre": 1,
+  "titre": "La nominalisation et le style formel/académique",
+  "description": "Transformer des verbes et adjectifs en noms abstraits (-tion, -ment, -ness, -ity, -ance/-ence) pour condenser l'information à l'écrit (presse, essais, rapports).",
+  "consigne": "Réponds en anglais.",
+  "placeholder": "Écris la réponse en anglais...",
+  "cours": {
+    "titre": "Cours : La nominalisation et le style formel/académique",
+    "sections": [
+      {
+        "titre": "Suffixes de nominalisation courants",
+        "texte": "• **Verbe → Nom** : *-tion / -sion* (*decide → decision, develop → development, improve → improvement, fail → failure, grow → growth, succeed → success*).\n• **Adjectif → Nom** : *-ity* (*possible → possibility, responsible → responsibility*), *-ness* (*aware → awareness, effective → effectiveness*), *-ance / -ence* (*important → importance, different → difference*).\n• **Transformation syntaxique** : *Because the population grew rapidly...* → *Due to the **rapid growth** of the population...*"
+      },
+      {
+        "titre": "Pièges fréquents",
+        "points": [
+          "Vérifie l'ordre des mots (auxiliaire, sujet, verbe, adverbes et pronoms).",
+          "Distinction entre forme de base, prétérit et participe passé pour les verbes irréguliers.",
+          "Attention aux faux amis syntaxiques entre le français et l'anglais."
+        ]
+      },
+      {
+        "titre": "À retenir",
+        "points": [
+          "Transformer des verbes et adjectifs en noms abstraits (-tion, -ment, -ness, -ity, -ance/-ence) pour condenser l'information à l'écrit (presse, essais, rapports).",
+          "Relis la note explicative en cas d'hésitation."
+        ]
+      }
+    ]
+  },
+  "categories": [
+    {
+      "valeur": "nom_b2",
+      "label": "Formation des noms (nominalisation)",
+      "rappel": "Maîtrise les suffixes *-tion, -ment, -ity, -ness, -ance/-ence* et les irréguliers (*growth, failure, success*).",
+      "rappelOral": "Transforme le verbe ou l'adjectif en nom abstrait correspondant."
+    },
+    {
+      "valeur": "traduction",
+      "label": "Traduction",
+      "rappel": "Applique la règle grammaticale de la fiche.",
+      "rappelOral": "Traduis la phrase en anglais."
+    },
+    {
+      "valeur": "correction",
+      "label": "Correction d'erreurs",
+      "rappel": "Repère et corrige l'irrégularité ou l'erreur syntaxique.",
+      "rappelOral": "Corrige l'erreur dans la phrase."
+    }
+  ],
+  "items": [
+    {
+      "depart": "Transforme en nom : to improve → …",
+      "solution": "improvement",
+      "cat": "nom_b2",
+      "cible": "Donne le nom correspondant :",
+      "langueDepart": "en",
+      "note": "improve → improvement.",
+      "variantes": [
+        "the improvement",
+        "an improvement"
+      ]
+    },
+    {
+      "depart": "Transforme en nom : to grow → …",
+      "solution": "growth",
+      "cat": "nom_b2",
+      "cible": "Donne le nom correspondant :",
+      "langueDepart": "en",
+      "note": "grow → growth.",
+      "variantes": [
+        "the growth"
+      ]
+    },
+    {
+      "depart": "Transforme en nom : responsible → …",
+      "solution": "responsibility",
+      "cat": "nom_b2",
+      "cible": "Donne le nom correspondant :",
+      "langueDepart": "en",
+      "note": "responsible → responsibility.",
+      "variantes": [
+        "the responsibility"
+      ]
+    },
+    {
+      "depart": "Because prices increased sharply, sales fell. → Due to the sharp … in prices, sales fell.",
+      "solution": "Due to the sharp increase in prices, sales fell.",
+      "cat": "nom_b2",
+      "cible": "Complète avec la forme nominalisée :",
+      "langueDepart": "en",
+      "note": "Verbe increase → nom increase (the sharp increase).",
+      "variantes": [
+        "increase"
+      ]
+    },
+    {
+      "depart": "Transforme en nom : to fail → …",
+      "solution": "failure",
+      "cat": "nom_b2",
+      "cible": "Donne le nom correspondant :",
+      "langueDepart": "en",
+      "note": "fail → failure.",
+      "variantes": [
+        "the failure",
+        "a failure"
+      ]
+    },
+    {
+      "depart": "Transforme en nom : to succeed → …",
+      "solution": "success",
+      "cat": "nom_b2",
+      "cible": "Donne le nom correspondant :",
+      "langueDepart": "en",
+      "note": "succeed → success.",
+      "variantes": [
+        "the success",
+        "a success"
+      ]
+    },
+    {
+      "depart": "Transforme en nom : aware → …",
+      "solution": "awareness",
+      "cat": "nom_b2",
+      "cible": "Donne le nom correspondant :",
+      "langueDepart": "en",
+      "note": "aware → awareness.",
+      "variantes": [
+        "the awareness"
+      ]
+    },
+    {
+      "depart": "The government decided to cut taxes, which boosted the economy. → The government's … to cut taxes boosted the economy.",
+      "solution": "The government's decision to cut taxes boosted the economy.",
+      "cat": "nom_b2",
+      "cible": "Complète avec la forme nominalisée de decide :",
+      "langueDepart": "en",
+      "note": "decide → decision.",
+      "variantes": [
+        "decision"
+      ]
+    },
+    {
+      "depart": "Transforme en nom : important → …",
+      "solution": "importance",
+      "cat": "nom_b2",
+      "cible": "Donne le nom correspondant :",
+      "langueDepart": "en",
+      "variantes": [
+        "the importance"
+      ]
+    },
+    {
+      "depart": "Transforme en nom : different → …",
+      "solution": "difference",
+      "cat": "nom_b2",
+      "cible": "Donne le nom correspondant :",
+      "langueDepart": "en",
+      "variantes": [
+        "the difference",
+        "a difference"
+      ]
+    },
+    {
+      "depart": "Transforme en nom : to develop → …",
+      "solution": "development",
+      "cat": "nom_b2",
+      "cible": "Donne le nom correspondant :",
+      "langueDepart": "en",
+      "variantes": [
+        "the development"
+      ]
+    },
+    {
+      "depart": "La décision a été prise rapidement.",
+      "solution": "The decision was made quickly.",
+      "cat": "traduction",
+      "cible": "Traduis en anglais :",
+      "langueDepart": "fr",
+      "variantes": [
+        "The decision was taken quickly."
+      ]
+    },
+    {
+      "depart": "The goverment's decison was clear.",
+      "solution": "The government's decision was clear.",
+      "cat": "correction",
+      "cible": "Corrige :",
+      "langueDepart": "en"
+    }
+  ]
+}

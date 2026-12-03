@@ -1,0 +1,158 @@
+{
+  "id": "33_questions_indirectes_B1",
+  "activite": "grammaire",
+  "niveau": "B1",
+  "theme": "Les questions indirectes (Polite / Indirect Questions)",
+  "themeOrdre": 33,
+  "ordre": 1,
+  "titre": "Les questions indirectes (Polite / Indirect Questions)",
+  "description": "Introduire une question polie avec Could you tell me..., Do you know..., I wonder... en conservant l'ordre affirmatif.",
+  "consigne": "Réponds en anglais.",
+  "placeholder": "Écris la réponse en anglais...",
+  "cours": {
+    "titre": "Cours : Les questions indirectes (Polite / Indirect Questions)",
+    "sections": [
+      {
+        "titre": "Règle d'or de la question indirecte",
+        "texte": "Après une formule introductive (*Could you tell me..., Do you know..., I'd like to know...*), on utilise **l'ordre sujet + verbe** (sans inversion et **sans auxiliaire do/does/did**).\n• Question ouverte : *Where does he live?* → *Do you know **where he lives**?*\n• Question fermée : *Is the bank open?* → *Could you tell me **if / whether the bank is** open?*"
+      },
+      {
+        "titre": "Pièges fréquents",
+        "points": [
+          "Vérifie l'ordre des mots (auxiliaire, sujet, verbe, adverbes et pronoms).",
+          "Distinction entre forme de base, prétérit et participe passé pour les verbes irréguliers.",
+          "Attention aux faux amis syntaxiques entre le français et l'anglais."
+        ]
+      },
+      {
+        "titre": "À retenir",
+        "points": [
+          "Introduire une question polie avec Could you tell me..., Do you know..., I wonder... en conservant l'ordre affirmatif.",
+          "Relis la note explicative en cas d'hésitation."
+        ]
+      }
+    ]
+  },
+  "categories": [
+    {
+      "valeur": "q_indirecte",
+      "label": "Ordre des mots dans les questions indirectes",
+      "rappel": "Supprime *do/does/did* et mets le **sujet avant le verbe**.",
+      "rappelOral": "Rétablis l'ordre sujet verbe sans auxiliaire do dans la question indirecte."
+    },
+    {
+      "valeur": "traduction",
+      "label": "Traduction",
+      "rappel": "Applique la règle grammaticale de la fiche.",
+      "rappelOral": "Traduis la phrase en anglais."
+    },
+    {
+      "valeur": "correction",
+      "label": "Correction d'erreurs",
+      "rappel": "Repère et corrige l'irrégularité ou l'erreur syntaxique.",
+      "rappelOral": "Corrige l'erreur dans la phrase."
+    }
+  ],
+  "items": [
+    {
+      "depart": "Where is the station? → Could you tell me …?",
+      "solution": "Could you tell me where the station is?",
+      "cat": "q_indirecte",
+      "cible": "Transforme en question indirecte :",
+      "langueDepart": "en",
+      "note": "Ordre sujet + verbe : where the station is."
+    },
+    {
+      "depart": "What time does the train leave? → Do you know …?",
+      "solution": "Do you know what time the train leaves?",
+      "cat": "q_indirecte",
+      "cible": "Transforme en question indirecte :",
+      "langueDepart": "en",
+      "note": "Suppression de does + marque du présent sur le verbe : what time the train leaves."
+    },
+    {
+      "depart": "Did she receive my email? → I wonder …",
+      "solution": "I wonder if she received my email.",
+      "cat": "q_indirecte",
+      "cible": "Transforme en question indirecte :",
+      "langueDepart": "en",
+      "note": "if/whether + Past Simple (received, sans did).",
+      "variantes": [
+        "I wonder whether she received my email."
+      ]
+    },
+    {
+      "depart": "Why did he leave so early? → Do you have any idea …?",
+      "solution": "Do you have any idea why he left so early?",
+      "cat": "q_indirecte",
+      "cible": "Transforme en question indirecte :",
+      "langueDepart": "en",
+      "note": "Suppression de did + verbe au Past Simple (left) : why he left."
+    },
+    {
+      "depart": "How much does a ticket cost? → Could you tell me …?",
+      "solution": "Could you tell me how much a ticket costs?",
+      "cat": "q_indirecte",
+      "cible": "Transforme en question indirecte :",
+      "langueDepart": "en",
+      "note": "Suppression de does + marque du présent (-s) : how much a ticket costs."
+    },
+    {
+      "depart": "Are they coming to the party? → Do you know …?",
+      "solution": "Do you know if they are coming to the party?",
+      "cat": "q_indirecte",
+      "cible": "Transforme en question indirecte :",
+      "langueDepart": "en",
+      "note": "Question fermée → if / whether + sujet + verbe (they are coming).",
+      "variantes": [
+        "Do you know whether they are coming to the party?"
+      ]
+    },
+    {
+      "depart": "Who wrote this novel? → I'd like to know …",
+      "solution": "I'd like to know who wrote this novel.",
+      "cat": "q_indirecte",
+      "cible": "Transforme en question indirecte :",
+      "langueDepart": "en",
+      "note": "Who est déjà sujet → l'ordre ne change pas : who wrote this novel."
+    },
+    {
+      "depart": "Where does she live? → Could you tell me ___?",
+      "solution": "Could you tell me where she lives?",
+      "cat": "q_indirecte",
+      "cible": "Transforme en question indirecte :",
+      "langueDepart": "en"
+    },
+    {
+      "depart": "What time is it? → Do you know ___?",
+      "solution": "Do you know what time it is?",
+      "cat": "q_indirecte",
+      "cible": "Transforme en question indirecte :",
+      "langueDepart": "en"
+    },
+    {
+      "depart": "Does he speak French? → Can you tell me ___?",
+      "solution": "Can you tell me if he speaks French?",
+      "cat": "q_indirecte",
+      "cible": "Transforme en question indirecte :",
+      "langueDepart": "en",
+      "variantes": [
+        "Can you tell me whether he speaks French?"
+      ]
+    },
+    {
+      "depart": "Savez-vous quand le train arrive ?",
+      "solution": "Do you know when the train arrives?",
+      "cat": "traduction",
+      "cible": "Traduis en anglais :",
+      "langueDepart": "fr"
+    },
+    {
+      "depart": "Do you know where is the bank?",
+      "solution": "Do you know where the bank is?",
+      "cat": "correction",
+      "cible": "Corrige :",
+      "langueDepart": "en"
+    }
+  ]
+}

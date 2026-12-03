@@ -9,7 +9,6 @@
   "description": "Exprimer une capacité, une possibilité ou une incapacité avec can et can't.",
   "consigne": "Réponds en anglais.",
   "placeholder": "Écris la réponse en anglais...",
-
   "cours": {
     "titre": "Cours : Can et Can't",
     "sections": [
@@ -66,7 +65,6 @@
       }
     ]
   },
-
   "categories": [
     {
       "valeur": "affirmatif",
@@ -105,7 +103,6 @@
       "rappelOral": "Corrige la phrase."
     }
   ],
-
   "items": [
     {
       "depart": "I ___ swim.",
@@ -163,50 +160,66 @@
       "cible": "Complète :",
       "langueDepart": "en"
     },
-
     {
       "depart": "I can drive.",
       "solution": "I can't drive.",
       "cat": "negatif",
       "cible": "Mets à la forme négative :",
-      "langueDepart": "en"
+      "langueDepart": "en",
+      "variantes": [
+        "I cannot drive."
+      ]
     },
     {
       "depart": "She can swim.",
       "solution": "She can't swim.",
       "cat": "negatif",
       "cible": "Mets à la forme négative :",
-      "langueDepart": "en"
+      "langueDepart": "en",
+      "variantes": [
+        "She cannot swim."
+      ]
     },
     {
       "depart": "He can speak Spanish.",
       "solution": "He can't speak Spanish.",
       "cat": "negatif",
       "cible": "Mets à la forme négative :",
-      "langueDepart": "en"
+      "langueDepart": "en",
+      "variantes": [
+        "He cannot speak Spanish."
+      ]
     },
     {
       "depart": "They can play tennis.",
       "solution": "They can't play tennis.",
       "cat": "negatif",
       "cible": "Mets à la forme négative :",
-      "langueDepart": "en"
+      "langueDepart": "en",
+      "variantes": [
+        "They cannot play tennis."
+      ]
     },
     {
       "depart": "We can dance.",
       "solution": "We can't dance.",
       "cat": "negatif",
       "cible": "Mets à la forme négative :",
-      "langueDepart": "en"
+      "langueDepart": "en",
+      "variantes": [
+        "We cannot dance."
+      ]
     },
     {
       "depart": "My brother can cook.",
       "solution": "My brother can't cook.",
       "cat": "negatif",
       "cible": "Mets à la forme négative :",
-      "langueDepart": "en"
+      "langueDepart": "en",
+      "variantes": [
+        "My brother cannot cook."
+      ]
     },
-
     {
       "depart": "You can swim.",
       "solution": "Can you swim?",
@@ -249,7 +262,6 @@
       "cible": "Transforme en question :",
       "langueDepart": "en"
     },
-
     {
       "depart": "I ___ swim but I cannot drive.",
       "solution": "I can swim but I cannot drive.",
@@ -292,7 +304,6 @@
       "cible": "Complète :",
       "langueDepart": "en"
     },
-
     {
       "depart": "Je sais nager.",
       "solution": "I can swim.",
@@ -335,7 +346,6 @@
       "cible": "Traduis en anglais :",
       "langueDepart": "fr"
     },
-
     {
       "depart": "He cans swim.",
       "solution": "He can swim.",

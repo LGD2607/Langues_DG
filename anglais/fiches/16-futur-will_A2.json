@@ -1,0 +1,200 @@
+{
+  "id": "16_futur_will_A2",
+  "activite": "grammaire",
+  "niveau": "A2",
+  "theme": "Le futur avec WILL / WON'T : décisions spontanées, prédictions et promesses",
+  "themeOrdre": 16,
+  "ordre": 1,
+  "titre": "Le futur avec WILL / WON'T : décisions spontanées, prédictions et promesses",
+  "description": "Formation de will / 'll / won't + base verbale et ses valeurs (décision prise au moment où l'on parle, prédiction générale, promesse, offre).",
+  "consigne": "Réponds en anglais.",
+  "placeholder": "Écris la réponse en anglais...",
+  "cours": {
+    "titre": "Cours : Le futur avec WILL / WON'T : décisions spontanées, prédictions et promesses",
+    "sections": [
+      {
+        "titre": "Formation et emplois de WILL",
+        "texte": "**Sujet + will ('ll) / won't + base verbale** (invariable). Emplois : 1) **Décision spontanée** (*The phone is ringing. I**'ll answer** it.*), 2) **Prédiction / opinion** avec *I think / probably* (*I think it **will rain** tomorrow*), 3) **Promesse ou offre** (*I **won't tell** anyone*)."
+      },
+      {
+        "titre": "Pièges fréquents",
+        "points": [
+          "Vérifie l'ordre des mots (auxiliaire, sujet, verbe, adverbes et pronoms).",
+          "Distinction entre forme de base, prétérit et participe passé pour les verbes irréguliers.",
+          "Attention aux faux amis syntaxiques entre le français et l'anglais."
+        ]
+      },
+      {
+        "titre": "À retenir",
+        "points": [
+          "Formation de will / 'll / won't + base verbale et ses valeurs (décision prise au moment où l'on parle, prédiction générale, promesse, offre).",
+          "Relis la note explicative en cas d'hésitation."
+        ]
+      }
+    ]
+  },
+  "categories": [
+    {
+      "valeur": "will_emploi",
+      "label": "Structure et valeurs de will / won't",
+      "rappel": "**will / 'll / won't** + base verbale sans *to*.",
+      "rappelOral": "Utilise will ou won't suivi de la base verbale sans to."
+    },
+    {
+      "valeur": "traduction",
+      "label": "Traduction",
+      "rappel": "Applique la règle grammaticale de la fiche.",
+      "rappelOral": "Traduis la phrase en anglais."
+    },
+    {
+      "valeur": "correction",
+      "label": "Correction d'erreurs",
+      "rappel": "Repère et corrige l'irrégularité ou l'erreur syntaxique.",
+      "rappelOral": "Corrige l'erreur dans la phrase."
+    }
+  ],
+  "items": [
+    {
+      "depart": "I'm tired. I think I … (go) to bed early.",
+      "solution": "I think I'll go to bed early.",
+      "cat": "will_emploi",
+      "cible": "Complète avec will :",
+      "langueDepart": "en",
+      "note": "Décision/opinion au moment de parler → 'll go / will go.",
+      "variantes": [
+        "I think I will go to bed early."
+      ]
+    },
+    {
+      "depart": "Don't worry, I … (not / forget) to call you.",
+      "solution": "Don't worry, I won't forget to call you.",
+      "cat": "will_emploi",
+      "cible": "Complète avec won't :",
+      "langueDepart": "en",
+      "note": "Promesse négative → won't forget.",
+      "variantes": [
+        "Don't worry, I will not forget to call you."
+      ]
+    },
+    {
+      "depart": "… you … (help) me carry these bags?",
+      "solution": "Will you help me carry these bags?",
+      "cat": "will_emploi",
+      "cible": "Complète la demande avec Will :",
+      "langueDepart": "en",
+      "note": "Demande / sollicitation → Will you help...?"
+    },
+    {
+      "depart": "I'm sure you … (love) this book!",
+      "solution": "I'm sure you will love this book!",
+      "cat": "will_emploi",
+      "cible": "Complète avec will :",
+      "langueDepart": "en",
+      "note": "Conviction / prédiction → will love.",
+      "variantes": [
+        "I'm sure you'll love this book!"
+      ]
+    },
+    {
+      "depart": "It's cold in here. — I … (close) the window.",
+      "solution": "I'll close the window.",
+      "cat": "will_emploi",
+      "cible": "Exprime une offre spontanée :",
+      "langueDepart": "en",
+      "note": "Offre spontanée → I'll close.",
+      "variantes": [
+        "I will close the window."
+      ]
+    },
+    {
+      "depart": "There … (not / be) any trains tomorrow because of the strike.",
+      "solution": "There won't be any trains tomorrow because of the strike.",
+      "cat": "will_emploi",
+      "cible": "Complète avec won't :",
+      "langueDepart": "en",
+      "note": "Prédiction négative → won't be.",
+      "variantes": [
+        "There will not be any trains tomorrow because of the strike."
+      ]
+    },
+    {
+      "depart": "When … we … (know) the final results?",
+      "solution": "When will we know the final results?",
+      "cat": "will_emploi",
+      "cible": "Complète la question au futur :",
+      "langueDepart": "en",
+      "note": "will + sujet + base verbale (know)."
+    },
+    {
+      "depart": "Maybe it ___ (snow) this weekend.",
+      "solution": "Maybe it will snow this weekend.",
+      "cat": "will_emploi",
+      "cible": "Complète avec will :",
+      "langueDepart": "en",
+      "variantes": [
+        "Maybe it'll snow this weekend."
+      ]
+    },
+    {
+      "depart": "I promise I ___ (not / be) late again.",
+      "solution": "I promise I won't be late again.",
+      "cat": "will_emploi",
+      "cible": "Complète avec won't :",
+      "langueDepart": "en",
+      "variantes": [
+        "I promise I will not be late again."
+      ]
+    },
+    {
+      "depart": "Someone is at the door. — I ___ (open) it.",
+      "solution": "I'll open it.",
+      "cat": "will_emploi",
+      "cible": "Complète avec will :",
+      "langueDepart": "en",
+      "variantes": [
+        "I will open it."
+      ]
+    },
+    {
+      "depart": "Do you think she ___ (accept) the job?",
+      "solution": "Do you think she will accept the job?",
+      "cat": "will_emploi",
+      "cible": "Complète avec will :",
+      "langueDepart": "en"
+    },
+    {
+      "depart": "Je t'aiderai demain.",
+      "solution": "I will help you tomorrow.",
+      "cat": "traduction",
+      "cible": "Traduis en anglais :",
+      "langueDepart": "fr",
+      "variantes": [
+        "I'll help you tomorrow."
+      ]
+    },
+    {
+      "depart": "Il ne pleuvra pas.",
+      "solution": "It won't rain.",
+      "cat": "traduction",
+      "cible": "Traduis en anglais :",
+      "langueDepart": "fr",
+      "variantes": [
+        "It will not rain."
+      ]
+    },
+    {
+      "depart": "I will to call you later.",
+      "solution": "I will call you later.",
+      "cat": "correction",
+      "cible": "Corrige :",
+      "langueDepart": "en"
+    },
+    {
+      "depart": "She wills come tonight.",
+      "solution": "She will come tonight.",
+      "cat": "correction",
+      "cible": "Corrige :",
+      "langueDepart": "en"
+    }
+  ]
+}

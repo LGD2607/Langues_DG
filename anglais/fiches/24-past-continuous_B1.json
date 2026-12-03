@@ -1,0 +1,170 @@
+{
+  "id": "24_past_continuous_B1",
+  "activite": "grammaire",
+  "niveau": "B1",
+  "theme": "Le Past Continuous (WAS/WERE + V-ing) et l'articulation avec le Past Simple",
+  "themeOrdre": 24,
+  "ordre": 1,
+  "titre": "Le Past Continuous (WAS/WERE + V-ing) et l'articulation avec le Past Simple",
+  "description": "Action en cours dans le passé interrompue par une action brève au Past Simple (when / while).",
+  "consigne": "Réponds en anglais.",
+  "placeholder": "Écris la réponse en anglais...",
+  "cours": {
+    "titre": "Cours : Le Past Continuous (WAS/WERE + V-ing) et l'articulation avec le Past Simple",
+    "sections": [
+      {
+        "titre": "Formation et emploi narratif",
+        "texte": "**was / were + V-ing**. Sert à poser le décor ou décrire une action en cours dans le passé (*At 8 pm, I **was cooking** dinner*)."
+      },
+      {
+        "titre": "When vs While",
+        "texte": "**While + Past Continuous** (action longue en cours) + **Past Simple** (action brève qui interrompt) : *While I **was walking** home, it **started** to rain* (ou *I **was walking** home when it **started** to rain*)."
+      },
+      {
+        "titre": "Pièges fréquents",
+        "points": [
+          "Vérifie l'ordre des mots (auxiliaire, sujet, verbe, adverbes et pronoms).",
+          "Distinction entre forme de base, prétérit et participe passé pour les verbes irréguliers.",
+          "Attention aux faux amis syntaxiques entre le français et l'anglais."
+        ]
+      },
+      {
+        "titre": "À retenir",
+        "points": [
+          "Action en cours dans le passé interrompue par une action brève au Past Simple (when / while).",
+          "Relis la note explicative en cas d'hésitation."
+        ]
+      }
+    ]
+  },
+  "categories": [
+    {
+      "valeur": "past_cont",
+      "label": "Past Continuous vs Past Simple",
+      "rappel": "Action en cours dans le passé → **was/were + V-ing** ; interruption ponctuelle → **Past Simple**.",
+      "rappelOral": "Utilise was ou were plus ing pour l'action en cours, et le Past Simple pour l'action soudaine."
+    },
+    {
+      "valeur": "traduction",
+      "label": "Traduction",
+      "rappel": "Applique la règle grammaticale de la fiche.",
+      "rappelOral": "Traduis la phrase en anglais."
+    },
+    {
+      "valeur": "correction",
+      "label": "Correction d'erreurs",
+      "rappel": "Repère et corrige l'irrégularité ou l'erreur syntaxique.",
+      "rappelOral": "Corrige l'erreur dans la phrase."
+    }
+  ],
+  "items": [
+    {
+      "depart": "While she … (drive) to work, she … (see) an accident.",
+      "solution": "While she was driving to work, she saw an accident.",
+      "cat": "past_cont",
+      "cible": "Conjugue aux temps du passé :",
+      "langueDepart": "en",
+      "note": "Action en cours (was driving) interrompue par une action brève (saw)."
+    },
+    {
+      "depart": "What … you … (do) at 10 o'clock last night?",
+      "solution": "What were you doing at 10 o'clock last night?",
+      "cat": "past_cont",
+      "cible": "Conjugue au Past Continuous :",
+      "langueDepart": "en",
+      "note": "Action en cours à un moment précis du passé → were you doing."
+    },
+    {
+      "depart": "They … (watch) TV when the lights … (go) out.",
+      "solution": "They were watching TV when the lights went out.",
+      "cat": "past_cont",
+      "cible": "Conjugue aux temps du passé :",
+      "langueDepart": "en",
+      "note": "were watching (en cours) + went (soudain)."
+    },
+    {
+      "depart": "Sorry I didn't answer your call; I … (have) a shower.",
+      "solution": "Sorry I didn't answer your call; I was having a shower.",
+      "cat": "past_cont",
+      "cible": "Conjugue au Past Continuous :",
+      "langueDepart": "en",
+      "note": "Action en cours au moment de l'appel → was having."
+    },
+    {
+      "depart": "While I … (cook), my husband … (set) the table.",
+      "solution": "While I was cooking, my husband was setting the table.",
+      "cat": "past_cont",
+      "cible": "Conjugue les deux actions simultanées :",
+      "langueDepart": "en",
+      "note": "Deux actions longues simultanées dans le passé → deux Past Continuous."
+    },
+    {
+      "depart": "He … (break) his leg while he … (ski) in the Alps.",
+      "solution": "He broke his leg while he was skiing in the Alps.",
+      "cat": "past_cont",
+      "cible": "Conjugue aux temps du passé :",
+      "langueDepart": "en",
+      "note": "Action soudaine (broke) pendant une action en cours (was skiing)."
+    },
+    {
+      "depart": "At midnight, most people … (sleep) peacefully.",
+      "solution": "At midnight, most people were sleeping peacefully.",
+      "cat": "past_cont",
+      "cible": "Conjugue au Past Continuous :",
+      "langueDepart": "en",
+      "note": "people est pluriel → were sleeping."
+    },
+    {
+      "depart": "I ___ (read) a book when the phone rang.",
+      "solution": "I was reading a book when the phone rang.",
+      "cat": "past_cont",
+      "cible": "Conjugue au Past Continuous :",
+      "langueDepart": "en"
+    },
+    {
+      "depart": "They ___ (play) football while it was raining.",
+      "solution": "They were playing football while it was raining.",
+      "cat": "past_cont",
+      "cible": "Conjugue au Past Continuous :",
+      "langueDepart": "en"
+    },
+    {
+      "depart": "She ___ (not / sleep) when I arrived.",
+      "solution": "She wasn't sleeping when I arrived.",
+      "cat": "past_cont",
+      "cible": "Conjugue au Past Continuous :",
+      "langueDepart": "en",
+      "variantes": [
+        "She was not sleeping when I arrived."
+      ]
+    },
+    {
+      "depart": "___ you ___ (work) at 6 pm yesterday?",
+      "solution": "Were you working at 6 pm yesterday?",
+      "cat": "past_cont",
+      "cible": "Conjugue au Past Continuous :",
+      "langueDepart": "en"
+    },
+    {
+      "depart": "Pendant que je cuisinais, il lisait le journal.",
+      "solution": "While I was cooking, he was reading the newspaper.",
+      "cat": "traduction",
+      "cible": "Traduis en anglais :",
+      "langueDepart": "fr"
+    },
+    {
+      "depart": "They was watching TV.",
+      "solution": "They were watching TV.",
+      "cat": "correction",
+      "cible": "Corrige :",
+      "langueDepart": "en"
+    },
+    {
+      "depart": "While I walked home, it started to rain.",
+      "solution": "While I was walking home, it started to rain.",
+      "cat": "correction",
+      "cible": "Corrige :",
+      "langueDepart": "en"
+    }
+  ]
+}

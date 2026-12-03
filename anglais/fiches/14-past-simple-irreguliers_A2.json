@@ -1,0 +1,229 @@
+{
+  "id": "14_past_simple_irreguliers_A2",
+  "activite": "grammaire",
+  "niveau": "A2",
+  "theme": "Le Past Simple des verbes irréguliers courants",
+  "themeOrdre": 14,
+  "ordre": 1,
+  "titre": "Le Past Simple des verbes irréguliers courants",
+  "description": "Maîtrise des formes irrégulières au prétérit (was/were, went, had, did, saw, came, took, made, got, bought, wrote, spoke...) et retour à la base verbale avec did/didn't.",
+  "consigne": "Réponds en anglais.",
+  "placeholder": "Écris la réponse en anglais...",
+  "cours": {
+    "titre": "Cours : Le Past Simple des verbes irréguliers courants",
+    "sections": [
+      {
+        "titre": "Verbes irréguliers essentiels (Base → Past Simple)",
+        "texte": "**be → was/were**, **go → went**, **have → had**, **do → did**, **see → saw**, **come → came**, **take → took**, **make → made**, **get → got**, **buy → bought**, **write → wrote**, **speak → spoke**, **eat → ate**, **drink → drank**."
+      },
+      {
+        "titre": "Attention à la forme négative et interrogative",
+        "texte": "La forme irrégulière ne s'utilise **qu'à la forme affirmative** (*He **went** home*). À la négation et à la question, on revient à la base verbale (*He **didn't go** home*, *Did he **go** home?*)."
+      },
+      {
+        "titre": "Pièges fréquents",
+        "points": [
+          "Vérifie l'ordre des mots (auxiliaire, sujet, verbe, adverbes et pronoms).",
+          "Distinction entre forme de base, prétérit et participe passé pour les verbes irréguliers.",
+          "Attention aux faux amis syntaxiques entre le français et l'anglais."
+        ]
+      },
+      {
+        "titre": "À retenir",
+        "points": [
+          "Maîtrise des formes irrégulières au prétérit (was/were, went, had, did, saw, came, took, made, got, bought, wrote, spoke...) et retour à la base verbale avec did/didn't.",
+          "Relis la note explicative en cas d'hésitation."
+        ]
+      }
+    ]
+  },
+  "categories": [
+    {
+      "valeur": "irreg_aff",
+      "label": "Past Simple irrégulier (affirmatif)",
+      "rappel": "Utilise la 2e colonne des verbes irréguliers (*went, saw, bought, took, was/were*).",
+      "rappelOral": "Conjugue le verbe irrégulier au Past Simple."
+    },
+    {
+      "valeur": "irreg_neg_q",
+      "label": "Négation et question avec did/didn't",
+      "rappel": "Toujours **didn't / Did + base verbale** (*didn't go*, jamais *didn't went*).",
+      "rappelOral": "Reviens à la base verbale après did ou didn't."
+    },
+    {
+      "valeur": "traduction",
+      "label": "Traduction",
+      "rappel": "Applique la règle grammaticale de la fiche.",
+      "rappelOral": "Traduis la phrase en anglais."
+    },
+    {
+      "valeur": "correction",
+      "label": "Correction d'erreurs",
+      "rappel": "Repère et corrige l'irrégularité ou l'erreur syntaxique.",
+      "rappelOral": "Corrige l'erreur dans la phrase."
+    }
+  ],
+  "items": [
+    {
+      "depart": "Yesterday I … (go) to the museum.",
+      "solution": "Yesterday I went to the museum.",
+      "cat": "irreg_aff",
+      "cible": "Conjugue au Past Simple :",
+      "langueDepart": "en",
+      "note": "go → went."
+    },
+    {
+      "depart": "She … (buy) a new dress last Saturday.",
+      "solution": "She bought a new dress last Saturday.",
+      "cat": "irreg_aff",
+      "cible": "Conjugue au Past Simple :",
+      "langueDepart": "en",
+      "note": "buy → bought."
+    },
+    {
+      "depart": "They … (be) very happy with the result.",
+      "solution": "They were very happy with the result.",
+      "cat": "irreg_aff",
+      "cible": "Conjugue be au Past Simple :",
+      "langueDepart": "en",
+      "note": "be (they) → were."
+    },
+    {
+      "depart": "We … (not / see) him at the party.",
+      "solution": "We didn't see him at the party.",
+      "cat": "irreg_neg_q",
+      "cible": "Complète à la forme négative :",
+      "langueDepart": "en",
+      "note": "didn't + base verbale (see, pas saw).",
+      "variantes": [
+        "We did not see him at the party."
+      ]
+    },
+    {
+      "depart": "What time … you … (come) back?",
+      "solution": "What time did you come back?",
+      "cat": "irreg_neg_q",
+      "cible": "Complète la question :",
+      "langueDepart": "en",
+      "note": "did + sujet + base verbale (come)."
+    },
+    {
+      "depart": "He … (write) three emails before breakfast.",
+      "solution": "He wrote three emails before breakfast.",
+      "cat": "irreg_aff",
+      "cible": "Conjugue au Past Simple :",
+      "langueDepart": "en",
+      "note": "write → wrote."
+    },
+    {
+      "depart": "We … (have) a wonderful dinner at that Italian restaurant.",
+      "solution": "We had a wonderful dinner at that Italian restaurant.",
+      "cat": "irreg_aff",
+      "cible": "Conjugue au Past Simple :",
+      "langueDepart": "en",
+      "note": "have → had."
+    },
+    {
+      "depart": "She … (not / know) the answer to the question.",
+      "solution": "She didn't know the answer to the question.",
+      "cat": "irreg_neg_q",
+      "cible": "Complète à la forme négative :",
+      "langueDepart": "en",
+      "note": "didn't + base verbale (know, pas knew).",
+      "variantes": [
+        "She did not know the answer to the question."
+      ]
+    },
+    {
+      "depart": "Where … you … (buy) those shoes?",
+      "solution": "Where did you buy those shoes?",
+      "cat": "irreg_neg_q",
+      "cible": "Complète la question :",
+      "langueDepart": "en",
+      "note": "did + sujet + base verbale (buy, pas bought)."
+    },
+    {
+      "depart": "She ___ (take) the train to Lyon.",
+      "solution": "She took the train to Lyon.",
+      "cat": "irreg_aff",
+      "cible": "Conjugue au Past Simple :",
+      "langueDepart": "en"
+    },
+    {
+      "depart": "We ___ (eat) sushi last night.",
+      "solution": "We ate sushi last night.",
+      "cat": "irreg_aff",
+      "cible": "Conjugue au Past Simple :",
+      "langueDepart": "en"
+    },
+    {
+      "depart": "He ___ (not / go) to work on Monday.",
+      "solution": "He didn't go to work on Monday.",
+      "cat": "irreg_neg_q",
+      "cible": "Complète à la forme négative :",
+      "langueDepart": "en",
+      "variantes": [
+        "He did not go to work on Monday."
+      ]
+    },
+    {
+      "depart": "___ you ___ (see) Tom yesterday?",
+      "solution": "Did you see Tom yesterday?",
+      "cat": "irreg_neg_q",
+      "cible": "Complète la question :",
+      "langueDepart": "en"
+    },
+    {
+      "depart": "I ___ (make) a cake for her birthday.",
+      "solution": "I made a cake for her birthday.",
+      "cat": "irreg_aff",
+      "cible": "Conjugue au Past Simple :",
+      "langueDepart": "en"
+    },
+    {
+      "depart": "They ___ (get) home very late.",
+      "solution": "They got home very late.",
+      "cat": "irreg_aff",
+      "cible": "Conjugue au Past Simple :",
+      "langueDepart": "en"
+    },
+    {
+      "depart": "Elle est allée à Londres l'année dernière.",
+      "solution": "She went to London last year.",
+      "cat": "traduction",
+      "cible": "Traduis en anglais :",
+      "langueDepart": "fr"
+    },
+    {
+      "depart": "Je n'ai pas vu Paul.",
+      "solution": "I didn't see Paul.",
+      "cat": "traduction",
+      "cible": "Traduis en anglais :",
+      "langueDepart": "fr",
+      "variantes": [
+        "I did not see Paul."
+      ]
+    },
+    {
+      "depart": "He goed to Paris yesterday.",
+      "solution": "He went to Paris yesterday.",
+      "cat": "correction",
+      "cible": "Corrige :",
+      "langueDepart": "en"
+    },
+    {
+      "depart": "She didn't went there.",
+      "solution": "She didn't go there.",
+      "cat": "correction",
+      "cible": "Corrige :",
+      "langueDepart": "en"
+    },
+    {
+      "depart": "Did you saw him?",
+      "solution": "Did you see him?",
+      "cat": "correction",
+      "cible": "Corrige :",
+      "langueDepart": "en"
+    }
+  ]
+}

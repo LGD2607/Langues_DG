@@ -1,0 +1,222 @@
+{
+  "id": "12_comparatifs_simples_A1",
+  "activite": "grammaire",
+  "niveau": "A1",
+  "theme": "Comparatifs simples (supériorité, égalité, infériorité)",
+  "themeOrdre": 12,
+  "ordre": 1,
+  "titre": "Comparatifs simples (supériorité, égalité, infériorité)",
+  "description": "Comparatif de supériorité des adjectifs courts (-er than) et longs (more ... than), formes irrégulières (better, worse, further) et égalité (as ... as).",
+  "consigne": "Réponds en anglais.",
+  "placeholder": "Écris la réponse en anglais...",
+  "cours": {
+    "titre": "Cours : Comparatifs simples (supériorité, égalité, infériorité)",
+    "sections": [
+      {
+        "titre": "Adjectifs courts vs adjectifs longs",
+        "texte": "**Adjectifs courts** (1 syllabe, ou 2 syllabes en *-y*) : **adj + -er + than** (*tall → taller than*, *happy → happier than*, *big → bigger than*). **Adjectifs longs** (2 syllabes et plus) : **more + adj + than** (*more expensive than*)."
+      },
+      {
+        "titre": "Irréguliers et égalité",
+        "texte": "Irréguliers : **good → better**, **bad → worse**, **far → further/farther**. Égalité : **as + adj + as** (*as tall as*) ; infériorité : **not as + adj + as** ou **less + adj + than**."
+      },
+      {
+        "titre": "Pièges fréquents",
+        "points": [
+          "Vérifie l'ordre des mots (auxiliaire, sujet, verbe, adverbes et pronoms).",
+          "Distinction entre forme de base, prétérit et participe passé pour les verbes irréguliers.",
+          "Attention aux faux amis syntaxiques entre le français et l'anglais."
+        ]
+      },
+      {
+        "titre": "À retenir",
+        "points": [
+          "Comparatif de supériorité des adjectifs courts (-er than) et longs (more ... than), formes irrégulières (better, worse, further) et égalité (as ... as).",
+          "Relis la note explicative en cas d'hésitation."
+        ]
+      }
+    ]
+  },
+  "categories": [
+    {
+      "valeur": "comp_sup",
+      "label": "Comparatif de supériorité",
+      "rappel": "Court → **-er than** ; long → **more ... than** ; irréguliers → **better / worse**.",
+      "rappelOral": "Utilise -er than pour un adjectif court et more ... than pour un adjectif long."
+    },
+    {
+      "valeur": "comp_egal",
+      "label": "Comparatif d'égalité",
+      "rappel": "**as + adjectif + as** (aussi ... que).",
+      "rappelOral": "Utilise as ... as pour exprimer l'égalité."
+    },
+    {
+      "valeur": "traduction",
+      "label": "Traduction",
+      "rappel": "Applique la règle grammaticale de la fiche.",
+      "rappelOral": "Traduis la phrase en anglais."
+    },
+    {
+      "valeur": "correction",
+      "label": "Correction d'erreurs",
+      "rappel": "Repère et corrige l'irrégularité ou l'erreur syntaxique.",
+      "rappelOral": "Corrige l'erreur dans la phrase."
+    }
+  ],
+  "items": [
+    {
+      "depart": "London is … (big) than Madrid.",
+      "solution": "London is bigger than Madrid.",
+      "cat": "comp_sup",
+      "cible": "Complète au comparatif de supériorité :",
+      "langueDepart": "en",
+      "note": "big (1 syllabe consonne-voyelle-consonne) → bigger."
+    },
+    {
+      "depart": "This car is … (expensive) than that one.",
+      "solution": "This car is more expensive than that one.",
+      "cat": "comp_sup",
+      "cible": "Complète au comparatif de supériorité :",
+      "langueDepart": "en",
+      "note": "expensive (3 syllabes) → more expensive."
+    },
+    {
+      "depart": "Her English is … (good) than mine.",
+      "solution": "Her English is better than mine.",
+      "cat": "comp_sup",
+      "cible": "Complète au comparatif :",
+      "langueDepart": "en",
+      "note": "Comparatif irrégulier de good → better."
+    },
+    {
+      "depart": "Tom is … tall … (aussi grand que) his father.",
+      "solution": "Tom is as tall as his father.",
+      "cat": "comp_egal",
+      "cible": "Complète le comparatif d'égalité :",
+      "langueDepart": "en",
+      "note": "Égalité → as tall as."
+    },
+    {
+      "depart": "Today is … (hot) than yesterday.",
+      "solution": "Today is hotter than yesterday.",
+      "cat": "comp_sup",
+      "cible": "Complète au comparatif de supériorité :",
+      "langueDepart": "en",
+      "note": "hot (consonne-voyelle-consonne) → hotter."
+    },
+    {
+      "depart": "This exercise is … (easy) than the previous one.",
+      "solution": "This exercise is easier than the previous one.",
+      "cat": "comp_sup",
+      "cible": "Complète au comparatif de supériorité :",
+      "langueDepart": "en",
+      "note": "easy (consonne + y) → easier."
+    },
+    {
+      "depart": "The traffic today is … (bad) than usual.",
+      "solution": "The traffic today is worse than usual.",
+      "cat": "comp_sup",
+      "cible": "Complète au comparatif irrégulier :",
+      "langueDepart": "en",
+      "note": "Comparatif irrégulier de bad → worse."
+    },
+    {
+      "depart": "This flat isn't … big … (aussi grand que) our old house.",
+      "solution": "This flat isn't as big as our old house.",
+      "cat": "comp_egal",
+      "cible": "Complète le comparatif d'égalité négatif :",
+      "langueDepart": "en",
+      "note": "not as + adjectif + as."
+    },
+    {
+      "depart": "A train is ___ (fast) than a bicycle.",
+      "solution": "A train is faster than a bicycle.",
+      "cat": "comp_sup",
+      "cible": "Complète au comparatif :",
+      "langueDepart": "en"
+    },
+    {
+      "depart": "English is ___ (easy) than German for me.",
+      "solution": "English is easier than German for me.",
+      "cat": "comp_sup",
+      "cible": "Complète au comparatif :",
+      "langueDepart": "en"
+    },
+    {
+      "depart": "This armchair is ___ (comfortable) than that chair.",
+      "solution": "This armchair is more comfortable than that chair.",
+      "cat": "comp_sup",
+      "cible": "Complète au comparatif :",
+      "langueDepart": "en"
+    },
+    {
+      "depart": "My sister is ___ (young) than me.",
+      "solution": "My sister is younger than me.",
+      "cat": "comp_sup",
+      "cible": "Complète au comparatif :",
+      "langueDepart": "en"
+    },
+    {
+      "depart": "Winter is ___ (cold) than autumn.",
+      "solution": "Winter is colder than autumn.",
+      "cat": "comp_sup",
+      "cible": "Complète au comparatif :",
+      "langueDepart": "en"
+    },
+    {
+      "depart": "This bag is ___ heavy ___ (aussi lourd que) a stone.",
+      "solution": "This bag is as heavy as a stone.",
+      "cat": "comp_egal",
+      "cible": "Complète le comparatif d'égalité :",
+      "langueDepart": "en"
+    },
+    {
+      "depart": "Paul is ___ (good) at tennis than his brother.",
+      "solution": "Paul is better at tennis than his brother.",
+      "cat": "comp_sup",
+      "cible": "Complète au comparatif :",
+      "langueDepart": "en"
+    },
+    {
+      "depart": "Il est plus grand que moi.",
+      "solution": "He is taller than me.",
+      "cat": "traduction",
+      "cible": "Traduis en anglais :",
+      "langueDepart": "fr",
+      "variantes": [
+        "He is taller than I am."
+      ]
+    },
+    {
+      "depart": "Ce livre est meilleur que l'autre.",
+      "solution": "This book is better than the other one.",
+      "cat": "traduction",
+      "cible": "Traduis en anglais :",
+      "langueDepart": "fr",
+      "variantes": [
+        "This book is better than the other."
+      ]
+    },
+    {
+      "depart": "She is more tall than me.",
+      "solution": "She is taller than me.",
+      "cat": "correction",
+      "cible": "Corrige :",
+      "langueDepart": "en"
+    },
+    {
+      "depart": "This car is expensiver than mine.",
+      "solution": "This car is more expensive than mine.",
+      "cat": "correction",
+      "cible": "Corrige :",
+      "langueDepart": "en"
+    },
+    {
+      "depart": "My results are gooder than last year.",
+      "solution": "My results are better than last year.",
+      "cat": "correction",
+      "cible": "Corrige :",
+      "langueDepart": "en"
+    }
+  ]
+}

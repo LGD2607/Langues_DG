@@ -1,0 +1,226 @@
+{
+  "id": "13_past_simple_reguliers_A2",
+  "activite": "grammaire",
+  "niveau": "A2",
+  "theme": "Le Past Simple des verbes réguliers (-ed) : affirmatif, négatif, interrogatif",
+  "themeOrdre": 13,
+  "ordre": 1,
+  "titre": "Le Past Simple des verbes réguliers (-ed) : affirmatif, négatif, interrogatif",
+  "description": "Formation du Past Simple régulier (+ -ed), règles orthographiques, emploi de did / didn't et marqueurs du passé (yesterday, ago, last).",
+  "consigne": "Réponds en anglais.",
+  "placeholder": "Écris la réponse en anglais...",
+  "cours": {
+    "titre": "Cours : Le Past Simple des verbes réguliers (-ed) : affirmatif, négatif, interrogatif",
+    "sections": [
+      {
+        "titre": "Formation et orthographe de -ed",
+        "texte": "On ajoute **-ed** à la base verbale à toutes les personnes (*worked, played*). Particularités : *-e* → **+ -d** (*lived*) ; consonne + *y* → **-ied** (*studied*) ; voyelle courte + consonne → doublement (*stopped*)."
+      },
+      {
+        "titre": "Négation, question et marqueurs du passé",
+        "texte": "Négation : **didn't + base verbale** (*I didn't work*). Question : **Did + sujet + base verbale** (*Did you call?*). Marqueurs : *yesterday, last week/year, two days **ago**, in 2020*."
+      },
+      {
+        "titre": "Pièges fréquents",
+        "points": [
+          "Vérifie l'ordre des mots (auxiliaire, sujet, verbe, adverbes et pronoms).",
+          "Distinction entre forme de base, prétérit et participe passé pour les verbes irréguliers.",
+          "Attention aux faux amis syntaxiques entre le français et l'anglais."
+        ]
+      },
+      {
+        "titre": "À retenir",
+        "points": [
+          "Formation du Past Simple régulier (+ -ed), règles orthographiques, emploi de did / didn't et marqueurs du passé (yesterday, ago, last).",
+          "Relis la note explicative en cas d'hésitation."
+        ]
+      }
+    ]
+  },
+  "categories": [
+    {
+      "valeur": "past_reg",
+      "label": "Past Simple régulier",
+      "rappel": "**-ed** à l'affirmatif ; **didn't / Did + base verbale** (sans -ed) au négatif et interrogatif.",
+      "rappelOral": "Ajoute ed à l'affirmatif, mais utilise la base verbale sans ed après did ou didn't."
+    },
+    {
+      "valeur": "marqueurs_passe",
+      "label": "Marqueurs du passé (ago, last, yesterday)",
+      "rappel": "**ago** se place toujours **après** la durée (*two years ago*).",
+      "rappelOral": "Place ago après l'expression de durée."
+    },
+    {
+      "valeur": "traduction",
+      "label": "Traduction",
+      "rappel": "Applique la règle grammaticale de la fiche.",
+      "rappelOral": "Traduis la phrase en anglais."
+    },
+    {
+      "valeur": "correction",
+      "label": "Correction d'erreurs",
+      "rappel": "Repère et corrige l'irrégularité ou l'erreur syntaxique.",
+      "rappelOral": "Corrige l'erreur dans la phrase."
+    }
+  ],
+  "items": [
+    {
+      "depart": "We … (watch) a great movie yesterday.",
+      "solution": "We watched a great movie yesterday.",
+      "cat": "past_reg",
+      "cible": "Conjugue au Past Simple :",
+      "langueDepart": "en",
+      "note": "watch → watched."
+    },
+    {
+      "depart": "She … (study) French at university.",
+      "solution": "She studied French at university.",
+      "cat": "past_reg",
+      "cible": "Conjugue au Past Simple :",
+      "langueDepart": "en",
+      "note": "study → studied."
+    },
+    {
+      "depart": "They … (not / arrive) on time.",
+      "solution": "They didn't arrive on time.",
+      "cat": "past_reg",
+      "cible": "Complète à la forme négative :",
+      "langueDepart": "en",
+      "note": "didn't + base verbale (arrive sans -d).",
+      "variantes": [
+        "They did not arrive on time."
+      ]
+    },
+    {
+      "depart": "… you … (enjoy) the concert last night?",
+      "solution": "Did you enjoy the concert last night?",
+      "cat": "past_reg",
+      "cible": "Complète la question au Past Simple :",
+      "langueDepart": "en",
+      "note": "Did + sujet + base verbale (enjoy)."
+    },
+    {
+      "depart": "Il est arrivé il y a trois jours. (traduire)",
+      "solution": "He arrived three days ago.",
+      "cat": "marqueurs_passe",
+      "cible": "Traduis en anglais :",
+      "langueDepart": "fr",
+      "note": "il y a + durée → durée + ago (three days ago)."
+    },
+    {
+      "depart": "The car … (stop) suddenly in front of us.",
+      "solution": "The car stopped suddenly in front of us.",
+      "cat": "past_reg",
+      "cible": "Conjugue au Past Simple :",
+      "langueDepart": "en",
+      "note": "stop (1 syllabe voyelle courte + consonne) → stopped."
+    },
+    {
+      "depart": "We … (plan) our summer holidays two months … (il y a).",
+      "solution": "We planned our summer holidays two months ago.",
+      "cat": "marqueurs_passe",
+      "cible": "Complète au Past Simple avec ago :",
+      "langueDepart": "en",
+      "note": "plan → planned ; ago après la durée."
+    },
+    {
+      "depart": "Where … she … (live) when she was a child?",
+      "solution": "Where did she live when she was a child?",
+      "cat": "past_reg",
+      "cible": "Complète la question au Past Simple :",
+      "langueDepart": "en",
+      "note": "did + sujet + base verbale (live sans -d)."
+    },
+    {
+      "depart": "I … (try) to call you last night, but your phone was off.",
+      "solution": "I tried to call you last night, but your phone was off.",
+      "cat": "past_reg",
+      "cible": "Conjugue au Past Simple :",
+      "langueDepart": "en",
+      "note": "try (consonne + y) → tried."
+    },
+    {
+      "depart": "I ___ (clean) my room yesterday morning.",
+      "solution": "I cleaned my room yesterday morning.",
+      "cat": "past_reg",
+      "cible": "Conjugue au Past Simple :",
+      "langueDepart": "en"
+    },
+    {
+      "depart": "She ___ (arrive) two hours ago.",
+      "solution": "She arrived two hours ago.",
+      "cat": "marqueurs_passe",
+      "cible": "Conjugue au Past Simple :",
+      "langueDepart": "en"
+    },
+    {
+      "depart": "They ___ (not / play) tennis last week.",
+      "solution": "They didn't play tennis last week.",
+      "cat": "past_reg",
+      "cible": "Complète à la forme négative :",
+      "langueDepart": "en",
+      "variantes": [
+        "They did not play tennis last week."
+      ]
+    },
+    {
+      "depart": "___ he ___ (work) yesterday?",
+      "solution": "Did he work yesterday?",
+      "cat": "past_reg",
+      "cible": "Complète la question :",
+      "langueDepart": "en"
+    },
+    {
+      "depart": "We ___ (visit) Rome two years ago.",
+      "solution": "We visited Rome two years ago.",
+      "cat": "marqueurs_passe",
+      "cible": "Conjugue au Past Simple :",
+      "langueDepart": "en"
+    },
+    {
+      "depart": "The baby ___ (cry) all night.",
+      "solution": "The baby cried all night.",
+      "cat": "past_reg",
+      "cible": "Conjugue au Past Simple :",
+      "langueDepart": "en"
+    },
+    {
+      "depart": "J'ai travaillé hier.",
+      "solution": "I worked yesterday.",
+      "cat": "traduction",
+      "cible": "Traduis en anglais :",
+      "langueDepart": "fr"
+    },
+    {
+      "depart": "As-tu aimé le film ?",
+      "solution": "Did you like the film?",
+      "cat": "traduction",
+      "cible": "Traduis en anglais :",
+      "langueDepart": "fr",
+      "variantes": [
+        "Did you enjoy the film?"
+      ]
+    },
+    {
+      "depart": "She didn't arrived on time.",
+      "solution": "She didn't arrive on time.",
+      "cat": "correction",
+      "cible": "Corrige :",
+      "langueDepart": "en"
+    },
+    {
+      "depart": "Did you worked yesterday?",
+      "solution": "Did you work yesterday?",
+      "cat": "correction",
+      "cible": "Corrige :",
+      "langueDepart": "en"
+    },
+    {
+      "depart": "We stoped at the station.",
+      "solution": "We stopped at the station.",
+      "cat": "correction",
+      "cible": "Corrige :",
+      "langueDepart": "en"
+    }
+  ]
+}

@@ -1,0 +1,228 @@
+{
+  "id": "11_adjectifs_A1",
+  "activite": "grammaire",
+  "niveau": "A1",
+  "theme": "Place et invariabilité des adjectifs, adjectifs en -ed / -ing",
+  "themeOrdre": 11,
+  "ordre": 1,
+  "titre": "Place et invariabilité des adjectifs, adjectifs en -ed / -ing",
+  "description": "Règle fondamentale : l'adjectif épithète est toujours invariable et placé avant le nom ; distinction entre adjectifs en -ed (ressenti) et -ing (cause).",
+  "consigne": "Réponds en anglais.",
+  "placeholder": "Écris la réponse en anglais...",
+  "cours": {
+    "titre": "Cours : Place et invariabilité des adjectifs, adjectifs en -ed / -ing",
+    "sections": [
+      {
+        "titre": "Invariabilité et place avant le nom",
+        "texte": "En anglais, l'adjectif ne prend **jamais de -s au pluriel** et se place **avant** le nom (*a **red** car → two **red** cars*)."
+      },
+      {
+        "titre": "Adjectifs en -ed vs -ing",
+        "texte": "**-ed** décrit ce que ressent une personne (*I am **bored** / **tired** / **interested***). **-ing** décrit la chose ou la personne qui provoque cette émotion (*This film is **boring** / **tiring** / **interesting***)."
+      },
+      {
+        "titre": "Pièges fréquents",
+        "points": [
+          "Vérifie l'ordre des mots (auxiliaire, sujet, verbe, adverbes et pronoms).",
+          "Distinction entre forme de base, prétérit et participe passé pour les verbes irréguliers.",
+          "Attention aux faux amis syntaxiques entre le français et l'anglais."
+        ]
+      },
+      {
+        "titre": "À retenir",
+        "points": [
+          "Règle fondamentale : l'adjectif épithète est toujours invariable et placé avant le nom ; distinction entre adjectifs en -ed (ressenti) et -ing (cause).",
+          "Relis la note explicative en cas d'hésitation."
+        ]
+      }
+    ]
+  },
+  "categories": [
+    {
+      "valeur": "adj_place",
+      "label": "Invariabilité et place",
+      "rappel": "Toujours **avant le nom** et **invariable** (jamais de -s).",
+      "rappelOral": "Place l'adjectif avant le nom et laisse-le invariable."
+    },
+    {
+      "valeur": "ed_ing",
+      "label": "Adjectifs en -ed vs -ing",
+      "rappel": "**-ed** = ressenti ; **-ing** = caractéristique de la chose/situation.",
+      "rappelOral": "Utilise -ed pour un ressenti et -ing pour décrire ce qui le provoque."
+    },
+    {
+      "valeur": "traduction",
+      "label": "Traduction",
+      "rappel": "Applique la règle grammaticale de la fiche.",
+      "rappelOral": "Traduis la phrase en anglais."
+    },
+    {
+      "valeur": "correction",
+      "label": "Correction d'erreurs",
+      "rappel": "Repère et corrige l'irrégularité ou l'erreur syntaxique.",
+      "rappelOral": "Corrige l'erreur dans la phrase."
+    }
+  ],
+  "items": [
+    {
+      "depart": "Des chaussures noires (traduire)",
+      "solution": "Black shoes.",
+      "cat": "adj_place",
+      "cible": "Traduis en anglais :",
+      "langueDepart": "fr",
+      "note": "Adjectif invariable avant le nom : black shoes."
+    },
+    {
+      "depart": "Une maison très grande (traduire)",
+      "solution": "A very big house.",
+      "cat": "adj_place",
+      "cible": "Traduis en anglais :",
+      "langueDepart": "fr",
+      "note": "Adjectif avant le nom : a very big house."
+    },
+    {
+      "depart": "This book is very … (interested / interesting).",
+      "solution": "This book is very interesting.",
+      "cat": "ed_ing",
+      "cible": "Choisis la bonne forme :",
+      "langueDepart": "en",
+      "note": "Caractéristique du livre → interesting."
+    },
+    {
+      "depart": "We are … (tired / tiring) after the long trip.",
+      "solution": "We are tired after the long trip.",
+      "cat": "ed_ing",
+      "cible": "Choisis la bonne forme :",
+      "langueDepart": "en",
+      "note": "Ressenti des personnes → tired."
+    },
+    {
+      "depart": "Ce sont des histoires intéressantes. (traduire)",
+      "solution": "They are interesting stories.",
+      "cat": "adj_place",
+      "cible": "Traduis en anglais :",
+      "langueDepart": "fr",
+      "note": "Adjectif invariable avant le nom : interesting stories.",
+      "variantes": [
+        "These are interesting stories."
+      ]
+    },
+    {
+      "depart": "The news was very … (shocked / shocking).",
+      "solution": "The news was very shocking.",
+      "cat": "ed_ing",
+      "cible": "Choisis la bonne forme :",
+      "langueDepart": "en",
+      "note": "Caractéristique de la nouvelle → shocking."
+    },
+    {
+      "depart": "Are you … (interested / interesting) in modern art?",
+      "solution": "Are you interested in modern art?",
+      "cat": "ed_ing",
+      "cible": "Choisis la bonne forme :",
+      "langueDepart": "en",
+      "note": "Ressenti de la personne → interested in."
+    },
+    {
+      "depart": "Working all day without a break is … (exhausted / exhausting).",
+      "solution": "Working all day without a break is exhausting.",
+      "cat": "ed_ing",
+      "cible": "Choisis la bonne forme :",
+      "langueDepart": "en",
+      "note": "Caractéristique de l'activité → exhausting."
+    },
+    {
+      "depart": "Une voiture rouge",
+      "solution": "A red car.",
+      "cat": "adj_place",
+      "cible": "Traduis en anglais :",
+      "langueDepart": "fr"
+    },
+    {
+      "depart": "De grands arbres",
+      "solution": "Big trees.",
+      "cat": "adj_place",
+      "cible": "Traduis en anglais :",
+      "langueDepart": "fr",
+      "variantes": [
+        "Tall trees."
+      ]
+    },
+    {
+      "depart": "Un homme âgé",
+      "solution": "An old man.",
+      "cat": "adj_place",
+      "cible": "Traduis en anglais :",
+      "langueDepart": "fr"
+    },
+    {
+      "depart": "I feel ___ (bored / boring) during long meetings.",
+      "solution": "I feel bored during long meetings.",
+      "cat": "ed_ing",
+      "cible": "Choisis la bonne forme :",
+      "langueDepart": "en"
+    },
+    {
+      "depart": "This lesson is very ___ (confused / confusing).",
+      "solution": "This lesson is very confusing.",
+      "cat": "ed_ing",
+      "cible": "Choisis la bonne forme :",
+      "langueDepart": "en"
+    },
+    {
+      "depart": "She was ___ (surprised / surprising) by the gift.",
+      "solution": "She was surprised by the gift.",
+      "cat": "ed_ing",
+      "cible": "Choisis la bonne forme :",
+      "langueDepart": "en"
+    },
+    {
+      "depart": "The trip was ___ (excited / exciting).",
+      "solution": "The trip was exciting.",
+      "cat": "ed_ing",
+      "cible": "Choisis la bonne forme :",
+      "langueDepart": "en"
+    },
+    {
+      "depart": "Je suis fatigué.",
+      "solution": "I am tired.",
+      "cat": "traduction",
+      "cible": "Traduis en anglais :",
+      "langueDepart": "fr",
+      "variantes": [
+        "I'm tired."
+      ]
+    },
+    {
+      "depart": "Ce film est ennuyeux.",
+      "solution": "This film is boring.",
+      "cat": "traduction",
+      "cible": "Traduis en anglais :",
+      "langueDepart": "fr",
+      "variantes": [
+        "This movie is boring."
+      ]
+    },
+    {
+      "depart": "They are blacks shoes.",
+      "solution": "They are black shoes.",
+      "cat": "correction",
+      "cible": "Corrige :",
+      "langueDepart": "en"
+    },
+    {
+      "depart": "I have a car blue.",
+      "solution": "I have a blue car.",
+      "cat": "correction",
+      "cible": "Corrige :",
+      "langueDepart": "en"
+    },
+    {
+      "depart": "The film was very bored.",
+      "solution": "The film was very boring.",
+      "cat": "correction",
+      "cible": "Corrige :",
+      "langueDepart": "en"
+    }
+  ]
+}

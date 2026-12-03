@@ -1,0 +1,137 @@
+{
+  "id": "38_relative_clauses_B2",
+  "activite": "grammaire",
+  "niveau": "B2",
+  "theme": "Propositions relatives déterminatives vs explicatives (Defining vs Non-defining)",
+  "themeOrdre": 38,
+  "ordre": 1,
+  "titre": "Propositions relatives déterminatives vs explicatives (Defining vs Non-defining)",
+  "description": "Omission du pronom relatif objet, emploi des virgules dans les relatives explicatives (interdiction de that) et relatif de phrase which.",
+  "consigne": "Réponds en anglais.",
+  "placeholder": "Écris la réponse en anglais...",
+  "cours": {
+    "titre": "Cours : Propositions relatives déterminatives vs explicatives (Defining vs Non-defining)",
+    "sections": [
+      {
+        "titre": "Defining vs Non-defining Relative Clauses",
+        "texte": "• **Déterminative (sans virgules)** : indispensable au sens. On peut utiliser **that** et **omettre** le pronom s'il est complément (*The book (that/which) I read was great*).\n• **Explicative (entre virgules)** : information supplémentaire. ** Virgules obligatoires** et **that est interdit** (*My brother, **who** lives in Berlin, is visiting us*).\n• **Which reprenant toute une proposition** : *He arrived two hours late, **which** annoyed everyone.*"
+      },
+      {
+        "titre": "Pièges fréquents",
+        "points": [
+          "Vérifie l'ordre des mots (auxiliaire, sujet, verbe, adverbes et pronoms).",
+          "Distinction entre forme de base, prétérit et participe passé pour les verbes irréguliers.",
+          "Attention aux faux amis syntaxiques entre le français et l'anglais."
+        ]
+      },
+      {
+        "titre": "À retenir",
+        "points": [
+          "Omission du pronom relatif objet, emploi des virgules dans les relatives explicatives (interdiction de that) et relatif de phrase which.",
+          "Relis la note explicative en cas d'hésitation."
+        ]
+      }
+    ]
+  },
+  "categories": [
+    {
+      "valeur": "rel_b2",
+      "label": "Relatives explicatives et omission",
+      "rappel": "Entre virgules : **jamais de that** (utilise *who* ou *which*). *which* peut reprendre toute une idée.",
+      "rappelOral": "N'utilise jamais that après une virgule dans une relative explicative."
+    },
+    {
+      "valeur": "traduction",
+      "label": "Traduction",
+      "rappel": "Applique la règle grammaticale de la fiche.",
+      "rappelOral": "Traduis la phrase en anglais."
+    },
+    {
+      "valeur": "correction",
+      "label": "Correction d'erreurs",
+      "rappel": "Repère et corrige l'irrégularité ou l'erreur syntaxique.",
+      "rappelOral": "Corrige l'erreur dans la phrase."
+    }
+  ],
+  "items": [
+    {
+      "depart": "My car, … (who / which / that) I bought last year, has already broken down.",
+      "solution": "My car, which I bought last year, has already broken down.",
+      "cat": "rel_b2",
+      "cible": "Complète la relative entre virgules :",
+      "langueDepart": "en",
+      "note": "Entre virgules pour une chose → which uniquement (that interdit)."
+    },
+    {
+      "depart": "She passed all her exams, … (what / which) surprised her parents.",
+      "solution": "She passed all her exams, which surprised her parents.",
+      "cat": "rel_b2",
+      "cible": "Complète avec le relatif reprenant toute la phrase :",
+      "langueDepart": "en",
+      "note": "Reprise d'une proposition entière → , which (jamais what)."
+    },
+    {
+      "depart": "London, … (where / which) is the capital of the UK, attracts millions of visitors.",
+      "solution": "London, which is the capital of the UK, attracts millions of visitors.",
+      "cat": "rel_b2",
+      "cible": "Choisis where ou which :",
+      "langueDepart": "en",
+      "note": "London est sujet du verbe is (et non complément de lieu) → which."
+    },
+    {
+      "depart": "Mr Smith, … (who / whom / that) I spoke to yesterday, agreed to help us.",
+      "solution": "Mr Smith, whom I spoke to yesterday, agreed to help us.",
+      "cat": "rel_b2",
+      "cible": "Complète la relative explicative :",
+      "langueDepart": "en",
+      "note": "Entre virgules : who ou whom (registre formel), jamais that.",
+      "variantes": [
+        "Mr Smith, who I spoke to yesterday, agreed to help us."
+      ]
+    },
+    {
+      "depart": "He failed his driving test again, … (which / what) was very disappointing.",
+      "solution": "He failed his driving test again, which was very disappointing.",
+      "cat": "rel_b2",
+      "cible": "Complète avec le relatif de phrase :",
+      "langueDepart": "en",
+      "note": "Reprise de toute la proposition précédente → , which."
+    },
+    {
+      "depart": "The hotel in … (which / where) we stayed had a stunning view.",
+      "solution": "The hotel in which we stayed had a stunning view.",
+      "cat": "rel_b2",
+      "cible": "Choisis which ou where après la préposition in :",
+      "langueDepart": "en",
+      "note": "Après une préposition (in), on utilise which (jamais where ni that)."
+    },
+    {
+      "depart": "My sister, ___ (who / that) lives in Canada, is coming next week.",
+      "solution": "My sister, who lives in Canada, is coming next week.",
+      "cat": "rel_b2",
+      "cible": "Choisis who ou that :",
+      "langueDepart": "en"
+    },
+    {
+      "depart": "The house in ___ (which / where) Mozart was born is a museum.",
+      "solution": "The house in which Mozart was born is a museum.",
+      "cat": "rel_b2",
+      "cible": "Choisis which ou where :",
+      "langueDepart": "en"
+    },
+    {
+      "depart": "Il a démissionné, ce qui a surpris tout le monde.",
+      "solution": "He resigned, which surprised everyone.",
+      "cat": "traduction",
+      "cible": "Traduis en anglais :",
+      "langueDepart": "fr"
+    },
+    {
+      "depart": "My brother, that lives in Lyon, is a doctor.",
+      "solution": "My brother, who lives in Lyon, is a doctor.",
+      "cat": "correction",
+      "cible": "Corrige :",
+      "langueDepart": "en"
+    }
+  ]
+}

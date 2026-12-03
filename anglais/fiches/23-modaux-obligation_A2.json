@@ -1,0 +1,182 @@
+{
+  "id": "23_modaux_obligation_A2",
+  "activite": "grammaire",
+  "niveau": "A2",
+  "theme": "Modaux d'obligation, d'interdiction et de conseil : must, have to, should",
+  "themeOrdre": 23,
+  "ordre": 1,
+  "titre": "Modaux d'obligation, d'interdiction et de conseil : must, have to, should",
+  "description": "Nuances entre must (obligation personnelle/forte), have to (obligation externe), mustn't (interdiction), don't have to (absence d'obligation) et should (conseil).",
+  "consigne": "Réponds en anglais.",
+  "placeholder": "Écris la réponse en anglais...",
+  "cours": {
+    "titre": "Cours : Modaux d'obligation, d'interdiction et de conseil : must, have to, should",
+    "sections": [
+      {
+        "titre": "Obligation et absence d'obligation",
+        "texte": "• **must / have to** + base verbale : il faut / devoir (*You **must** wear a seatbelt*, *I **have to** work tomorrow*).\n• **mustn't** : **interdiction** (*You **mustn't** smoke here* = il est interdit de fumer).\n• **don't / doesn't have to** : **absence d'obligation** (*You **don't have to** come if you're busy* = tu n'es pas obligé de venir)."
+      },
+      {
+        "titre": "Conseil : SHOULD / SHOULDN'T",
+        "texte": "**should / shouldn't** + base verbale : conseil ou recommandation (*You **should** see a doctor*, *You **shouldn't** eat so much sugar*)."
+      },
+      {
+        "titre": "Pièges fréquents",
+        "points": [
+          "Vérifie l'ordre des mots (auxiliaire, sujet, verbe, adverbes et pronoms).",
+          "Distinction entre forme de base, prétérit et participe passé pour les verbes irréguliers.",
+          "Attention aux faux amis syntaxiques entre le français et l'anglais."
+        ]
+      },
+      {
+        "titre": "À retenir",
+        "points": [
+          "Nuances entre must (obligation personnelle/forte), have to (obligation externe), mustn't (interdiction), don't have to (absence d'obligation) et should (conseil).",
+          "Relis la note explicative en cas d'hésitation."
+        ]
+      }
+    ]
+  },
+  "categories": [
+    {
+      "valeur": "must_have_to",
+      "label": "Mustn't vs don't have to",
+      "rappel": "**mustn't** = interdit ; **don't have to** = pas obligé.",
+      "rappelOral": "Distingue l'interdiction avec mustn't de l'absence d'obligation avec don't have to."
+    },
+    {
+      "valeur": "should_conseil",
+      "label": "Conseil avec should",
+      "rappel": "**should / shouldn't** + base verbale sans *to*.",
+      "rappelOral": "Utilise should ou shouldn't suivi de la base verbale pour donner un conseil."
+    },
+    {
+      "valeur": "traduction",
+      "label": "Traduction",
+      "rappel": "Applique la règle grammaticale de la fiche.",
+      "rappelOral": "Traduis la phrase en anglais."
+    },
+    {
+      "valeur": "correction",
+      "label": "Correction d'erreurs",
+      "rappel": "Repère et corrige l'irrégularité ou l'erreur syntaxique.",
+      "rappelOral": "Corrige l'erreur dans la phrase."
+    }
+  ],
+  "items": [
+    {
+      "depart": "You … (mustn't / don't have to) touch that wire, it's dangerous!",
+      "solution": "You mustn't touch that wire, it's dangerous!",
+      "cat": "must_have_to",
+      "cible": "Choisis mustn't ou don't have to :",
+      "langueDepart": "en",
+      "note": "Interdiction liée au danger → mustn't."
+    },
+    {
+      "depart": "Tomorrow is Sunday, so I … (mustn't / don't have to) get up early.",
+      "solution": "Tomorrow is Sunday, so I don't have to get up early.",
+      "cat": "must_have_to",
+      "cible": "Choisis mustn't ou don't have to :",
+      "langueDepart": "en",
+      "note": "Absence d'obligation → don't have to."
+    },
+    {
+      "depart": "You look exhausted. You … (should) rest.",
+      "solution": "You should rest.",
+      "cat": "should_conseil",
+      "cible": "Donne un conseil avec should :",
+      "langueDepart": "en",
+      "note": "should + base verbale (rest)."
+    },
+    {
+      "depart": "Entry to the museum is free, so you … (mustn't / don't have to) pay.",
+      "solution": "Entry to the museum is free, so you don't have to pay.",
+      "cat": "must_have_to",
+      "cible": "Choisis mustn't ou don't have to :",
+      "langueDepart": "en",
+      "note": "Gratuit = pas obligé de payer → don't have to."
+    },
+    {
+      "depart": "Passengers … (mustn't / don't have to) open the doors while the train is moving.",
+      "solution": "Passengers mustn't open the doors while the train is moving.",
+      "cat": "must_have_to",
+      "cible": "Choisis mustn't ou don't have to :",
+      "langueDepart": "en",
+      "note": "Interdiction stricte → mustn't."
+    },
+    {
+      "depart": "You … (shouldn't) drink coffee late at night if you can't sleep.",
+      "solution": "You shouldn't drink coffee late at night if you can't sleep.",
+      "cat": "should_conseil",
+      "cible": "Complète le conseil négatif :",
+      "langueDepart": "en",
+      "note": "Conseil négatif → shouldn't + base verbale (drink).",
+      "variantes": [
+        "You should not drink coffee late at night if you can't sleep."
+      ]
+    },
+    {
+      "depart": "Yesterday I … (devoir / aller) to the dentist. (have to au passé)",
+      "solution": "Yesterday I had to go to the dentist.",
+      "cat": "must_have_to",
+      "cible": "Exprime l'obligation au passé :",
+      "langueDepart": "en",
+      "note": "must n'a pas de passé → on utilise had to."
+    },
+    {
+      "depart": "You ___ (mustn't / don't have to) park here; it's a fire lane.",
+      "solution": "You mustn't park here; it's a fire lane.",
+      "cat": "must_have_to",
+      "cible": "Choisis mustn't ou don't have to :",
+      "langueDepart": "en"
+    },
+    {
+      "depart": "We ___ (mustn't / don't have to) hurry; we have plenty of time.",
+      "solution": "We don't have to hurry; we have plenty of time.",
+      "cat": "must_have_to",
+      "cible": "Choisis mustn't ou don't have to :",
+      "langueDepart": "en"
+    },
+    {
+      "depart": "You ___ (should) drink more water.",
+      "solution": "You should drink more water.",
+      "cat": "should_conseil",
+      "cible": "Complète le conseil :",
+      "langueDepart": "en"
+    },
+    {
+      "depart": "Tu ne dois pas fumer ici.",
+      "solution": "You mustn't smoke here.",
+      "cat": "traduction",
+      "cible": "Traduis en anglais :",
+      "langueDepart": "fr",
+      "variantes": [
+        "You must not smoke here."
+      ]
+    },
+    {
+      "depart": "Tu n'es pas obligé de payer.",
+      "solution": "You don't have to pay.",
+      "cat": "traduction",
+      "cible": "Traduis en anglais :",
+      "langueDepart": "fr",
+      "variantes": [
+        "You do not have to pay."
+      ]
+    },
+    {
+      "depart": "You don't must touch that.",
+      "solution": "You mustn't touch that.",
+      "cat": "correction",
+      "cible": "Corrige :",
+      "langueDepart": "en"
+    },
+    {
+      "depart": "He should to rest.",
+      "solution": "He should rest.",
+      "cat": "correction",
+      "cible": "Corrige :",
+      "langueDepart": "en"
+    }
+  ]
+}

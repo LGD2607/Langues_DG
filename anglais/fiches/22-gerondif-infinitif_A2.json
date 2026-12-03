@@ -1,0 +1,191 @@
+{
+  "id": "22_gerondif_infinitif_A2",
+  "activite": "grammaire",
+  "niveau": "A2",
+  "theme": "Gérondif (V-ing) vs Infinitif (to + V) après les verbes courants",
+  "themeOrdre": 22,
+  "ordre": 1,
+  "titre": "Gérondif (V-ing) vs Infinitif (to + V) après les verbes courants",
+  "description": "Verbes suivis du gérondif (enjoy, finish, mind, avoid, suggest, prépositions + V-ing) vs verbes suivis de to + infinitif (want, decide, hope, plan, promise, need).",
+  "consigne": "Réponds en anglais.",
+  "placeholder": "Écris la réponse en anglais...",
+  "cours": {
+    "titre": "Cours : Gérondif (V-ing) vs Infinitif (to + V) après les verbes courants",
+    "sections": [
+      {
+        "titre": "Verbes + V-ing (gérondif)",
+        "texte": "**enjoy, finish, mind, avoid, suggest, keep, give up**, ainsi que **tous les verbes après une préposition** (*good **at** cooking*, *interested **in** learning*, *before **leaving***)."
+      },
+      {
+        "titre": "Verbes + to + infinitif",
+        "texte": "**want, would like, decide, hope, plan, promise, need, learn, forget, try** (*I decided **to study** abroad*, *She wants **to travel***)."
+      },
+      {
+        "titre": "Pièges fréquents",
+        "points": [
+          "Vérifie l'ordre des mots (auxiliaire, sujet, verbe, adverbes et pronoms).",
+          "Distinction entre forme de base, prétérit et participe passé pour les verbes irréguliers.",
+          "Attention aux faux amis syntaxiques entre le français et l'anglais."
+        ]
+      },
+      {
+        "titre": "À retenir",
+        "points": [
+          "Verbes suivis du gérondif (enjoy, finish, mind, avoid, suggest, prépositions + V-ing) vs verbes suivis de to + infinitif (want, decide, hope, plan, promise, need).",
+          "Relis la note explicative en cas d'hésitation."
+        ]
+      }
+    ]
+  },
+  "categories": [
+    {
+      "valeur": "verbe_ing",
+      "label": "Verbes et prépositions + V-ing",
+      "rappel": "Après *enjoy, finish, mind, suggest* ou une **préposition**, utilise toujours **-ing**.",
+      "rappelOral": "Mets le verbe en ing après enjoy, finish, mind ou une préposition."
+    },
+    {
+      "valeur": "verbe_to",
+      "label": "Verbes + to + infinitif",
+      "rappel": "Après *want, decide, hope, plan, promise, need*, utilise **to + verbe**.",
+      "rappelOral": "Utilise to suivi de la base verbale après want, decide, hope ou promise."
+    },
+    {
+      "valeur": "traduction",
+      "label": "Traduction",
+      "rappel": "Applique la règle grammaticale de la fiche.",
+      "rappelOral": "Traduis la phrase en anglais."
+    },
+    {
+      "valeur": "correction",
+      "label": "Correction d'erreurs",
+      "rappel": "Repère et corrige l'irrégularité ou l'erreur syntaxique.",
+      "rappelOral": "Corrige l'erreur dans la phrase."
+    }
+  ],
+  "items": [
+    {
+      "depart": "I enjoy … (read) before going to sleep.",
+      "solution": "I enjoy reading before going to sleep.",
+      "cat": "verbe_ing",
+      "cible": "Mets le verbe à la bonne forme :",
+      "langueDepart": "en",
+      "note": "enjoy + V-ing → reading."
+    },
+    {
+      "depart": "She decided … (move) to Canada.",
+      "solution": "She decided to move to Canada.",
+      "cat": "verbe_to",
+      "cible": "Mets le verbe à la bonne forme :",
+      "langueDepart": "en",
+      "note": "decide + to + infinitif → to move."
+    },
+    {
+      "depart": "Thank you for … (help) me.",
+      "solution": "Thank you for helping me.",
+      "cat": "verbe_ing",
+      "cible": "Mets le verbe à la bonne forme :",
+      "langueDepart": "en",
+      "note": "Après une préposition (for) → V-ing (helping)."
+    },
+    {
+      "depart": "Do you mind … (open) the window?",
+      "solution": "Do you mind opening the window?",
+      "cat": "verbe_ing",
+      "cible": "Mets le verbe à la bonne forme :",
+      "langueDepart": "en",
+      "note": "mind + V-ing → opening."
+    },
+    {
+      "depart": "He promised … (call) me as soon as he landed.",
+      "solution": "He promised to call me as soon as he landed.",
+      "cat": "verbe_to",
+      "cible": "Mets le verbe à la bonne forme :",
+      "langueDepart": "en",
+      "note": "promise + to + infinitif → to call."
+    },
+    {
+      "depart": "She suggested … (go) to the cinema instead of staying home.",
+      "solution": "She suggested going to the cinema instead of staying home.",
+      "cat": "verbe_ing",
+      "cible": "Mets le verbe à la bonne forme :",
+      "langueDepart": "en",
+      "note": "suggest + V-ing → going (jamais to go)."
+    },
+    {
+      "depart": "My brother is really good at … (fix) computers.",
+      "solution": "My brother is really good at fixing computers.",
+      "cat": "verbe_ing",
+      "cible": "Mets le verbe à la bonne forme :",
+      "langueDepart": "en",
+      "note": "Après la préposition at → V-ing (fixing)."
+    },
+    {
+      "depart": "I hope … (see) you again very soon!",
+      "solution": "I hope to see you again very soon!",
+      "cat": "verbe_to",
+      "cible": "Mets le verbe à la bonne forme :",
+      "langueDepart": "en",
+      "note": "hope + to + infinitif → to see."
+    },
+    {
+      "depart": "I want ___ (buy) a new phone.",
+      "solution": "I want to buy a new phone.",
+      "cat": "verbe_to",
+      "cible": "Mets le verbe à la bonne forme :",
+      "langueDepart": "en"
+    },
+    {
+      "depart": "She finished ___ (do) her homework.",
+      "solution": "She finished doing her homework.",
+      "cat": "verbe_ing",
+      "cible": "Mets le verbe à la bonne forme :",
+      "langueDepart": "en"
+    },
+    {
+      "depart": "He is interested in ___ (learn) Spanish.",
+      "solution": "He is interested in learning Spanish.",
+      "cat": "verbe_ing",
+      "cible": "Mets le verbe à la bonne forme :",
+      "langueDepart": "en"
+    },
+    {
+      "depart": "We plan ___ (visit) Scotland next year.",
+      "solution": "We plan to visit Scotland next year.",
+      "cat": "verbe_to",
+      "cible": "Mets le verbe à la bonne forme :",
+      "langueDepart": "en"
+    },
+    {
+      "depart": "J'aime écouter de la musique.",
+      "solution": "I enjoy listening to music.",
+      "cat": "traduction",
+      "cible": "Traduis en anglais :",
+      "langueDepart": "fr",
+      "variantes": [
+        "I like listening to music."
+      ]
+    },
+    {
+      "depart": "Elle a décidé de partir.",
+      "solution": "She decided to leave.",
+      "cat": "traduction",
+      "cible": "Traduis en anglais :",
+      "langueDepart": "fr"
+    },
+    {
+      "depart": "I enjoy to read.",
+      "solution": "I enjoy reading.",
+      "cat": "correction",
+      "cible": "Corrige :",
+      "langueDepart": "en"
+    },
+    {
+      "depart": "She wants going home.",
+      "solution": "She wants to go home.",
+      "cat": "correction",
+      "cible": "Corrige :",
+      "langueDepart": "en"
+    }
+  ]
+}

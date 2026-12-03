@@ -1,0 +1,160 @@
+{
+  "id": "36_passif_avance_B2",
+  "activite": "grammaire",
+  "niveau": "B2",
+  "theme": "Passif avancé : passif continu, modaux passifs, structures impersonnelles (It is said that...) et have something done",
+  "themeOrdre": 36,
+  "ordre": 1,
+  "titre": "Passif avancé : passif continu, modaux passifs, structures impersonnelles (It is said that...) et have something done",
+  "description": "Maîtrise des formes passives complexes (is being built, must have been done, He is believed to..., have/get something done).",
+  "consigne": "Réponds en anglais.",
+  "placeholder": "Écris la réponse en anglais...",
+  "cours": {
+    "titre": "Cours : Passif avancé : passif continu, modaux passifs, structures impersonnelles (It is said that...) et have something done",
+    "sections": [
+      {
+        "titre": "Passif continu et structures impersonnelles",
+        "texte": "• **Passif continu** : *The road **is being repaired**.* / *The house **was being painted**.*\n• **Passif impersonnel (presse/opinion)** : *It is said that he is rich* = *He **is said to be** rich* (ou *He is believed **to have left** the country* pour l'antériorité).\n• **Faire faire quelque chose (causatif)** : **have / get + objet + participe passé** (*I **had my hair cut** yesterday*)."
+      },
+      {
+        "titre": "Pièges fréquents",
+        "points": [
+          "Vérifie l'ordre des mots (auxiliaire, sujet, verbe, adverbes et pronoms).",
+          "Distinction entre forme de base, prétérit et participe passé pour les verbes irréguliers.",
+          "Attention aux faux amis syntaxiques entre le français et l'anglais."
+        ]
+      },
+      {
+        "titre": "À retenir",
+        "points": [
+          "Maîtrise des formes passives complexes (is being built, must have been done, He is believed to..., have/get something done).",
+          "Relis la note explicative en cas d'hésitation."
+        ]
+      }
+    ]
+  },
+  "categories": [
+    {
+      "valeur": "passif_imp",
+      "label": "Passif impersonnel (is said to...)",
+      "rappel": "Sujet + **is said / believed / thought + to + infinitif** (ou *to have + participe passé*).",
+      "rappelOral": "Utilise is said ou is believed suivi de to et de l'infinitif."
+    },
+    {
+      "valeur": "causatif",
+      "label": "Have / get something done",
+      "rappel": "**have / get + objet + participe passé** (faire faire une action).",
+      "rappelOral": "Place l'objet entre have ou get et le participe passé."
+    },
+    {
+      "valeur": "traduction",
+      "label": "Traduction",
+      "rappel": "Applique la règle grammaticale de la fiche.",
+      "rappelOral": "Traduis la phrase en anglais."
+    },
+    {
+      "valeur": "correction",
+      "label": "Correction d'erreurs",
+      "rappel": "Repère et corrige l'irrégularité ou l'erreur syntaxique.",
+      "rappelOral": "Corrige l'erreur dans la phrase."
+    }
+  ],
+  "items": [
+    {
+      "depart": "People say that this castle is haunted. → This castle … haunted.",
+      "solution": "This castle is said to be haunted.",
+      "cat": "passif_imp",
+      "cible": "Transforme avec le passif impersonnel :",
+      "langueDepart": "en",
+      "note": "is said to be + adjectif."
+    },
+    {
+      "depart": "They are building a new hospital. → A new hospital …",
+      "solution": "A new hospital is being built.",
+      "cat": "passif_imp",
+      "cible": "Transforme au passif continu :",
+      "langueDepart": "en",
+      "note": "Present continuous passive : is being built."
+    },
+    {
+      "depart": "Je me suis fait couper les cheveux hier. (traduire)",
+      "solution": "I had my hair cut yesterday.",
+      "cat": "causatif",
+      "cible": "Traduis avec have/get something done :",
+      "langueDepart": "fr",
+      "note": "had + my hair + cut.",
+      "variantes": [
+        "I got my hair cut yesterday."
+      ]
+    },
+    {
+      "depart": "Experts believe that the painting was stolen at night. → The painting is believed … at night.",
+      "solution": "The painting is believed to have been stolen at night.",
+      "cat": "passif_imp",
+      "cible": "Transforme avec l'infinitif passé passif :",
+      "langueDepart": "en",
+      "note": "Action antérieure passive → is believed to have been stolen."
+    },
+    {
+      "depart": "We need to get someone to repair our roof. → We need to …",
+      "solution": "We need to have our roof repaired.",
+      "cat": "causatif",
+      "cible": "Transforme avec have/get something done :",
+      "langueDepart": "en",
+      "note": "have/get + our roof + repaired.",
+      "variantes": [
+        "We need to get our roof repaired."
+      ]
+    },
+    {
+      "depart": "When I arrived at the garage, my car … (still / repair).",
+      "solution": "When I arrived at the garage, my car was still being repaired.",
+      "cat": "passif_imp",
+      "cible": "Conjugue au Past Continuous passive :",
+      "langueDepart": "en",
+      "note": "Passif continu au passé : was still being repaired."
+    },
+    {
+      "depart": "She doesn't like … (être traitée) like a child. (treat au passif)",
+      "solution": "She doesn't like being treated like a child.",
+      "cat": "passif_imp",
+      "cible": "Complète avec le gérondif passif :",
+      "langueDepart": "en",
+      "note": "like + V-ing passif → being treated.",
+      "variantes": [
+        "She doesn't like to be treated like a child."
+      ]
+    },
+    {
+      "depart": "They say the company is in trouble. → The company ___ in trouble.",
+      "solution": "The company is said to be in trouble.",
+      "cat": "passif_imp",
+      "cible": "Transforme avec le passif impersonnel :",
+      "langueDepart": "en"
+    },
+    {
+      "depart": "We must have the car ___ (service) before winter.",
+      "solution": "We must have the car serviced before winter.",
+      "cat": "causatif",
+      "cible": "Complète avec have something done :",
+      "langueDepart": "en",
+      "variantes": [
+        "We must get the car serviced before winter."
+      ]
+    },
+    {
+      "depart": "On dit qu'il parle six langues.",
+      "solution": "He is said to speak six languages.",
+      "cat": "traduction",
+      "cible": "Traduis en anglais :",
+      "langueDepart": "fr"
+    },
+    {
+      "depart": "I had cut my hair yesterday.",
+      "solution": "I had my hair cut yesterday.",
+      "cat": "correction",
+      "cible": "Corrige :",
+      "langueDepart": "en"
+    }
+  ]
+}

@@ -9,7 +9,6 @@
   "description": "Poser des questions simples avec be, have, can et do.",
   "consigne": "Réponds en anglais.",
   "placeholder": "Écris la réponse en anglais...",
-
   "cours": {
     "titre": "Cours : les questions simples",
     "sections": [
@@ -76,7 +75,6 @@
       }
     ]
   },
-
   "categories": [
     {
       "valeur": "be",
@@ -115,7 +113,6 @@
       "rappelOral": "Corrige l'erreur."
     }
   ],
-
   "items": [
     {
       "depart": "You are ready.",
@@ -159,7 +156,6 @@
       "cible": "Transforme en question :",
       "langueDepart": "en"
     },
-
     {
       "depart": "You have a car.",
       "solution": "Do you have a car?",
@@ -202,7 +198,6 @@
       "cible": "Transforme en question :",
       "langueDepart": "en"
     },
-
     {
       "depart": "You can swim.",
       "solution": "Can you swim?",
@@ -245,7 +240,6 @@
       "cible": "Transforme en question :",
       "langueDepart": "en"
     },
-
     {
       "depart": "You work here.",
       "solution": "Do you work here?",
@@ -288,7 +282,6 @@
       "cible": "Transforme en question :",
       "langueDepart": "en"
     },
-
     {
       "depart": "Es-tu prêt ?",
       "solution": "Are you ready?",
@@ -331,7 +324,6 @@
       "cible": "Traduis en anglais :",
       "langueDepart": "fr"
     },
-
     {
       "depart": "Do she speak English?",
       "solution": "Does she speak English?",

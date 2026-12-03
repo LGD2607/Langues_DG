@@ -1,0 +1,169 @@
+{
+  "id": "26_conditionnel_1_B1",
+  "activite": "grammaire",
+  "niveau": "B1",
+  "theme": "Le First Conditional (If + Present Simple, will + V) et conjonctions de temps",
+  "themeOrdre": 26,
+  "ordre": 1,
+  "titre": "Le First Conditional (If + Present Simple, will + V) et conjonctions de temps",
+  "description": "Hypothèse réaliste dans le futur et règle de concordance après if, when, as soon as, unless.",
+  "consigne": "Réponds en anglais.",
+  "placeholder": "Écris la réponse en anglais...",
+  "cours": {
+    "titre": "Cours : Le First Conditional (If + Present Simple, will + V) et conjonctions de temps",
+    "sections": [
+      {
+        "titre": "Structure du First Conditional",
+        "texte": "**If + Present Simple** (condition) , **will / won't + base verbale** (résultat) : *If it **rains**, we **will stay** at home.*"
+      },
+      {
+        "titre": "Même règle après WHEN, AS SOON AS, UNLESS",
+        "texte": "Jamais de *will* après *if, when, as soon as, until, unless* : *I'll call you **as soon as I arrive*** (et non *will arrive*). *Unless* = « à moins que / si ... ne ... pas »."
+      },
+      {
+        "titre": "Pièges fréquents",
+        "points": [
+          "Vérifie l'ordre des mots (auxiliaire, sujet, verbe, adverbes et pronoms).",
+          "Distinction entre forme de base, prétérit et participe passé pour les verbes irréguliers.",
+          "Attention aux faux amis syntaxiques entre le français et l'anglais."
+        ]
+      },
+      {
+        "titre": "À retenir",
+        "points": [
+          "Hypothèse réaliste dans le futur et règle de concordance après if, when, as soon as, unless.",
+          "Relis la note explicative en cas d'hésitation."
+        ]
+      }
+    ]
+  },
+  "categories": [
+    {
+      "valeur": "cond_1",
+      "label": "First Conditional et subordonnées de temps",
+      "rappel": "Toujours le **Present Simple** après *if, when, as soon as, unless* ; **will** dans la principale.",
+      "rappelOral": "Utilise le Present Simple après if ou as soon as, et will dans la principale."
+    },
+    {
+      "valeur": "traduction",
+      "label": "Traduction",
+      "rappel": "Applique la règle grammaticale de la fiche.",
+      "rappelOral": "Traduis la phrase en anglais."
+    },
+    {
+      "valeur": "correction",
+      "label": "Correction d'erreurs",
+      "rappel": "Repère et corrige l'irrégularité ou l'erreur syntaxique.",
+      "rappelOral": "Corrige l'erreur dans la phrase."
+    }
+  ],
+  "items": [
+    {
+      "depart": "If you … (study) hard, you … (pass) the exam.",
+      "solution": "If you study hard, you will pass the exam.",
+      "cat": "cond_1",
+      "cible": "Complète au First Conditional :",
+      "langueDepart": "en",
+      "note": "If + Present Simple (study) → will pass.",
+      "variantes": [
+        "If you study hard, you'll pass the exam."
+      ]
+    },
+    {
+      "depart": "I'll text you as soon as I … (get) to the airport.",
+      "solution": "I'll text you as soon as I get to the airport.",
+      "cat": "cond_1",
+      "cible": "Conjugue après as soon as :",
+      "langueDepart": "en",
+      "note": "Jamais de will après as soon as → Present Simple (get)."
+    },
+    {
+      "depart": "We won't go out unless the weather … (improve).",
+      "solution": "We won't go out unless the weather improves.",
+      "cat": "cond_1",
+      "cible": "Conjugue après unless :",
+      "langueDepart": "en",
+      "note": "unless + Present Simple (improves)."
+    },
+    {
+      "depart": "If she … (not / hurry), she … (miss) the bus.",
+      "solution": "If she doesn't hurry, she will miss the bus.",
+      "cat": "cond_1",
+      "cible": "Complète au First Conditional :",
+      "langueDepart": "en",
+      "note": "If + Present Simple négatif (doesn't hurry) → will miss.",
+      "variantes": [
+        "If she does not hurry, she'll miss the bus.",
+        "If she doesn't hurry, she'll miss the bus."
+      ]
+    },
+    {
+      "depart": "Please wait here until the doctor … (call) your name.",
+      "solution": "Please wait here until the doctor calls your name.",
+      "cat": "cond_1",
+      "cible": "Conjugue après until :",
+      "langueDepart": "en",
+      "note": "until (conjonction de temps) + Present Simple (calls)."
+    },
+    {
+      "depart": "What … you … (do) if it … (rain) tomorrow?",
+      "solution": "What will you do if it rains tomorrow?",
+      "cat": "cond_1",
+      "cible": "Complète la question au First Conditional :",
+      "langueDepart": "en",
+      "note": "will you do + if + rains."
+    },
+    {
+      "depart": "You won't improve unless you … (practise) regularly.",
+      "solution": "You won't improve unless you practise regularly.",
+      "cat": "cond_1",
+      "cible": "Conjugue après unless :",
+      "langueDepart": "en",
+      "note": "unless (= if not) + Present Simple affirmatif (practise).",
+      "variantes": [
+        "You won't improve unless you practice regularly."
+      ]
+    },
+    {
+      "depart": "If it ___ (rain) tomorrow, we ___ (stay) indoors.",
+      "solution": "If it rains tomorrow, we will stay indoors.",
+      "cat": "cond_1",
+      "cible": "Complète au First Conditional :",
+      "langueDepart": "en",
+      "variantes": [
+        "If it rains tomorrow, we'll stay indoors."
+      ]
+    },
+    {
+      "depart": "I'll stay here until you ___ (come) back.",
+      "solution": "I'll stay here until you come back.",
+      "cat": "cond_1",
+      "cible": "Conjugue après until :",
+      "langueDepart": "en"
+    },
+    {
+      "depart": "If they ___ (not / arrive) soon, we ___ (leave) without them.",
+      "solution": "If they don't arrive soon, we will leave without them.",
+      "cat": "cond_1",
+      "cible": "Complète au First Conditional :",
+      "langueDepart": "en",
+      "variantes": [
+        "If they do not arrive soon, we'll leave without them."
+      ]
+    },
+    {
+      "depart": "Si tu as besoin d'aide, appelle-moi.",
+      "solution": "If you need help, call me.",
+      "cat": "traduction",
+      "cible": "Traduis en anglais :",
+      "langueDepart": "fr"
+    },
+    {
+      "depart": "If it will rain tomorrow, I will stay home.",
+      "solution": "If it rains tomorrow, I will stay home.",
+      "cat": "correction",
+      "cible": "Corrige :",
+      "langueDepart": "en"
+    }
+  ]
+}

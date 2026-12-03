@@ -1,0 +1,241 @@
+{
+  "id": "06_there_is_there_are_A1",
+  "activite": "grammaire",
+  "niveau": "A1",
+  "theme": "There is / There are (il y a) et some / any",
+  "themeOrdre": 6,
+  "ordre": 1,
+  "titre": "There is / There are (il y a) et some / any",
+  "description": "Décrire un lieu avec there is (singulier/indénombrable) et there are (pluriel), à la forme affirmative, négative et interrogative avec some/any.",
+  "consigne": "Réponds en anglais.",
+  "placeholder": "Écris la réponse en anglais...",
+  "cours": {
+    "titre": "Cours : There is / There are (il y a) et some / any",
+    "sections": [
+      {
+        "titre": "Singulier vs Pluriel",
+        "texte": "**There is (There's)** + nom singulier ou indénombrable (*There is a cat*, *There is some milk*). **There are** + nom pluriel (*There are two chairs*)."
+      },
+      {
+        "titre": "Négation et question avec some / any",
+        "texte": "Affirmatif : **some** (*There are some books*). Négatif et interrogatif : **any** (*There aren't any books*, *Are there any books?*)."
+      },
+      {
+        "titre": "Pièges fréquents",
+        "points": [
+          "Vérifie l'ordre des mots (auxiliaire, sujet, verbe, adverbes et pronoms).",
+          "Distinction entre forme de base, prétérit et participe passé pour les verbes irréguliers.",
+          "Attention aux faux amis syntaxiques entre le français et l'anglais."
+        ]
+      },
+      {
+        "titre": "À retenir",
+        "points": [
+          "Décrire un lieu avec there is (singulier/indénombrable) et there are (pluriel), à la forme affirmative, négative et interrogative avec some/any.",
+          "Relis la note explicative en cas d'hésitation."
+        ]
+      }
+    ]
+  },
+  "categories": [
+    {
+      "valeur": "there_be",
+      "label": "There is / There are",
+      "rappel": "Singulier/indénombrable → **There is** ; pluriel → **There are**.",
+      "rappelOral": "Utilise there is pour le singulier et there are pour le pluriel."
+    },
+    {
+      "valeur": "some_any",
+      "label": "Some et any",
+      "rappel": "**some** dans les phrases affirmatives ; **any** dans les négatives et interrogatives.",
+      "rappelOral": "Utilise some à l'affirmatif et any au négatif ou interrogatif."
+    },
+    {
+      "valeur": "traduction",
+      "label": "Traduction",
+      "rappel": "Applique la règle grammaticale de la fiche.",
+      "rappelOral": "Traduis la phrase en anglais."
+    },
+    {
+      "valeur": "correction",
+      "label": "Correction d'erreurs",
+      "rappel": "Repère et corrige l'irrégularité ou l'erreur syntaxique.",
+      "rappelOral": "Corrige l'erreur dans la phrase."
+    }
+  ],
+  "items": [
+    {
+      "depart": "… a supermarket near my house.",
+      "solution": "There is a supermarket near my house.",
+      "cat": "there_be",
+      "cible": "Complète avec There is ou There are :",
+      "langueDepart": "en",
+      "note": "a supermarket (singulier) → There is.",
+      "variantes": [
+        "There's a supermarket near my house."
+      ]
+    },
+    {
+      "depart": "… many tourists in summer.",
+      "solution": "There are many tourists in summer.",
+      "cat": "there_be",
+      "cible": "Complète avec There is ou There are :",
+      "langueDepart": "en",
+      "note": "many tourists (pluriel) → There are."
+    },
+    {
+      "depart": "There aren't … (some/any) apples left.",
+      "solution": "There aren't any apples left.",
+      "cat": "some_any",
+      "cible": "Choisis some ou any :",
+      "langueDepart": "en",
+      "note": "Phrase négative → any."
+    },
+    {
+      "depart": "… there … (some/any) water in the bottle?",
+      "solution": "Is there any water in the bottle?",
+      "cat": "some_any",
+      "cible": "Complète la question :",
+      "langueDepart": "en",
+      "note": "water (indénombrable) → Is there ; question → any."
+    },
+    {
+      "depart": "… (Is there / Are there) any good restaurants near the hotel?",
+      "solution": "Are there any good restaurants near the hotel?",
+      "cat": "there_be",
+      "cible": "Choisis Is there ou Are there :",
+      "langueDepart": "en",
+      "note": "restaurants (pluriel) → Are there."
+    },
+    {
+      "depart": "There … (be) a lot of traffic on the motorway this morning.",
+      "solution": "There is a lot of traffic on the motorway this morning.",
+      "cat": "there_be",
+      "cible": "Complète au présent :",
+      "langueDepart": "en",
+      "note": "traffic est indénombrable singulier → There is.",
+      "variantes": [
+        "There's a lot of traffic on the motorway this morning."
+      ]
+    },
+    {
+      "depart": "I'd like … (some / any) tea, please.",
+      "solution": "I'd like some tea, please.",
+      "cat": "some_any",
+      "cible": "Choisis some ou any :",
+      "langueDepart": "en",
+      "note": "Offre ou demande polie → some (même dans une question : Would you like some tea?)."
+    },
+    {
+      "depart": "There isn't … (some / any) sugar left in the bowl.",
+      "solution": "There isn't any sugar left in the bowl.",
+      "cat": "some_any",
+      "cible": "Choisis some ou any :",
+      "langueDepart": "en",
+      "note": "Phrase négative → any."
+    },
+    {
+      "depart": "There ___ a cat on the sofa.",
+      "solution": "There is a cat on the sofa.",
+      "cat": "there_be",
+      "cible": "Complète :",
+      "langueDepart": "en",
+      "variantes": [
+        "There's a cat on the sofa."
+      ]
+    },
+    {
+      "depart": "There ___ three chairs in the room.",
+      "solution": "There are three chairs in the room.",
+      "cat": "there_be",
+      "cible": "Complète :",
+      "langueDepart": "en"
+    },
+    {
+      "depart": "There ___ any milk in the fridge.",
+      "solution": "There isn't any milk in the fridge.",
+      "cat": "some_any",
+      "cible": "Complète au négatif :",
+      "langueDepart": "en",
+      "variantes": [
+        "There is not any milk in the fridge."
+      ]
+    },
+    {
+      "depart": "There ___ any buses after midnight.",
+      "solution": "There aren't any buses after midnight.",
+      "cat": "some_any",
+      "cible": "Complète au négatif :",
+      "langueDepart": "en",
+      "variantes": [
+        "There are not any buses after midnight."
+      ]
+    },
+    {
+      "depart": "___ there a post office near here?",
+      "solution": "Is there a post office near here?",
+      "cat": "there_be",
+      "cible": "Complète la question :",
+      "langueDepart": "en"
+    },
+    {
+      "depart": "___ there any letters for me?",
+      "solution": "Are there any letters for me?",
+      "cat": "there_be",
+      "cible": "Complète la question :",
+      "langueDepart": "en"
+    },
+    {
+      "depart": "I have ___ good news for you.",
+      "solution": "I have some good news for you.",
+      "cat": "some_any",
+      "cible": "Complète avec some ou any :",
+      "langueDepart": "en"
+    },
+    {
+      "depart": "Do you have ___ questions?",
+      "solution": "Do you have any questions?",
+      "cat": "some_any",
+      "cible": "Complète avec some ou any :",
+      "langueDepart": "en"
+    },
+    {
+      "depart": "Il y a deux fenêtres dans la chambre.",
+      "solution": "There are two windows in the bedroom.",
+      "cat": "traduction",
+      "cible": "Traduis en anglais :",
+      "langueDepart": "fr"
+    },
+    {
+      "depart": "Il n'y a pas de problème.",
+      "solution": "There is no problem.",
+      "cat": "traduction",
+      "cible": "Traduis en anglais :",
+      "langueDepart": "fr",
+      "variantes": [
+        "There isn't any problem."
+      ]
+    },
+    {
+      "depart": "There are a dog in the garden.",
+      "solution": "There is a dog in the garden.",
+      "cat": "correction",
+      "cible": "Corrige :",
+      "langueDepart": "en"
+    },
+    {
+      "depart": "There is two books on the desk.",
+      "solution": "There are two books on the desk.",
+      "cat": "correction",
+      "cible": "Corrige :",
+      "langueDepart": "en"
+    },
+    {
+      "depart": "There aren't some apples left.",
+      "solution": "There aren't any apples left.",
+      "cat": "correction",
+      "cible": "Corrige :",
+      "langueDepart": "en"
+    }
+  ]
+}
