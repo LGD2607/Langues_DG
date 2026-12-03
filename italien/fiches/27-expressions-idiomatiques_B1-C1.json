@@ -6,7 +6,7 @@
  "themeOrdre": 27,
  "ordre": 1,
  "titre": "Expressions idiomatiques et locutions verbales courantes",
- "description": "Maîtrise des expressions idiomatiques italiennes (avere voglia di, fare colpo, prendere in giro, non avere idea, in bocca al lupo) et de leur emploi en contexte.",
+ "description": "Maîtrise des expressions idiomatiques italiennes (avere voglia di, fare colpo, prendere in giro, non avere idea, in bocca al lupo, stare attento, dare una mano, ecc.) et de leur emploi en contexte familier et professionnel.",
  "consigne": "Réponds en italien.",
  "placeholder": "Écris la réponse en italien...",
  "cours": {
@@ -49,6 +49,132 @@
      ]
     },
     "astuce": "À *In bocca al lupo!* (« Dans la gueule du loup ! »), on répond traditionnellement ***Crepi (il lupo)!*** (ou *Grazie!* / *Viva il lupo!*)."
+   },
+   {
+    "titre": "Expressions du quotidien familier",
+    "tableau": {
+     "entetes": [
+      "Expression",
+      "Sens en français",
+      "Exemple en contexte"
+     ],
+     "lignes": [
+      [
+       "avere fretta",
+       "être pressé(e)",
+       "Scusa, ho fretta, devo prendere il treno."
+      ],
+      [
+       "avere sonno",
+       "avoir sommeil",
+       "Ho una fame da lupi, ma soprattutto ho sonno."
+      ],
+      [
+       "avere ragione / torto",
+       "avoir raison / tort",
+       "Hai ragione, sono stato io a sbagliare."
+      ],
+      [
+       "stare attento/a",
+       "faire attention",
+       "Stai attento a non dimenticare le chiavi!"
+      ],
+      [
+       "fare la spesa",
+       "faire les courses",
+       "Vado a fare la spesa, vuoi qualcosa?"
+      ],
+      [
+       "fare una passeggiata",
+       "faire une promenade",
+       "Che ne dici di fare una passeggiata al parco?"
+      ],
+      [
+       "dare una mano",
+       "donner un coup de main",
+       "Puoi darmi una mano con queste valigie?"
+      ],
+      [
+       "far finta di + inf.",
+       "faire semblant de",
+       "Ha fatto finta di non sentirmi."
+      ],
+      [
+       "venire in mente",
+       "venir à l'esprit",
+       "Non mi viene in mente il suo nome."
+      ],
+      [
+       "cascare dalle nuvole",
+       "tomber des nues",
+       "Quando l'ho saputo, sono cascato dalle nuvole."
+      ]
+     ]
+    },
+    "astuce": "*Avere fame da lupi* (= avoir une faim de loup) est l'équivalent exact de l'expression française. En italien, *lupo* revient souvent dans les expressions idiomatiques !"
+   },
+   {
+    "titre": "Expressions professionnelles et formelles",
+    "tableau": {
+     "entetes": [
+      "Expression",
+      "Sens en français",
+      "Exemple en contexte"
+     ],
+     "lignes": [
+      [
+       "essere d'accordo (con)",
+       "être d'accord (avec)",
+       "Sono d'accordo con la proposta del direttore."
+      ],
+      [
+       "avere a che fare con",
+       "avoir affaire à",
+       "Devi avere a che fare con il servizio clienti."
+      ],
+      [
+       "tenere a cuore",
+       "avoir à cœur, tenir à",
+       "Teniamo molto a cuore la soddisfazione del cliente."
+      ],
+      [
+       "mettersi in contatto con",
+       "prendre contact avec",
+       "Mi metto in contatto con il fornitore e Le faccio sapere."
+      ],
+      [
+       "avere intenzione di + inf.",
+       "avoir l'intention de",
+       "Abbiamo intenzione di rivedere la strategia entro fine anno."
+      ],
+      [
+       "venire a sapere (che)",
+       "apprendre, découvrir que",
+       "Sono venuto a sapere che la riunione è stata annullata."
+      ],
+      [
+       "essere in gamba",
+       "être compétent(e)",
+       "La nuova collega è davvero in gamba."
+      ],
+      [
+       "dare del Lei / del tu",
+       "vouvoyer / tutoyer",
+       "In ufficio diamo tutti del tu, anche al capo."
+      ],
+      [
+       "farsi vivo/a",
+       "donner des nouvelles",
+       "Fatti vivo quando hai finito il progetto."
+      ],
+      [
+       "essere nei guai",
+       "être dans les ennuis",
+       "Se non consegniamo in tempo, siamo nei guai."
+      ]
+     ]
+    },
+    "astuce": "En contexte professionnel, *dare del Lei* (vouvoiement) est la norme avec les clients et supérieurs. On passe au *tu* (*darsi del tu*) seulement après une invitation explicite."
    }
   ]
  },
@@ -56,14 +182,20 @@
   {
    "valeur": "locutions",
    "label": "Locutions courantes",
-   "rappel": "**avere voglia di, prendere in giro, fare a meno di, in bocca al lupo**.",
-   "rappelOral": "Utilise avere voglia di pour avoir envie, prendere in giro pour taquiner, et fare a meno di pour se passer de."
+   "rappel": "**avere voglia di, prendere in giro, fare a meno di, in bocca al lupo, stare attento, avere fretta, dare una mano, far finta di, venire in mente**.",
+   "rappelOral": "Utilise avere voglia di pour avoir envie, prendere in giro pour taquiner, fare a meno di pour se passer de, stare attento pour faire attention, et dare una mano pour aider."
   },
   {
    "valeur": "traduction",
    "label": "Traduction idiomatique",
-   "rappel": "Évite le mot-à-mot francophone (*avoir envie* → *avere voglia di*, *se passer de* → *fare a meno di*).",
-   "rappelOral": "Traduis les expressions figées par leur équivalent idiomatique italien."
+   "rappel": "Évite le mot-à-mot francophone (*avoir envie* → *avere voglia di*, *se passer de* → *fare a meno di*, *donner un coup de main* → *dare una mano*, *tomber des nues* → *cascare dalle nuvole*).",
+   "rappelOral": "Traduis les expressions figées par leur équivalent idiomatique italien, pas par une traduction littérale."
+  },
+  {
+   "valeur": "professionnel",
+   "label": "Registre professionnel",
+   "rappel": "**essere d'accordo, avere a che fare con, mettersi in contatto, tenere a cuore, venire a sapere, farsi vivo**.",
+   "rappelOral": "En contexte formel, utilise mettersi in contatto au lieu de chiamare, et essere d'accordo con au lieu de dire simplement sì."
   }
  ],
  "items": [
@@ -95,13 +227,209 @@
    "depart": "Tu te moques de moi ?",
    "solution": "Mi prendi in giro?",
    "cat": "traduction",
+   "cible": "Traduis en italien :",
+   "langueDepart": "fr",
+   "note": "prendere in giro : mi prendi in giro ?",
    "variantes": [
     "Stai prendendo in giro me?",
     "Mi stai prendendo in giro?"
-   ],
+   ]
+  },
+  {
+   "depart": "Scusa, ho (avoir fretta), il treno parte tra dieci minuti.",
+   "solution": "Scusa, ho fretta, il treno parte tra dieci minuti.",
+   "cat": "locutions",
+   "cible": "Complète avec la locution idiomatique :",
+   "langueDepart": "it",
+   "note": "avere fretta = être pressé(e). Attention : pas de préposition après fretta quand on ne précise pas vers quoi."
+  },
+  {
+   "depart": "Puoi (donner un coup de main) a mia madre con la spesa?",
+   "solution": "Puoi dare una mano a mia madre con la spesa?",
+   "cat": "locutions",
+   "cible": "Complète avec la locution idiomatique :",
+   "langueDepart": "it",
+   "note": "dare una mano = donner un coup de main. Se construit avec a + personne."
+  },
+  {
+   "depart": "Fais attention à ne pas oublier tes clés !",
+   "solution": "Stai attento a non dimenticare le chiavi!",
+   "cat": "traduction",
    "cible": "Traduis en italien :",
    "langueDepart": "fr",
-   "note": "prendere in giro : mi prendi in giro ?"
+   "note": "stare attento a + inf. = faire attention à ne pas.",
+   "variantes": [
+    "Stai attenta a non dimenticare le chiavi!",
+    "State attenti a non dimenticare le chiavi!"
+   ]
+  },
+  {
+   "depart": "Il a fait semblant de ne pas me voir.",
+   "solution": "Ha fatto finta di non vedermi.",
+   "cat": "traduction",
+   "cible": "Traduis en italien :",
+   "langueDepart": "fr",
+   "note": "far finta di + inf. = faire semblant de. Au passé : ha fatto finta di.",
+   "variantes": [
+    "Ha finto di non vedermi."
+   ]
+  },
+  {
+   "depart": "Son nom ne me vient pas à l'esprit.",
+   "solution": "Non mi viene in mente il suo nome.",
+   "cat": "traduction",
+   "cible": "Traduis en italien :",
+   "langueDepart": "fr",
+   "note": "venire in mente = venir à l'esprit. Se construit avec un COI (mi, ti, gli...).",
+   "variantes": [
+    "Il suo nome non mi viene in mente."
+   ]
+  },
+  {
+   "depart": "Quand je l'ai appris, je suis tombé des nues.",
+   "solution": "Quando l'ho saputo, sono cascato dalle nuvole.",
+   "cat": "traduction",
+   "cible": "Traduis en italien :",
+   "langueDepart": "fr",
+   "note": "cascare dalle nuvole = tomber des nues. Expression imagée identique en français.",
+   "variantes": [
+    "Quando l'ho saputo, sono rimasta di sasso."
+   ]
+  },
+  {
+   "depart": "Sono (être d'accord) con la nuova proposta del direttore.",
+   "solution": "Sono d'accordo con la nuova proposta del direttore.",
+   "cat": "professionnel",
+   "cible": "Complète avec la locution idiomatique :",
+   "langueDepart": "it",
+   "note": "essere d'accordo con = être d'accord avec. Accord au féminin : d'accordo (invariable)."
+  },
+  {
+   "depart": "Devi (avoir affaire à) il servizio clienti per questo problema.",
+   "solution": "Devi avere a che fare con il servizio clienti per questo problema.",
+   "cat": "professionnel",
+   "cible": "Complète avec la locution idiomatique :",
+   "langueDepart": "it",
+   "note": "avere a che fare con = avoir affaire à. Locution figée, ne pas traduire mot-à-mot."
+  },
+  {
+   "depart": "Je vais prendre contact avec le fournisseur et je vous tiens au courant.",
+   "solution": "Mi metto in contatto con il fornitore e Le faccio sapere.",
+   "cat": "professionnel",
+   "cible": "Traduis en italien (registre formel) :",
+   "langueDepart": "fr",
+   "note": "mettersi in contatto con = prendre contact avec. Faire sapere = tenir au courant (forme de politesse avec Le).",
+   "variantes": [
+    "Mi metto in contatto con il fornitore e Vi aggiorno."
+   ]
+  },
+  {
+   "depart": "Nous avons à cœur la satisfaction de nos clients.",
+   "solution": "Teniamo molto a cuore la soddisfazione dei nostri clienti.",
+   "cat": "professionnel",
+   "cible": "Traduis en italien (registre formel) :",
+   "langueDepart": "fr",
+   "note": "tenere a cuore = avoir à cœur. Très utilisé dans les communications d'entreprise."
+  },
+  {
+   "depart": "J'ai appris que la réunion a été annulée.",
+   "solution": "Sono venuto a sapere che la riunione è stata annullata.",
+   "cat": "professionnel",
+   "cible": "Traduis en italien :",
+   "langueDepart": "fr",
+   "note": "venire a sapere (che) = apprendre que. Passé composé : sono venuto/a a sapere.",
+   "variantes": [
+    "Sono venuta a sapere che la riunione è stata annullata."
+   ]
+  },
+  {
+   "depart": "La nouvelle collègue est vraiment compétente.",
+   "solution": "La nuova collega è davvero in gamba.",
+   "cat": "professionnel",
+   "cible": "Traduis en italien :",
+   "langueDepart": "fr",
+   "note": "essere in gamba = être compétent(e). Expression familière mais acceptée en contexte professionnel décontracté.",
+   "variantes": [
+    "La nuova collega è molto brava."
+   ]
+  },
+  {
+   "depart": "Donne-moi des nouvelles quand tu auras fini le projet.",
+   "solution": "Fammi vivo quando avrai finito il progetto.",
+   "cat": "professionnel",
+   "cible": "Traduis en italien :",
+   "langueDepart": "fr",
+   "note": "farsi vivo/a = donner des nouvelles. Impératif : fammi vivo (masc.) / fammi viva (fém.).",
+   "variantes": [
+    "Fatti vivo quando avrai finito il progetto.",
+    "Fammi sapere quando avrai finito il progetto."
+   ]
+  },
+  {
+   "depart": "Se non consegniamo in tempo, (nous sommes dans les ennuis).",
+   "solution": "Se non consegniamo in tempo, siamo nei guai.",
+   "cat": "locutions",
+   "cible": "Complète avec la locution idiomatique :",
+   "langueDepart": "it",
+   "note": "essere nei guai = être dans les ennuis. Très courant à l'oral."
+  },
+  {
+   "depart": "Ho (avoir très faim), mangiamo qualcosa?",
+   "solution": "Ho una fame da lupi, mangiamo qualcosa?",
+   "cat": "locutions",
+   "cible": "Complète avec l'expression idiomatique :",
+   "langueDepart": "it",
+   "note": "avere una fame da lupi = avoir une faim de loup. Expression imagée identique au français."
+  },
+  {
+   "depart": "Tu as raison, c'est moi qui ai eu tort.",
+   "solution": "Hai ragione, sono stato io a sbagliare.",
+   "cat": "locutions",
+   "cible": "Traduis en italien :",
+   "langueDepart": "fr",
+   "note": "avere ragione / torto = avoir raison / tort. Sono stato io a + inf. = c'est moi qui ai...",
+   "variantes": [
+    "Hai ragione, ho torto io.",
+    "Hai ragione, sono stata io a sbagliare."
+   ]
+  },
+  {
+   "depart": "Au bureau, on se tutoie tous, même le patron.",
+   "solution": "In ufficio diamo tutti del tu, anche al capo.",
+   "cat": "professionnel",
+   "cible": "Traduis en italien :",
+   "langueDepart": "fr",
+   "note": "dare del tu = tutoyer. Dare del Lei = vouvoyer. Expression figée avec del.",
+   "variantes": [
+    "In ufficio ci diamo tutti del tu, anche il capo."
+   ]
+  },
+  {
+   "depart": "Non (ne pas avoir la moindre idée) di dove abbia messo il passaporto.",
+   "solution": "Non ho idea di dove abbia messo il passaporto.",
+   "cat": "locutions",
+   "cible": "Complète avec la locution idiomatique :",
+   "langueDepart": "it",
+   "note": "non avere idea di + subjonctif = ne pas avoir la moindre idée de."
+  },
+  {
+   "depart": "Bonne chance pour l'entretien ! — Merci, croisons les doigts !",
+   "solution": "In bocca al lupo per il colloquio! — Crepi, incrociamo le dita!",
+   "cat": "traduction",
+   "cible": "Traduis en italien :",
+   "langueDepart": "fr",
+   "note": "In bocca al lupo / Crepi ! + incrociare le dita = croiser les doigts.",
+   "variantes": [
+    "In bocca al lupo per il colloquio! — Grazie, incrociamo le dita!"
+   ]
+  },
+  {
+   "depart": "Nous avons l'intention de réviser la stratégie avant la fin de l'année.",
+   "solution": "Abbiamo intenzione di rivedere la strategia entro fine anno.",
+   "cat": "professionnel",
+   "cible": "Traduis en italien (registre formel) :",
+   "langueDepart": "fr",
+   "note": "avere intenzione di + inf. = avoir l'intention de. Entro = avant (échéance)."
   }
  ]
 }
