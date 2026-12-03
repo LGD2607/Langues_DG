@@ -3,7 +3,7 @@
   "activite": "grammaire",
   "niveau": "B1-C1",
   "theme": "Expressions idiomatiques, locutions verbales et métaphores courantes_1",
-  "themeOrdre": 27_1,
+  "themeOrdre": 27.1,
   "ordre": 1,
   "titre": "Expressions idiomatiques et locutions verbales courantes",
   "description": "Maîtrise des expressions idiomatiques italiennes (avere voglia di, prendere in giro, non avere idea, in bocca al lupo, ecc.) et de leur emploi en contexte familier, professionnel, corporel, émotionnel et animalier.",
@@ -924,4 +924,7 @@
       "cat": "professionnel",
       "cible": "Traduis en italien (registre formel) :",
       "langueDepart": "fr",
-      "note": "fare il punto della situazione =
+      "note": "fare il punto della situazione = faire le point sur la situation."
+    }
+  ]
+}
