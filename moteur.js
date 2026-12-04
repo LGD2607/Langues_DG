@@ -14,6 +14,7 @@ const GITHUB_REPO  = CFG.githubRepo;
 const GITHUB_REF   = CFG.githubRef;
 function regexDossier(d){ return new RegExp("^" + d.replace(/[.*+?^${}()|[\]\\]/g, "\\$&") + "\\/[^/]+\\.json$", "i"); }
 
+// 1) Liste prioritaire de modèles gratuits (:free)
 const LISTE_MODELES_FREE_PAR_DEFAUT = [
     "mistralai/mistral-small-3.1-24b-instruct:free",
     "google/gemma-3-27b-it:free",
@@ -26,6 +27,22 @@ const LISTE_MODELES_FREE_PAR_DEFAUT = [
     "nvidia/nemotron-3.5-lightning:free",
     "openrouter/free"
 ];
+
+// 2) Candidats payants de secours : triés dynamiquement du moins cher au plus cher au moment de l'appel
+const LISTE_MODELES_PAYANTS_PAR_DEFAUT = [
+    "deepseek/deepseek-v4.1-flash",
+    "deepseek/deepseek-flash-latest",
+    "deepseek/deepseek-v4-flash",
+    "z-ai/glm-5.3-flash",
+    "google/gemini-2.5-flash-lite",
+    "openai/gpt-4o-mini"
+];
+
+// Plafond de sécurité strict (en $ par 1 million de tokens) pour éviter les mauvaises surprises
+const PLAFOND_PRIX_DEFAUT = {
+    maxPromptPer1M: 0.05,
+    maxCompletionPer1M: 0.15
+};
 
 const SOCLE_ITALIEN = [
   {
@@ -488,11 +505,17 @@ function verifier(){
 }
 
 // ============================================================================
-// DICTIONNAIRE, CONFIGURATION API & SÉQUENCE :FREE
+// DICTIONNAIRE, CONFIGURATION API & SÉQUENCE :FREE -> PAYANTS PAR COÛT ACTUEL
 // ============================================================================
 
 const CLE_TOKENS_STORAGE = "atelier_it_tokens_liste";
 const CLE_TOKEN_ACTIF_STORAGE = "atelier_it_token_actif_id";
+const URL_OPENROUTER = "https://openrouter.ai/api/v1/chat/completions";
+const URL_OPENROUTER_MODELS = "https://openrouter.ai/api/v1/models";
+const URL_HUGGINGFACE = "https://router.huggingface.co/v1/chat/completions";
+const MODELE_HF_PAR_DEFAUT = "meta-llama/Llama-3.3-70B-Instruct";
+
+let cacheCatalogueOpenRouter = { timestamp: 0, data: null };
 
 function obtenirListeModelesFree(){
     const txt = (document.getElementById("apiListeFreeTextarea")?.value || "").trim();
@@ -500,14 +523,90 @@ function obtenirListeModelesFree(){
     return txt.split(/\r?\n/).map(l => l.trim()).filter(Boolean);
 }
 
+async function recupererCatalogueOpenRouter(maxAgeMs = 60_000){
+    const maintenant = Date.now();
+    if(cacheCatalogueOpenRouter.data && (maintenant - cacheCatalogueOpenRouter.timestamp) < maxAgeMs){
+        return cacheCatalogueOpenRouter.data;
+    }
+    const r = await fetch(URL_OPENROUTER_MODELS, { cache: "no-store" });
+    if(!r.ok) throw new Error("Catalogue OpenRouter HTTP " + r.status);
+    const json = await r.json();
+    const data = Array.isArray(json?.data) ? json.data : [];
+    cacheCatalogueOpenRouter = { timestamp: maintenant, data };
+    return data;
+}
+
+function coutPondereToken(modeleObj, poidsEntree = 0.7, poidsSortie = 0.3){
+    const pPrompt = Number(modeleObj?.pricing?.prompt);
+    const pComp = Number(modeleObj?.pricing?.completion);
+    if(!Number.isFinite(pPrompt) || !Number.isFinite(pComp)) return Infinity;
+    return (pPrompt * poidsEntree) + (pComp * poidsSortie);
+}
+
+function estimerCoutAppelUsd(infoCout, usage){
+    if(!infoCout || !usage) return null;
+    const inTok = Number(usage.prompt_tokens) || 0;
+    const outTok = Number(usage.completion_tokens) || 0;
+    const pIn = infoCout.promptPer1M !== null ? (infoCout.promptPer1M / 1_000_000) : 0;
+    const pOut = infoCout.completionPer1M !== null ? (infoCout.completionPer1M / 1_000_000) : 0;
+    return (inTok * pIn) + (outTok * pOut);
+}
+
+async function trierModelesPayantsParCoutActuel(candidatsIds = LISTE_MODELES_PAYANTS_PAR_DEFAUT, {
+    maxPromptPer1M = PLAFOND_PRIX_DEFAUT.maxPromptPer1M,
+    maxCompletionPer1M = PLAFOND_PRIX_DEFAUT.maxCompletionPer1M
+} = {}){
+    const propres = [...new Set((candidatsIds || []).map(s => String(s || "").trim()).filter(s => s && !s.endsWith(":free") && s !== "openrouter/free"))];
+    if(!propres.length) return [];
+
+    try {
+        const catalogue = await recupererCatalogueOpenRouter();
+        const parId = new Map(catalogue.map(m => [m.id, m]));
+
+        const classes = propres
+            .map(id => {
+                const info = parId.get(id);
+                if(!info){
+                    return {
+                        id,
+                        promptPer1M: null,
+                        completionPer1M: null,
+                        score: Number.MAX_SAFE_INTEGER,
+                        connu: false
+                    };
+                }
+                const promptPer1M = Number(info.pricing?.prompt) * 1_000_000;
+                const completionPer1M = Number(info.pricing?.completion) * 1_000_000;
+                const valPrompt = Number.isFinite(promptPer1M) ? promptPer1M : Infinity;
+                const valComp = Number.isFinite(completionPer1M) ? completionPer1M : Infinity;
+                return {
+                    id,
+                    promptPer1M: Number.isFinite(valPrompt) ? Number(valPrompt.toFixed(5)) : null,
+                    completionPer1M: Number.isFinite(valComp) ? Number(valComp.toFixed(5)) : null,
+                    score: coutPondereToken(info),
+                    connu: true
+                };
+            })
+            .filter(item => {
+                if(!item.connu) return true;
+                if(item.promptPer1M !== null && item.promptPer1M > maxPromptPer1M) return false;
+                if(item.completionPer1M !== null && item.completionPer1M > maxCompletionPer1M) return false;
+                return true;
+            })
+            .sort((a, b) => a.score - b.score);
+
+        return classes;
+    } catch(_){
+        return propres.map(id => ({ id, promptPer1M: null, completionPer1M: null, score: Infinity, connu: false }));
+    }
+}
+
 async function actualiserModelesFree(){
     const st = document.getElementById("statutAutoFill") || document.getElementById("statutRapide");
     const dire = (t, c) => { if(st){ st.textContent = t; st.style.color = c || "#333"; } };
     dire("Récupération de la liste des modèles gratuits…", "#003366");
     try {
-        const r = await fetch("https://openrouter.ai/api/v1/models");
-        if(!r.ok) throw new Error("HTTP " + r.status);
-        const data = (await r.json()).data || [];
+        const data = await recupererCatalogueOpenRouter(0);
         const libres = data.filter(m => Number(m.pricing?.prompt) === 0 && Number(m.pricing?.completion) === 0 && (m.context_length || 0) >= 8000 && m.id !== "openrouter/free");
         const ps = m => m.supported_parameters || [];
         libres.sort((a, b) => (ps(a).includes("reasoning") ? 1 : 0) - (ps(b).includes("reasoning") ? 1 : 0)
@@ -527,10 +626,6 @@ function reinitialiserListeFree(){
     if(ta) ta.value = LISTE_MODELES_FREE_PAR_DEFAUT.join("\n");
     sauvegarderConfigApi();
 }
-
-const URL_OPENROUTER = "https://openrouter.ai/api/v1/chat/completions";
-const URL_HUGGINGFACE = "https://router.huggingface.co/v1/chat/completions";
-const MODELE_HF_PAR_DEFAUT = "meta-llama/Llama-3.3-70B-Instruct";
 
 function deduireUrlDepuisToken(token){
     const t = (token || "").trim();
@@ -722,34 +817,38 @@ function extraireObjetJsonDepuisTexte(texteBrut){
     const candidat = (fin > debut) ? propre.slice(debut, fin + 1) : propre.slice(debut);
     try { return JSON.parse(candidat); }
     catch(e){
-        const reparee = JSON.parse(reparerJsonTronque(propre.slice(debut)));   // réponse coupée : on récupère les champs déjà écrits
+        const reparee = JSON.parse(reparerJsonTronque(propre.slice(debut)));
         if(!reparee.mot_it && !reparee.traduction_fr) throw new Error("JSON tronqué sans les champs essentiels");
         return reparee;
     }
 }
 
-async function appelerUnModele(apiUrl, token, modele, promptComplet){
+async function appelerUnModele(apiUrl, token, modele, promptComplet, options = {}){
     apiUrl = String(apiUrl || "").trim().replace(/^http:\/\//i, "https://").replace(/\/+$/, "");
     token = String(token || "").replace(/\s+/g, "");
+    const isOpenRouter = apiUrl.includes("openrouter.ai");
     const headers = {
         "Content-Type": "application/json",
         "Authorization": `Bearer ${token}`
     };
-    if(apiUrl.includes("openrouter.ai")){
+    if(isOpenRouter){
         headers["HTTP-Referer"] = window.location.origin && window.location.origin !== "null" ? window.location.origin : "https://localhost";
         headers["X-Title"] = CFG.nomApp;
     }
 
+    const body = {
+        model: modele,
+        messages: [{ role: "user", content: promptComplet }],
+        temperature: 0.2,
+        max_tokens: 900,
+        ...(isOpenRouter ? { reasoning: { effort: "none" } } : {}),
+        ...(isOpenRouter && options.providerConfig ? { provider: options.providerConfig } : {})
+    };
+
     const resp = await fetch(apiUrl, {
         method: "POST",
         headers,
-        body: JSON.stringify({
-            model: modele,
-            messages: [{ role: "user", content: promptComplet }],
-            temperature: 0.2,
-            max_tokens: 1800,
-            ...(apiUrl.includes("openrouter.ai") ? { reasoning: { effort: "low" } } : {})
-        })
+        body: JSON.stringify(body)
     });
 
     const corpsTexte = await resp.text();
@@ -768,26 +867,116 @@ async function appelerUnModele(apiUrl, token, modele, promptComplet){
     if(!(typeof msg.content === "string" && msg.content.trim()) && !texte.includes("{")) throw new Error("modèle de raisonnement : réponse vide ou coupée (essayez un autre modèle)");
 
     if(!texte || !String(texte).trim()) throw new Error("Réponse vide du modèle");
-    return extraireObjetJsonDepuisTexte(String(texte));
+
+    const usedModel = data.model || modele;
+    const usedProvider = data.provider || data?.choices?.[0]?.provider || data.x_openrouter_provider || (isOpenRouter ? "OpenRouter" : nomFournisseur(apiUrl));
+    const isPaid = !String(usedModel).endsWith(":free") && usedModel !== "openrouter/free";
+    const coutEstimeUsd = isPaid ? estimerCoutAppelUsd(options.infoCout, data?.usage) : 0;
+
+    console.log("[Atelier IT · Appel IA]", {
+        modeleDemande: modele,
+        modeleUtilise: usedModel,
+        fournisseur: usedProvider,
+        tarif: isPaid ? "PAYANT" : "GRATUIT (:free)",
+        coutEstimeUsd: coutEstimeUsd !== null ? `$${coutEstimeUsd.toFixed(7)}` : "n/a",
+        finishReason: data?.choices?.[0]?.finish_reason ?? null,
+        usage: data?.usage ?? null
+    });
+
+    return {
+        objet: extraireObjetJsonDepuisTexte(String(texte)),
+        meta: {
+            modeleUtilise: usedModel,
+            fournisseur: usedProvider,
+            isPaid,
+            coutEstimeUsd,
+            finishReason: data?.choices?.[0]?.finish_reason ?? null,
+            usage: data?.usage ?? null
+        }
+    };
 }
 
-function construireCandidatsOrdonnes(modelePrincipal, fallbackAuto){
-    const listeFree = obtenirListeModelesFree();
+async function construireCandidatsOrdonnes(modelePrincipal, fallbackAuto, {
+    maxPromptPer1M = PLAFOND_PRIX_DEFAUT.maxPromptPer1M,
+    maxCompletionPer1M = PLAFOND_PRIX_DEFAUT.maxCompletionPer1M
+} = {}){
     const urlActuelle = (document.getElementById("apiUrlInput").value || "");
-    if(!fallbackAuto || !urlActuelle.includes("openrouter.ai")) return [modelePrincipal];
-    const fusion = [modelePrincipal, ...listeFree];
-    return fusion.filter((m, idx) => m && fusion.indexOf(m) === idx);
+    if(!urlActuelle.includes("openrouter.ai")){
+        return [{ id: modelePrincipal, estPayant: false, infoCout: null }];
+    }
+
+    const listeFree = obtenirListeModelesFree();
+    const principalEstFree = !modelePrincipal || modelePrincipal.endsWith(":free") || modelePrincipal === "openrouter/free";
+
+    if(!fallbackAuto){
+        return [{ id: modelePrincipal, estPayant: !principalEstFree, infoCout: null }];
+    }
+
+    const payantsTries = await trierModelesPayantsParCoutActuel(
+        [...LISTE_MODELES_PAYANTS_PAR_DEFAUT, ...(!principalEstFree ? [modelePrincipal] : [])],
+        { maxPromptPer1M, maxCompletionPer1M }
+    );
+
+    if(payantsTries.length){
+        console.log(
+            "[Atelier IT · Payants triés par coût actuel]",
+            payantsTries.map(p => `${p.id} (${p.promptPer1M ?? "?"}$ / ${p.completionPer1M ?? "?"}$ / 1M)`)
+        );
+    }
+
+    const fusion = [];
+    const vus = new Set();
+    const ajouter = (id, estPayant, infoCout = null) => {
+        if(!id || vus.has(id)) return;
+        vus.add(id);
+        fusion.push({ id, estPayant, infoCout });
+    };
+
+    // 1) D'abord le modèle gratuit choisi s'il est :free / openrouter/free
+    if(principalEstFree && modelePrincipal){
+        ajouter(modelePrincipal, false, null);
+    }
+    // 2) Puis toute la liste gratuite
+    for(const mFree of listeFree){
+        ajouter(mFree, false, null);
+    }
+    // 3) Enfin les modèles payants triés du moins cher au plus cher au moment de l'appel
+    for(const p of payantsTries){
+        ajouter(p.id, true, p);
+    }
+
+    return fusion;
 }
 
-async function executerAvecSequenceFree(apiUrl, token, candidats, promptComplet, delaiMs, onEtape){
+async function executerAvecSequenceFree(apiUrl, token, candidats, promptComplet, delaiMs, onEtape, prixOpts = {}){
     let derniereErreur = null;
     const erreurs = [];
+    const maxPromptPer1M = prixOpts.maxPromptPer1M ?? PLAFOND_PRIX_DEFAUT.maxPromptPer1M;
+    const maxCompletionPer1M = prixOpts.maxCompletionPer1M ?? PLAFOND_PRIX_DEFAUT.maxCompletionPer1M;
+
     for(let i = 0; i < candidats.length; i++){
-        const modele = candidats[i];
-        if(onEtape) onEtape(i + 1, candidats.length, modele);
+        const cand = typeof candidats[i] === "string"
+            ? { id: candidats[i], estPayant: !candidats[i].endsWith(":free") && candidats[i] !== "openrouter/free", infoCout: null }
+            : candidats[i];
+        const modele = cand.id;
+        if(onEtape) onEtape(i + 1, candidats.length, modele, cand);
+
+        const providerConfig = cand.estPayant
+            ? {
+                allow_fallbacks: true,
+                max_price: {
+                    prompt: maxPromptPer1M,
+                    completion: maxCompletionPer1M
+                }
+            }
+            : { allow_fallbacks: true };
+
         try {
-            const resultat = await appelerUnModele(apiUrl, token, modele, promptComplet);
-            return { resultat, modeleUtilise: modele };
+            const { objet: resultat, meta } = await appelerUnModele(apiUrl, token, modele, promptComplet, {
+                providerConfig,
+                infoCout: cand.infoCout
+            });
+            return { resultat, modeleUtilise: meta.modeleUtilise || modele, meta };
         } catch(err){
             derniereErreur = err;
             erreurs.push(`${modele} → ${err.message}`);
@@ -798,6 +987,12 @@ async function executerAvecSequenceFree(apiUrl, token, candidats, promptComplet,
     }
     if(erreurs.length > 1) throw new Error(erreurs.slice(0, 3).join(" | ") + (erreurs.length > 3 ? ` | (+${erreurs.length - 3} autres)` : ""));
     throw derniereErreur || new Error("Aucun modèle disponible");
+}
+
+function formaterInfoTarif(meta){
+    if(!meta.isPaid) return "gratuit · $0";
+    const coutTxt = typeof meta.coutEstimeUsd === "number" ? ` · estimé ~$${meta.coutEstimeUsd.toFixed(6)}` : "";
+    return `payant${coutTxt}`;
 }
 
 async function testerConnexionApi(){
@@ -815,9 +1010,9 @@ async function testerConnexionApi(){
     statut.textContent = `Test de connexion avec « ${modele} »...`;
 
     try {
-        const res = await appelerUnModele(apiUrl, token, modele, 'Réponds UNIQUEMENT par {"ok":"bonjour"}');
+        const { objet: res, meta } = await appelerUnModele(apiUrl, token, modele, 'Réponds UNIQUEMENT par {"ok":"bonjour"}');
         statut.style.color = "#0b6e29";
-        statut.textContent = `Connexion OK avec « ${modele} » (réponse : ${res.ok || "valide"}).`;
+        statut.textContent = `Connexion OK avec « ${meta.modeleUtilise} » (${meta.fournisseur}, ${formaterInfoTarif(meta)} · réponse : ${res.ok || "valide"}).`;
     } catch(err){
         statut.style.color = "#b00000";
         statut.textContent = `Échec du test (${modele}) → ${err.message}`;
@@ -832,25 +1027,26 @@ async function testerSequenceFree(){
 
     if(!token){ statut.style.color = "#b00000"; statut.textContent = "Renseigne d'abord une clé API."; return; }
     sauvegarderConfigApi();
-    const sequence = obtenirListeModelesFree();
+    const sequence = await construireCandidatsOrdonnes("openrouter/free", true);
 
     try {
-        const { modeleUtilise } = await executerAvecSequenceFree(
+        const { modeleUtilise, meta } = await executerAvecSequenceFree(
             apiUrl,
             token,
             sequence,
             'Réponds UNIQUEMENT par {"ok":"pret"}',
             delaiMs,
-            (idx, total, m) => {
+            (idx, total, m, cand) => {
                 statut.style.color = "#003366";
-                statut.textContent = `Test séquence :free (${idx}/${total}) → ${m}...`;
+                const tag = cand?.estPayant ? "payant éco" : "gratuit";
+                statut.textContent = `Test séquence (${idx}/${total}, ${tag}) → ${m}...`;
             }
         );
         document.getElementById("apiModelInput").value = modeleUtilise;
         synchroniserSelectAvecModele(modeleUtilise);
         sauvegarderConfigApi();
         statut.style.color = "#0b6e29";
-        statut.textContent = `Modèle fonctionnel trouvé : « ${modeleUtilise} » (sélectionné).`;
+        statut.textContent = `Modèle fonctionnel trouvé : « ${modeleUtilise} » (${meta.fournisseur}, ${formaterInfoTarif(meta)}).`;
     } catch(err){
         statut.style.color = "#b00000";
         statut.textContent = `Aucun modèle de la séquence n'a répondu (${sequence.length} testés). Dernière erreur → ${err.message}`;
@@ -876,23 +1072,24 @@ async function preremplirFicheAuto(){
     sauvegarderConfigApi();
     const dico = obtenirOuCreerDictionnairePerso();
     const listeCats = dico.categories.map(c => c.valeur).join(", ");
-    const promptComplet = `Réponds UNIQUEMENT avec un objet JSON valide (sans markdown) :
+    const promptComplet = `JSON uniquement (sans markdown) :
 {"mot_it":"...","traduction_fr":"...","categorie_suggeree":"${listeCats}","sous_categorie_suggeree":"","phrase_it":"...","phrase_fr":"...","accords":"","irreguliers_conjugaison":"","est_irregulier":false,"note":""}
-Entrée : "${motSaisi}" | Direction : ${sens}
+Mot : "${motSaisi}" | Sens : ${sens}
 ${consignePromptLangue()}`;
 
-    const candidats = construireCandidatsOrdonnes(modelePrincipal, fallbackAuto);
+    const candidats = await construireCandidatsOrdonnes(modelePrincipal, fallbackAuto);
 
     try {
-        const { resultat: fiche, modeleUtilise } = await executerAvecSequenceFree(
+        const { resultat: fiche, modeleUtilise, meta } = await executerAvecSequenceFree(
             apiUrl,
             token,
             candidats,
             promptComplet,
             delaiMs,
-            (idx, total, m) => {
+            (idx, total, m, cand) => {
                 statut.style.color = "#003366";
-                statut.textContent = `Essai ${idx}/${total} via ${m}...`;
+                const tag = cand?.estPayant ? "payant éco" : "gratuit";
+                statut.textContent = `Essai ${idx}/${total} (${tag}) via ${m}...`;
             }
         );
 
@@ -914,7 +1111,7 @@ ${consignePromptLangue()}`;
             sauvegarderConfigApi();
         }
         statut.style.color = "#0b6e29";
-        statut.textContent = `Fiche préremplie avec « ${modeleUtilise} ».`;
+        statut.textContent = `Fiche préremplie avec « ${modeleUtilise} » (${meta.fournisseur}, ${formaterInfoTarif(meta)}).`;
     } catch(err){
         statut.style.color = "#b00000";
         statut.textContent = `Échec après ${candidats.length} modèle(s) → ${err.message}`;
@@ -1077,13 +1274,13 @@ async function completerEnAttente(){
     if(!token){ statutRapide("Renseigne d'abord une clé API (section « Ajouter un mot »).", "#b00000"); return; }
     const fallbackAuto = Boolean(document.getElementById("apiFallbackAuto")?.checked);
     const delaiMs = Number(document.getElementById("apiDelaiFallback")?.value || "1000");
-    const candidats = construireCandidatsOrdonnes(modeleActuelSaisi(), fallbackAuto);
+    const candidats = await construireCandidatsOrdonnes(modeleActuelSaisi(), fallbackAuto);
     const listeCats = dico.categories.map(c => c.valeur).join(", ");
     let ok = 0, ko = 0, derniereErr = "";
     for(let k = 0; k < liste.length; k++){
         const it = liste[k];
         statutRapide(`Complétion ${k + 1}/${liste.length} : ${it.mot}…`, "#003366");
-        const prompt = `Réponds UNIQUEMENT avec un objet JSON valide (sans markdown) :
+        const prompt = `JSON uniquement (sans markdown) :
 {"mot_it":"...","traduction_fr":"...","categorie_suggeree":"${listeCats}","sous_categorie_suggeree":"","phrase_it":"...","phrase_fr":"...","accords":"","irreguliers_conjugaison":"","est_irregulier":false,"note":""}
 ${consignePromptLangue()}
 Entrée : "${it.mot}"`;
@@ -1271,7 +1468,7 @@ window.addEventListener("online", syncGist);
 const ART_MOTS = new RegExp("^(" + CFG.articles.join("|") + ")\\s+", "i");
 const ART_APOS = new RegExp("^(" + CFG.articlesApos.join("|") + ")['’]\\s*", "i");
 function consignePromptLangue(){
-    return `Les champs mot_it et phrase_it sont en ${CFG.nomLangue} (langue étudiée) ; traduction_fr et phrase_fr sont en français. Si l'entrée est en français, donne sa traduction en ${CFG.nomLangue} dans mot_it ; si elle est en ${CFG.nomLangue}, donne la traduction française. ${CFG.promptExtra}`.trim();
+    return `Champs mot_it et phrase_it en ${CFG.nomLangue} ; traduction_fr et phrase_fr en français. Si entrée FR -> IT dans mot_it ; si ${CFG.nomLangue} -> FR dans traduction_fr. ${CFG.promptExtra}`.trim();
 }
 function articleRetire(t){
     return String(t == null ? "" : t).trim().replace(ART_APOS, "").replace(ART_MOTS, "");
