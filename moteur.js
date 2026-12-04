@@ -1812,6 +1812,64 @@ function ouvrirSelecteurFiches(){
     sel.parentNode.insertBefore(b, sel.nextSibling);
 })();
 
+// --- Export vers Anki (fichier texte avec tabulations, type de note « Basique (et carte inversée) »)
+const CLE_ANKI = CFG.prefixeLangue + "anki_exportes";
+function lireAnkiExportes(){ try { return JSON.parse(localStorage.getItem(CLE_ANKI) || "{}"); } catch(e){ return {}; } }
+function champAnki(t){ return String(t == null ? "" : t).replace(/\t/g, " ").replace(/\r?\n/g, " "); }
+function noteAnki(i){
+    const e = x => esc(champAnki(x));
+    let recto = `<b>${e(i.mot)}</b>`;
+    if(i.phrase) recto += `<br><i>${e(i.phrase)}</i>`;
+    const gram = [i.accords, i.irreguliersConjugaison].filter(Boolean).join(" • ");
+    if(gram) recto += `<br><small>${e(gram)}</small>`;
+    if(i.note) recto += `<br><small>${e(i.note)}</small>`;
+    let verso = `<b>${e(i.traduction)}</b>`;
+    if(i.traductionPhrase) verso += `<br><i>${e(i.traductionPhrase)}</i>`;
+    const tags = [CFG.nomLangue, i.cat, i.irreg ? "irregulier" : ""].filter(Boolean).map(t => String(t).replace(/\s+/g, "_")).join(" ");
+    return [recto, verso, tags].join("\t");
+}
+function motsPourAnki(tout){
+    const deja = lireAnkiExportes();
+    return obtenirOuCreerDictionnairePerso().items.filter(i => !i.aCompleter && i.mot && i.traduction && (tout || !deja[i.id]));
+}
+function rendrePanneauAnki(msg){
+    const nNouveaux = motsPourAnki(false).length, nTotal = motsPourAnki(true).length;
+    const nomPaquet = CFG.nomLangue.charAt(0).toUpperCase() + CFG.nomLangue.slice(1);
+    document.getElementById("panneauAnki").innerHTML = `<div class="carte-dico cd-attente">
+<div class="cd-meta"><b>Export vers Anki</b> · ${nNouveaux} mot(s) pas encore exporté(s), ${nTotal} au total</div>
+${msg ? `<div style="margin:6px 0;color:#0b6e29;">${esc(msg)}</div>` : ""}
+<button type="button" data-anki="nouveaux"${nNouveaux ? "" : " disabled"}>Exporter les nouveaux (${nNouveaux})</button>
+<button type="button" data-anki="tout">Tout exporter (${nTotal})</button>
+<div class="cd-note" style="margin-top:8px;">Dans Anki (PC) : <b>Fichier → Importer</b>, choisissez le fichier. <b>Type de note</b> : « Basique (et carte inversée) » (Basic and reversed card). <b>Paquet</b> : « ${esc(nomPaquet)} » (à créer au premier import). Cochez « Autoriser le HTML dans les champs » si ce n'est pas déjà fait, puis <b>Importer</b>. Chaque mot donne 2 cartes : ${esc(CFG.nomLangue)} → français et français → ${esc(CFG.nomLangue)}.</div></div>`;
+}
+function telechargerAnki(tout){
+    const l = motsPourAnki(tout);
+    if(!l.length){ rendrePanneauAnki("Rien de nouveau à exporter."); return; }
+    const texte = "#separator:tab\n#html:true\n#tags column:3\n" + l.map(noteAnki).join("\n") + "\n";
+    const blob = new Blob([texte], { type: "text/plain;charset=utf-8" });
+    const a = document.createElement("a");
+    a.href = URL.createObjectURL(blob);
+    a.download = `anki_${CFG.nomLangue}_${new Date().toISOString().slice(0, 10)}.txt`;
+    document.body.appendChild(a); a.click(); a.remove();
+    setTimeout(() => URL.revokeObjectURL(a.href), 2000);
+    const deja = lireAnkiExportes();
+    l.forEach(i => { deja[i.id] = Date.now(); });
+    try { localStorage.setItem(CLE_ANKI, JSON.stringify(deja)); } catch(e){}
+    rendrePanneauAnki(`${l.length} mot(s) exporté(s) : fichier ${a.download}.`);
+}
+(function installerExportAnki(){
+    const barre = document.querySelector("#vueDico .dico-outils"), apres = document.getElementById("panneauDoublons");
+    if(!barre || !apres) return;
+    const b = document.createElement("button");
+    b.type = "button"; b.className = "btn-mini"; b.textContent = "🎴 Anki";
+    b.onclick = () => { const p = document.getElementById("panneauAnki"); if(p.style.display === "block"){ p.style.display = "none"; } else { rendrePanneauAnki(); p.style.display = "block"; } };
+    barre.appendChild(b);
+    const p = document.createElement("div");
+    p.id = "panneauAnki"; p.style.display = "none";
+    p.addEventListener("click", e => { const x = e.target.closest("[data-anki]"); if(x) telechargerAnki(x.dataset.anki === "tout"); });
+    apres.after(p);
+})();
+
 function initialiserApplication(){
     fiches = SOCLE_FICHES_DEFAUT.map(normaliserFicheJson).filter(Boolean);
     chargerLocal();
