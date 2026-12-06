@@ -1021,6 +1021,17 @@ function ouvrirFormulaireAjoutDico(){
     toggleDrawer("ajoutDicoBox");
 }
 
+function creerSousCategorieInteractive(dico, catVal){
+    const catObj = (dico.categories || []).find(c => c.valeur === catVal);
+    if(!catObj) return "";
+    const nom = prompt(`Nouvelle sous-catégorie dans « ${catObj.label} » :`);
+    if(!nom || !nom.trim()) return "";
+    const { sousCat } = assurerCategorieEtSousCat(dico, catVal, nom.trim());
+    dicoModifie = true;
+    sauverLocal();
+    return sousCat;
+}
+
 function actualiserSelectSousCatFormulaire(sousSel = null){
     const dico = obtenirOuCreerDictionnairePerso();
     const cat = dico.categories.find(c => c.valeur === document.getElementById("dicoCat").value);
@@ -1031,8 +1042,19 @@ function actualiserSelectSousCatFormulaire(sousSel = null){
         o.value = sc.valeur; o.textContent = sc.label;
         sel.appendChild(o);
     });
+    const optNew = document.createElement("option");
+    optNew.value = "__NOUVELLE__"; optNew.textContent = "+ Nouvelle sous-catégorie…";
+    sel.appendChild(optNew);
     if(sousSel) sel.value = sousSel;
 }
+
+document.getElementById("dicoSousCat")?.addEventListener("change", e => {
+    if(e.target.value !== "__NOUVELLE__") return;
+    const dico = obtenirOuCreerDictionnairePerso();
+    const catVal = document.getElementById("dicoCat").value;
+    const creee = creerSousCategorieInteractive(dico, catVal);
+    actualiserSelectSousCatFormulaire(creee || "");
+});
 
 function ajouterEntreeDictionnaire(){
     const mot = document.getElementById("dicoMotIt").value.trim();
@@ -1506,11 +1528,19 @@ function rendreDico(){
     document.getElementById("nbDoublons").textContent = String(groupesDoublons().length);
     const MAX = 200;
     const optsCat = sel => dico.categories.map(c => `<option value="${esc(c.valeur)}"${c.valeur === sel ? " selected" : ""}>${esc(c.label)}</option>`).join("");
+    const optsSousCat = (catVal, subSel) => {
+        const catObj = dico.categories.find(c => c.valeur === catVal);
+        const subs = catObj?.sousCategories || [];
+        return `<option value="">(Sous-catégorie)</option>` +
+            subs.map(sc => `<option value="${esc(sc.valeur)}"${sc.valeur === subSel ? " selected" : ""}>${esc(sc.label)}</option>`).join("") +
+            `<option value="__NOUVELLE__">+ Nouvelle sous-catégorie…</option>`;
+    };
     const carte = (i, enAttente) => {
         if(i.id === idEdition) return `<div class="carte-dico" data-id="${esc(i.id)}">
 <input data-f="mot" value="${esc(i.mot)}" placeholder="Mot (${CFG.nomLangue})">
 <input data-f="traduction" value="${esc(i.traduction)}" placeholder="Traduction (français)">
 <select data-f="cat">${optsCat(i.cat)}</select>
+<select data-f="sousCat">${optsSousCat(i.cat, i.sousCat)}</select>
 <input data-f="accords" value="${esc(i.accords || "")}" placeholder="Accords / Genre / Pluriel">
 <input data-f="phrase" value="${esc(i.phrase)}" placeholder="Phrase d'exemple">
 <input data-f="traductionPhrase" value="${esc(i.traductionPhrase)}" placeholder="Traduction de la phrase">
@@ -1521,7 +1551,7 @@ function rendreDico(){
         if(enAttente) return `<div class="carte-dico cd-attente" data-id="${esc(i.id)}"><div class="cd-it">${esc(i.mot)} ${actions}</div><div class="cd-meta">À compléter · noté le ${esc(i.dateAjout || "?")}</div></div>`;
         return `<div class="carte-dico" data-id="${esc(i.id)}"><div class="cd-it">${esc(i.mot)} <button type="button" data-parler="mot">🔊</button> ${actions}</div>
 <div class="cd-fr">${esc(i.traduction)}</div>
-<div class="cd-meta"><select data-cat="1">${optsCat(i.cat)}</select>${i.dateAjout ? " · " + esc(i.dateAjout) : ""}${i.accords ? " · " + esc(i.accords) : ""}</div>
+<div class="cd-meta"><select data-cat="1">${optsCat(i.cat)}</select> <select data-souscat="1">${optsSousCat(i.cat, i.sousCat)}</select>${i.dateAjout ? " · " + esc(i.dateAjout) : ""}${i.accords ? " · " + esc(i.accords) : ""}</div>
 ${i.phrase ? `<div class="cd-phrase">${esc(i.phrase)} <button type="button" data-parler="phrase">🔊</button>${i.traductionPhrase ? `<br><span style="font-style:normal;color:#555;">${esc(i.traductionPhrase)}</span>` : ""}</div>` : ""}
 ${i.irreguliersConjugaison ? `<div class="cd-note">Irrégulier : ${esc(i.irreguliersConjugaison)}</div>` : ""}${i.note ? `<div class="cd-note">${esc(i.note)}</div>` : ""}</div>`;
     };
@@ -1564,12 +1594,46 @@ document.getElementById("dicoListe").addEventListener("click", e => {
     c.classList.toggle("revele");
 });
 document.getElementById("dicoListe").addEventListener("change", e => {
-    const sel = e.target.closest("select[data-cat]");
-    if(!sel) return;
-    const it = obtenirOuCreerDictionnairePerso().items.find(x => x.id === sel.closest(".carte-dico").dataset.id);
+    const carteEl = e.target.closest(".carte-dico");
+    if(!carteEl) return;
+    const dico = obtenirOuCreerDictionnairePerso();
+    const it = dico.items.find(x => x.id === carteEl.dataset.id);
     if(!it) return;
-    it.cat = sel.value; it.sousCat = ""; it.maj = Date.now(); dicoModifie = true;
-    sauverLocal();
+
+    const selCat = e.target.closest("select[data-cat]");
+    if(selCat){
+        it.cat = selCat.value; it.sousCat = ""; it.maj = Date.now(); dicoModifie = true;
+        sauverLocal(); rendreDico();
+        return;
+    }
+    const selSous = e.target.closest("select[data-souscat]");
+    if(selSous){
+        let val = selSous.value;
+        if(val === "__NOUVELLE__") val = creerSousCategorieInteractive(dico, it.cat);
+        it.sousCat = val; it.maj = Date.now(); dicoModifie = true;
+        sauverLocal(); rendreDico();
+        return;
+    }
+    const selEditCat = e.target.closest('select[data-f="cat"]');
+    if(selEditCat){
+        const selEditSous = carteEl.querySelector('select[data-f="sousCat"]');
+        if(selEditSous){
+            const catObj = dico.categories.find(c => c.valeur === selEditCat.value);
+            selEditSous.innerHTML = `<option value="">(Sous-catégorie)</option>` +
+                (catObj?.sousCategories || []).map(sc => `<option value="${esc(sc.valeur)}">${esc(sc.label)}</option>`).join("") +
+                `<option value="__NOUVELLE__">+ Nouvelle sous-catégorie…</option>`;
+        }
+        return;
+    }
+    const selEditSous = e.target.closest('select[data-f="sousCat"]');
+    if(selEditSous && selEditSous.value === "__NOUVELLE__"){
+        const catActuelle = carteEl.querySelector('select[data-f="cat"]')?.value || it.cat;
+        const val = creerSousCategorieInteractive(dico, catActuelle);
+        const catObj = dico.categories.find(c => c.valeur === catActuelle);
+        selEditSous.innerHTML = `<option value="">(Sous-catégorie)</option>` +
+            (catObj?.sousCategories || []).map(sc => `<option value="${esc(sc.valeur)}"${sc.valeur === val ? " selected" : ""}>${esc(sc.label)}</option>`).join("") +
+            `<option value="__NOUVELLE__">+ Nouvelle sous-catégorie…</option>`;
+    }
 });
 
 // --- Mode écoute (voiture)
