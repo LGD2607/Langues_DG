@@ -792,7 +792,7 @@ async function appelerUnModele(apiUrl, token, modele, promptComplet){
         if(c.total >= plafond) throw new Error(`plafond de dépense atteint (${fmtCout(c.total)} sur ${plafond} $)`);
         if(usageRun.echecsPayants >= 2) throw new Error("2 échecs payants dans cette série : arrêt pour limiter les frais");
     }
-    const essais = !urlOr ? [null] : (payant ? [{ effort: "none" }, { effort: "minimal" }, null] : [{ effort: "low" }, null]);
+    const essais = !urlOr ? [null] : [{ effort: "none", exclude: true }, { effort: "none" }, null];
     let resp, corpsTexte;
     for(const r of essais){
         resp = await fetch(apiUrl, {
@@ -802,7 +802,7 @@ async function appelerUnModele(apiUrl, token, modele, promptComplet){
                 model: modele,
                 messages: [{ role: "user", content: promptComplet }],
                 temperature: 0.2,
-                max_tokens: payant ? 900 : 1800,
+                max_tokens: payant ? 350 : 700,
                 ...(r ? { reasoning: r } : {})
             })
         });
@@ -895,11 +895,47 @@ async function testerSequenceFree(){
     }
 }
 
+function slugifierCategorie(txt){
+    return String(txt || "").trim().toLowerCase()
+        .normalize("NFD").replace(/[\u0300-\u036f]/g, "")
+        .replace(/[^a-z0-9]+/g, "_").replace(/^_+|_+$/g, "");
+}
+
+function formaterLabelCategorie(txt){
+    const s = String(txt || "").trim().replace(/_/g, " ");
+    return s ? s.charAt(0).toUpperCase() + s.slice(1) : "";
+}
+
+function resumerCategoriesPourPrompt(dico){
+    return (dico.categories || []).map(c => {
+        const subs = (c.sousCategories || []).map(sc => sc.valeur).join(",");
+        return subs ? `${c.valeur}[${subs}]` : c.valeur;
+    }).join(", ");
+}
+
+function assurerCategorieEtSousCat(dico, catBrute, sousCatBrute){
+    if(!Array.isArray(dico.categories)) dico.categories = [];
+    let catVal = slugifierCategorie(catBrute);
+    if(!catVal) return { cat: dico.categories[0]?.valeur || "general", sousCat: "" };
+    let catObj = dico.categories.find(c => c.valeur === catVal || slugifierCategorie(c.label) === catVal);
+    if(!catObj){
+        catObj = { valeur: catVal, label: formaterLabelCategorie(catBrute), sousCategories: [] };
+        dico.categories.push(catObj);
+    }
+    if(!Array.isArray(catObj.sousCategories)) catObj.sousCategories = [];
+    let sousVal = slugifierCategorie(sousCatBrute);
+    if(!sousVal) return { cat: catObj.valeur, sousCat: "" };
+    let sousObj = catObj.sousCategories.find(sc => sc.valeur === sousVal || slugifierCategorie(sc.label) === sousVal);
+    if(!sousObj){
+        sousObj = { valeur: sousVal, label: formaterLabelCategorie(sousCatBrute) };
+        catObj.sousCategories.push(sousObj);
+    }
+    return { cat: catObj.valeur, sousCat: sousObj.valeur };
+}
+
 function construirePromptDico(motSaisi, sens, listeCats){
-    return `Tu es un lexicographe bilingue français <-> ${CFG.nomLangue}.
-Réponds UNIQUEMENT avec un objet JSON valide (sans markdown) :
-{"mot_cible":"mot ou expression en ${CFG.nomLangue} avec article si nom","traduction_fr":"traduction en français","categorie_suggeree":"parmi: ${listeCats}","sous_categorie_suggeree":"","phrase_cible":"exemple naturel en ${CFG.nomLangue}","phrase_fr":"traduction de l'exemple en français","accords":"pluriel ou féminin si pertinent","irreguliers_conjugaison":"formes irrégulières si verbe","est_irregulier":false,"note":"remarque grammaticale brève"}
-Entrée : "${motSaisi}" | Direction : ${sens}
+    return `JSON strict sans markdown pour "${motSaisi}" (${sens}, fr <-> ${CFG.nomLangue}) :
+{"mot_cible":"mot ${CFG.nomLangue} + article","traduction_fr":"fr","categorie_suggeree":"parmi ${listeCats} (nouvelle si aucune ne convient)","sous_categorie_suggeree":"existante entre [] ou nouvelle courte","phrase_cible":"exemple ${CFG.nomLangue}","phrase_fr":"exemple fr","accords":"pluriel/féminin","irreguliers_conjugaison":"si verbe","est_irregulier":false,"note":"brève"}
 ${CFG.promptExtra}`.trim();
 }
 
@@ -917,7 +953,7 @@ async function preremplirFicheAuto(){
 
     sauvegarderConfigApi();
     const dico = obtenirOuCreerDictionnairePerso();
-    const listeCats = dico.categories.map(c => c.valeur).join(", ");
+    const listeCats = resumerCategoriesPourPrompt(dico);
     const promptComplet = construirePromptDico(motSaisi, sens, listeCats);
 
     const candidats = construireCandidatsSelonMode(modelePrincipal);
@@ -937,9 +973,18 @@ async function preremplirFicheAuto(){
         document.getElementById("dicoIrregConj").value = fiche.irreguliers_conjugaison || "";
         document.getElementById("dicoNote").value = fiche.note || "";
         document.getElementById("dicoEstIrreg").checked = Boolean(fiche.est_irregulier);
-        if(fiche.categorie_suggeree && dico.categories.some(c => c.valeur === fiche.categorie_suggeree)){
-            document.getElementById("dicoCat").value = fiche.categorie_suggeree;
-            actualiserSelectSousCatFormulaire(fiche.sous_categorie_suggeree || null);
+        if(fiche.categorie_suggeree){
+            const { cat, sousCat } = assurerCategorieEtSousCat(dico, fiche.categorie_suggeree, fiche.sous_categorie_suggeree);
+            sauverLocal();
+            const selCat = document.getElementById("dicoCat");
+            if(!Array.from(selCat.options).some(o => o.value === cat)){
+                const cObj = dico.categories.find(c => c.valeur === cat);
+                const o = document.createElement("option");
+                o.value = cat; o.textContent = cObj ? cObj.label : cat;
+                selCat.appendChild(o);
+            }
+            selCat.value = cat;
+            actualiserSelectSousCatFormulaire(sousCat || null);
         }
         if(modeleUtilise !== modelePrincipal){
             document.getElementById("apiModelInput").value = modeleUtilise;
@@ -1116,13 +1161,12 @@ async function completerEnAttente(){
     const delaiMs = Number(document.getElementById("apiDelaiFallback")?.value || "1000");
     const candidats = construireCandidatsSelonMode(modeleActuelSaisi());
     usageRun = { jetons: 0, cout: 0, appels: 0, echecsPayants: 0 };
-    const listeCats = dico.categories.map(c => c.valeur).join(", ");
     let ok = 0, ko = 0, derniereErr = "";
 
     for(let k = 0; k < liste.length; k++){
         const it = liste[k];
         statutRapide(`Complétion ${k + 1}/${liste.length} : ${it.mot}…`, "#003366");
-        const prompt = construirePromptDico(it.mot, "AUTO", listeCats);
+        const prompt = construirePromptDico(it.mot, "AUTO", resumerCategoriesPourPrompt(dico));
         try {
             const { resultat: f } = await executerAvecSequenceFree(apiUrl, token, candidats, prompt, delaiMs);
             const motCible = f.mot_cible || f.mot_it;
@@ -1132,7 +1176,11 @@ async function completerEnAttente(){
             it.phrase = f.phrase_cible || f.phrase_it || ""; it.traductionPhrase = f.phrase_fr || "";
             it.accords = f.accords || ""; it.irreguliersConjugaison = f.irreguliers_conjugaison || "";
             it.note = f.note || "";
-            if(f.categorie_suggeree && dico.categories.some(c => c.valeur === f.categorie_suggeree)) it.cat = f.categorie_suggeree;
+            if(f.categorie_suggeree){
+                const { cat, sousCat } = assurerCategorieEtSousCat(dico, f.categorie_suggeree, f.sous_categorie_suggeree);
+                it.cat = cat;
+                if(sousCat) it.sousCat = sousCat;
+            }
             it.aCompleter = false;
             it.maj = Date.now();
             ok++;
@@ -1447,7 +1495,7 @@ function rendreDico(){
     let items = dico.items.filter(i => {
         if(cat !== "TOUTES" && i.cat !== cat) return false;
         if(!q) return true;
-        const h = normaliser([i.mot, i.traduction, i.phrase, i.traductionPhrase, i.note].join(" "));
+        const h = normaliser([i.mot, i.traduction, i.phrase, i.traductionPhrase, i.accords, i.irreguliersConjugaison, i.note].join(" "));
         return h.includes(q) || (q2 && h.includes(q2));
     });
     const attente = items.filter(i => i.aCompleter);
@@ -1463,8 +1511,10 @@ function rendreDico(){
 <input data-f="mot" value="${esc(i.mot)}" placeholder="Mot (${CFG.nomLangue})">
 <input data-f="traduction" value="${esc(i.traduction)}" placeholder="Traduction (français)">
 <select data-f="cat">${optsCat(i.cat)}</select>
+<input data-f="accords" value="${esc(i.accords || "")}" placeholder="Accords / Genre / Pluriel">
 <input data-f="phrase" value="${esc(i.phrase)}" placeholder="Phrase d'exemple">
 <input data-f="traductionPhrase" value="${esc(i.traductionPhrase)}" placeholder="Traduction de la phrase">
+<input data-f="irreguliersConjugaison" value="${esc(i.irreguliersConjugaison || "")}" placeholder="Irréguliers / Conjugaison / Auxiliaire">
 <input data-f="note" value="${esc(i.note)}" placeholder="Note">
 <button type="button" data-action="save">✔ Enregistrer</button> <button type="button" data-action="cancel">Annuler</button></div>`;
         const actions = `<span class="cd-actions"><button type="button" data-action="edit" title="Modifier">✏️</button> <button type="button" data-action="del" title="Supprimer">🗑</button></span>`;
@@ -2009,7 +2059,39 @@ function initialiserApplication(){
     changerFiche();
 }
 
+async function chargerCategoriesCommunes(){
+    try {
+        const resp = await fetch("../categories.json", { cache: "no-store" });
+        if(!resp.ok) return;
+        const communes = await resp.json();
+        if(!Array.isArray(communes)) return;
+        const dico = obtenirOuCreerDictionnairePerso();
+        const existantes = Array.isArray(dico.categories) ? dico.categories : [];
+        const fusion = communes.map(c => {
+            const loc = existantes.find(x => x.valeur === c.valeur);
+            const subs = (c.sousCategories || []).map(s => ({ ...s }));
+            if(loc && Array.isArray(loc.sousCategories)){
+                loc.sousCategories.forEach(ls => { if(!subs.some(s => s.valeur === ls.valeur)) subs.push({ ...ls }); });
+            }
+            return { valeur: c.valeur, label: c.label, sousCategories: subs };
+        });
+        existantes.forEach(loc => {
+            if(loc.valeur !== "general" && loc.valeur !== "quotidien_cuisine" && !fusion.some(c => c.valeur === loc.valeur)){
+                fusion.push(loc);
+            }
+        });
+        dico.categories = fusion;
+        (dico.items || []).forEach(it => {
+            if(it.cat === "quotidien_cuisine"){
+                it.cat = ["aliments", "ustensiles_preparation"].includes(it.sousCat) ? "cuisine" : "quotidien";
+            }
+        });
+        sauverLocal();
+    } catch(e){}
+}
+
 chargerConfigApi();
 initialiserApplication();
-chargerJsonDepuisGitHub().then(() => { chargerLocal(); majBadgeRapide(); peuplerSelectFiches(); changerFiche(); syncGist(); }).catch(() => { syncGist(); });
+chargerCategoriesCommunes().then(() => { peuplerSelectFiches(); changerFiche(); });
+chargerJsonDepuisGitHub().then(() => { chargerLocal(); return chargerCategoriesCommunes(); }).then(() => { majBadgeRapide(); peuplerSelectFiches(); changerFiche(); syncGist(); }).catch(() => { syncGist(); });
 if("serviceWorker" in navigator && location.protocol.startsWith("http")) navigator.serviceWorker.register(CFG.cheminSW).catch(() => {});

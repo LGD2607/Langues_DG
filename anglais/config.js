@@ -35,43 +35,6 @@ window.CONFIG_LANGUE = {
    "niveau": "A2",
    "titre": "Vocabulaire & Dictionnaire personnel (FR ↔ EN)",
    "description": "Dictionnaire personnel anglais.",
-   "categories": [
-    {
-     "valeur": "corps_sante",
-     "label": "Corps humain & santé",
-     "sousCategories": []
-    },
-    {
-     "valeur": "atelier_mecanique",
-     "label": "Atelier & mécanique",
-     "sousCategories": []
-    },
-    {
-     "valeur": "maison_logement",
-     "label": "Maison & logement",
-     "sousCategories": []
-    },
-    {
-     "valeur": "quotidien_cuisine",
-     "label": "Quotidien & cuisine",
-     "sousCategories": []
-    },
-    {
-     "valeur": "administration_demarches",
-     "label": "Administration & démarches",
-     "sousCategories": []
-    },
-    {
-     "valeur": "voyages_deplacements",
-     "label": "Voyages & déplacements",
-     "sousCategories": []
-    },
-    {
-     "valeur": "expressions_verbes",
-     "label": "Verbes & expressions",
-     "sousCategories": []
-    }
-   ],
    "items": [
     {
      "id": "voc_en_001",

@@ -1,0 +1,118 @@
+[
+  {
+    "valeur": "corps_sante",
+    "label": "Corps humain & santé",
+    "sousCategories": [
+      {
+        "valeur": "tete_visage",
+        "label": "Tête & visage"
+      },
+      {
+        "valeur": "membres",
+        "label": "Bras, mains & jambes"
+      },
+      {
+        "valeur": "tronc_organes",
+        "label": "Tronc & général"
+      }
+    ]
+  },
+  {
+    "valeur": "atelier_mecanique",
+    "label": "Atelier & mécanique",
+    "sousCategories": [
+      {
+        "valeur": "outils",
+        "label": "Outils & équipement"
+      },
+      {
+        "valeur": "moteur_entretien",
+        "label": "Moteur & entretien"
+      }
+    ]
+  },
+  {
+    "valeur": "maison_logement",
+    "label": "Maison & logement",
+    "sousCategories": [
+      {
+        "valeur": "pieces_meubles",
+        "label": "Pièces & mobilier"
+      },
+      {
+        "valeur": "travaux_bricolage",
+        "label": "Travaux & bricolage"
+      }
+    ]
+  },
+  {
+    "valeur": "quotidien",
+    "label": "Quotidien",
+    "sousCategories": [
+      {
+        "valeur": "vie_courante",
+        "label": "Vie courante & habitudes"
+      },
+      {
+        "valeur": "achats_commerces",
+        "label": "Achats & commerces"
+      }
+    ]
+  },
+  {
+    "valeur": "cuisine",
+    "label": "Cuisine",
+    "sousCategories": [
+      {
+        "valeur": "aliments",
+        "label": "Aliments & boissons"
+      },
+      {
+        "valeur": "ustensiles_preparation",
+        "label": "Ustensiles & préparation"
+      }
+    ]
+  },
+  {
+    "valeur": "administration_demarches",
+    "label": "Administration & démarches",
+    "sousCategories": [
+      {
+        "valeur": "immobilier_notaire",
+        "label": "Immobilier & succession"
+      },
+      {
+        "valeur": "factures_devis",
+        "label": "Factures & devis"
+      }
+    ]
+  },
+  {
+    "valeur": "voyages_deplacements",
+    "label": "Voyages & déplacements",
+    "sousCategories": [
+      {
+        "valeur": "transports_route",
+        "label": "Transports & route"
+      },
+      {
+        "valeur": "hebergement_orientation",
+        "label": "Hébergement & orientation"
+      }
+    ]
+  },
+  {
+    "valeur": "expressions_verbes",
+    "label": "Verbes & expressions",
+    "sousCategories": [
+      {
+        "valeur": "verbes_courants",
+        "label": "Verbes courants"
+      },
+      {
+        "valeur": "expressions_idiomatiques",
+        "label": "Expressions idiomatiques"
+      }
+    ]
+  }
+]
