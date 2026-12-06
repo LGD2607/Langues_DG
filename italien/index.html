@@ -354,7 +354,7 @@ button.primary-btn {
 .audio-bar{display:flex;gap:6px;flex-wrap:wrap;align-items:center;margin:8px 0}
 .voix-box{margin:6px 0;font-size:14px}.voix-box select{max-width:100%;margin:2px 0}
 @media (max-width:700px){input,select,textarea{font-size:16px!important}button{min-height:44px}header{flex-wrap:wrap;gap:8px}.panel{padding:12px}#phraseDepart{font-size:1.3em}}
-body.simple header, body.simple .seance-bar, body.simple #ajoutDicoBox, body.simple .voix-box{display:none !important}
+body.simple header, body.simple .seance-bar, body.simple #ajoutDicoBox, body.simple #ajoutExBox, body.simple .voix-box{display:none !important}
 .barre-rapide #btnMode{margin-left:auto}
 .onglets{flex-basis:100%;display:flex;gap:6px}
 .onglets button{flex:1;font-weight:bold}
@@ -442,6 +442,7 @@ body:is(.vue-dico,.vue-voiture) :is(#coursBox,.nav-bar,.fiche-meta,#fiche-meta,.
     <button type="button" class="btn-ajout-dico" onclick="ouvertureSeanceFichiers()">Charger local (.json)</button>
     <button type="button" class="btn-save" onclick="enregistrerSauvegarde()">Enregistrer sauvegarde (.json)</button>
     <button type="button" class="btn-ajout-dico" onclick="ouvrirFormulaireAjoutDico()">+ Ajouter un mot</button>
+    <button type="button" class="btn-ajout-dico" onclick="ouvrirFormulaireAjoutExercices()">+ Ajouter des exercices</button>
     <input type="file" id="inputOuvertureJson" accept=".json,application/json" multiple style="display:none" onchange="traiterOuvertureJson(event)">
     <span id="statutSeance" class="statut-seance">Initialisation...</span>
 </div>
@@ -574,6 +575,44 @@ body:is(.vue-dico,.vue-voiture) :is(#coursBox,.nav-bar,.fiche-meta,#fiche-meta,.
             <button type="button" class="action-btn primary-btn" onclick="ajouterEntreeDictionnaire()">Ajouter au dictionnaire</button>
             <span id="msgAjoutDico" style="font-size:13px; color:#0b6e29; font-weight:bold;"></span>
         </div>
+    </div>
+</div>
+
+<div id="ajoutExBox" class="drawer-box">
+    <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; margin-bottom:8px;">
+        <h3 style="margin:0;">Grille d'ajout d'exercices dans une fiche</h3>
+        <button type="button" class="btn-voir-rep" onclick="toggleDrawer('ajoutExBox')">Fermer</button>
+    </div>
+    <div style="display:flex; gap:8px; flex-wrap:wrap; align-items:center; margin-bottom:10px;">
+        <label><b>Fiche :</b> <select id="exFicheSelect" onchange="majCategoriesAjoutEx()"></select></label>
+        <label><b>Rubrique :</b> <select id="exCatSelect"></select></label>
+        <label><b>Sens :</b>
+            <select id="exLangueDepart">
+                <option value="fr">Départ en français (traduction)</option>
+                <option value="cible">Départ en langue cible (trous / transformation)</option>
+            </select>
+        </label>
+        <button type="button" class="btn-mini" onclick="ajouterLigneGrilleEx()">+ Ligne</button>
+        <button type="button" class="btn-mini" onclick="exporterFicheExActuelle()">Exporter cette fiche (.json)</button>
+    </div>
+    <div style="overflow-x:auto;">
+        <table style="width:100%; border-collapse:collapse; font-size:14px; background:#fff;">
+            <thead>
+                <tr style="background:#eef3fa; color:#003366;">
+                    <th style="border:1px solid #cfd8e3; padding:6px; text-align:left;">Phrase de départ *</th>
+                    <th style="border:1px solid #cfd8e3; padding:6px; text-align:left;">Solution attendue *</th>
+                    <th style="border:1px solid #cfd8e3; padding:6px; text-align:left;">Consigne (optionnel)</th>
+                    <th style="border:1px solid #cfd8e3; padding:6px; text-align:left;">Note / règle (optionnel)</th>
+                    <th style="border:1px solid #cfd8e3; padding:6px; width:36px;"></th>
+                </tr>
+            </thead>
+            <tbody id="grilleExBody"></tbody>
+        </table>
+    </div>
+    <div style="display:flex; gap:10px; align-items:center; flex-wrap:wrap; margin-top:10px;">
+        <button type="button" class="action-btn primary-btn" style="margin:0;" onclick="validerGrilleExercices()">Enregistrer dans la fiche</button>
+        <button type="button" class="btn-mini" onclick="reinitialiserGrilleEx()">Vider la grille</button>
+        <span id="msgAjoutEx" style="font-size:13px; color:#0b6e29; font-weight:bold;"></span>
     </div>
 </div>
 

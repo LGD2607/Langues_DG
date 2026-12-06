@@ -2233,3 +2233,131 @@ initialiserApplication();
 chargerCategoriesCommunes().then(() => { peuplerSelectFiches(); changerFiche(); });
 chargerJsonDepuisGitHub().then(() => { chargerLocal(); return chargerCategoriesCommunes(); }).then(() => { majBadgeRapide(); peuplerSelectFiches(); changerFiche(); syncGist(); }).catch(() => { syncGist(); });
 if("serviceWorker" in navigator && location.protocol.startsWith("http")) navigator.serviceWorker.register(CFG.cheminSW).catch(() => {});
+
+// ============================================================================
+// GRILLE D'AJOUT D'EXERCICES DANS LES FICHES
+// ============================================================================
+
+function ouvrirFormulaireAjoutExercices(){
+    const box = document.getElementById("ajoutExBox");
+    if(!box) return;
+    const selFiche = document.getElementById("exFicheSelect");
+    const grammaire = fiches.filter(f => f.activite !== "dictionnaire");
+    selFiche.innerHTML = "";
+    grammaire.forEach(f => {
+        const opt = document.createElement("option");
+        opt.value = f.id;
+        opt.textContent = `${f.niveau ? "[" + f.niveau + "] " : ""}${f.titre}`;
+        selFiche.appendChild(opt);
+    });
+    const ficheCourante = document.getElementById("ficheSelect")?.value;
+    if(ficheCourante && grammaire.some(f => f.id === ficheCourante)){
+        selFiche.value = ficheCourante;
+    }
+    majCategoriesAjoutEx();
+    const tbody = document.getElementById("grilleExBody");
+    if(tbody && !tbody.children.length){
+        for(let i = 0; i < 5; i++) ajouterLigneGrilleEx();
+    }
+    document.getElementById("msgAjoutEx").textContent = "";
+    box.style.display = "block";
+    box.scrollIntoView({ behavior: "smooth", block: "nearest" });
+}
+
+function majCategoriesAjoutEx(){
+    const ficheId = document.getElementById("exFicheSelect")?.value;
+    const selCat = document.getElementById("exCatSelect");
+    if(!selCat) return;
+    const f = fiches.find(x => x.id === ficheId);
+    selCat.innerHTML = "";
+    (f?.categories || []).forEach(c => {
+        const opt = document.createElement("option");
+        opt.value = c.valeur;
+        opt.textContent = c.label || c.valeur;
+        selCat.appendChild(opt);
+    });
+}
+
+function ajouterLigneGrilleEx(dep = "", sol = "", consigne = "", note = ""){
+    const tbody = document.getElementById("grilleExBody");
+    if(!tbody) return;
+    const tr = document.createElement("tr");
+    tr.innerHTML = `
+        <td style="border:1px solid #cfd8e3; padding:4px;"><input type="text" class="ex-dep" value="${dep.replace(/"/g, "&quot;")}" placeholder="Ex : Parle plus lentement !" style="width:100%; box-sizing:border-box; padding:6px;"></td>
+        <td style="border:1px solid #cfd8e3; padding:4px;"><input type="text" class="ex-sol" value="${sol.replace(/"/g, "&quot;")}" placeholder="Ex : Parla più lentamente!" style="width:100%; box-sizing:border-box; padding:6px;"></td>
+        <td style="border:1px solid #cfd8e3; padding:4px;"><input type="text" class="ex-cible" value="${consigne.replace(/"/g, "&quot;")}" placeholder="Ex : Traduis :" style="width:100%; box-sizing:border-box; padding:6px;"></td>
+        <td style="border:1px solid #cfd8e3; padding:4px;"><input type="text" class="ex-note" value="${note.replace(/"/g, "&quot;")}" placeholder="Ex : Verbe en -are" style="width:100%; box-sizing:border-box; padding:6px;"></td>
+        <td style="border:1px solid #cfd8e3; padding:4px; text-align:center;"><button type="button" class="btn-mini" onclick="this.closest('tr').remove()" title="Supprimer la ligne">✕</button></td>
+    `;
+    tbody.appendChild(tr);
+}
+
+function reinitialiserGrilleEx(){
+    const tbody = document.getElementById("grilleExBody");
+    if(!tbody) return;
+    tbody.innerHTML = "";
+    for(let i = 0; i < 5; i++) ajouterLigneGrilleEx();
+    document.getElementById("msgAjoutEx").textContent = "";
+}
+
+function validerGrilleExercices(){
+    const ficheId = document.getElementById("exFicheSelect")?.value;
+    const cat = document.getElementById("exCatSelect")?.value || "general";
+    const langueDepart = document.getElementById("exLangueDepart")?.value || "fr";
+    const f = fiches.find(x => x.id === ficheId);
+    const msg = document.getElementById("msgAjoutEx");
+    if(!f){ msg.style.color = "#b00000"; msg.textContent = "Fiche introuvable."; return; }
+
+    const lignes = Array.from(document.querySelectorAll("#grilleExBody tr"));
+    let ajouts = 0;
+    lignes.forEach(tr => {
+        const dep = tr.querySelector(".ex-dep")?.value.trim() || "";
+        const sol = tr.querySelector(".ex-sol")?.value.trim() || "";
+        const cible = tr.querySelector(".ex-cible")?.value.trim() || "";
+        const note = tr.querySelector(".ex-note")?.value.trim() || "";
+        if(!dep || !sol) return;
+        const brut = {
+            id: `${f.id}_perso_${Date.now()}_${ajouts + 1}`,
+            cat,
+            exercice: true,
+            langueDepart,
+            depart: dep,
+            solution: sol,
+            cible,
+            note,
+            maj: Date.now()
+        };
+        const norm = normaliserFicheJson({ id: f.id, activite: f.activite, categories: f.categories, items: [brut] });
+        if(norm && norm.items.length){
+            f.items.push(norm.items[0]);
+            ajouts++;
+        }
+    });
+
+    if(!ajouts){
+        msg.style.color = "#b00000";
+        msg.textContent = "Remplis au moins une ligne (Départ + Solution).";
+        return;
+    }
+    sauverCacheFiches();
+    sauverLocal();
+    if(document.getElementById("ficheSelect")?.value === f.id){
+        changerFiche();
+    }
+    reinitialiserGrilleEx();
+    msg.style.color = "#0b6e29";
+    msg.textContent = `${ajouts} exercice(s) ajouté(s) dans « ${f.titre} » !`;
+}
+
+function exporterFicheExActuelle(){
+    const ficheId = document.getElementById("exFicheSelect")?.value;
+    const f = fiches.find(x => x.id === ficheId);
+    if(!f) return;
+    const contenu = JSON.stringify(f, null, 2) + "\n";
+    const blob = new Blob([contenu], { type: "application/json;charset=utf-8" });
+    const a = document.createElement("a");
+    a.href = URL.createObjectURL(blob);
+    a.download = `${f.id}.json`;
+    a.click();
+    URL.revokeObjectURL(a.href);
+}
