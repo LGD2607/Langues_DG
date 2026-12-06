@@ -1,0 +1,136 @@
+{
+  "id": "nuovo_espresso_2_superlativi_A2",
+  "activite": "grammaire",
+  "niveau": "A2",
+  "theme": "Nuovo Espresso 2",
+  "themeOrdre": 100,
+  "ordre": 8,
+  "titre": "I superlativi : aggettivi e avverbi",
+  "categories": [
+    {
+      "valeur": "superlativo_relativo",
+      "label": "Superlatif relatif (il più / il meno ... di)",
+      "rappel": "Article + (nom) + più/meno + adjectif + di/tra (jamais de double article)"
+    },
+    {
+      "valeur": "superlativo_assoluto_aggettivi",
+      "label": "Superlatif absolu des adjectifs (-issimo / irréguliers)",
+      "rappel": "Terminaison -issimo/-a/-i/-e ou formes irrégulières (ottimo, pessimo, massimo, minimo)"
+    },
+    {
+      "valeur": "superlativo_avverbi",
+      "label": "Superlatif des adverbes (-issimo / -issimamente)",
+      "rappel": "Prestissimo, benissimo, malissimo, velocissimamente, il più presto possibile"
+    }
+  ],
+  "items": [
+    {
+      "cat": "superlativo_relativo",
+      "exercice": true,
+      "langueDepart": "fr",
+      "cible": "Traduis (superlatif relatif) :",
+      "depart": "Rome est la ville la plus grande d'Italie.",
+      "solution": "Roma è la città più grande d'Italia.",
+      "note": "Pas de second article : la città più grande (et non la città la più grande)"
+    },
+    {
+      "cat": "superlativo_relativo",
+      "exercice": true,
+      "langueDepart": "fr",
+      "cible": "Traduis (superlatif relatif) :",
+      "depart": "C'est le film le plus intéressant que j'aie vu.",
+      "solution": "È il film più interessante che abbia mai visto.",
+      "note": "Superlatif relatif suivi du subjonctif après che"
+    },
+    {
+      "cat": "superlativo_relativo",
+      "exercice": true,
+      "langueDepart": "fr",
+      "cible": "Traduis (superlatif relatif) :",
+      "depart": "Giulia est la plus jeune des trois sœurs.",
+      "solution": "Giulia è la più giovane delle tre sorelle.",
+      "note": "Complément introduit par di (delle tre sorelle)"
+    },
+    {
+      "cat": "superlativo_relativo",
+      "exercice": true,
+      "langueDepart": "fr",
+      "cible": "Traduis (superlatif relatif) :",
+      "depart": "C'est le quartier le moins bruyant de la ville.",
+      "solution": "È il quartiere meno rumoroso della città.",
+      "note": "Superlatif relatif d'infériorité avec meno"
+    },
+    {
+      "cat": "superlativo_assoluto_aggettivi",
+      "exercice": true,
+      "langueDepart": "fr",
+      "cible": "Traduis (superlatif absolu) :",
+      "depart": "Ce livre est très long mais passionnant.",
+      "solution": "Questo libro è lunghissimo ma appassionante.",
+      "note": "lungo -> lunghissimo (ajout de h pour garder le son dur [g])"
+    },
+    {
+      "cat": "superlativo_assoluto_aggettivi",
+      "exercice": true,
+      "langueDepart": "fr",
+      "cible": "Traduis (superlatif absolu irrégulier) :",
+      "depart": "Ces lasagnes sont excellentes !",
+      "solution": "Queste lasagne sono ottime!",
+      "note": "Superlatif absolu irrégulier de buono : ottimo (ou buonissime)"
+    },
+    {
+      "cat": "superlativo_assoluto_aggettivi",
+      "exercice": true,
+      "langueDepart": "fr",
+      "cible": "Traduis (superlatif absolu irrégulier) :",
+      "depart": "Aujourd'hui le temps est épouvantable.",
+      "solution": "Oggi il tempo è pessimo.",
+      "note": "Superlatif absolu irrégulier de cattivo : pessimo"
+    },
+    {
+      "cat": "superlativo_assoluto_aggettivi",
+      "exercice": true,
+      "langueDepart": "fr",
+      "cible": "Traduis (superlatif absolu) :",
+      "depart": "Les rues du centre sont très étroites.",
+      "solution": "Le strade del centro sono strettissime.",
+      "note": "stretto -> strettissime (accord au féminin pluriel)"
+    },
+    {
+      "cat": "superlativo_avverbi",
+      "exercice": true,
+      "langueDepart": "fr",
+      "cible": "Traduis (superlatif d'adverbe) :",
+      "depart": "Demain matin je dois me lever très tôt.",
+      "solution": "Domani mattina mi devo alzare prestissimo.",
+      "note": "presto -> prestissimo (invariable)"
+    },
+    {
+      "cat": "superlativo_avverbi",
+      "exercice": true,
+      "langueDepart": "fr",
+      "cible": "Traduis (superlatif d'adverbe) :",
+      "depart": "Tu parles italien très bien !",
+      "solution": "Parli italiano benissimo!",
+      "note": "bene -> benissimo (ou ottimamente)"
+    },
+    {
+      "cat": "superlativo_avverbi",
+      "exercice": true,
+      "langueDepart": "fr",
+      "cible": "Traduis (superlatif d'adverbe en -mente) :",
+      "depart": "Il a répondu très rapidement à mon message.",
+      "solution": "Ha risposto velocissimamente al mio messaggio.",
+      "note": "Adjectif féminin superlatif (velocissima) + -mente"
+    },
+    {
+      "cat": "superlativo_avverbi",
+      "exercice": true,
+      "langueDepart": "fr",
+      "cible": "Traduis (superlatif relatif d'adverbe) :",
+      "depart": "Écris-moi le plus vite possible.",
+      "solution": "Scrivimi il più presto possibile.",
+      "note": "Locution adverbiale : il più + adverbe + possibile"
+    }
+  ]
+}
