@@ -21,10 +21,9 @@ function regexDossier(d){ return new RegExp("^" + d.replace(/[.*+?^${}()|[\]\\]/
 const LISTE_MODELES_FREE_PAR_DEFAUT = [
     "mistralai/mistral-small-3.1-24b-instruct:free",
     "google/gemma-3-27b-it:free",
-    "qwen/qwen3-coder:free",
-    "google/gemma-4-31b-it:free",
+    "meta-llama/llama-3.3-70b-instruct:free",
     "google/gemma-4-26b-a4b-it:free",
-    "nvidia/nemotron-3-ultra-550b-a55b:free",
+    "qwen/qwen3-coder:free",
     "openrouter/free"
 ];
 
@@ -802,7 +801,7 @@ async function appelerUnModele(apiUrl, token, modele, promptComplet){
                 model: modele,
                 messages: [{ role: "user", content: promptComplet }],
                 temperature: 0.2,
-                max_tokens: payant ? 350 : 700,
+                max_tokens: payant ? 280 : 340,
                 ...(r ? { reasoning: r } : {})
             })
         });
@@ -934,8 +933,8 @@ function assurerCategorieEtSousCat(dico, catBrute, sousCatBrute){
 }
 
 function construirePromptDico(motSaisi, sens, listeCats){
-    return `JSON strict sans markdown pour "${motSaisi}" (${sens}, fr <-> ${CFG.nomLangue}) :
-{"mot_cible":"mot ${CFG.nomLangue} + article","traduction_fr":"fr","categorie_suggeree":"parmi ${listeCats} (nouvelle si aucune ne convient)","sous_categorie_suggeree":"existante entre [] ou nouvelle courte","phrase_cible":"exemple ${CFG.nomLangue}","phrase_fr":"exemple fr","accords":"pluriel/féminin","irreguliers_conjugaison":"si verbe","est_irregulier":false,"note":"brève"}
+    return `JSON compact (<180 tokens, sans markdown, champs inutiles="") pour "${motSaisi}" (${sens}, fr <-> ${CFG.nomLangue}) :
+{"mot_cible":"mot ${CFG.nomLangue}+article","traduction_fr":"fr","categorie_suggeree":"parmi ${listeCats} ou nouvelle","sous_categorie_suggeree":"entre [] ou courte","phrase_cible":"exemple court","phrase_fr":"traduction","accords":"pluriel/fém","irreguliers_conjugaison":"si verbe irrég","est_irregulier":false,"note":"10 mots max"}
 ${CFG.promptExtra}`.trim();
 }
 
