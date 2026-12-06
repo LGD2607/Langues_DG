@@ -387,14 +387,14 @@
       "langueDepart": "en"
     },
     {
-      "depart": "This bicycle is yours.",
+      "depart": "This bicycle is your.",
       "solution": "This bicycle is yours.",
       "cat": "correction",
       "cible": "Corrige l'erreur :",
       "langueDepart": "en"
     },
     {
-      "depart": "The bags are ours.",
+      "depart": "The bags are our.",
       "solution": "The bags are ours.",
       "cat": "correction",
       "cible": "Corrige l'erreur :",
