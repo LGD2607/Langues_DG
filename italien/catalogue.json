@@ -1,6 +1,6 @@
 {
   "langue": "italien",
-  "totalFiches": 29,
+  "totalFiches": 30,
   "fiches": [
     {
       "fichier": "italien/fiches/05-present-essere-avere_A1.json",
@@ -291,6 +291,16 @@
       "ordre": 29,
       "titre": "Déjouer les pièges du français en italien",
       "nbItems": 3
+    },
+    {
+      "fichier": "italien/fiches/31-nuovo-espresso-2-l07-imperativo_A2.json",
+      "id": "nuovo_espresso_2_l07_imperativo_A2",
+      "niveau": "A2",
+      "theme": "Nuovo Espresso 2",
+      "themeOrdre": 100,
+      "ordre": 7,
+      "titre": "Lezione 7 – L'imperativo (consigli, istruzioni, cortesia)",
+      "nbItems": 12
     }
   ]
 }

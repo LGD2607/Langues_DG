@@ -1,0 +1,131 @@
+{
+  "id": "nuovo_espresso_2_l07_imperativo_A2",
+  "activite": "grammaire",
+  "niveau": "A2",
+  "theme": "Nuovo Espresso 2",
+  "themeOrdre": 100,
+  "ordre": 7,
+  "titre": "Lezione 7 – L'imperativo (consigli, istruzioni, cortesia)",
+  "categories": [
+    {
+      "valeur": "imperativo_tu_noi_voi",
+      "label": "Impératif informel (tu, noi, voi)",
+      "rappel": "Formes régulières, irrégulières (va', fa', da', sta', di') et négation (non + infinitif)"
+    },
+    {
+      "valeur": "imperativo_lei_pronomi",
+      "label": "Impératif de politesse (Lei) et pronoms",
+      "rappel": "Subjonctif présent pour Lei ; pronoms attachés à tu/noi/voi, devant Lei"
+    }
+  ],
+  "items": [
+    {
+      "cat": "imperativo_tu_noi_voi",
+      "exercice": true,
+      "langueDepart": "fr",
+      "cible": "Traduis à l'impératif (tu) :",
+      "depart": "Parle plus lentement, s'il te plaît !",
+      "solution": "Parla più lentamente, per favore!",
+      "note": "Verbe en -are : terminaison -a à la 2e personne (tu)"
+    },
+    {
+      "cat": "imperativo_tu_noi_voi",
+      "exercice": true,
+      "langueDepart": "fr",
+      "cible": "Traduis à l'impératif (tu) :",
+      "depart": "Prends un parapluie, il pleut.",
+      "solution": "Prendi un ombrello, piove.",
+      "note": "Verbe en -ere : terminaison -i à la 2e personne (tu)"
+    },
+    {
+      "cat": "imperativo_tu_noi_voi",
+      "exercice": true,
+      "langueDepart": "fr",
+      "cible": "Traduis à l'impératif négatif (tu) :",
+      "depart": "Ne t'inquiète pas, tout va bien !",
+      "solution": "Non ti preoccupare, va tutto bene!",
+      "note": "Impératif négatif (tu) = non + infinitif (ou Non preoccuparti)"
+    },
+    {
+      "cat": "imperativo_tu_noi_voi",
+      "exercice": true,
+      "langueDepart": "fr",
+      "cible": "Traduis à l'impératif irrégulier (tu) :",
+      "depart": "Dis-moi la vérité !",
+      "solution": "Dimmi la verità!",
+      "note": "di' + mi -> redoublement du m : dimmi"
+    },
+    {
+      "cat": "imperativo_tu_noi_voi",
+      "exercice": true,
+      "langueDepart": "fr",
+      "cible": "Traduis à l'impératif irrégulier (tu) :",
+      "depart": "Fais attention quand tu traverses la rue !",
+      "solution": "Fa' attenzione quando attraversi la strada!",
+      "note": "Forme tronquée de fare : fa' (ou fai)"
+    },
+    {
+      "cat": "imperativo_tu_noi_voi",
+      "exercice": true,
+      "langueDepart": "fr",
+      "cible": "Traduis à l'impératif (noi) :",
+      "depart": "Allons prendre un café ensemble !",
+      "solution": "Andiamo a prendere un caffè insieme!",
+      "note": "1re personne du pluriel (noi) identique au présent"
+    },
+    {
+      "cat": "imperativo_tu_noi_voi",
+      "exercice": true,
+      "langueDepart": "fr",
+      "cible": "Traduis à l'impératif (voi) :",
+      "depart": "Fermez la fenêtre, il fait froid.",
+      "solution": "Chiudete la finestra, fa freddo.",
+      "note": "2e personne du pluriel (voi) identique au présent"
+    },
+    {
+      "cat": "imperativo_lei_pronomi",
+      "exercice": true,
+      "langueDepart": "fr",
+      "cible": "Traduis à l'impératif de politesse (Lei) :",
+      "depart": "Entrez et asseyez-vous, Monsieur !",
+      "solution": "Entri e si accomodi, Signore!",
+      "note": "Politesse (Lei) : -i pour -are, -a pour -ere/-ire ; pronom avant le verbe"
+    },
+    {
+      "cat": "imperativo_lei_pronomi",
+      "exercice": true,
+      "langueDepart": "fr",
+      "cible": "Traduis à l'impératif de politesse (Lei) :",
+      "depart": "Dites-moi ce dont vous avez besoin.",
+      "solution": "Mi dica di che cosa ha bisogno.",
+      "note": "Dire (Lei) -> dica ; le pronom mi précède le verbe"
+    },
+    {
+      "cat": "imperativo_lei_pronomi",
+      "exercice": true,
+      "langueDepart": "fr",
+      "cible": "Traduis à l'impératif de politesse (Lei) :",
+      "depart": "Tournez à droite après le feu.",
+      "solution": "Giri a destra dopo il semaforo.",
+      "note": "Girare (Lei) -> giri"
+    },
+    {
+      "cat": "imperativo_lei_pronomi",
+      "exercice": true,
+      "langueDepart": "fr",
+      "cible": "Traduis à l'impératif de politesse (Lei) :",
+      "depart": "Prenez ce médicament deux fois par jour.",
+      "solution": "Prenda questa medicina due volte al giorno.",
+      "note": "Prendere (Lei) -> prenda"
+    },
+    {
+      "cat": "imperativo_lei_pronomi",
+      "exercice": true,
+      "langueDepart": "fr",
+      "cible": "Traduis à l'impératif négatif de politesse (Lei) :",
+      "depart": "Ne le faites pas aujourd'hui, attendez demain.",
+      "solution": "Non lo faccia oggi, aspetti domani.",
+      "note": "Fare (Lei) -> faccia ; négation : non + pronom + verbe"
+    }
+  ]
+}
