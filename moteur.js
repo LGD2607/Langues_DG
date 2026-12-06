@@ -2132,10 +2132,19 @@ async function chargerCategoriesCommunes(){
         const dico = obtenirOuCreerDictionnairePerso();
         const existantes = Array.isArray(dico.categories) ? dico.categories : [];
         const fusion = communes.map(c => {
-            const loc = existantes.find(x => x.valeur === c.valeur);
+            const loc = existantes.find(x => x.valeur === c.valeur || slugifierCategorie(x.label) === slugifierCategorie(c.label));
             const subs = (c.sousCategories || []).map(s => ({ ...s }));
             if(loc && Array.isArray(loc.sousCategories)){
-                loc.sousCategories.forEach(ls => { if(!subs.some(s => s.valeur === ls.valeur)) subs.push({ ...ls }); });
+                loc.sousCategories.forEach(ls => {
+                    const existant = subs.find(s => s.valeur === ls.valeur || slugifierCategorie(s.label) === slugifierCategorie(ls.label));
+                    if(!existant){
+                        subs.push({ ...ls });
+                    } else if(ls.valeur !== existant.valeur){
+                        (dico.items || []).forEach(it => {
+                            if(it.cat === c.valeur && it.sousCat === ls.valeur) it.sousCat = existant.valeur;
+                        });
+                    }
+                });
             }
             return { valeur: c.valeur, label: c.label, sousCategories: subs };
         });
