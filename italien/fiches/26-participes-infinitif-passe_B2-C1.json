@@ -1,96 +1,96 @@
 {
- "id": "participes_infinitif_passe_B2_C1",
- "activite": "grammaire",
- "niveau": "B2-C1",
- "theme": "Participes présents/passés, infinitif passé et constructions absolues",
- "themeOrdre": 26,
- "ordre": 1,
- "titre": "Participes, infinitif passé et propositions participiales",
- "description": "Emploi adjectival/nominal du participe présent (-ante/-ente), accord du participe passé, infinitif passé (avere/essere + participe) et constructions absolues.",
- "consigne": "Réponds en italien.",
- "placeholder": "Écris la réponse en italien...",
- "cours": {
-  "titre": "Cours : participes, infinitif passé et tournures absolues",
-  "sections": [
-   {
-    "titre": "Le participe présent (-ante / -ente)",
-    "texte": "Il se forme en remplaçant **-are** par **-ante** et **-ere / -ire** par **-ente**. Aujourd'hui, il fonctionne surtout comme **adjectif ou nom** (en accordant en genre et en nombre au pluriel : *-anti / -enti*), rarement comme verbe.",
-    "exemples": [
-     {
-      "it": "un film divertente / due film divertenti",
-      "fr": "un film divertissant / deux films divertissants"
-     },
-     {
-      "it": "gli studenti partecipanti / le persone partecipanti",
-      "fr": "les étudiants / personnes participants"
-     }
+  "id": "participes_infinitif_passe_B2_C1",
+  "activite": "grammaire",
+  "niveau": "B2-C1",
+  "theme": "Participes présents/passés, infinitif passé et constructions absolues",
+  "themeOrdre": 26,
+  "ordre": 26,
+  "titre": "Participes, infinitif passé et propositions participiales",
+  "description": "Emploi adjectival/nominal du participe présent (-ante/-ente), accord du participe passé, infinitif passé (avere/essere + participe) et constructions absolues.",
+  "consigne": "Réponds en italien.",
+  "placeholder": "Écris la réponse en italien...",
+  "cours": {
+    "titre": "Cours : participes, infinitif passé et tournures absolues",
+    "sections": [
+      {
+        "titre": "Le participe présent (-ante / -ente)",
+        "texte": "Il se forme en remplaçant **-are** par **-ante** et **-ere / -ire** par **-ente**. Aujourd'hui, il fonctionne surtout comme **adjectif ou nom** (en accordant en genre et en nombre au pluriel : *-anti / -enti*), rarement comme verbe.",
+        "exemples": [
+          {
+            "it": "un film divertente / due film divertenti",
+            "fr": "un film divertissant / deux films divertissants"
+          },
+          {
+            "it": "gli studenti partecipanti / le persone partecipanti",
+            "fr": "les étudiants / personnes participants"
+          }
+        ]
+      },
+      {
+        "titre": "L'infinitif passé (Infinito passato)",
+        "texte": "Il s'emploie quand le sujet de la subordonnée est **identique** à celui de la principale, pour exprimer une **antériorité** : **avere / essere à l'infinitif + participe passé** (*Dopo **aver finito** il lavoro, sono uscito* ; *Ringrazio per **essere stato invitato***)."
+      },
+      {
+        "titre": "La construction participiale absolue",
+        "texte": "Un participe passé placé en tête de phrase avec un sujet propre (souvent intransitif ou passif) exprime l'antériorité ou la cause : ***Finita** la lezione, gli studenti sono usciti* ; ***Arrivati** a casa, abbiamo cenato*."
+      }
     ]
-   },
-   {
-    "titre": "L'infinitif passé (Infinito passato)",
-    "texte": "Il s'emploie quand le sujet de la subordonnée est **identique** à celui de la principale, pour exprimer une **antériorité** : **avere / essere à l'infinitif + participe passé** (*Dopo **aver finito** il lavoro, sono uscito* ; *Ringrazio per **essere stato invitato***)."
-   },
-   {
-    "titre": "La construction participiale absolue",
-    "texte": "Un participe passé placé en tête de phrase avec un sujet propre (souvent intransitif ou passif) exprime l'antériorité ou la cause : ***Finita** la lezione, gli studenti sono usciti* ; ***Arrivati** a casa, abbiamo cenato*."
-   }
+  },
+  "categories": [
+    {
+      "valeur": "inf_passe",
+      "label": "Infinito passato",
+      "rappel": "**avere / essere + participe passé** après *dopo, prima di, per, senza* (même sujet).",
+      "rappelOral": "Utilise l'infinitif passé avec avere ou essere suivi du participe passé pour marquer l'antériorité avec le même sujet."
+    },
+    {
+      "valeur": "participe",
+      "label": "Participe présent et absolu",
+      "rappel": "Participe présent en **-ante/-ente** (accord en *-anti/-enti* au pluriel) ; participiale absolue (*Finito il film...*).",
+      "rappelOral": "Le participe présent se termine en ante ou ente et s'accorde en anti ou enti au pluriel."
+    },
+    {
+      "valeur": "correction",
+      "label": "Correction d'erreurs",
+      "rappel": "Vérifie l'accord du participe passé avec **essere** (*Dopo essere arrivati*).",
+      "rappelOral": "Accorde le participe passé avec le sujet lorsque l'infinitif passé utilise essere."
+    }
+  ],
+  "items": [
+    {
+      "depart": "Dopo (finire - inf. passé) di mangiare, ho preso il caffè.",
+      "solution": "Dopo aver finito di mangiare, ho preso il caffè.",
+      "cat": "inf_passe",
+      "cible": "Complète avec l'infinito passato :",
+      "langueDepart": "it",
+      "note": "finire + avere → aver finito."
+    },
+    {
+      "depart": "Dopo (arrivare - loro, inf. passé) in albergo, si sono riposati.",
+      "solution": "Dopo essere arrivati in albergo, si sono riposati.",
+      "cat": "inf_passe",
+      "variantes": [
+        "Dopo essere arrivate in albergo, si sono riposate."
+      ],
+      "cible": "Complète avec l'infinito passato :",
+      "langueDepart": "it",
+      "note": "arrivare + essere + accord pluriel : essere arrivati."
+    },
+    {
+      "depart": "Queste notizie sono molto (preoccupare - part. prés. plur.).",
+      "solution": "Queste notizie sono molto preoccupanti.",
+      "cat": "participe",
+      "cible": "Complète avec le participe présent adjectival :",
+      "langueDepart": "it",
+      "note": "preoccupante au pluriel : preoccupanti."
+    },
+    {
+      "depart": "Dopo avere partiti, ci hanno scritto.",
+      "solution": "Dopo essere partiti, ci hanno scritto.",
+      "cat": "correction",
+      "cible": "Corrige l'auxiliaire et l'accord :",
+      "langueDepart": "it",
+      "note": "partire prend l'auxiliaire essere : essere partiti."
+    }
   ]
- },
- "categories": [
-  {
-   "valeur": "inf_passe",
-   "label": "Infinito passato",
-   "rappel": "**avere / essere + participe passé** après *dopo, prima di, per, senza* (même sujet).",
-   "rappelOral": "Utilise l'infinitif passé avec avere ou essere suivi du participe passé pour marquer l'antériorité avec le même sujet."
-  },
-  {
-   "valeur": "participe",
-   "label": "Participe présent et absolu",
-   "rappel": "Participe présent en **-ante/-ente** (accord en *-anti/-enti* au pluriel) ; participiale absolue (*Finito il film...*).",
-   "rappelOral": "Le participe présent se termine en ante ou ente et s'accorde en anti ou enti au pluriel."
-  },
-  {
-   "valeur": "correction",
-   "label": "Correction d'erreurs",
-   "rappel": "Vérifie l'accord du participe passé avec **essere** (*Dopo essere arrivati*).",
-   "rappelOral": "Accorde le participe passé avec le sujet lorsque l'infinitif passé utilise essere."
-  }
- ],
- "items": [
-  {
-   "depart": "Dopo (finire - inf. passé) di mangiare, ho preso il caffè.",
-   "solution": "Dopo aver finito di mangiare, ho preso il caffè.",
-   "cat": "inf_passe",
-   "cible": "Complète avec l'infinito passato :",
-   "langueDepart": "it",
-   "note": "finire + avere → aver finito."
-  },
-  {
-   "depart": "Dopo (arrivare - loro, inf. passé) in albergo, si sono riposati.",
-   "solution": "Dopo essere arrivati in albergo, si sono riposati.",
-   "cat": "inf_passe",
-   "variantes": [
-    "Dopo essere arrivate in albergo, si sono riposate."
-   ],
-   "cible": "Complète avec l'infinito passato :",
-   "langueDepart": "it",
-   "note": "arrivare + essere + accord pluriel : essere arrivati."
-  },
-  {
-   "depart": "Queste notizie sono molto (preoccupare - part. prés. plur.).",
-   "solution": "Queste notizie sono molto preoccupanti.",
-   "cat": "participe",
-   "cible": "Complète avec le participe présent adjectival :",
-   "langueDepart": "it",
-   "note": "preoccupante au pluriel : preoccupanti."
-  },
-  {
-   "depart": "Dopo avere partiti, ci hanno scritto.",
-   "solution": "Dopo essere partiti, ci hanno scritto.",
-   "cat": "correction",
-   "cible": "Corrige l'auxiliaire et l'accord :",
-   "langueDepart": "it",
-   "note": "partire prend l'auxiliaire essere : essere partiti."
-  }
- ]
 }

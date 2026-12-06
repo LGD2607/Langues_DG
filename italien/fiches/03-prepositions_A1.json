@@ -1,438 +1,438 @@
 {
- "id": "prepositions_A1",
- "activite": "grammaire",
- "niveau": "A1",
- "theme": "Prépositions simples et articulées",
- "themeOrdre": 3,
- "ordre": 1,
- "titre": "Les prépositions simples et articulées",
- "description": "Emplois de di, a, da, in, con, su, per, tra/fra et formation des prépositions articulées.",
- "consigne": "Réponds en italien.",
- "placeholder": "Écris la réponse en italien...",
- "cours": {
-  "titre": "Cours : les prépositions simples et articulées",
-  "sections": [
-   {
-    "titre": "Les 8 prépositions simples",
-    "texte": "En italien, les prépositions simples sont : **di, a, da, in, con, su, per, tra / fra**.",
-    "points": [
-     "**di** : possession, matière, origine (*il libro di Marco*, *sono di Roma*).",
-     "**a** : destination ou lieu (ville), heure, destinataire (*vado a Milano*, *alle otto*, *parlo a Luigi*).",
-     "**da** : provenance, chez quelqu'un, depuis (*vengo da Parigi*, *vado dal medico*, *studio italiano da un anno*).",
-     "**in** : destination ou lieu (pays, région, moyen de transport, pièces/lieux fermés) (*vado in Italia*, *in treno*, *in ufficio*).",
-     "**su** : sur (*sul tavolo*).",
-     "**con** : avec (*con gli amici*).",
-     "**per** : pour, par (destination de départ) (*parto per Roma*, *un regalo per te*).",
-     "**tra / fra** : entre, dans (temps futur) (*tra due ore*, *fra Roma e Napoli*)."
+  "id": "prepositions_A1",
+  "activite": "grammaire",
+  "niveau": "A1",
+  "theme": "Prépositions simples et articulées",
+  "themeOrdre": 3,
+  "ordre": 3,
+  "titre": "Les prépositions simples et articulées",
+  "description": "Emplois de di, a, da, in, con, su, per, tra/fra et formation des prépositions articulées.",
+  "consigne": "Réponds en italien.",
+  "placeholder": "Écris la réponse en italien...",
+  "cours": {
+    "titre": "Cours : les prépositions simples et articulées",
+    "sections": [
+      {
+        "titre": "Les 8 prépositions simples",
+        "texte": "En italien, les prépositions simples sont : **di, a, da, in, con, su, per, tra / fra**.",
+        "points": [
+          "**di** : possession, matière, origine (*il libro di Marco*, *sono di Roma*).",
+          "**a** : destination ou lieu (ville), heure, destinataire (*vado a Milano*, *alle otto*, *parlo a Luigi*).",
+          "**da** : provenance, chez quelqu'un, depuis (*vengo da Parigi*, *vado dal medico*, *studio italiano da un anno*).",
+          "**in** : destination ou lieu (pays, région, moyen de transport, pièces/lieux fermés) (*vado in Italia*, *in treno*, *in ufficio*).",
+          "**su** : sur (*sul tavolo*).",
+          "**con** : avec (*con gli amici*).",
+          "**per** : pour, par (destination de départ) (*parto per Roma*, *un regalo per te*).",
+          "**tra / fra** : entre, dans (temps futur) (*tra due ore*, *fra Roma e Napoli*)."
+        ]
+      },
+      {
+        "titre": "Le tableau des prépositions articulées",
+        "texte": "Quand **di, a, da, in, su** sont suivies d'un article défini (*il, lo, l', la, i, gli, le*), elles se soudent en un seul mot.",
+        "tableau": {
+          "entetes": [
+            "Préposition",
+            "+ il",
+            "+ lo",
+            "+ l'",
+            "+ la",
+            "+ i",
+            "+ gli",
+            "+ le"
+          ],
+          "lignes": [
+            [
+              "di",
+              "del",
+              "dello",
+              "dell'",
+              "della",
+              "dei",
+              "degli",
+              "delle"
+            ],
+            [
+              "a",
+              "al",
+              "allo",
+              "all'",
+              "alla",
+              "ai",
+              "agli",
+              "alle"
+            ],
+            [
+              "da",
+              "dal",
+              "dallo",
+              "dall'",
+              "dalla",
+              "dai",
+              "dagli",
+              "dalle"
+            ],
+            [
+              "in",
+              "nel",
+              "nello",
+              "nell'",
+              "nella",
+              "nei",
+              "negli",
+              "nelle"
+            ],
+            [
+              "su",
+              "sul",
+              "sullo",
+              "sull'",
+              "sulla",
+              "sui",
+              "sugli",
+              "sulle"
+            ]
+          ]
+        },
+        "astuce": "**con, per, tra, fra** ne se contractent presque jamais en italien moderne : on écrit *con il*, *per la*, *tra i*."
+      },
+      {
+        "titre": "Lieu : a ou in ?",
+        "tableau": {
+          "entetes": [
+            "Préposition a",
+            "Préposition in"
+          ],
+          "lignes": [
+            [
+              "Villes et petites îles : a Roma, a Capri",
+              "Pays, continents, régions : in Francia, in Toscana"
+            ],
+            [
+              "Expressions fixes : a casa, a scuola, a teatro, al mare, al bar, al ristorante",
+              "Lieux en -ia et pièces : in pizzeria, in farmacia, in cucina, in camera, in ufficio, in banca, in palestra"
+            ]
+          ]
+        },
+        "exemples": [
+          {
+            "it": "Abito a Lione, in Francia.",
+            "fr": "J'habite à Lyon, en France."
+          },
+          {
+            "it": "Stasera mangiamo in pizzeria o al ristorante?",
+            "fr": "Ce soir, on mange à la pizzeria ou au restaurant ?"
+          }
+        ]
+      },
+      {
+        "titre": "Pièges fréquents",
+        "points": [
+          "« Chez le médecin / chez Marco » se dit toujours avec **da** : **dal medico**, **da Marco** (jamais *a* ni *in*).",
+          "Avec **in**, on change la voyelle **i → ne-** : *in + il = **nel***, *in + la = **nella***.",
+          "Avec **di**, on change **i → de-** : *di + il = **del***, *di + i = **dei***."
+        ]
+      },
+      {
+        "titre": "À retenir",
+        "points": [
+          "Ville = **a** ; Pays/région = **in** ; Chez quelqu'un = **da**.",
+          "5 prépositions se soudent à l'article : **di, a, da, in, su**.",
+          "**con, per, tra, fra** restent séparées."
+        ]
+      }
     ]
-   },
-   {
-    "titre": "Le tableau des prépositions articulées",
-    "texte": "Quand **di, a, da, in, su** sont suivies d'un article défini (*il, lo, l', la, i, gli, le*), elles se soudent en un seul mot.",
-    "tableau": {
-     "entetes": [
-      "Préposition",
-      "+ il",
-      "+ lo",
-      "+ l'",
-      "+ la",
-      "+ i",
-      "+ gli",
-      "+ le"
-     ],
-     "lignes": [
-      [
-       "di",
-       "del",
-       "dello",
-       "dell'",
-       "della",
-       "dei",
-       "degli",
-       "delle"
-      ],
-      [
-       "a",
-       "al",
-       "allo",
-       "all'",
-       "alla",
-       "ai",
-       "agli",
-       "alle"
-      ],
-      [
-       "da",
-       "dal",
-       "dallo",
-       "dall'",
-       "dalla",
-       "dai",
-       "dagli",
-       "dalle"
-      ],
-      [
-       "in",
-       "nel",
-       "nello",
-       "nell'",
-       "nella",
-       "nei",
-       "negli",
-       "nelle"
-      ],
-      [
-       "su",
-       "sul",
-       "sullo",
-       "sull'",
-       "sulla",
-       "sui",
-       "sugli",
-       "sulle"
-      ]
-     ]
+  },
+  "categories": [
+    {
+      "valeur": "simples",
+      "label": "Prépositions simples",
+      "rappel": "**a** (ville, heure), **in** (pays, transport, -ia), **da** (provenance, chez, depuis), **di** (origine, possession).",
+      "rappelOral": "A pour les villes et l'heure, in pour les pays et les transports, da pour la provenance ou chez quelqu'un, di pour l'origine."
     },
-    "astuce": "**con, per, tra, fra** ne se contractent presque jamais en italien moderne : on écrit *con il*, *per la*, *tra i*."
-   },
-   {
-    "titre": "Lieu : a ou in ?",
-    "tableau": {
-     "entetes": [
-      "Préposition a",
-      "Préposition in"
-     ],
-     "lignes": [
-      [
-       "Villes et petites îles : a Roma, a Capri",
-       "Pays, continents, régions : in Francia, in Toscana"
-      ],
-      [
-       "Expressions fixes : a casa, a scuola, a teatro, al mare, al bar, al ristorante",
-       "Lieux en -ia et pièces : in pizzeria, in farmacia, in cucina, in camera, in ufficio, in banca, in palestra"
-      ]
-     ]
+    {
+      "valeur": "articulees",
+      "label": "Prépositions articulées",
+      "rappel": "di → del/della... · a → al/alla... · da → dal/dalla... · in → nel/nella... · su → sul/sulla...",
+      "rappelOral": "Cinq prépositions se soudent à l'article : di devient del, a devient al, da devient dal, in devient nel et su devient sul."
     },
-    "exemples": [
-     {
-      "it": "Abito a Lione, in Francia.",
-      "fr": "J'habite à Lyon, en France."
-     },
-     {
-      "it": "Stasera mangiamo in pizzeria o al ristorante?",
-      "fr": "Ce soir, on mange à la pizzeria ou au restaurant ?"
-     }
-    ]
-   },
-   {
-    "titre": "Pièges fréquents",
-    "points": [
-     "« Chez le médecin / chez Marco » se dit toujours avec **da** : **dal medico**, **da Marco** (jamais *a* ni *in*).",
-     "Avec **in**, on change la voyelle **i → ne-** : *in + il = **nel***, *in + la = **nella***.",
-     "Avec **di**, on change **i → de-** : *di + il = **del***, *di + i = **dei***."
-    ]
-   },
-   {
-    "titre": "À retenir",
-    "points": [
-     "Ville = **a** ; Pays/région = **in** ; Chez quelqu'un = **da**.",
-     "5 prépositions se soudent à l'article : **di, a, da, in, su**.",
-     "**con, per, tra, fra** restent séparées."
-    ]
-   }
+    {
+      "valeur": "lieu",
+      "label": "Lieu : a, in, da",
+      "rappel": "Ville → **a** · Pays/région → **in** · Chez une personne/profession → **da** (dal dentista).",
+      "rappelOral": "Pour le lieu : a devant une ville, in devant un pays ou une région, et da pour aller chez quelqu'un."
+    },
+    {
+      "valeur": "traduction",
+      "label": "Traduction",
+      "rappel": "Vérifie s'il faut un article (préposition articulée) ou non (préposition simple).",
+      "rappelOral": "Pour traduire, vérifie si le nom prend un article en italien pour former la préposition articulée."
+    },
+    {
+      "valeur": "correction",
+      "label": "Correction d'erreurs",
+      "rappel": "Attention aux confusions **in/a** (pays vs ville), **da** (chez) et aux contractions (**nel**, pas *in il*).",
+      "rappelOral": "Repère l'erreur de préposition : ville ou pays, chez quelqu'un avec da, ou contraction oubliée."
+    }
+  ],
+  "items": [
+    {
+      "depart": "Vado … Roma.",
+      "solution": "Vado a Roma.",
+      "cat": "simples",
+      "cible": "Complète avec la préposition simple :",
+      "langueDepart": "it",
+      "note": "Devant une ville : a."
+    },
+    {
+      "depart": "Abito … Italia.",
+      "solution": "Abito in Italia.",
+      "cat": "simples",
+      "cible": "Complète avec la préposition simple :",
+      "langueDepart": "it",
+      "note": "Devant un pays : in."
+    },
+    {
+      "depart": "Sono … Parigi.",
+      "solution": "Sono di Parigi.",
+      "cat": "simples",
+      "cible": "Complète avec la préposition simple :",
+      "langueDepart": "it",
+      "note": "Origine (être de) : di."
+    },
+    {
+      "depart": "Vengo … Madrid.",
+      "solution": "Vengo da Madrid.",
+      "cat": "simples",
+      "cible": "Complète avec la préposition simple :",
+      "langueDepart": "it",
+      "note": "Provenance (venir de) : da."
+    },
+    {
+      "depart": "Andiamo … treno.",
+      "solution": "Andiamo in treno.",
+      "cat": "simples",
+      "cible": "Complète avec la préposition simple :",
+      "langueDepart": "it",
+      "note": "Moyen de transport : in."
+    },
+    {
+      "depart": "Il treno parte … dieci minuti.",
+      "solution": "Il treno parte tra dieci minuti.",
+      "cat": "simples",
+      "variantes": [
+        "Il treno parte fra dieci minuti."
+      ],
+      "cible": "Complète avec la préposition simple :",
+      "langueDepart": "it",
+      "note": "Dans (durée future) : tra / fra."
+    },
+    {
+      "depart": "Questo regalo è … te.",
+      "solution": "Questo regalo è per te.",
+      "cat": "simples",
+      "cible": "Complète avec la préposition simple :",
+      "langueDepart": "it",
+      "note": "Destinataire (pour) : per."
+    },
+    {
+      "depart": "Studio italiano … due anni.",
+      "solution": "Studio italiano da due anni.",
+      "cat": "simples",
+      "cible": "Complète avec la préposition simple :",
+      "langueDepart": "it",
+      "note": "Depuis : da."
+    },
+    {
+      "depart": "di + il libro",
+      "solution": "del libro",
+      "cat": "articulees",
+      "cible": "Forme la préposition articulée :",
+      "langueDepart": "it",
+      "note": "di + il = del."
+    },
+    {
+      "depart": "a + la stazione",
+      "solution": "alla stazione",
+      "cat": "articulees",
+      "cible": "Forme la préposition articulée :",
+      "langueDepart": "it",
+      "note": "a + la = alla."
+    },
+    {
+      "depart": "in + il giardino",
+      "solution": "nel giardino",
+      "cat": "articulees",
+      "cible": "Forme la préposition articulée :",
+      "langueDepart": "it",
+      "note": "in + il = nel."
+    },
+    {
+      "depart": "su + il tavolo",
+      "solution": "sul tavolo",
+      "cat": "articulees",
+      "cible": "Forme la préposition articulée :",
+      "langueDepart": "it",
+      "note": "su + il = sul."
+    },
+    {
+      "depart": "da + il medico",
+      "solution": "dal medico",
+      "cat": "articulees",
+      "cible": "Forme la préposition articulée :",
+      "langueDepart": "it",
+      "note": "da + il = dal."
+    },
+    {
+      "depart": "in + l'ufficio",
+      "solution": "nell'ufficio",
+      "cat": "articulees",
+      "cible": "Forme la préposition articulée :",
+      "langueDepart": "it",
+      "note": "in + l' = nell'."
+    },
+    {
+      "depart": "a + gli amici",
+      "solution": "agli amici",
+      "cat": "articulees",
+      "cible": "Forme la préposition articulée :",
+      "langueDepart": "it",
+      "note": "a + gli = agli."
+    },
+    {
+      "depart": "di + le ragazze",
+      "solution": "delle ragazze",
+      "cat": "articulees",
+      "cible": "Forme la préposition articulée :",
+      "langueDepart": "it",
+      "note": "di + le = delle."
+    },
+    {
+      "depart": "su + lo zaino",
+      "solution": "sullo zaino",
+      "cat": "articulees",
+      "cible": "Forme la préposition articulée :",
+      "langueDepart": "it",
+      "note": "su + lo = sullo."
+    },
+    {
+      "depart": "in + le tasche",
+      "solution": "nelle tasche",
+      "cat": "articulees",
+      "cible": "Forme la préposition articulée :",
+      "langueDepart": "it",
+      "note": "in + le = nelle."
+    },
+    {
+      "depart": "Stasera vado … Marco.",
+      "solution": "Stasera vado da Marco.",
+      "cat": "lieu",
+      "cible": "Complète avec a, in ou da :",
+      "langueDepart": "it",
+      "note": "Chez quelqu'un : da."
+    },
+    {
+      "depart": "Domani andiamo … Toscana.",
+      "solution": "Domani andiamo in Toscana.",
+      "cat": "lieu",
+      "cible": "Complète avec a, in ou da :",
+      "langueDepart": "it",
+      "note": "Devant une région : in."
+    },
+    {
+      "depart": "I bambini sono … scuola.",
+      "solution": "I bambini sono a scuola.",
+      "cat": "lieu",
+      "cible": "Complète avec a, in ou da :",
+      "langueDepart": "it",
+      "note": "Expression fixe : a scuola."
+    },
+    {
+      "depart": "Compro il pane … panetteria.",
+      "solution": "Compro il pane in panetteria.",
+      "cat": "lieu",
+      "cible": "Complète avec a, in ou da :",
+      "langueDepart": "it",
+      "note": "Lieu en -ia : in panetteria."
+    },
+    {
+      "depart": "Abito … Milano.",
+      "solution": "Abito a Milano.",
+      "cat": "lieu",
+      "cible": "Complète avec a, in ou da :",
+      "langueDepart": "it",
+      "note": "Devant une ville : a."
+    },
+    {
+      "depart": "Le livre est sur la table.",
+      "solution": "Il libro è sul tavolo.",
+      "cat": "traduction",
+      "cible": "Traduis en italien :",
+      "langueDepart": "fr",
+      "note": "su + il = sul."
+    },
+    {
+      "depart": "Je vais chez le dentiste.",
+      "solution": "Vado dal dentista.",
+      "cat": "traduction",
+      "cible": "Traduis en italien :",
+      "langueDepart": "fr",
+      "note": "da + il = dal."
+    },
+    {
+      "depart": "Nous habitons en France.",
+      "solution": "Abitiamo in Francia.",
+      "cat": "traduction",
+      "cible": "Traduis en italien :",
+      "langueDepart": "fr",
+      "note": "Pays : in Francia."
+    },
+    {
+      "depart": "La voiture de Marco est rouge.",
+      "solution": "La macchina di Marco è rossa.",
+      "cat": "traduction",
+      "cible": "Traduis en italien :",
+      "langueDepart": "fr",
+      "note": "Possession : di."
+    },
+    {
+      "depart": "À huit heures.",
+      "solution": "Alle otto.",
+      "cat": "traduction",
+      "cible": "Traduis en italien :",
+      "langueDepart": "fr",
+      "note": "a + le (ore) = alle."
+    },
+    {
+      "depart": "Vado in Roma.",
+      "solution": "Vado a Roma.",
+      "cat": "correction",
+      "cible": "Corrige l'erreur :",
+      "langueDepart": "it",
+      "note": "Devant une ville, on utilise a."
+    },
+    {
+      "depart": "Il gatto è su il divano.",
+      "solution": "Il gatto è sul divano.",
+      "cat": "correction",
+      "cible": "Corrige l'erreur :",
+      "langueDepart": "it",
+      "note": "su + il se contracte en sul."
+    },
+    {
+      "depart": "Vado al medico.",
+      "solution": "Vado dal medico.",
+      "cat": "correction",
+      "cible": "Corrige l'erreur :",
+      "langueDepart": "it",
+      "note": "Chez le médecin : dal medico."
+    },
+    {
+      "depart": "Vivo a Francia.",
+      "solution": "Vivo in Francia.",
+      "cat": "correction",
+      "cible": "Corrige l'erreur :",
+      "langueDepart": "it",
+      "note": "Devant un pays : in."
+    }
   ]
- },
- "categories": [
-  {
-   "valeur": "simples",
-   "label": "Prépositions simples",
-   "rappel": "**a** (ville, heure), **in** (pays, transport, -ia), **da** (provenance, chez, depuis), **di** (origine, possession).",
-   "rappelOral": "A pour les villes et l'heure, in pour les pays et les transports, da pour la provenance ou chez quelqu'un, di pour l'origine."
-  },
-  {
-   "valeur": "articulees",
-   "label": "Prépositions articulées",
-   "rappel": "di → del/della... · a → al/alla... · da → dal/dalla... · in → nel/nella... · su → sul/sulla...",
-   "rappelOral": "Cinq prépositions se soudent à l'article : di devient del, a devient al, da devient dal, in devient nel et su devient sul."
-  },
-  {
-   "valeur": "lieu",
-   "label": "Lieu : a, in, da",
-   "rappel": "Ville → **a** · Pays/région → **in** · Chez une personne/profession → **da** (dal dentista).",
-   "rappelOral": "Pour le lieu : a devant une ville, in devant un pays ou une région, et da pour aller chez quelqu'un."
-  },
-  {
-   "valeur": "traduction",
-   "label": "Traduction",
-   "rappel": "Vérifie s'il faut un article (préposition articulée) ou non (préposition simple).",
-   "rappelOral": "Pour traduire, vérifie si le nom prend un article en italien pour former la préposition articulée."
-  },
-  {
-   "valeur": "correction",
-   "label": "Correction d'erreurs",
-   "rappel": "Attention aux confusions **in/a** (pays vs ville), **da** (chez) et aux contractions (**nel**, pas *in il*).",
-   "rappelOral": "Repère l'erreur de préposition : ville ou pays, chez quelqu'un avec da, ou contraction oubliée."
-  }
- ],
- "items": [
-  {
-   "depart": "Vado … Roma.",
-   "solution": "Vado a Roma.",
-   "cat": "simples",
-   "cible": "Complète avec la préposition simple :",
-   "langueDepart": "it",
-   "note": "Devant une ville : a."
-  },
-  {
-   "depart": "Abito … Italia.",
-   "solution": "Abito in Italia.",
-   "cat": "simples",
-   "cible": "Complète avec la préposition simple :",
-   "langueDepart": "it",
-   "note": "Devant un pays : in."
-  },
-  {
-   "depart": "Sono … Parigi.",
-   "solution": "Sono di Parigi.",
-   "cat": "simples",
-   "cible": "Complète avec la préposition simple :",
-   "langueDepart": "it",
-   "note": "Origine (être de) : di."
-  },
-  {
-   "depart": "Vengo … Madrid.",
-   "solution": "Vengo da Madrid.",
-   "cat": "simples",
-   "cible": "Complète avec la préposition simple :",
-   "langueDepart": "it",
-   "note": "Provenance (venir de) : da."
-  },
-  {
-   "depart": "Andiamo … treno.",
-   "solution": "Andiamo in treno.",
-   "cat": "simples",
-   "cible": "Complète avec la préposition simple :",
-   "langueDepart": "it",
-   "note": "Moyen de transport : in."
-  },
-  {
-   "depart": "Il treno parte … dieci minuti.",
-   "solution": "Il treno parte tra dieci minuti.",
-   "cat": "simples",
-   "variantes": [
-    "Il treno parte fra dieci minuti."
-   ],
-   "cible": "Complète avec la préposition simple :",
-   "langueDepart": "it",
-   "note": "Dans (durée future) : tra / fra."
-  },
-  {
-   "depart": "Questo regalo è … te.",
-   "solution": "Questo regalo è per te.",
-   "cat": "simples",
-   "cible": "Complète avec la préposition simple :",
-   "langueDepart": "it",
-   "note": "Destinataire (pour) : per."
-  },
-  {
-   "depart": "Studio italiano … due anni.",
-   "solution": "Studio italiano da due anni.",
-   "cat": "simples",
-   "cible": "Complète avec la préposition simple :",
-   "langueDepart": "it",
-   "note": "Depuis : da."
-  },
-  {
-   "depart": "di + il libro",
-   "solution": "del libro",
-   "cat": "articulees",
-   "cible": "Forme la préposition articulée :",
-   "langueDepart": "it",
-   "note": "di + il = del."
-  },
-  {
-   "depart": "a + la stazione",
-   "solution": "alla stazione",
-   "cat": "articulees",
-   "cible": "Forme la préposition articulée :",
-   "langueDepart": "it",
-   "note": "a + la = alla."
-  },
-  {
-   "depart": "in + il giardino",
-   "solution": "nel giardino",
-   "cat": "articulees",
-   "cible": "Forme la préposition articulée :",
-   "langueDepart": "it",
-   "note": "in + il = nel."
-  },
-  {
-   "depart": "su + il tavolo",
-   "solution": "sul tavolo",
-   "cat": "articulees",
-   "cible": "Forme la préposition articulée :",
-   "langueDepart": "it",
-   "note": "su + il = sul."
-  },
-  {
-   "depart": "da + il medico",
-   "solution": "dal medico",
-   "cat": "articulees",
-   "cible": "Forme la préposition articulée :",
-   "langueDepart": "it",
-   "note": "da + il = dal."
-  },
-  {
-   "depart": "in + l'ufficio",
-   "solution": "nell'ufficio",
-   "cat": "articulees",
-   "cible": "Forme la préposition articulée :",
-   "langueDepart": "it",
-   "note": "in + l' = nell'."
-  },
-  {
-   "depart": "a + gli amici",
-   "solution": "agli amici",
-   "cat": "articulees",
-   "cible": "Forme la préposition articulée :",
-   "langueDepart": "it",
-   "note": "a + gli = agli."
-  },
-  {
-   "depart": "di + le ragazze",
-   "solution": "delle ragazze",
-   "cat": "articulees",
-   "cible": "Forme la préposition articulée :",
-   "langueDepart": "it",
-   "note": "di + le = delle."
-  },
-  {
-   "depart": "su + lo zaino",
-   "solution": "sullo zaino",
-   "cat": "articulees",
-   "cible": "Forme la préposition articulée :",
-   "langueDepart": "it",
-   "note": "su + lo = sullo."
-  },
-  {
-   "depart": "in + le tasche",
-   "solution": "nelle tasche",
-   "cat": "articulees",
-   "cible": "Forme la préposition articulée :",
-   "langueDepart": "it",
-   "note": "in + le = nelle."
-  },
-  {
-   "depart": "Stasera vado … Marco.",
-   "solution": "Stasera vado da Marco.",
-   "cat": "lieu",
-   "cible": "Complète avec a, in ou da :",
-   "langueDepart": "it",
-   "note": "Chez quelqu'un : da."
-  },
-  {
-   "depart": "Domani andiamo … Toscana.",
-   "solution": "Domani andiamo in Toscana.",
-   "cat": "lieu",
-   "cible": "Complète avec a, in ou da :",
-   "langueDepart": "it",
-   "note": "Devant une région : in."
-  },
-  {
-   "depart": "I bambini sono … scuola.",
-   "solution": "I bambini sono a scuola.",
-   "cat": "lieu",
-   "cible": "Complète avec a, in ou da :",
-   "langueDepart": "it",
-   "note": "Expression fixe : a scuola."
-  },
-  {
-   "depart": "Compro il pane … panetteria.",
-   "solution": "Compro il pane in panetteria.",
-   "cat": "lieu",
-   "cible": "Complète avec a, in ou da :",
-   "langueDepart": "it",
-   "note": "Lieu en -ia : in panetteria."
-  },
-  {
-   "depart": "Abito … Milano.",
-   "solution": "Abito a Milano.",
-   "cat": "lieu",
-   "cible": "Complète avec a, in ou da :",
-   "langueDepart": "it",
-   "note": "Devant une ville : a."
-  },
-  {
-   "depart": "Le livre est sur la table.",
-   "solution": "Il libro è sul tavolo.",
-   "cat": "traduction",
-   "cible": "Traduis en italien :",
-   "langueDepart": "fr",
-   "note": "su + il = sul."
-  },
-  {
-   "depart": "Je vais chez le dentiste.",
-   "solution": "Vado dal dentista.",
-   "cat": "traduction",
-   "cible": "Traduis en italien :",
-   "langueDepart": "fr",
-   "note": "da + il = dal."
-  },
-  {
-   "depart": "Nous habitons en France.",
-   "solution": "Abitiamo in Francia.",
-   "cat": "traduction",
-   "cible": "Traduis en italien :",
-   "langueDepart": "fr",
-   "note": "Pays : in Francia."
-  },
-  {
-   "depart": "La voiture de Marco est rouge.",
-   "solution": "La macchina di Marco è rossa.",
-   "cat": "traduction",
-   "cible": "Traduis en italien :",
-   "langueDepart": "fr",
-   "note": "Possession : di."
-  },
-  {
-   "depart": "À huit heures.",
-   "solution": "Alle otto.",
-   "cat": "traduction",
-   "cible": "Traduis en italien :",
-   "langueDepart": "fr",
-   "note": "a + le (ore) = alle."
-  },
-  {
-   "depart": "Vado in Roma.",
-   "solution": "Vado a Roma.",
-   "cat": "correction",
-   "cible": "Corrige l'erreur :",
-   "langueDepart": "it",
-   "note": "Devant une ville, on utilise a."
-  },
-  {
-   "depart": "Il gatto è su il divano.",
-   "solution": "Il gatto è sul divano.",
-   "cat": "correction",
-   "cible": "Corrige l'erreur :",
-   "langueDepart": "it",
-   "note": "su + il se contracte en sul."
-  },
-  {
-   "depart": "Vado al medico.",
-   "solution": "Vado dal medico.",
-   "cat": "correction",
-   "cible": "Corrige l'erreur :",
-   "langueDepart": "it",
-   "note": "Chez le médecin : dal medico."
-  },
-  {
-   "depart": "Vivo a Francia.",
-   "solution": "Vivo in Francia.",
-   "cat": "correction",
-   "cible": "Corrige l'erreur :",
-   "langueDepart": "it",
-   "note": "Devant un pays : in."
-  }
- ]
 }

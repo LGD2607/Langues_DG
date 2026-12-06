@@ -1,209 +1,209 @@
 {
- "id": "passif_si_relatifs_gerondif_B2",
- "activite": "grammaire",
- "niveau": "B2",
- "theme": "Voix passive, si passivant, relatifs avancés et modes impersonnels",
- "themeOrdre": 17,
- "ordre": 1,
- "titre": "Voix passive, si passivant, pronoms relatifs et gérondif",
- "description": "Forme passive avec essere et venire, si impersonnel et passivant, pronoms relatifs (che, cui, il quale, chi) et valeurs du gérondif.",
- "consigne": "Réponds en italien.",
- "placeholder": "Écris la réponse en italien...",
- "cours": {
-  "titre": "Cours : passif, si passivant, relatifs et gérondif",
-  "sections": [
-   {
-    "titre": "La voix passive : essere vs venire",
-    "points": [
-     "Avec **essere** (tous les temps) : *La lettera **è scritta** da Marco* ; *La lettera **è stata scritta** ieri* (attention à *è stato/a* au *passato prossimo* !).",
-     "Avec **venire** (uniquement aux **temps simples**, pour souligner l'action en train de se faire) : *La porta **viene aperta** alle otto* (= La porta è aperta alle otto)."
-    ],
-    "astuce": "Le complément d'agent (« par ») s'introduit par **da** (*dal direttore, dagli studenti*)."
-   },
-   {
-    "titre": "Le si impersonnel et le si passivant",
-    "points": [
-     "**Si impersonnel** (verbe intransitif ou sans COD) : verbe toujours à la **3e personne du singulier** (*In Italia **si mangia** bene* ; *Qui **si lavora** molto*). Avec *essere* ou un adjectif, l'attribut se met au **masculin pluriel** (*Quando **si è stanchi**, si dorme*).",
-     "**Si passivant** (verbe transitif suivi d'un nom) : le verbe s'accorde en nombre avec le **sujet grammatical** (*In Italia **si beve** il caffè* [sing.] / *In Italia **si bevono** molti caffè* [plur.] ; *Si vendono appartamenti*)."
+  "id": "passif_si_relatifs_gerondif_B2",
+  "activite": "grammaire",
+  "niveau": "B2",
+  "theme": "Voix passive, si passivant, relatifs avancés et modes impersonnels",
+  "themeOrdre": 17,
+  "ordre": 17,
+  "titre": "Voix passive, si passivant, pronoms relatifs et gérondif",
+  "description": "Forme passive avec essere et venire, si impersonnel et passivant, pronoms relatifs (che, cui, il quale, chi) et valeurs du gérondif.",
+  "consigne": "Réponds en italien.",
+  "placeholder": "Écris la réponse en italien...",
+  "cours": {
+    "titre": "Cours : passif, si passivant, relatifs et gérondif",
+    "sections": [
+      {
+        "titre": "La voix passive : essere vs venire",
+        "points": [
+          "Avec **essere** (tous les temps) : *La lettera **è scritta** da Marco* ; *La lettera **è stata scritta** ieri* (attention à *è stato/a* au *passato prossimo* !).",
+          "Avec **venire** (uniquement aux **temps simples**, pour souligner l'action en train de se faire) : *La porta **viene aperta** alle otto* (= La porta è aperta alle otto)."
+        ],
+        "astuce": "Le complément d'agent (« par ») s'introduit par **da** (*dal direttore, dagli studenti*)."
+      },
+      {
+        "titre": "Le si impersonnel et le si passivant",
+        "points": [
+          "**Si impersonnel** (verbe intransitif ou sans COD) : verbe toujours à la **3e personne du singulier** (*In Italia **si mangia** bene* ; *Qui **si lavora** molto*). Avec *essere* ou un adjectif, l'attribut se met au **masculin pluriel** (*Quando **si è stanchi**, si dorme*).",
+          "**Si passivant** (verbe transitif suivi d'un nom) : le verbe s'accorde en nombre avec le **sujet grammatical** (*In Italia **si beve** il caffè* [sing.] / *In Italia **si bevono** molti caffè* [plur.] ; *Si vendono appartamenti*)."
+        ]
+      },
+      {
+        "titre": "Les pronoms relatifs : che, cui, il quale, chi",
+        "tableau": {
+          "entetes": [
+            "Pronom",
+            "Fonction",
+            "Exemple"
+          ],
+          "lignes": [
+            [
+              "che",
+              "Sujet ou COD (invariable)",
+              "Il libro che leggo è interessante."
+            ],
+            [
+              "préposition + cui",
+              "Complément indirect (invariable)",
+              "La città in cui vivo è bella. / L'amico di cui ti parlo."
+            ],
+            [
+              "il quale / la quale / i quali / le quali",
+              "Sujet, COD ou avec préposition (variable)",
+              "La ragazza con la quale lavoro."
+            ],
+            [
+              "chi",
+              "« Celui qui / quiconque » (sans antécédent)",
+              "Chi dorme non piglia pesci."
+            ]
+          ]
+        },
+        "astuce": "**cui** précédé d'un article défini (**il cui, la cui, i cui, le cui**) traduit « dont » marquant la possession : *Lo scrittore **il cui** romanzo ha vinto il premio* (L'écrivain dont le roman a gagné le prix)."
+      },
+      {
+        "titre": "Le gérondif présent et passé",
+        "points": [
+          "**Formation** : -are → **-ando** (*parlando*) ; -ere / -ire → **-endo** (*leggendo, partendo*). Irréguliers : *facendo, dicendo, bevendo, essendo, avendo*.",
+          "**Valeurs** : cause (*Studiando molto, passerai l'esame*), moyen/manière (*Si impara sbagliando*), temps (*Camminando, ho visto Luca*), hypothèse (*Partendo presto, arriveremo in tempo*). Au passé : *avendo finito / essendo partito*."
+        ]
+      }
     ]
-   },
-   {
-    "titre": "Les pronoms relatifs : che, cui, il quale, chi",
-    "tableau": {
-     "entetes": [
-      "Pronom",
-      "Fonction",
-      "Exemple"
-     ],
-     "lignes": [
-      [
-       "che",
-       "Sujet ou COD (invariable)",
-       "Il libro che leggo è interessante."
-      ],
-      [
-       "préposition + cui",
-       "Complément indirect (invariable)",
-       "La città in cui vivo è bella. / L'amico di cui ti parlo."
-      ],
-      [
-       "il quale / la quale / i quali / le quali",
-       "Sujet, COD ou avec préposition (variable)",
-       "La ragazza con la quale lavoro."
-      ],
-      [
-       "chi",
-       "« Celui qui / quiconque » (sans antécédent)",
-       "Chi dorme non piglia pesci."
-      ]
-     ]
+  },
+  "categories": [
+    {
+      "valeur": "passif",
+      "label": "Voix passive (essere / venire)",
+      "rappel": "**essere** (tous temps : *è stato scritto*) ou **venire** (temps simples : *viene aperto*) + **da** (agent).",
+      "rappelOral": "La voix passive se forme avec essere ou venire aux temps simples, et l'agent est introduit par da."
     },
-    "astuce": "**cui** précédé d'un article défini (**il cui, la cui, i cui, le cui**) traduit « dont » marquant la possession : *Lo scrittore **il cui** romanzo ha vinto il premio* (L'écrivain dont le roman a gagné le prix)."
-   },
-   {
-    "titre": "Le gérondif présent et passé",
-    "points": [
-     "**Formation** : -are → **-ando** (*parlando*) ; -ere / -ire → **-endo** (*leggendo, partendo*). Irréguliers : *facendo, dicendo, bevendo, essendo, avendo*.",
-     "**Valeurs** : cause (*Studiando molto, passerai l'esame*), moyen/manière (*Si impara sbagliando*), temps (*Camminando, ho visto Luca*), hypothèse (*Partendo presto, arriveremo in tempo*). Au passé : *avendo finito / essendo partito*."
-    ]
-   }
+    {
+      "valeur": "si_pass",
+      "label": "Si impersonnel et passivant",
+      "rappel": "Accord avec le nom qui suit : *Si **parla** italiano* (sing.) vs *Si **parlano** molte lingue* (plur.).",
+      "rappelOral": "Avec le si passivant, accorde le verbe au singulier ou au pluriel selon le nom qui suit."
+    },
+    {
+      "valeur": "relatifs",
+      "label": "Pronoms relatifs",
+      "rappel": "**che** (sujet/COD) · **prép. + cui** (indirect) · **il/la/i/le cui** (possession) · **chi** (celui qui).",
+      "rappelOral": "Che pour sujet ou COD, cui après une préposition, et chi sans antécédent."
+    },
+    {
+      "valeur": "gerondif",
+      "label": "Gérondif",
+      "rappel": "-are → **-ando** · -ere/-ire → **-endo** (facendo, dicendo, bevendo).",
+      "rappelOral": "Le gérondif se termine en ando pour les verbes en are et endo pour ere et ire."
+    },
+    {
+      "valeur": "correction",
+      "label": "Correction d'erreurs",
+      "rappel": "Vérifie l'accord du *si* passivant au pluriel, **in cui** (et non *dove* ou *che* sans prép.) et **da** pour l'agent.",
+      "rappelOral": "Repère l'erreur sur l'accord du si passivant au pluriel, ou l'oubli de la préposition devant cui."
+    }
+  ],
+  "items": [
+    {
+      "depart": "Il direttore firma il contratto. (passif avec venire)",
+      "solution": "Il contratto viene firmato dal direttore.",
+      "cat": "passif",
+      "cible": "Transforme à la voix passive :",
+      "langueDepart": "it",
+      "note": "venire + participe accordé + da (dal direttore)."
+    },
+    {
+      "depart": "Dante ha scritto la Divina Commedia. (passif)",
+      "solution": "La Divina Commedia è stata scritta da Dante.",
+      "cat": "passif",
+      "cible": "Transforme à la voix passive :",
+      "langueDepart": "it",
+      "note": "Passato prossimo passif : è stata scritta da."
+    },
+    {
+      "depart": "Qui (vendere - si passivant) case.",
+      "solution": "Qui si vendono case.",
+      "cat": "si_pass",
+      "cible": "Complète avec le si passivant :",
+      "langueDepart": "it",
+      "note": "case (pluriel) → si vendono."
+    },
+    {
+      "depart": "In questo negozio (parlare - si passivant) tre lingue.",
+      "solution": "In questo negozio si parlano tre lingue.",
+      "cat": "si_pass",
+      "cible": "Complète avec le si passivant :",
+      "langueDepart": "it",
+      "note": "tre lingue (pluriel) → si parlano."
+    },
+    {
+      "depart": "Quando (essere - si impersonnel) stanchi, si riposa.",
+      "solution": "Quando si è stanchi, si riposa.",
+      "cat": "si_pass",
+      "cible": "Complète avec le si impersonnel :",
+      "langueDepart": "it",
+      "note": "Si impersonnel + adjectif au masculin pluriel : si è stanchi."
+    },
+    {
+      "depart": "La città … abito è molto tranquilla.",
+      "solution": "La città in cui abito è molto tranquilla.",
+      "cat": "relatifs",
+      "variantes": [
+        "La città dove abito è molto tranquilla.",
+        "La città nella quale abito è molto tranquilla."
+      ],
+      "cible": "Complète avec le pronom relatif :",
+      "langueDepart": "it",
+      "note": "abitare in → in cui."
+    },
+    {
+      "depart": "L'amico … ti ho parlato è di Roma.",
+      "solution": "L'amico di cui ti ho parlato è di Roma.",
+      "cat": "relatifs",
+      "variantes": [
+        "L'amico del quale ti ho parlato è di Roma."
+      ],
+      "cible": "Complète avec le pronom relatif :",
+      "langueDepart": "it",
+      "note": "parlare di → di cui."
+    },
+    {
+      "depart": "… trova un amico trova un tesoro.",
+      "solution": "Chi trova un amico trova un tesoro.",
+      "cat": "relatifs",
+      "cible": "Complète avec le pronom relatif :",
+      "langueDepart": "it",
+      "note": "Sans antécédent (« celui qui ») : chi."
+    },
+    {
+      "depart": "(Studiare) ogni giorno, imparerai presto.",
+      "solution": "Studiando ogni giorno, imparerai presto.",
+      "cat": "gerondif",
+      "cible": "Mets au gérondif présent :",
+      "langueDepart": "it",
+      "note": "studiare → studiando."
+    },
+    {
+      "depart": "Sbagliare → Si impara (sbagliare).",
+      "solution": "Si impara sbagliando.",
+      "cat": "gerondif",
+      "cible": "Mets au gérondif présent :",
+      "langueDepart": "it",
+      "note": "sbagliare → sbagliando."
+    },
+    {
+      "depart": "(Dire) la verità, non ho capito.",
+      "solution": "Dicendo la verità, non ho capito.",
+      "cat": "gerondif",
+      "cible": "Mets au gérondif présent :",
+      "langueDepart": "it",
+      "note": "dire → dicendo (irrégulier)."
+    },
+    {
+      "depart": "In Italia si mangia molti spaghetti.",
+      "solution": "In Italia si mangiano molti spaghetti.",
+      "cat": "correction",
+      "cible": "Corrige l'erreur :",
+      "langueDepart": "it",
+      "note": "molti spaghetti est pluriel : si mangiano."
+    }
   ]
- },
- "categories": [
-  {
-   "valeur": "passif",
-   "label": "Voix passive (essere / venire)",
-   "rappel": "**essere** (tous temps : *è stato scritto*) ou **venire** (temps simples : *viene aperto*) + **da** (agent).",
-   "rappelOral": "La voix passive se forme avec essere ou venire aux temps simples, et l'agent est introduit par da."
-  },
-  {
-   "valeur": "si_pass",
-   "label": "Si impersonnel et passivant",
-   "rappel": "Accord avec le nom qui suit : *Si **parla** italiano* (sing.) vs *Si **parlano** molte lingue* (plur.).",
-   "rappelOral": "Avec le si passivant, accorde le verbe au singulier ou au pluriel selon le nom qui suit."
-  },
-  {
-   "valeur": "relatifs",
-   "label": "Pronoms relatifs",
-   "rappel": "**che** (sujet/COD) · **prép. + cui** (indirect) · **il/la/i/le cui** (possession) · **chi** (celui qui).",
-   "rappelOral": "Che pour sujet ou COD, cui après une préposition, et chi sans antécédent."
-  },
-  {
-   "valeur": "gerondif",
-   "label": "Gérondif",
-   "rappel": "-are → **-ando** · -ere/-ire → **-endo** (facendo, dicendo, bevendo).",
-   "rappelOral": "Le gérondif se termine en ando pour les verbes en are et endo pour ere et ire."
-  },
-  {
-   "valeur": "correction",
-   "label": "Correction d'erreurs",
-   "rappel": "Vérifie l'accord du *si* passivant au pluriel, **in cui** (et non *dove* ou *che* sans prép.) et **da** pour l'agent.",
-   "rappelOral": "Repère l'erreur sur l'accord du si passivant au pluriel, ou l'oubli de la préposition devant cui."
-  }
- ],
- "items": [
-  {
-   "depart": "Il direttore firma il contratto. (passif avec venire)",
-   "solution": "Il contratto viene firmato dal direttore.",
-   "cat": "passif",
-   "cible": "Transforme à la voix passive :",
-   "langueDepart": "it",
-   "note": "venire + participe accordé + da (dal direttore)."
-  },
-  {
-   "depart": "Dante ha scritto la Divina Commedia. (passif)",
-   "solution": "La Divina Commedia è stata scritta da Dante.",
-   "cat": "passif",
-   "cible": "Transforme à la voix passive :",
-   "langueDepart": "it",
-   "note": "Passato prossimo passif : è stata scritta da."
-  },
-  {
-   "depart": "Qui (vendere - si passivant) case.",
-   "solution": "Qui si vendono case.",
-   "cat": "si_pass",
-   "cible": "Complète avec le si passivant :",
-   "langueDepart": "it",
-   "note": "case (pluriel) → si vendono."
-  },
-  {
-   "depart": "In questo negozio (parlare - si passivant) tre lingue.",
-   "solution": "In questo negozio si parlano tre lingue.",
-   "cat": "si_pass",
-   "cible": "Complète avec le si passivant :",
-   "langueDepart": "it",
-   "note": "tre lingue (pluriel) → si parlano."
-  },
-  {
-   "depart": "Quando (essere - si impersonnel) stanchi, si riposa.",
-   "solution": "Quando si è stanchi, si riposa.",
-   "cat": "si_pass",
-   "cible": "Complète avec le si impersonnel :",
-   "langueDepart": "it",
-   "note": "Si impersonnel + adjectif au masculin pluriel : si è stanchi."
-  },
-  {
-   "depart": "La città … abito è molto tranquilla.",
-   "solution": "La città in cui abito è molto tranquilla.",
-   "cat": "relatifs",
-   "variantes": [
-    "La città dove abito è molto tranquilla.",
-    "La città nella quale abito è molto tranquilla."
-   ],
-   "cible": "Complète avec le pronom relatif :",
-   "langueDepart": "it",
-   "note": "abitare in → in cui."
-  },
-  {
-   "depart": "L'amico … ti ho parlato è di Roma.",
-   "solution": "L'amico di cui ti ho parlato è di Roma.",
-   "cat": "relatifs",
-   "variantes": [
-    "L'amico del quale ti ho parlato è di Roma."
-   ],
-   "cible": "Complète avec le pronom relatif :",
-   "langueDepart": "it",
-   "note": "parlare di → di cui."
-  },
-  {
-   "depart": "… trova un amico trova un tesoro.",
-   "solution": "Chi trova un amico trova un tesoro.",
-   "cat": "relatifs",
-   "cible": "Complète avec le pronom relatif :",
-   "langueDepart": "it",
-   "note": "Sans antécédent (« celui qui ») : chi."
-  },
-  {
-   "depart": "(Studiare) ogni giorno, imparerai presto.",
-   "solution": "Studiando ogni giorno, imparerai presto.",
-   "cat": "gerondif",
-   "cible": "Mets au gérondif présent :",
-   "langueDepart": "it",
-   "note": "studiare → studiando."
-  },
-  {
-   "depart": "Sbagliare → Si impara (sbagliare).",
-   "solution": "Si impara sbagliando.",
-   "cat": "gerondif",
-   "cible": "Mets au gérondif présent :",
-   "langueDepart": "it",
-   "note": "sbagliare → sbagliando."
-  },
-  {
-   "depart": "(Dire) la verità, non ho capito.",
-   "solution": "Dicendo la verità, non ho capito.",
-   "cat": "gerondif",
-   "cible": "Mets au gérondif présent :",
-   "langueDepart": "it",
-   "note": "dire → dicendo (irrégulier)."
-  },
-  {
-   "depart": "In Italia si mangia molti spaghetti.",
-   "solution": "In Italia si mangiano molti spaghetti.",
-   "cat": "correction",
-   "cible": "Corrige l'erreur :",
-   "langueDepart": "it",
-   "note": "molti spaghetti est pluriel : si mangiano."
-  }
- ]
 }

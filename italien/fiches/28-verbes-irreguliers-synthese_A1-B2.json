@@ -1,126 +1,126 @@
 {
- "id": "verbes_irreguliers_synthese_A1_B2",
- "activite": "grammaire",
- "niveau": "A1-B2",
- "theme": "Verbes irréguliers de haute fréquence (présent, passé, futur, subjonctif)",
- "themeOrdre": 28,
- "ordre": 1,
- "titre": "Synthèse des verbes irréguliers de haute fréquence",
- "description": "Révision croisée des verbes clés (andare, fare, dire, venire, uscire, sapere, conoscere, rimanere, tenere) sur plusieurs temps et modes.",
- "consigne": "Réponds en italien.",
- "placeholder": "Écris la réponse en italien...",
- "cours": {
-  "titre": "Cours : verbes irréguliers essentiels",
-  "sections": [
-   {
-    "titre": "Participes passés irréguliers fréquents",
-    "tableau": {
-     "entetes": [
-      "Infinitif",
-      "Participe passé",
-      "Présent (io / loro)"
-     ],
-     "lignes": [
-      [
-       "fare",
-       "fatto",
-       "faccio / fanno"
-      ],
-      [
-       "dire",
-       "detto",
-       "dico / dicono"
-      ],
-      [
-       "leggere",
-       "letto",
-       "leggo / leggono"
-      ],
-      [
-       "scrivere",
-       "scritto",
-       "scrivo / scrivono"
-      ],
-      [
-       "prendere",
-       "preso",
-       "prendo / prendono"
-      ],
-      [
-       "rimanere",
-       "rimasto",
-       "rimango / rimangono"
-      ],
-      [
-       "tenere",
-       "tenuto",
-       "tengo / tengono"
-      ],
-      [
-       "uscire",
-       "uscito",
-       "esco / escono"
-      ]
-     ]
+  "id": "verbes_irreguliers_synthese_A1_B2",
+  "activite": "grammaire",
+  "niveau": "A1-B2",
+  "theme": "Verbes irréguliers de haute fréquence (présent, passé, futur, subjonctif)",
+  "themeOrdre": 28,
+  "ordre": 28,
+  "titre": "Synthèse des verbes irréguliers de haute fréquence",
+  "description": "Révision croisée des verbes clés (andare, fare, dire, venire, uscire, sapere, conoscere, rimanere, tenere) sur plusieurs temps et modes.",
+  "consigne": "Réponds en italien.",
+  "placeholder": "Écris la réponse en italien...",
+  "cours": {
+    "titre": "Cours : verbes irréguliers essentiels",
+    "sections": [
+      {
+        "titre": "Participes passés irréguliers fréquents",
+        "tableau": {
+          "entetes": [
+            "Infinitif",
+            "Participe passé",
+            "Présent (io / loro)"
+          ],
+          "lignes": [
+            [
+              "fare",
+              "fatto",
+              "faccio / fanno"
+            ],
+            [
+              "dire",
+              "detto",
+              "dico / dicono"
+            ],
+            [
+              "leggere",
+              "letto",
+              "leggo / leggono"
+            ],
+            [
+              "scrivere",
+              "scritto",
+              "scrivo / scrivono"
+            ],
+            [
+              "prendere",
+              "preso",
+              "prendo / prendono"
+            ],
+            [
+              "rimanere",
+              "rimasto",
+              "rimango / rimangono"
+            ],
+            [
+              "tenere",
+              "tenuto",
+              "tengo / tengono"
+            ],
+            [
+              "uscire",
+              "uscito",
+              "esco / escono"
+            ]
+          ]
+        }
+      }
+    ]
+  },
+  "categories": [
+    {
+      "valeur": "participes",
+      "label": "Participes passés irréguliers",
+      "rappel": "**fatto, detto, letto, scritto, preso, rimasto, tenuto, aperto, chiuso**.",
+      "rappelOral": "Vérifie les participes passés irréguliers : fatto, detto, letto, scritto, preso, rimasto."
+    },
+    {
+      "valeur": "present_irreg",
+      "label": "Présent irrégulier",
+      "rappel": "**esco, vengo, rimango, tengo, so, dico, faccio**.",
+      "rappelOral": "Conjugue les présents irréguliers comme esco, vengo, rimango ou tengo."
     }
-   }
+  ],
+  "items": [
+    {
+      "depart": "Ieri sera (rimanere - noi) a casa.",
+      "solution": "Ieri sera siamo rimasti a casa.",
+      "cat": "participes",
+      "variantes": [
+        "Ieri sera siamo rimaste a casa."
+      ],
+      "cible": "Conjugue au passato prossimo :",
+      "langueDepart": "it",
+      "note": "rimanere + essere + participe rimasto → siamo rimasti/e."
+    },
+    {
+      "depart": "Hai già (leggere) questo libro?",
+      "solution": "Hai già letto questo libro?",
+      "cat": "participes",
+      "cible": "Complète avec le participe passé :",
+      "langueDepart": "it",
+      "note": "leggere → letto."
+    },
+    {
+      "depart": "Di solito io (uscire) alle sette.",
+      "solution": "Di solito io esco alle sette.",
+      "cat": "present_irreg",
+      "variantes": [
+        "Di solito esco alle sette."
+      ],
+      "cible": "Conjugue au présent :",
+      "langueDepart": "it",
+      "note": "uscire (io) → esco."
+    },
+    {
+      "depart": "Loro (tenere) sempre la porta chiusa.",
+      "solution": "Loro tengono sempre la porta chiusa.",
+      "cat": "present_irreg",
+      "variantes": [
+        "Loro tengono sempre la porta chiusa."
+      ],
+      "cible": "Conjugue au présent :",
+      "langueDepart": "it",
+      "note": "tenere (loro) → tengono."
+    }
   ]
- },
- "categories": [
-  {
-   "valeur": "participes",
-   "label": "Participes passés irréguliers",
-   "rappel": "**fatto, detto, letto, scritto, preso, rimasto, tenuto, aperto, chiuso**.",
-   "rappelOral": "Vérifie les participes passés irréguliers : fatto, detto, letto, scritto, preso, rimasto."
-  },
-  {
-   "valeur": "present_irreg",
-   "label": "Présent irrégulier",
-   "rappel": "**esco, vengo, rimango, tengo, so, dico, faccio**.",
-   "rappelOral": "Conjugue les présents irréguliers comme esco, vengo, rimango ou tengo."
-  }
- ],
- "items": [
-  {
-   "depart": "Ieri sera (rimanere - noi) a casa.",
-   "solution": "Ieri sera siamo rimasti a casa.",
-   "cat": "participes",
-   "variantes": [
-    "Ieri sera siamo rimaste a casa."
-   ],
-   "cible": "Conjugue au passato prossimo :",
-   "langueDepart": "it",
-   "note": "rimanere + essere + participe rimasto → siamo rimasti/e."
-  },
-  {
-   "depart": "Hai già (leggere) questo libro?",
-   "solution": "Hai già letto questo libro?",
-   "cat": "participes",
-   "cible": "Complète avec le participe passé :",
-   "langueDepart": "it",
-   "note": "leggere → letto."
-  },
-  {
-   "depart": "Di solito io (uscire) alle sette.",
-   "solution": "Di solito io esco alle sette.",
-   "cat": "present_irreg",
-   "variantes": [
-    "Di solito esco alle sette."
-   ],
-   "cible": "Conjugue au présent :",
-   "langueDepart": "it",
-   "note": "uscire (io) → esco."
-  },
-  {
-   "depart": "Loro (tenere) sempre la porta chiusa.",
-   "solution": "Loro tengono sempre la porta chiusa.",
-   "cat": "present_irreg",
-   "variantes": [
-    "Loro tengono sempre la porta chiusa."
-   ],
-   "cible": "Conjugue au présent :",
-   "langueDepart": "it",
-   "note": "tenere (loro) → tengono."
-  }
- ]
 }

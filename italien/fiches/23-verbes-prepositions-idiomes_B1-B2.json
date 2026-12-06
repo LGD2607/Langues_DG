@@ -1,84 +1,84 @@
 {
- "id": "verbes_prepositions_idiomes_B1_B2",
- "activite": "grammaire",
- "niveau": "B1-B2",
- "theme": "Verbes suivis de prépositions (a, di, su, per) et expressions idiomatiques",
- "themeOrdre": 23,
- "ordre": 1,
- "titre": "Verbes à préposition et locutions courantes",
- "description": "Régime prépositionnel des verbes (riuscire a, smettere di, pensare a vs pensare di, contare su) et locutions adverbiales fréquentes.",
- "consigne": "Réponds en italien.",
- "placeholder": "Écris la réponse en italien...",
- "cours": {
-  "titre": "Cours : verbes et prépositions",
-  "sections": [
-   {
-    "titre": "Verbes + a + infinitif / nom",
-    "points": [
-     "**riuscire a** (réussir à), **iniziare / cominciare a** (commencer à), **continuare a** (continuer à), **imparare a** (apprendre à), **andare a** + infinitif (aller + infinitif : *Vado a comprare il pane* — sans *per* !)."
+  "id": "verbes_prepositions_idiomes_B1_B2",
+  "activite": "grammaire",
+  "niveau": "B1-B2",
+  "theme": "Verbes suivis de prépositions (a, di, su, per) et expressions idiomatiques",
+  "themeOrdre": 23,
+  "ordre": 23,
+  "titre": "Verbes à préposition et locutions courantes",
+  "description": "Régime prépositionnel des verbes (riuscire a, smettere di, pensare a vs pensare di, contare su) et locutions adverbiales fréquentes.",
+  "consigne": "Réponds en italien.",
+  "placeholder": "Écris la réponse en italien...",
+  "cours": {
+    "titre": "Cours : verbes et prépositions",
+    "sections": [
+      {
+        "titre": "Verbes + a + infinitif / nom",
+        "points": [
+          "**riuscire a** (réussir à), **iniziare / cominciare a** (commencer à), **continuare a** (continuer à), **imparare a** (apprendre à), **andare a** + infinitif (aller + infinitif : *Vado a comprare il pane* — sans *per* !)."
+        ]
+      },
+      {
+        "titre": "Verbes + di + infinitif / nom",
+        "points": [
+          "**finire / smettere di** (finir / arrêter de), **cercare di** (essayer de), **decidere di** (décider de), **dimenticare di** (oublier de), **avere bisogno di** (avoir besoin de)."
+        ],
+        "astuce": "**pensare a** = penser à quelqu'un/quelque chose (*Penso a te*) ; **pensare di** (+ infinitif) = avoir l'intention de / croire (*Penso di partire*)."
+      }
     ]
-   },
-   {
-    "titre": "Verbes + di + infinitif / nom",
-    "points": [
-     "**finire / smettere di** (finir / arrêter de), **cercare di** (essayer de), **decidere di** (décider de), **dimenticare di** (oublier de), **avere bisogno di** (avoir besoin de)."
-    ],
-    "astuce": "**pensare a** = penser à quelqu'un/quelque chose (*Penso a te*) ; **pensare di** (+ infinitif) = avoir l'intention de / croire (*Penso di partire*)."
-   }
+  },
+  "categories": [
+    {
+      "valeur": "prep_a",
+      "label": "Verbes + a",
+      "rappel": "**riuscire a, imparare a, cominciare a, andare a** + infinitif.",
+      "rappelOral": "Réussir à se dit riuscire a, apprendre à imparare a, et aller faire se dit andare a faire."
+    },
+    {
+      "valeur": "prep_di",
+      "label": "Verbes + di",
+      "rappel": "**smettere di, cercare di, decidere di, dimenticare di, avere bisogno di**.",
+      "rappelOral": "Arrêter de se dit smettere di, essayer de cercare di, et avoir besoin de avere bisogno di."
+    },
+    {
+      "valeur": "pensare",
+      "label": "Pensare a vs pensare di",
+      "rappel": "**pensare a** (penser à) vs **pensare di** (avoir l'intention de).",
+      "rappelOral": "Penso a te signifie je pense à toi ; penso di partire signifie je pense partir."
+    }
+  ],
+  "items": [
+    {
+      "depart": "Non riesco … (capire) questo testo.",
+      "solution": "Non riesco a capire questo testo.",
+      "cat": "prep_a",
+      "cible": "Complète avec la préposition :",
+      "langueDepart": "it",
+      "note": "riuscire a + infinitif."
+    },
+    {
+      "depart": "Ho deciso … (cambiare) lavoro.",
+      "solution": "Ho deciso di cambiare lavoro.",
+      "cat": "prep_di",
+      "cible": "Complète avec la préposition :",
+      "langueDepart": "it",
+      "note": "decidere di + infinitif."
+    },
+    {
+      "depart": "Ho smesso … (fumare) due anni fa.",
+      "solution": "Ho smesso di fumare due anni fa.",
+      "cat": "prep_di",
+      "cible": "Complète avec la préposition :",
+      "langueDepart": "it",
+      "note": "smettere di + infinitif."
+    },
+    {
+      "depart": "Penso spesso … (tu - pronom tonique).",
+      "solution": "Penso spesso a te.",
+      "cat": "pensare",
+      "cible": "Complète avec la préposition et le pronom :",
+      "langueDepart": "it",
+      "note": "pensare a + te."
+    }
   ]
- },
- "categories": [
-  {
-   "valeur": "prep_a",
-   "label": "Verbes + a",
-   "rappel": "**riuscire a, imparare a, cominciare a, andare a** + infinitif.",
-   "rappelOral": "Réussir à se dit riuscire a, apprendre à imparare a, et aller faire se dit andare a faire."
-  },
-  {
-   "valeur": "prep_di",
-   "label": "Verbes + di",
-   "rappel": "**smettere di, cercare di, decidere di, dimenticare di, avere bisogno di**.",
-   "rappelOral": "Arrêter de se dit smettere di, essayer de cercare di, et avoir besoin de avere bisogno di."
-  },
-  {
-   "valeur": "pensare",
-   "label": "Pensare a vs pensare di",
-   "rappel": "**pensare a** (penser à) vs **pensare di** (avoir l'intention de).",
-   "rappelOral": "Penso a te signifie je pense à toi ; penso di partire signifie je pense partir."
-  }
- ],
- "items": [
-  {
-   "depart": "Non riesco … (capire) questo testo.",
-   "solution": "Non riesco a capire questo testo.",
-   "cat": "prep_a",
-   "cible": "Complète avec la préposition :",
-   "langueDepart": "it",
-   "note": "riuscire a + infinitif."
-  },
-  {
-   "depart": "Ho deciso … (cambiare) lavoro.",
-   "solution": "Ho deciso di cambiare lavoro.",
-   "cat": "prep_di",
-   "cible": "Complète avec la préposition :",
-   "langueDepart": "it",
-   "note": "decidere di + infinitif."
-  },
-  {
-   "depart": "Ho smesso … (fumare) due anni fa.",
-   "solution": "Ho smesso di fumare due anni fa.",
-   "cat": "prep_di",
-   "cible": "Complète avec la préposition :",
-   "langueDepart": "it",
-   "note": "smettere di + infinitif."
-  },
-  {
-   "depart": "Penso spesso … (tu - pronom tonique).",
-   "solution": "Penso spesso a te.",
-   "cat": "pensare",
-   "cible": "Complète avec la préposition et le pronom :",
-   "langueDepart": "it",
-   "note": "pensare a + te."
-  }
- ]
 }

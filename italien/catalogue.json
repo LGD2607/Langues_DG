@@ -1,0 +1,296 @@
+{
+  "langue": "italien",
+  "totalFiches": 29,
+  "fiches": [
+    {
+      "fichier": "italien/fiches/05-present-essere-avere_A1.json",
+      "id": "present_essere_avere_A1",
+      "niveau": "A1",
+      "theme": "Présent de l'indicatif",
+      "themeOrdre": 0.1,
+      "ordre": 1,
+      "titre": "Le présent : essere et avere",
+      "nbItems": 42
+    },
+    {
+      "fichier": "italien/fiches/00-alphabet_A1.json",
+      "id": "alphabet_italien_A1",
+      "niveau": "A1",
+      "theme": "Alphabet italien, son de chaque lettre seule et exemples de prononciation",
+      "themeOrdre": 0.5,
+      "ordre": 1,
+      "titre": "L'alphabet italien : nom, son de la lettre seule et exemples",
+      "nbItems": 26
+    },
+    {
+      "fichier": "italien/fiches/01-articles-noms_A1.json",
+      "id": "articles_noms_A1",
+      "niveau": "A1",
+      "theme": "Articles, noms et pluriels",
+      "themeOrdre": 1,
+      "ordre": 1,
+      "titre": "Articles, genre et pluriel",
+      "nbItems": 52
+    },
+    {
+      "fichier": "italien/fiches/02-adjectifs-accords_A1.json",
+      "id": "adjectifs_accords_A1",
+      "niveau": "A1",
+      "theme": "Adjectifs et accords",
+      "themeOrdre": 2,
+      "ordre": 2,
+      "titre": "Les adjectifs qualificatifs et les accords",
+      "nbItems": 42
+    },
+    {
+      "fichier": "italien/fiches/03-prepositions_A1.json",
+      "id": "prepositions_A1",
+      "niveau": "A1",
+      "theme": "Prépositions simples et articulées",
+      "themeOrdre": 3,
+      "ordre": 3,
+      "titre": "Les prépositions simples et articulées",
+      "nbItems": 32
+    },
+    {
+      "fichier": "italien/fiches/04-possessifs-demonstratifs_A1.json",
+      "id": "possessifs_demonstratifs_A1",
+      "niveau": "A1",
+      "theme": "Possessifs et démonstratifs",
+      "themeOrdre": 4,
+      "ordre": 4,
+      "titre": "Adjectifs possessifs et démonstratifs",
+      "nbItems": 32
+    },
+    {
+      "fichier": "italien/fiches/06-present-reguliers_A1.json",
+      "id": "present_reguliers_A1",
+      "niveau": "A1",
+      "theme": "Présent de l'indicatif",
+      "themeOrdre": 6,
+      "ordre": 6,
+      "titre": "Le présent des verbes réguliers (-are, -ere, -ire)",
+      "nbItems": 30
+    },
+    {
+      "fichier": "italien/fiches/07-present-irreguliers-modaux_A1.json",
+      "id": "present_irreguliers_A1",
+      "niveau": "A1",
+      "theme": "Présent de l'indicatif",
+      "themeOrdre": 7,
+      "ordre": 7,
+      "titre": "Présent des verbes irréguliers et modaux",
+      "nbItems": 30
+    },
+    {
+      "fichier": "italien/fiches/08-imperatif_A2.json",
+      "id": "imperatif_A2",
+      "niveau": "A2",
+      "theme": "Impératif",
+      "themeOrdre": 8,
+      "ordre": 8,
+      "titre": "L'impératif italien (Informel & Formel)",
+      "nbItems": 69
+    },
+    {
+      "fichier": "italien/fiches/09-passato-prossimo_A2.json",
+      "id": "passato_prossimo_A2",
+      "niveau": "A2",
+      "theme": "Passato prossimo",
+      "themeOrdre": 9,
+      "ordre": 9,
+      "titre": "Le passato prossimo (passé composé)",
+      "nbItems": 28
+    },
+    {
+      "fichier": "italien/fiches/10-imperfetto_A2.json",
+      "id": "imperfetto_A2",
+      "niveau": "A2",
+      "theme": "Imperfetto et récit au passé",
+      "themeOrdre": 10,
+      "ordre": 10,
+      "titre": "L'imperfetto et l'opposition passato prossimo / imperfetto",
+      "nbItems": 24
+    },
+    {
+      "fichier": "italien/fiches/11-pronoms-directs-indirects_A2.json",
+      "id": "pronoms_directs_indirects_A2",
+      "niveau": "A2",
+      "theme": "Pronoms compléments (COD, COI, ci, ne)",
+      "themeOrdre": 11,
+      "ordre": 11,
+      "titre": "Les pronoms directs, indirects et les particules ci et ne",
+      "nbItems": 28
+    },
+    {
+      "fichier": "italien/fiches/12-futur-conditionnel_A2.json",
+      "id": "futur_conditionnel_A2",
+      "niveau": "A2",
+      "theme": "Futur simple et conditionnel présent",
+      "themeOrdre": 12,
+      "ordre": 12,
+      "titre": "Le futur simple et le conditionnel présent",
+      "nbItems": 20
+    },
+    {
+      "fichier": "italien/fiches/13-comparatifs-superlatifs_A2.json",
+      "id": "comparatifs_superlatifs_A2",
+      "niveau": "A2",
+      "theme": "Comparatifs et superlatifs",
+      "themeOrdre": 13,
+      "ordre": 13,
+      "titre": "Les comparatifs et les superlatifs",
+      "nbItems": 18
+    },
+    {
+      "fichier": "italien/fiches/14-subjonctif-present-passe_B1.json",
+      "id": "subjonctif_present_passe_B1",
+      "niveau": "B1",
+      "theme": "Subjonctif (Congiuntivo presente e passato)",
+      "themeOrdre": 14,
+      "ordre": 14,
+      "titre": "Le subjonctif présent et passé",
+      "nbItems": 18
+    },
+    {
+      "fichier": "italien/fiches/15-pronoms-combines-temps-composes_B1.json",
+      "id": "pronoms_combines_temps_composes_B1",
+      "niveau": "B1",
+      "theme": "Pronoms combinés et temps composés (Trapassato & Futuro anteriore)",
+      "themeOrdre": 15,
+      "ordre": 15,
+      "titre": "Les pronoms combinés, le trapassato prossimo et le futuro anteriore",
+      "nbItems": 17
+    },
+    {
+      "fichier": "italien/fiches/16-hypotheses-congiuntivo-imperfetto_B1-B2.json",
+      "id": "hypotheses_congiuntivo_imperfetto_B1_B2",
+      "niveau": "B1-B2",
+      "theme": "Subjonctif imparfait/plus-que-parfait et système hypothétique",
+      "themeOrdre": 16,
+      "ordre": 16,
+      "titre": "Le congiuntivo imperfetto/trapassato et la phrase hypothétique (periodo ipotetico)",
+      "nbItems": 13
+    },
+    {
+      "fichier": "italien/fiches/17-passif-si-relatifs-gerondif_B2.json",
+      "id": "passif_si_relatifs_gerondif_B2",
+      "niveau": "B2",
+      "theme": "Voix passive, si passivant, relatifs avancés et modes impersonnels",
+      "themeOrdre": 17,
+      "ordre": 17,
+      "titre": "Voix passive, si passivant, pronoms relatifs et gérondif",
+      "nbItems": 12
+    },
+    {
+      "fichier": "italien/fiches/18-nuances-alterati-focalisation_C1-C2.json",
+      "id": "nuances_alterati_focalisation_C1_C2",
+      "niveau": "C1-C2",
+      "theme": "Nuances modales, verbes pronominaux/phraséologiques, alterati et focalisation",
+      "themeOrdre": 18,
+      "ordre": 18,
+      "titre": "Nuances avancées, verbi procomplementari, alterati et syntaxe expressive",
+      "nbItems": 13
+    },
+    {
+      "fichier": "italien/fiches/19-orthographe-accents-phonetique_A1-B1.json",
+      "id": "orthographe_accents_phonetique_A1_B1",
+      "niveau": "A1-B1",
+      "theme": "Orthographe, accents graphiques, consonnes doubles et phonétique",
+      "themeOrdre": 19,
+      "ordre": 19,
+      "titre": "Orthographe italienne : accents, consonnes doubles et h muet",
+      "nbItems": 8
+    },
+    {
+      "fichier": "italien/fiches/20-concordance-temps-discours-indirect_B1-B2.json",
+      "id": "concordance_temps_discours_indirect_B1_B2",
+      "niveau": "B1-B2",
+      "theme": "Concordance des temps (concordanza dei tempi) et discours indirect",
+      "themeOrdre": 20,
+      "ordre": 20,
+      "titre": "La concordance des temps et le discours indirect",
+      "nbItems": 6
+    },
+    {
+      "fichier": "italien/fiches/21-connecteurs-subordination_B1-B2.json",
+      "id": "connecteurs_subordination_B1_B2",
+      "niveau": "B1-B2",
+      "theme": "Connecteurs logiques et propositions circonstancielles (cause, but, concession, temps)",
+      "themeOrdre": 21,
+      "ordre": 21,
+      "titre": "Connecteurs logiques et modes dans les subordonnées",
+      "nbItems": 5
+    },
+    {
+      "fichier": "italien/fiches/23-verbes-prepositions-idiomes_B1-B2.json",
+      "id": "verbes_prepositions_idiomes_B1_B2",
+      "niveau": "B1-B2",
+      "theme": "Verbes suivis de prépositions (a, di, su, per) et expressions idiomatiques",
+      "themeOrdre": 23,
+      "ordre": 23,
+      "titre": "Verbes à préposition et locutions courantes",
+      "nbItems": 4
+    },
+    {
+      "fichier": "italien/fiches/24-registres-connecteurs-style_B2-C1.json",
+      "id": "registres_connecteurs_style_B2_C1",
+      "niveau": "B2-C1",
+      "theme": "Connecteurs discursifs, nominalisation et registre soutenu",
+      "themeOrdre": 24,
+      "ordre": 24,
+      "titre": "Connecteurs discursifs, nominalisation et registre soutenu",
+      "nbItems": 2
+    },
+    {
+      "fichier": "italien/fiches/25-revision-synthese-CECRL_A1-C2.json",
+      "id": "revision_synthese_CECRL_A1_C2",
+      "niveau": "A1-C2",
+      "theme": "Révision transversale et synthèse de la grammaire italienne",
+      "themeOrdre": 25,
+      "ordre": 25,
+      "titre": "Synthèse générale : révision transversale (A1 à C2)",
+      "nbItems": 3
+    },
+    {
+      "fichier": "italien/fiches/26-participes-infinitif-passe_B2-C1.json",
+      "id": "participes_infinitif_passe_B2_C1",
+      "niveau": "B2-C1",
+      "theme": "Participes présents/passés, infinitif passé et constructions absolues",
+      "themeOrdre": 26,
+      "ordre": 26,
+      "titre": "Participes, infinitif passé et propositions participiales",
+      "nbItems": 4
+    },
+    {
+      "fichier": "italien/fiches/27_1-expressions-idiomatiques_B1-C1.json",
+      "id": "expressions_idiomatiques_B1_C1_1",
+      "niveau": "B1-C1",
+      "theme": "Expressions idiomatiques, locutions verbales et métaphores courantes_1",
+      "themeOrdre": 27.1,
+      "ordre": 27,
+      "titre": "Expressions idiomatiques et locutions verbales courantes",
+      "nbItems": 46
+    },
+    {
+      "fichier": "italien/fiches/28-verbes-irreguliers-synthese_A1-B2.json",
+      "id": "verbes_irreguliers_synthese_A1_B2",
+      "niveau": "A1-B2",
+      "theme": "Verbes irréguliers de haute fréquence (présent, passé, futur, subjonctif)",
+      "themeOrdre": 28,
+      "ordre": 28,
+      "titre": "Synthèse des verbes irréguliers de haute fréquence",
+      "nbItems": 4
+    },
+    {
+      "fichier": "italien/fiches/29-pieges-francophones_A1-C1.json",
+      "id": "pieges_francophones_A1_C1",
+      "niveau": "A1-C1",
+      "theme": "Interférences du français et pièges grammaticaux récurrents",
+      "themeOrdre": 29,
+      "ordre": 29,
+      "titre": "Déjouer les pièges du français en italien",
+      "nbItems": 3
+    }
+  ]
+}

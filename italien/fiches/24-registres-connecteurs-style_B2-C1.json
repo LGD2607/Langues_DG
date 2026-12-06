@@ -1,68 +1,68 @@
 {
- "id": "registres_connecteurs_style_B2_C1",
- "activite": "grammaire",
- "niveau": "B2-C1",
- "theme": "Connecteurs discursifs, nominalisation et registre soutenu",
- "themeOrdre": 24,
- "ordre": 1,
- "titre": "Connecteurs discursifs, nominalisation et registre soutenu",
- "description": "Articulation d'un discours argumenté (tuttavia, ciononostante, d'altro canto, in merito a, qualora) et tournures soutenues (participes absolus, infinitif passé).",
- "consigne": "Réponds en italien.",
- "placeholder": "Écris la réponse en italien...",
- "cours": {
-  "titre": "Cours : connecteurs discursifs et style avancé",
-  "sections": [
-   {
-    "titre": "Connecteurs argumentatifs",
-    "points": [
-     "**Opposition / concession soutenue** : *tuttavia, ciononostante, eppure, ciò nonostante* (*La proposta è interessante; **tuttavia** presenta dei limiti*)."
+  "id": "registres_connecteurs_style_B2_C1",
+  "activite": "grammaire",
+  "niveau": "B2-C1",
+  "theme": "Connecteurs discursifs, nominalisation et registre soutenu",
+  "themeOrdre": 24,
+  "ordre": 24,
+  "titre": "Connecteurs discursifs, nominalisation et registre soutenu",
+  "description": "Articulation d'un discours argumenté (tuttavia, ciononostante, d'altro canto, in merito a, qualora) et tournures soutenues (participes absolus, infinitif passé).",
+  "consigne": "Réponds en italien.",
+  "placeholder": "Écris la réponse en italien...",
+  "cours": {
+    "titre": "Cours : connecteurs discursifs et style avancé",
+    "sections": [
+      {
+        "titre": "Connecteurs argumentatifs",
+        "points": [
+          "**Opposition / concession soutenue** : *tuttavia, ciononostante, eppure, ciò nonostante* (*La proposta è interessante; **tuttavia** presenta dei limiti*)."
+        ]
+      },
+      {
+        "titre": "Qualora et tournures formelles",
+        "points": [
+          "**qualora** (« au cas où / si ») est toujours suivi du **subjonctif** (*Qualora **fosse** necessario, contattateci*)."
+        ]
+      }
     ]
-   },
-   {
-    "titre": "Qualora et tournures formelles",
-    "points": [
-     "**qualora** (« au cas où / si ») est toujours suivi du **subjonctif** (*Qualora **fosse** necessario, contattateci*)."
-    ]
-   }
+  },
+  "categories": [
+    {
+      "valeur": "connecteurs",
+      "label": "Connecteurs argumentatifs",
+      "rappel": "**tuttavia, ciononostante, eppure** pour nuancer ou opposer.",
+      "rappelOral": "Tuttavia et ciononostante marquent une opposition ou une nuance dans un discours."
+    },
+    {
+      "valeur": "formel",
+      "label": "Tournures formelles",
+      "rappel": "**qualora** + subjonctif (*Qualora aveste bisogno...*).",
+      "rappelOral": "Qualora introduit une condition formelle suivie du subjonctif."
+    }
+  ],
+  "items": [
+    {
+      "depart": "Qualora voi (avere) dubbi, scriveteci.",
+      "solution": "Qualora voi abbiate dubbi, scriveteci.",
+      "cat": "formel",
+      "variantes": [
+        "Qualora abbiate dubbi, scriveteci."
+      ],
+      "cible": "Conjugue après qualora :",
+      "langueDepart": "it",
+      "note": "qualora + subjonctif présent : abbiate."
+    },
+    {
+      "depart": "Il progetto è ambizioso; … (pourtant / toutefois) è realizzabile.",
+      "solution": "Il progetto è ambizioso; tuttavia è realizzabile.",
+      "cat": "connecteurs",
+      "variantes": [
+        "Il progetto è ambizioso; ciononostante è realizzabile.",
+        "Il progetto è ambizioso; eppure è realizzabile."
+      ],
+      "cible": "Complète avec un connecteur soutenu :",
+      "langueDepart": "it",
+      "note": "tuttavia / ciononostante / eppure."
+    }
   ]
- },
- "categories": [
-  {
-   "valeur": "connecteurs",
-   "label": "Connecteurs argumentatifs",
-   "rappel": "**tuttavia, ciononostante, eppure** pour nuancer ou opposer.",
-   "rappelOral": "Tuttavia et ciononostante marquent une opposition ou une nuance dans un discours."
-  },
-  {
-   "valeur": "formel",
-   "label": "Tournures formelles",
-   "rappel": "**qualora** + subjonctif (*Qualora aveste bisogno...*).",
-   "rappelOral": "Qualora introduit une condition formelle suivie du subjonctif."
-  }
- ],
- "items": [
-  {
-   "depart": "Qualora voi (avere) dubbi, scriveteci.",
-   "solution": "Qualora voi abbiate dubbi, scriveteci.",
-   "cat": "formel",
-   "variantes": [
-    "Qualora abbiate dubbi, scriveteci."
-   ],
-   "cible": "Conjugue après qualora :",
-   "langueDepart": "it",
-   "note": "qualora + subjonctif présent : abbiate."
-  },
-  {
-   "depart": "Il progetto è ambizioso; … (pourtant / toutefois) è realizzabile.",
-   "solution": "Il progetto è ambizioso; tuttavia è realizzabile.",
-   "cat": "connecteurs",
-   "variantes": [
-    "Il progetto è ambizioso; ciononostante è realizzabile.",
-    "Il progetto è ambizioso; eppure è realizzabile."
-   ],
-   "cible": "Complète avec un connecteur soutenu :",
-   "langueDepart": "it",
-   "note": "tuttavia / ciononostante / eppure."
-  }
- ]
 }

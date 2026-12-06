@@ -1,67 +1,67 @@
 {
- "id": "revision_synthese_CECRL_A1_C2",
- "activite": "grammaire",
- "niveau": "A1-C2",
- "theme": "Révision transversale et synthèse de la grammaire italienne",
- "themeOrdre": 25,
- "ordre": 1,
- "titre": "Synthèse générale : révision transversale (A1 à C2)",
- "description": "Exercices mixtes couvrant les pronoms, les temps verbaux, le subjonctif, les hypothèses, le passif et les structures avancées.",
- "consigne": "Réponds en italien.",
- "placeholder": "Écris la réponse en italien...",
- "cours": {
-  "titre": "Cours : fiches mémo de synthèse (A1-C2)",
-  "sections": [
-   {
-    "titre": "Les 5 réflexes clés de la grammaire italienne",
-    "points": [
-     "**Accord au passato prossimo** : accord obligatoire avec les pronoms COD **lo, la, li, le** et avec **ne** + quantité (*Li ho visti*, *Ne ho prese due*).",
-     "**Subjonctif** : obligatoire après *penso che / credo che*, *benché / prima che*, et après **se** dans les hypothèses des 2e et 3e types.",
-     "**Futur dans le passé** : toujours au **conditionnel passé** (*Ha detto che sarebbe venuto*).",
-     "**Si passivant** : accord du verbe avec le nom (*Si vendono case*).",
-     "**Dislocation à gauche** : reprise obligatoire par un pronom (*Il libro, l'ho già letto*)."
+  "id": "revision_synthese_CECRL_A1_C2",
+  "activite": "grammaire",
+  "niveau": "A1-C2",
+  "theme": "Révision transversale et synthèse de la grammaire italienne",
+  "themeOrdre": 25,
+  "ordre": 25,
+  "titre": "Synthèse générale : révision transversale (A1 à C2)",
+  "description": "Exercices mixtes couvrant les pronoms, les temps verbaux, le subjonctif, les hypothèses, le passif et les structures avancées.",
+  "consigne": "Réponds en italien.",
+  "placeholder": "Écris la réponse en italien...",
+  "cours": {
+    "titre": "Cours : fiches mémo de synthèse (A1-C2)",
+    "sections": [
+      {
+        "titre": "Les 5 réflexes clés de la grammaire italienne",
+        "points": [
+          "**Accord au passato prossimo** : accord obligatoire avec les pronoms COD **lo, la, li, le** et avec **ne** + quantité (*Li ho visti*, *Ne ho prese due*).",
+          "**Subjonctif** : obligatoire après *penso che / credo che*, *benché / prima che*, et après **se** dans les hypothèses des 2e et 3e types.",
+          "**Futur dans le passé** : toujours au **conditionnel passé** (*Ha detto che sarebbe venuto*).",
+          "**Si passivant** : accord du verbe avec le nom (*Si vendono case*).",
+          "**Dislocation à gauche** : reprise obligatoire par un pronom (*Il libro, l'ho già letto*)."
+        ]
+      }
     ]
-   }
+  },
+  "categories": [
+    {
+      "valeur": "mixte",
+      "label": "Synthèse tous niveaux",
+      "rappel": "Vérifie accord du participe, mode (indicatif/subjonctif/conditionnel) et pronoms.",
+      "rappelOral": "Exercice de synthèse combinant pronoms, temps verbaux et subjonctif."
+    }
+  ],
+  "items": [
+    {
+      "depart": "Hai comprato le mele? — Sì, … (comprare) tre.",
+      "solution": "Ne ho comprate tre.",
+      "cat": "mixte",
+      "variantes": [
+        "Sì, ne ho comprate tre."
+      ],
+      "cible": "Réponds avec ne au passato prossimo :",
+      "langueDepart": "it",
+      "note": "ne + accord féminin pluriel : comprate."
+    },
+    {
+      "depart": "Se ieri (sapere - io) la verità, non (venire - io).",
+      "solution": "Se ieri avessi saputo la verità, non sarei venuto.",
+      "cat": "mixte",
+      "variantes": [
+        "Se ieri avessi saputo la verità, non sarei venuta."
+      ],
+      "cible": "Complète l'hypothèse du 3e type :",
+      "langueDepart": "it",
+      "note": "avessi saputo → non sarei venuto/a."
+    },
+    {
+      "depart": "In questa città (parlare - si passivant) molti dialetti.",
+      "solution": "In questa città si parlano molti dialetti.",
+      "cat": "mixte",
+      "cible": "Complète avec le si passivant :",
+      "langueDepart": "it",
+      "note": "molti dialetti (pluriel) → si parlano."
+    }
   ]
- },
- "categories": [
-  {
-   "valeur": "mixte",
-   "label": "Synthèse tous niveaux",
-   "rappel": "Vérifie accord du participe, mode (indicatif/subjonctif/conditionnel) et pronoms.",
-   "rappelOral": "Exercice de synthèse combinant pronoms, temps verbaux et subjonctif."
-  }
- ],
- "items": [
-  {
-   "depart": "Hai comprato le mele? — Sì, … (comprare) tre.",
-   "solution": "Ne ho comprate tre.",
-   "cat": "mixte",
-   "variantes": [
-    "Sì, ne ho comprate tre."
-   ],
-   "cible": "Réponds avec ne au passato prossimo :",
-   "langueDepart": "it",
-   "note": "ne + accord féminin pluriel : comprate."
-  },
-  {
-   "depart": "Se ieri (sapere - io) la verità, non (venire - io).",
-   "solution": "Se ieri avessi saputo la verità, non sarei venuto.",
-   "cat": "mixte",
-   "variantes": [
-    "Se ieri avessi saputo la verità, non sarei venuta."
-   ],
-   "cible": "Complète l'hypothèse du 3e type :",
-   "langueDepart": "it",
-   "note": "avessi saputo → non sarei venuto/a."
-  },
-  {
-   "depart": "In questa città (parlare - si passivant) molti dialetti.",
-   "solution": "In questa città si parlano molti dialetti.",
-   "cat": "mixte",
-   "cible": "Complète avec le si passivant :",
-   "langueDepart": "it",
-   "note": "molti dialetti (pluriel) → si parlano."
-  }
- ]
 }

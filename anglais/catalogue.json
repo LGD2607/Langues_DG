@@ -1,0 +1,436 @@
+{
+  "langue": "anglais",
+  "totalFiches": 43,
+  "fiches": [
+    {
+      "fichier": "anglais/fiches/03-be_A1.json",
+      "id": "verbe_be_A1",
+      "niveau": "A1",
+      "theme": "Verbe BE",
+      "themeOrdre": 0.1,
+      "ordre": 1,
+      "titre": "Le verbe BE au présent",
+      "nbItems": 41
+    },
+    {
+      "fichier": "anglais/fiches/04-have_A1.json",
+      "id": "verbe_have_A1",
+      "niveau": "A1",
+      "theme": "Verbe HAVE",
+      "themeOrdre": 0.1,
+      "ordre": 2,
+      "titre": "Le verbe HAVE au présent",
+      "nbItems": 38
+    },
+    {
+      "fichier": "anglais/fiches/01-articles-pluriels_A1.json",
+      "id": "articles_pluriels_en_A1",
+      "niveau": "A1",
+      "theme": "Articles et pluriels",
+      "themeOrdre": 1,
+      "ordre": 1,
+      "titre": "Articles et pluriels",
+      "nbItems": 80
+    },
+    {
+      "fichier": "anglais/fiches/02-pronoms-possessifs_A1.json",
+      "id": "possessifs_en_A1",
+      "niveau": "A1",
+      "theme": "Pronoms et adjectifs possessifs",
+      "themeOrdre": 2,
+      "ordre": 2,
+      "titre": "Possessifs anglais",
+      "nbItems": 36
+    },
+    {
+      "fichier": "anglais/fiches/05-present-simple_A1.json",
+      "id": "present_simple_A1",
+      "niveau": "A1",
+      "theme": "Présent simple",
+      "themeOrdre": 5,
+      "ordre": 5,
+      "titre": "Le présent simple",
+      "nbItems": 40
+    },
+    {
+      "fichier": "anglais/fiches/06-there-is-there-are_A1.json",
+      "id": "06_there_is_there_are_A1",
+      "niveau": "A1",
+      "theme": "There is / There are (il y a) et some / any",
+      "themeOrdre": 6,
+      "ordre": 6,
+      "titre": "There is / There are (il y a) et some / any",
+      "nbItems": 21
+    },
+    {
+      "fichier": "anglais/fiches/07-can-cant_A1.json",
+      "id": "can_cant_A1",
+      "niveau": "A1",
+      "theme": "Can et Can't",
+      "themeOrdre": 7,
+      "ordre": 7,
+      "titre": "Can et Can't",
+      "nbItems": 38
+    },
+    {
+      "fichier": "anglais/fiches/08-questions-simples_A1.json",
+      "id": "questions_simples_A1",
+      "niveau": "A1",
+      "theme": "Questions simples",
+      "themeOrdre": 8,
+      "ordre": 8,
+      "titre": "Les questions simples",
+      "nbItems": 36
+    },
+    {
+      "fichier": "anglais/fiches/09-prepositions_A1.json",
+      "id": "09_prepositions_A1",
+      "niveau": "A1",
+      "theme": "Prépositions de temps (at, on, in) et de lieu (in, on, at, under, next to...)",
+      "themeOrdre": 9,
+      "ordre": 9,
+      "titre": "Prépositions de temps (at, on, in) et de lieu (in, on, at, under, next to...)",
+      "nbItems": 22
+    },
+    {
+      "fichier": "anglais/fiches/10-present-continuous_A1.json",
+      "id": "10_present_continuous_A1",
+      "niveau": "A1",
+      "theme": "Le Present Continuous (BE + V-ing) vs Present Simple",
+      "themeOrdre": 10,
+      "ordre": 10,
+      "titre": "Le Present Continuous (BE + V-ing) vs Present Simple",
+      "nbItems": 20
+    },
+    {
+      "fichier": "anglais/fiches/11-adjectifs_A1.json",
+      "id": "11_adjectifs_A1",
+      "niveau": "A1",
+      "theme": "Place et invariabilité des adjectifs, adjectifs en -ed / -ing",
+      "themeOrdre": 11,
+      "ordre": 11,
+      "titre": "Place et invariabilité des adjectifs, adjectifs en -ed / -ing",
+      "nbItems": 20
+    },
+    {
+      "fichier": "anglais/fiches/12-comparatifs-simples_A1.json",
+      "id": "12_comparatifs_simples_A1",
+      "niveau": "A1",
+      "theme": "Comparatifs simples (supériorité, égalité, infériorité)",
+      "themeOrdre": 12,
+      "ordre": 12,
+      "titre": "Comparatifs simples (supériorité, égalité, infériorité)",
+      "nbItems": 20
+    },
+    {
+      "fichier": "anglais/fiches/13-past-simple-reguliers_A2.json",
+      "id": "13_past_simple_reguliers_A2",
+      "niveau": "A2",
+      "theme": "Le Past Simple des verbes réguliers (-ed) : affirmatif, négatif, interrogatif",
+      "themeOrdre": 13,
+      "ordre": 13,
+      "titre": "Le Past Simple des verbes réguliers (-ed) : affirmatif, négatif, interrogatif",
+      "nbItems": 20
+    },
+    {
+      "fichier": "anglais/fiches/14-past-simple-irreguliers_A2.json",
+      "id": "14_past_simple_irreguliers_A2",
+      "niveau": "A2",
+      "theme": "Le Past Simple des verbes irréguliers courants",
+      "themeOrdre": 14,
+      "ordre": 14,
+      "titre": "Le Past Simple des verbes irréguliers courants",
+      "nbItems": 20
+    },
+    {
+      "fichier": "anglais/fiches/15-verbes-irreguliers_A2.json",
+      "id": "15_verbes_irreguliers_A2",
+      "niveau": "A2",
+      "theme": "Tableau des verbes irréguliers : Base, Past Simple et Past Participle",
+      "themeOrdre": 15,
+      "ordre": 15,
+      "titre": "Tableau des verbes irréguliers : Base, Past Simple et Past Participle",
+      "nbItems": 21
+    },
+    {
+      "fichier": "anglais/fiches/16-futur-will_A2.json",
+      "id": "16_futur_will_A2",
+      "niveau": "A2",
+      "theme": "Le futur avec WILL / WON'T : décisions spontanées, prédictions et promesses",
+      "themeOrdre": 16,
+      "ordre": 16,
+      "titre": "Le futur avec WILL / WON'T : décisions spontanées, prédictions et promesses",
+      "nbItems": 15
+    },
+    {
+      "fichier": "anglais/fiches/17-futur-going-to_A2.json",
+      "id": "17_futur_going_to_A2",
+      "niveau": "A2",
+      "theme": "Le futur avec BE GOING TO vs WILL et Present Continuous",
+      "themeOrdre": 17,
+      "ordre": 17,
+      "titre": "Le futur avec BE GOING TO vs WILL et Present Continuous",
+      "nbItems": 14
+    },
+    {
+      "fichier": "anglais/fiches/18-present-perfect_A2.json",
+      "id": "18_present_perfect_A2",
+      "niveau": "A2",
+      "theme": "Le Present Perfect (HAVE/HAS + participe passé) : bilan, expérience, for/since",
+      "themeOrdre": 18,
+      "ordre": 18,
+      "titre": "Le Present Perfect (HAVE/HAS + participe passé) : bilan, expérience, for/since",
+      "nbItems": 16
+    },
+    {
+      "fichier": "anglais/fiches/19-quantifieurs_A2.json",
+      "id": "19_quantifieurs_A2",
+      "niveau": "A2",
+      "theme": "Quantifieurs : much, many, a lot of, a few, a little, too, enough",
+      "themeOrdre": 19,
+      "ordre": 19,
+      "titre": "Quantifieurs : much, many, a lot of, a few, a little, too, enough",
+      "nbItems": 16
+    },
+    {
+      "fichier": "anglais/fiches/20-superlatifs_A2.json",
+      "id": "20_superlatifs_A2",
+      "niveau": "A2",
+      "theme": "Les superlatifs : the -est, the most, irréguliers et préposition in/of",
+      "themeOrdre": 20,
+      "ordre": 20,
+      "titre": "Les superlatifs : the -est, the most, irréguliers et préposition in/of",
+      "nbItems": 15
+    },
+    {
+      "fichier": "anglais/fiches/21-pronoms-relatifs_A2.json",
+      "id": "21_pronoms_relatifs_A2",
+      "niveau": "A2",
+      "theme": "Les pronoms relatifs : who, which, that, where, whose",
+      "themeOrdre": 21,
+      "ordre": 21,
+      "titre": "Les pronoms relatifs : who, which, that, where, whose",
+      "nbItems": 15
+    },
+    {
+      "fichier": "anglais/fiches/22-gerondif-infinitif_A2.json",
+      "id": "22_gerondif_infinitif_A2",
+      "niveau": "A2",
+      "theme": "Gérondif (V-ing) vs Infinitif (to + V) après les verbes courants",
+      "themeOrdre": 22,
+      "ordre": 22,
+      "titre": "Gérondif (V-ing) vs Infinitif (to + V) après les verbes courants",
+      "nbItems": 16
+    },
+    {
+      "fichier": "anglais/fiches/23-modaux-obligation_A2.json",
+      "id": "23_modaux_obligation_A2",
+      "niveau": "A2",
+      "theme": "Modaux d'obligation, d'interdiction et de conseil : must, have to, should",
+      "themeOrdre": 23,
+      "ordre": 23,
+      "titre": "Modaux d'obligation, d'interdiction et de conseil : must, have to, should",
+      "nbItems": 14
+    },
+    {
+      "fichier": "anglais/fiches/24-past-continuous_B1.json",
+      "id": "24_past_continuous_B1",
+      "niveau": "B1",
+      "theme": "Le Past Continuous (WAS/WERE + V-ing) et l'articulation avec le Past Simple",
+      "themeOrdre": 24,
+      "ordre": 24,
+      "titre": "Le Past Continuous (WAS/WERE + V-ing) et l'articulation avec le Past Simple",
+      "nbItems": 14
+    },
+    {
+      "fichier": "anglais/fiches/25-past-perfect_B1.json",
+      "id": "25_past_perfect_B1",
+      "niveau": "B1",
+      "theme": "Le Past Perfect (HAD + participe passé) : l'antériorité dans le passé",
+      "themeOrdre": 25,
+      "ordre": 25,
+      "titre": "Le Past Perfect (HAD + participe passé) : l'antériorité dans le passé",
+      "nbItems": 12
+    },
+    {
+      "fichier": "anglais/fiches/26-conditionnel-1_B1.json",
+      "id": "26_conditionnel_1_B1",
+      "niveau": "B1",
+      "theme": "Le First Conditional (If + Present Simple, will + V) et conjonctions de temps",
+      "themeOrdre": 26,
+      "ordre": 26,
+      "titre": "Le First Conditional (If + Present Simple, will + V) et conjonctions de temps",
+      "nbItems": 12
+    },
+    {
+      "fichier": "anglais/fiches/27-conditionnel-2_B1.json",
+      "id": "27_conditionnel_2_B1",
+      "niveau": "B1",
+      "theme": "Le Second Conditional (If + Past Simple, would + V) : irréel du présent",
+      "themeOrdre": 27,
+      "ordre": 27,
+      "titre": "Le Second Conditional (If + Past Simple, would + V) : irréel du présent",
+      "nbItems": 11
+    },
+    {
+      "fichier": "anglais/fiches/28-voix-passive_B1.json",
+      "id": "28_voix_passive_B1",
+      "niveau": "B1",
+      "theme": "La voix passive (BE + participe passé) aux temps principaux",
+      "themeOrdre": 28,
+      "ordre": 28,
+      "titre": "La voix passive (BE + participe passé) aux temps principaux",
+      "nbItems": 11
+    },
+    {
+      "fichier": "anglais/fiches/29-discours-rapporte_B1.json",
+      "id": "29_discours_rapporte_B1",
+      "niveau": "B1",
+      "theme": "Le discours rapporté (Reported Speech) : statements, questions et ordres",
+      "themeOrdre": 29,
+      "ordre": 29,
+      "titre": "Le discours rapporté (Reported Speech) : statements, questions et ordres",
+      "nbItems": 13
+    },
+    {
+      "fichier": "anglais/fiches/30-modaux-probabilite_B1.json",
+      "id": "30_modaux_probabilite_B1",
+      "niveau": "B1",
+      "theme": "Modaux de probabilité et de déduction : must, might, may, could, can't",
+      "themeOrdre": 30,
+      "ordre": 30,
+      "titre": "Modaux de probabilité et de déduction : must, might, may, could, can't",
+      "nbItems": 12
+    },
+    {
+      "fichier": "anglais/fiches/31-phrasal-verbs_B1.json",
+      "id": "31_phrasal_verbs_B1",
+      "niveau": "B1",
+      "theme": "Phrasal verbs courants : séparables et inséparables",
+      "themeOrdre": 31,
+      "ordre": 31,
+      "titre": "Phrasal verbs courants : séparables et inséparables",
+      "nbItems": 12
+    },
+    {
+      "fichier": "anglais/fiches/32-connecteurs_B1.json",
+      "id": "32_connecteurs_B1",
+      "niveau": "B1",
+      "theme": "Connecteurs logiques : although, despite, however, therefore, so that",
+      "themeOrdre": 32,
+      "ordre": 32,
+      "titre": "Connecteurs logiques : although, despite, however, therefore, so that",
+      "nbItems": 12
+    },
+    {
+      "fichier": "anglais/fiches/33-questions-indirectes_B1.json",
+      "id": "33_questions_indirectes_B1",
+      "niveau": "B1",
+      "theme": "Les questions indirectes (Polite / Indirect Questions)",
+      "themeOrdre": 33,
+      "ordre": 33,
+      "titre": "Les questions indirectes (Polite / Indirect Questions)",
+      "nbItems": 12
+    },
+    {
+      "fichier": "anglais/fiches/34-conditionnel-3_B2.json",
+      "id": "34_conditionnel_3_B2",
+      "niveau": "B2",
+      "theme": "Le Third Conditional (If + Past Perfect, would have + Past Participle)",
+      "themeOrdre": 34,
+      "ordre": 34,
+      "titre": "Le Third Conditional (If + Past Perfect, would have + Past Participle)",
+      "nbItems": 11
+    },
+    {
+      "fichier": "anglais/fiches/35-mixed-conditionals_B2.json",
+      "id": "35_mixed_conditionals_B2",
+      "niveau": "B2",
+      "theme": "Les conditionnels mixtes (Mixed Conditionals)",
+      "themeOrdre": 35,
+      "ordre": 35,
+      "titre": "Les conditionnels mixtes (Mixed Conditionals)",
+      "nbItems": 8
+    },
+    {
+      "fichier": "anglais/fiches/36-passif-avance_B2.json",
+      "id": "36_passif_avance_B2",
+      "niveau": "B2",
+      "theme": "Passif avancé : passif continu, modaux passifs, structures impersonnelles (It is said that...) et have something done",
+      "themeOrdre": 36,
+      "ordre": 36,
+      "titre": "Passif avancé : passif continu, modaux passifs, structures impersonnelles (It is said that...) et have something done",
+      "nbItems": 11
+    },
+    {
+      "fichier": "anglais/fiches/37-modaux-passe_B2.json",
+      "id": "37_modaux_passe_B2",
+      "niveau": "B2",
+      "theme": "Les modaux au passé (Modal + HAVE + Past Participle)",
+      "themeOrdre": 37,
+      "ordre": 37,
+      "titre": "Les modaux au passé (Modal + HAVE + Past Participle)",
+      "nbItems": 11
+    },
+    {
+      "fichier": "anglais/fiches/38-relative-clauses_B2.json",
+      "id": "38_relative_clauses_B2",
+      "niveau": "B2",
+      "theme": "Propositions relatives déterminatives vs explicatives (Defining vs Non-defining)",
+      "themeOrdre": 38,
+      "ordre": 38,
+      "titre": "Propositions relatives déterminatives vs explicatives (Defining vs Non-defining)",
+      "nbItems": 10
+    },
+    {
+      "fichier": "anglais/fiches/39-emphase_B2.json",
+      "id": "39_emphase_B2",
+      "niveau": "B2",
+      "theme": "Les structures d'emphase (Cleft sentences : It is ... that / What ... is)",
+      "themeOrdre": 39,
+      "ordre": 39,
+      "titre": "Les structures d'emphase (Cleft sentences : It is ... that / What ... is)",
+      "nbItems": 10
+    },
+    {
+      "fichier": "anglais/fiches/40-inversions_B2.json",
+      "id": "40_inversions_B2",
+      "niveau": "B2",
+      "theme": "Les inversions stylistiques après adverbes négatifs ou restrictifs",
+      "themeOrdre": 40,
+      "ordre": 40,
+      "titre": "Les inversions stylistiques après adverbes négatifs ou restrictifs",
+      "nbItems": 10
+    },
+    {
+      "fichier": "anglais/fiches/41-linking-words-avances_B2.json",
+      "id": "41_linking_words_avances_B2",
+      "niveau": "B2",
+      "theme": "Connecteurs logiques avancés : néanmoins, en revanche, pourvu que, étant donné que",
+      "themeOrdre": 41,
+      "ordre": 41,
+      "titre": "Connecteurs logiques avancés : néanmoins, en revanche, pourvu que, étant donné que",
+      "nbItems": 11
+    },
+    {
+      "fichier": "anglais/fiches/42-phrasal-verbs-avances_B2.json",
+      "id": "42_phrasal_verbs_avances_B2",
+      "niveau": "B2",
+      "theme": "Phrasal verbs avancés et à trois éléments (put up with, come up with, look forward to...)",
+      "themeOrdre": 42,
+      "ordre": 42,
+      "titre": "Phrasal verbs avancés et à trois éléments (put up with, come up with, look forward to...)",
+      "nbItems": 11
+    },
+    {
+      "fichier": "anglais/fiches/43-nominalisation_B2.json",
+      "id": "43_nominalisation_B2",
+      "niveau": "B2",
+      "theme": "La nominalisation et le style formel/académique",
+      "themeOrdre": 43,
+      "ordre": 43,
+      "titre": "La nominalisation et le style formel/académique",
+      "nbItems": 13
+    }
+  ]
+}

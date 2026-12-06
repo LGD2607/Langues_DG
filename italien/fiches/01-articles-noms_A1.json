@@ -1,652 +1,652 @@
 {
- "id": "articles_noms_A1",
- "activite": "grammaire",
- "niveau": "A1",
- "theme": "Articles, noms et pluriels",
- "themeOrdre": 1,
- "ordre": 1,
- "titre": "Articles, genre et pluriel",
- "description": "Articles définis et indéfinis, genre des noms et formation du pluriel.",
- "consigne": "Réponds en italien.",
- "placeholder": "Écris la réponse en italien...",
- "cours": {
-  "titre": "Cours : articles, genre et pluriel",
-  "sections": [
-   {
-    "titre": "Masculin ou féminin ?",
-    "texte": "Les noms italiens sont **masculins** ou **féminins**. Souvent : **-o → masculin** (il libro), **-a → féminin** (la casa). Les noms en **-e** peuvent être l'un ou l'autre (il padre, la madre) : il faut apprendre le genre avec le nom.",
-    "points": [
-     "Quelques noms en -a sont masculins : **il problema, il programma, il turista**.",
-     "**la mano** est féminin, bien qu'en -o."
-    ],
-    "exemples": [
-     {
-      "it": "Il libro è sul tavolo.",
-      "fr": "Le livre est sur la table."
-     },
-     {
-      "it": "La casa è grande.",
-      "fr": "La maison est grande."
-     }
+  "id": "articles_noms_A1",
+  "activite": "grammaire",
+  "niveau": "A1",
+  "theme": "Articles, noms et pluriels",
+  "themeOrdre": 1,
+  "ordre": 1,
+  "titre": "Articles, genre et pluriel",
+  "description": "Articles définis et indéfinis, genre des noms et formation du pluriel.",
+  "consigne": "Réponds en italien.",
+  "placeholder": "Écris la réponse en italien...",
+  "cours": {
+    "titre": "Cours : articles, genre et pluriel",
+    "sections": [
+      {
+        "titre": "Masculin ou féminin ?",
+        "texte": "Les noms italiens sont **masculins** ou **féminins**. Souvent : **-o → masculin** (il libro), **-a → féminin** (la casa). Les noms en **-e** peuvent être l'un ou l'autre (il padre, la madre) : il faut apprendre le genre avec le nom.",
+        "points": [
+          "Quelques noms en -a sont masculins : **il problema, il programma, il turista**.",
+          "**la mano** est féminin, bien qu'en -o."
+        ],
+        "exemples": [
+          {
+            "it": "Il libro è sul tavolo.",
+            "fr": "Le livre est sur la table."
+          },
+          {
+            "it": "La casa è grande.",
+            "fr": "La maison est grande."
+          }
+        ]
+      },
+      {
+        "titre": "Les articles définis (le, la, les)",
+        "tableau": {
+          "entetes": [
+            "",
+            "Singulier",
+            "Pluriel"
+          ],
+          "lignes": [
+            [
+              "masculin + consonne",
+              "il",
+              "i"
+            ],
+            [
+              "masculin + s+consonne, z, gn, ps",
+              "lo",
+              "gli"
+            ],
+            [
+              "masculin + voyelle",
+              "l'",
+              "gli"
+            ],
+            [
+              "féminin + consonne",
+              "la",
+              "le"
+            ],
+            [
+              "féminin + voyelle",
+              "l'",
+              "le"
+            ]
+          ]
+        },
+        "exemples": [
+          {
+            "it": "il ragazzo, i ragazzi",
+            "fr": "le garçon, les garçons"
+          },
+          {
+            "it": "lo zaino, gli zaini",
+            "fr": "le sac à dos, les sacs à dos"
+          },
+          {
+            "it": "l'amico, gli amici",
+            "fr": "l'ami, les amis"
+          },
+          {
+            "it": "la ragazza, le ragazze",
+            "fr": "la fille, les filles"
+          },
+          {
+            "it": "l'amica, le amiche",
+            "fr": "l'amie, les amies"
+          }
+        ],
+        "astuce": "Le choix de l'article dépend de la **première lettre du mot qui suit**, pas du mot lui-même : il libro, mais **lo** studente, **l'**amico."
+      },
+      {
+        "titre": "Les articles indéfinis (un, une)",
+        "tableau": {
+          "entetes": [
+            "",
+            "Forme"
+          ],
+          "lignes": [
+            [
+              "masculin + consonne ou voyelle",
+              "un"
+            ],
+            [
+              "masculin + s+consonne, z, gn, ps",
+              "uno"
+            ],
+            [
+              "féminin + consonne",
+              "una"
+            ],
+            [
+              "féminin + voyelle",
+              "un'"
+            ]
+          ]
+        },
+        "exemples": [
+          {
+            "it": "un libro, un amico",
+            "fr": "un livre, un ami"
+          },
+          {
+            "it": "uno zaino, uno studente",
+            "fr": "un sac à dos, un étudiant"
+          },
+          {
+            "it": "una casa, un'amica",
+            "fr": "une maison, une amie"
+          }
+        ],
+        "astuce": "**un'** (avec apostrophe) ne s'emploie qu'au **féminin** : un'amica, mais un amico."
+      },
+      {
+        "titre": "Le pluriel des noms",
+        "tableau": {
+          "entetes": [
+            "Singulier",
+            "Pluriel",
+            "Exemple"
+          ],
+          "lignes": [
+            [
+              "-o",
+              "-i",
+              "libro → libri"
+            ],
+            [
+              "-a",
+              "-e",
+              "casa → case"
+            ],
+            [
+              "-e",
+              "-i",
+              "studente → studenti"
+            ],
+            [
+              "-ca, -ga",
+              "-che, -ghe",
+              "amica → amiche"
+            ],
+            [
+              "-co, -go",
+              "-chi, -ghi (souvent)",
+              "lago → laghi · gioco → giochi"
+            ],
+            [
+              "-io",
+              "-i",
+              "bacio → baci"
+            ]
+          ]
+        },
+        "points": [
+          "Souvent **-ci** pour les mots en -ico et pour amico : **medico → medici**, **amico → amici**. À apprendre mot par mot.",
+          "Mots **invariables** : la città → le città, il caffè → i caffè, il film → i film, il bar → i bar.",
+          "Irréguliers fréquents : **l'uomo → gli uomini**, la mano → le mani, il dito → le dita."
+        ]
+      },
+      {
+        "titre": "Pièges fréquents",
+        "points": [
+          "**lo / gli** : devant s + consonne, z, gn, ps (lo studente, lo zio, lo gnocco, lo psicologo).",
+          "**gli** s'emploie aussi devant une voyelle au masculin pluriel : gli amici, gli alberi.",
+          "**l'amica** → **le amiche** (le et non les) : le pluriel féminin est toujours **le**.",
+          "Pas d'apostrophe à **un amico** (masculin) : un'amica seulement au féminin."
+        ]
+      },
+      {
+        "titre": "À retenir",
+        "points": [
+          "Article défini : il / lo / l' / la / l' → i / gli / gli / le / le.",
+          "Article indéfini : un / uno / una / un'.",
+          "Pluriel : -o → -i, -a → -e, -e → -i ; -ca/-ga → -che/-ghe ; invariables : città, caffè, film.",
+          "Le genre s'apprend avec le nom."
+        ]
+      }
     ]
-   },
-   {
-    "titre": "Les articles définis (le, la, les)",
-    "tableau": {
-     "entetes": [
-      "",
-      "Singulier",
-      "Pluriel"
-     ],
-     "lignes": [
-      [
-       "masculin + consonne",
-       "il",
-       "i"
-      ],
-      [
-       "masculin + s+consonne, z, gn, ps",
-       "lo",
-       "gli"
-      ],
-      [
-       "masculin + voyelle",
-       "l'",
-       "gli"
-      ],
-      [
-       "féminin + consonne",
-       "la",
-       "le"
-      ],
-      [
-       "féminin + voyelle",
-       "l'",
-       "le"
-      ]
-     ]
+  },
+  "categories": [
+    {
+      "valeur": "def",
+      "label": "Articles définis",
+      "rappel": "**Masc.** : il (consonne) · lo (s+cons., z, gn, ps) · l' (voyelle). **Fém.** : la · l' (voyelle). **Pluriel** : i · gli · le.",
+      "rappelOral": "Au masculin, on dit il devant une consonne, lo devant s plus consonne, z, gn ou ps, et l apostrophe devant une voyelle. Au féminin, la, ou l apostrophe devant une voyelle. Au pluriel : i, gli ou le."
     },
-    "exemples": [
-     {
-      "it": "il ragazzo, i ragazzi",
-      "fr": "le garçon, les garçons"
-     },
-     {
-      "it": "lo zaino, gli zaini",
-      "fr": "le sac à dos, les sacs à dos"
-     },
-     {
-      "it": "l'amico, gli amici",
-      "fr": "l'ami, les amis"
-     },
-     {
-      "it": "la ragazza, le ragazze",
-      "fr": "la fille, les filles"
-     },
-     {
-      "it": "l'amica, le amiche",
-      "fr": "l'amie, les amies"
-     }
-    ],
-    "astuce": "Le choix de l'article dépend de la **première lettre du mot qui suit**, pas du mot lui-même : il libro, mais **lo** studente, **l'**amico."
-   },
-   {
-    "titre": "Les articles indéfinis (un, une)",
-    "tableau": {
-     "entetes": [
-      "",
-      "Forme"
-     ],
-     "lignes": [
-      [
-       "masculin + consonne ou voyelle",
-       "un"
-      ],
-      [
-       "masculin + s+consonne, z, gn, ps",
-       "uno"
-      ],
-      [
-       "féminin + consonne",
-       "una"
-      ],
-      [
-       "féminin + voyelle",
-       "un'"
-      ]
-     ]
+    {
+      "valeur": "indef",
+      "label": "Articles indéfinis",
+      "rappel": "**un** · **uno** (s+cons., z, gn, ps) · **una** · **un'** (féminin devant voyelle).",
+      "rappelOral": "Un, uno devant s plus consonne ou z, una au féminin, et un apostrophe au féminin devant une voyelle."
     },
-    "exemples": [
-     {
-      "it": "un libro, un amico",
-      "fr": "un livre, un ami"
-     },
-     {
-      "it": "uno zaino, uno studente",
-      "fr": "un sac à dos, un étudiant"
-     },
-     {
-      "it": "una casa, un'amica",
-      "fr": "une maison, une amie"
-     }
-    ],
-    "astuce": "**un'** (avec apostrophe) ne s'emploie qu'au **féminin** : un'amica, mais un amico."
-   },
-   {
-    "titre": "Le pluriel des noms",
-    "tableau": {
-     "entetes": [
-      "Singulier",
-      "Pluriel",
-      "Exemple"
-     ],
-     "lignes": [
-      [
-       "-o",
-       "-i",
-       "libro → libri"
-      ],
-      [
-       "-a",
-       "-e",
-       "casa → case"
-      ],
-      [
-       "-e",
-       "-i",
-       "studente → studenti"
-      ],
-      [
-       "-ca, -ga",
-       "-che, -ghe",
-       "amica → amiche"
-      ],
-      [
-       "-co, -go",
-       "-chi, -ghi (souvent)",
-       "lago → laghi · gioco → giochi"
-      ],
-      [
-       "-io",
-       "-i",
-       "bacio → baci"
-      ]
-     ]
+    {
+      "valeur": "pluriel",
+      "label": "Pluriels",
+      "rappel": "-o → **-i** · -a → **-e** · -e → **-i** · -ca/-ga → **-che/-ghe** · invariables : città, caffè, film.",
+      "rappelOral": "Le pluriel : o devient i, a devient e, e devient i. Certains mots ne changent pas, comme città, caffè et film."
     },
-    "points": [
-     "Souvent **-ci** pour les mots en -ico et pour amico : **medico → medici**, **amico → amici**. À apprendre mot par mot.",
-     "Mots **invariables** : la città → le città, il caffè → i caffè, il film → i film, il bar → i bar.",
-     "Irréguliers fréquents : **l'uomo → gli uomini**, la mano → le mani, il dito → le dita."
-    ]
-   },
-   {
-    "titre": "Pièges fréquents",
-    "points": [
-     "**lo / gli** : devant s + consonne, z, gn, ps (lo studente, lo zio, lo gnocco, lo psicologo).",
-     "**gli** s'emploie aussi devant une voyelle au masculin pluriel : gli amici, gli alberi.",
-     "**l'amica** → **le amiche** (le et non les) : le pluriel féminin est toujours **le**.",
-     "Pas d'apostrophe à **un amico** (masculin) : un'amica seulement au féminin."
-    ]
-   },
-   {
-    "titre": "À retenir",
-    "points": [
-     "Article défini : il / lo / l' / la / l' → i / gli / gli / le / le.",
-     "Article indéfini : un / uno / una / un'.",
-     "Pluriel : -o → -i, -a → -e, -e → -i ; -ca/-ga → -che/-ghe ; invariables : città, caffè, film.",
-     "Le genre s'apprend avec le nom."
-    ]
-   }
+    {
+      "valeur": "traduction",
+      "label": "Traduction",
+      "rappel": "Traduire avec l'article : choisir il / lo / l' / la selon la **première lettre** du mot italien.",
+      "rappelOral": "Pour traduire, choisis l'article selon la première lettre du mot italien."
+    },
+    {
+      "valeur": "correction",
+      "label": "Correction d'erreurs",
+      "rappel": "Vérifier la première lettre du mot : **lo** devant s+consonne ou z, **l'** devant une voyelle, **un'** seulement au féminin.",
+      "rappelOral": "Repère l'erreur d'article : regarde la première lettre du mot qui suit."
+    }
+  ],
+  "items": [
+    {
+      "depart": "libro",
+      "solution": "il libro",
+      "cat": "def",
+      "cible": "Mets l'article défini :",
+      "langueDepart": "it",
+      "note": "il : masculin devant une consonne."
+    },
+    {
+      "depart": "zaino",
+      "solution": "lo zaino",
+      "cat": "def",
+      "cible": "Mets l'article défini :",
+      "langueDepart": "it",
+      "note": "lo : masculin devant s+consonne, z, gn, ps."
+    },
+    {
+      "depart": "amico",
+      "solution": "l'amico",
+      "cat": "def",
+      "cible": "Mets l'article défini :",
+      "langueDepart": "it",
+      "note": "l' : devant une voyelle (masc. ou fém.)."
+    },
+    {
+      "depart": "studente",
+      "solution": "lo studente",
+      "cat": "def",
+      "cible": "Mets l'article défini :",
+      "langueDepart": "it",
+      "note": "lo : masculin devant s+consonne, z, gn, ps."
+    },
+    {
+      "depart": "casa",
+      "solution": "la casa",
+      "cat": "def",
+      "cible": "Mets l'article défini :",
+      "langueDepart": "it",
+      "note": "la : féminin devant une consonne."
+    },
+    {
+      "depart": "amica",
+      "solution": "l'amica",
+      "cat": "def",
+      "cible": "Mets l'article défini :",
+      "langueDepart": "it",
+      "note": "l' : devant une voyelle (masc. ou fém.)."
+    },
+    {
+      "depart": "psicologo",
+      "solution": "lo psicologo",
+      "cat": "def",
+      "cible": "Mets l'article défini :",
+      "langueDepart": "it",
+      "note": "lo : masculin devant s+consonne, z, gn, ps."
+    },
+    {
+      "depart": "zio",
+      "solution": "lo zio",
+      "cat": "def",
+      "cible": "Mets l'article défini :",
+      "langueDepart": "it",
+      "note": "lo : masculin devant s+consonne, z, gn, ps."
+    },
+    {
+      "depart": "albero",
+      "solution": "l'albero",
+      "cat": "def",
+      "cible": "Mets l'article défini :",
+      "langueDepart": "it",
+      "note": "l' : devant une voyelle (masc. ou fém.)."
+    },
+    {
+      "depart": "ragazza",
+      "solution": "la ragazza",
+      "cat": "def",
+      "cible": "Mets l'article défini :",
+      "langueDepart": "it",
+      "note": "la : féminin devant une consonne."
+    },
+    {
+      "depart": "libri",
+      "solution": "i libri",
+      "cat": "def",
+      "cible": "Mets l'article défini :",
+      "langueDepart": "it",
+      "note": "i : pluriel de il."
+    },
+    {
+      "depart": "zaini",
+      "solution": "gli zaini",
+      "cat": "def",
+      "cible": "Mets l'article défini :",
+      "langueDepart": "it",
+      "note": "gli : pluriel masculin de lo et de l'."
+    },
+    {
+      "depart": "amici",
+      "solution": "gli amici",
+      "cat": "def",
+      "cible": "Mets l'article défini :",
+      "langueDepart": "it",
+      "note": "gli : pluriel masculin de lo et de l'."
+    },
+    {
+      "depart": "amiche",
+      "solution": "le amiche",
+      "cat": "def",
+      "cible": "Mets l'article défini :",
+      "langueDepart": "it",
+      "note": "le : pluriel féminin."
+    },
+    {
+      "depart": "libro",
+      "solution": "un libro",
+      "cat": "indef",
+      "cible": "Mets l'article indéfini (un, uno, una, un') :",
+      "langueDepart": "it",
+      "note": "un : masculin devant consonne ou voyelle."
+    },
+    {
+      "depart": "zaino",
+      "solution": "uno zaino",
+      "cat": "indef",
+      "cible": "Mets l'article indéfini (un, uno, una, un') :",
+      "langueDepart": "it",
+      "note": "uno : masculin devant s+consonne, z, gn, ps."
+    },
+    {
+      "depart": "amica",
+      "solution": "un'amica",
+      "cat": "indef",
+      "cible": "Mets l'article indéfini (un, uno, una, un') :",
+      "langueDepart": "it",
+      "note": "un' : féminin devant une voyelle."
+    },
+    {
+      "depart": "amico",
+      "solution": "un amico",
+      "cat": "indef",
+      "cible": "Mets l'article indéfini (un, uno, una, un') :",
+      "langueDepart": "it",
+      "note": "un : masculin devant consonne ou voyelle."
+    },
+    {
+      "depart": "casa",
+      "solution": "una casa",
+      "cat": "indef",
+      "cible": "Mets l'article indéfini (un, uno, una, un') :",
+      "langueDepart": "it",
+      "note": "una : féminin devant une consonne."
+    },
+    {
+      "depart": "studente",
+      "solution": "uno studente",
+      "cat": "indef",
+      "cible": "Mets l'article indéfini (un, uno, una, un') :",
+      "langueDepart": "it",
+      "note": "uno : masculin devant s+consonne, z, gn, ps."
+    },
+    {
+      "depart": "studentessa",
+      "solution": "una studentessa",
+      "cat": "indef",
+      "cible": "Mets l'article indéfini (un, uno, una, un') :",
+      "langueDepart": "it",
+      "note": "una : féminin devant une consonne."
+    },
+    {
+      "depart": "psicologa",
+      "solution": "una psicologa",
+      "cat": "indef",
+      "cible": "Mets l'article indéfini (un, uno, una, un') :",
+      "langueDepart": "it",
+      "note": "una : féminin devant une consonne."
+    },
+    {
+      "depart": "zio",
+      "solution": "uno zio",
+      "cat": "indef",
+      "cible": "Mets l'article indéfini (un, uno, una, un') :",
+      "langueDepart": "it",
+      "note": "uno : masculin devant s+consonne, z, gn, ps."
+    },
+    {
+      "depart": "arancia",
+      "solution": "un'arancia",
+      "cat": "indef",
+      "cible": "Mets l'article indéfini (un, uno, una, un') :",
+      "langueDepart": "it",
+      "note": "un' : féminin devant une voyelle."
+    },
+    {
+      "depart": "scuola",
+      "solution": "una scuola",
+      "cat": "indef",
+      "cible": "Mets l'article indéfini (un, uno, una, un') :",
+      "langueDepart": "it",
+      "note": "una : féminin devant une consonne."
+    },
+    {
+      "depart": "il libro",
+      "solution": "i libri",
+      "cat": "pluriel",
+      "cible": "Mets au pluriel (avec l'article) :",
+      "langueDepart": "it",
+      "note": "-o → -i."
+    },
+    {
+      "depart": "la casa",
+      "solution": "le case",
+      "cat": "pluriel",
+      "cible": "Mets au pluriel (avec l'article) :",
+      "langueDepart": "it",
+      "note": "-a → -e."
+    },
+    {
+      "depart": "lo zaino",
+      "solution": "gli zaini",
+      "cat": "pluriel",
+      "cible": "Mets au pluriel (avec l'article) :",
+      "langueDepart": "it",
+      "note": "lo → gli ; -o → -i."
+    },
+    {
+      "depart": "l'amico",
+      "solution": "gli amici",
+      "cat": "pluriel",
+      "cible": "Mets au pluriel (avec l'article) :",
+      "langueDepart": "it",
+      "note": "amico → amici (exception à -chi)."
+    },
+    {
+      "depart": "l'amica",
+      "solution": "le amiche",
+      "cat": "pluriel",
+      "cible": "Mets au pluriel (avec l'article) :",
+      "langueDepart": "it",
+      "note": "-ca → -che."
+    },
+    {
+      "depart": "il lago",
+      "solution": "i laghi",
+      "cat": "pluriel",
+      "cible": "Mets au pluriel (avec l'article) :",
+      "langueDepart": "it",
+      "note": "-go → -ghi."
+    },
+    {
+      "depart": "la città",
+      "solution": "le città",
+      "cat": "pluriel",
+      "cible": "Mets au pluriel (avec l'article) :",
+      "langueDepart": "it",
+      "note": "Invariable."
+    },
+    {
+      "depart": "il caffè",
+      "solution": "i caffè",
+      "cat": "pluriel",
+      "cible": "Mets au pluriel (avec l'article) :",
+      "langueDepart": "it",
+      "note": "Invariable."
+    },
+    {
+      "depart": "l'uomo",
+      "solution": "gli uomini",
+      "cat": "pluriel",
+      "cible": "Mets au pluriel (avec l'article) :",
+      "langueDepart": "it",
+      "note": "Pluriel irrégulier."
+    },
+    {
+      "depart": "il medico",
+      "solution": "i medici",
+      "cat": "pluriel",
+      "cible": "Mets au pluriel (avec l'article) :",
+      "langueDepart": "it",
+      "note": "medico → medici."
+    },
+    {
+      "depart": "il problema",
+      "solution": "i problemi",
+      "cat": "pluriel",
+      "cible": "Mets au pluriel (avec l'article) :",
+      "langueDepart": "it",
+      "note": "Masculin en -a : -i."
+    },
+    {
+      "depart": "il bacio",
+      "solution": "i baci",
+      "cat": "pluriel",
+      "cible": "Mets au pluriel (avec l'article) :",
+      "langueDepart": "it",
+      "note": "-io → -i."
+    },
+    {
+      "depart": "il film",
+      "solution": "i film",
+      "cat": "pluriel",
+      "cible": "Mets au pluriel (avec l'article) :",
+      "langueDepart": "it",
+      "note": "Invariable."
+    },
+    {
+      "depart": "le livre",
+      "solution": "il libro",
+      "cat": "traduction",
+      "cible": "Traduis en italien (avec l'article) :",
+      "langueDepart": "fr",
+      "note": "Masculin devant consonne : il."
+    },
+    {
+      "depart": "l'étudiant",
+      "solution": "lo studente",
+      "cat": "traduction",
+      "cible": "Traduis en italien (avec l'article) :",
+      "langueDepart": "fr",
+      "note": "studente : s+consonne → lo."
+    },
+    {
+      "depart": "les amies",
+      "solution": "le amiche",
+      "cat": "traduction",
+      "cible": "Traduis en italien (avec l'article) :",
+      "langueDepart": "fr",
+      "note": "Pluriel féminin : le ; -ca → -che."
+    },
+    {
+      "depart": "un sac à dos",
+      "solution": "uno zaino",
+      "cat": "traduction",
+      "cible": "Traduis en italien (avec l'article) :",
+      "langueDepart": "fr",
+      "note": "z → uno."
+    },
+    {
+      "depart": "les hommes",
+      "solution": "gli uomini",
+      "cat": "traduction",
+      "cible": "Traduis en italien (avec l'article) :",
+      "langueDepart": "fr",
+      "note": "Pluriel irrégulier : gli uomini."
+    },
+    {
+      "depart": "une orange",
+      "solution": "un'arancia",
+      "cat": "traduction",
+      "cible": "Traduis en italien (avec l'article) :",
+      "langueDepart": "fr",
+      "note": "Féminin devant voyelle : un'."
+    },
+    {
+      "depart": "les cafés",
+      "solution": "i caffè",
+      "cat": "traduction",
+      "cible": "Traduis en italien (avec l'article) :",
+      "langueDepart": "fr",
+      "note": "Invariable : i caffè."
+    },
+    {
+      "depart": "il zaino",
+      "solution": "lo zaino",
+      "cat": "correction",
+      "cible": "Corrige l'article :",
+      "langueDepart": "it",
+      "note": "z → lo."
+    },
+    {
+      "depart": "la amica",
+      "solution": "l'amica",
+      "cat": "correction",
+      "cible": "Corrige l'article :",
+      "langueDepart": "it",
+      "note": "Devant une voyelle : l'."
+    },
+    {
+      "depart": "gli libri",
+      "solution": "i libri",
+      "cat": "correction",
+      "cible": "Corrige l'article :",
+      "langueDepart": "it",
+      "note": "Devant une consonne : i."
+    },
+    {
+      "depart": "uno amico",
+      "solution": "un amico",
+      "cat": "correction",
+      "cible": "Corrige l'article :",
+      "langueDepart": "it",
+      "note": "Devant une voyelle (masc.) : un."
+    },
+    {
+      "depart": "un'amico",
+      "solution": "un amico",
+      "cat": "correction",
+      "cible": "Corrige l'article :",
+      "langueDepart": "it",
+      "note": "un' seulement au féminin."
+    },
+    {
+      "depart": "le uomini",
+      "solution": "gli uomini",
+      "cat": "correction",
+      "cible": "Corrige l'article :",
+      "langueDepart": "it",
+      "note": "uomo est masculin : gli uomini."
+    },
+    {
+      "depart": "i zaini",
+      "solution": "gli zaini",
+      "cat": "correction",
+      "cible": "Corrige l'article :",
+      "langueDepart": "it",
+      "note": "z → gli."
+    }
   ]
- },
- "categories": [
-  {
-   "valeur": "def",
-   "label": "Articles définis",
-   "rappel": "**Masc.** : il (consonne) · lo (s+cons., z, gn, ps) · l' (voyelle). **Fém.** : la · l' (voyelle). **Pluriel** : i · gli · le.",
-   "rappelOral": "Au masculin, on dit il devant une consonne, lo devant s plus consonne, z, gn ou ps, et l apostrophe devant une voyelle. Au féminin, la, ou l apostrophe devant une voyelle. Au pluriel : i, gli ou le."
-  },
-  {
-   "valeur": "indef",
-   "label": "Articles indéfinis",
-   "rappel": "**un** · **uno** (s+cons., z, gn, ps) · **una** · **un'** (féminin devant voyelle).",
-   "rappelOral": "Un, uno devant s plus consonne ou z, una au féminin, et un apostrophe au féminin devant une voyelle."
-  },
-  {
-   "valeur": "pluriel",
-   "label": "Pluriels",
-   "rappel": "-o → **-i** · -a → **-e** · -e → **-i** · -ca/-ga → **-che/-ghe** · invariables : città, caffè, film.",
-   "rappelOral": "Le pluriel : o devient i, a devient e, e devient i. Certains mots ne changent pas, comme città, caffè et film."
-  },
-  {
-   "valeur": "traduction",
-   "label": "Traduction",
-   "rappel": "Traduire avec l'article : choisir il / lo / l' / la selon la **première lettre** du mot italien.",
-   "rappelOral": "Pour traduire, choisis l'article selon la première lettre du mot italien."
-  },
-  {
-   "valeur": "correction",
-   "label": "Correction d'erreurs",
-   "rappel": "Vérifier la première lettre du mot : **lo** devant s+consonne ou z, **l'** devant une voyelle, **un'** seulement au féminin.",
-   "rappelOral": "Repère l'erreur d'article : regarde la première lettre du mot qui suit."
-  }
- ],
- "items": [
-  {
-   "depart": "libro",
-   "solution": "il libro",
-   "cat": "def",
-   "cible": "Mets l'article défini :",
-   "langueDepart": "it",
-   "note": "il : masculin devant une consonne."
-  },
-  {
-   "depart": "zaino",
-   "solution": "lo zaino",
-   "cat": "def",
-   "cible": "Mets l'article défini :",
-   "langueDepart": "it",
-   "note": "lo : masculin devant s+consonne, z, gn, ps."
-  },
-  {
-   "depart": "amico",
-   "solution": "l'amico",
-   "cat": "def",
-   "cible": "Mets l'article défini :",
-   "langueDepart": "it",
-   "note": "l' : devant une voyelle (masc. ou fém.)."
-  },
-  {
-   "depart": "studente",
-   "solution": "lo studente",
-   "cat": "def",
-   "cible": "Mets l'article défini :",
-   "langueDepart": "it",
-   "note": "lo : masculin devant s+consonne, z, gn, ps."
-  },
-  {
-   "depart": "casa",
-   "solution": "la casa",
-   "cat": "def",
-   "cible": "Mets l'article défini :",
-   "langueDepart": "it",
-   "note": "la : féminin devant une consonne."
-  },
-  {
-   "depart": "amica",
-   "solution": "l'amica",
-   "cat": "def",
-   "cible": "Mets l'article défini :",
-   "langueDepart": "it",
-   "note": "l' : devant une voyelle (masc. ou fém.)."
-  },
-  {
-   "depart": "psicologo",
-   "solution": "lo psicologo",
-   "cat": "def",
-   "cible": "Mets l'article défini :",
-   "langueDepart": "it",
-   "note": "lo : masculin devant s+consonne, z, gn, ps."
-  },
-  {
-   "depart": "zio",
-   "solution": "lo zio",
-   "cat": "def",
-   "cible": "Mets l'article défini :",
-   "langueDepart": "it",
-   "note": "lo : masculin devant s+consonne, z, gn, ps."
-  },
-  {
-   "depart": "albero",
-   "solution": "l'albero",
-   "cat": "def",
-   "cible": "Mets l'article défini :",
-   "langueDepart": "it",
-   "note": "l' : devant une voyelle (masc. ou fém.)."
-  },
-  {
-   "depart": "ragazza",
-   "solution": "la ragazza",
-   "cat": "def",
-   "cible": "Mets l'article défini :",
-   "langueDepart": "it",
-   "note": "la : féminin devant une consonne."
-  },
-  {
-   "depart": "libri",
-   "solution": "i libri",
-   "cat": "def",
-   "cible": "Mets l'article défini :",
-   "langueDepart": "it",
-   "note": "i : pluriel de il."
-  },
-  {
-   "depart": "zaini",
-   "solution": "gli zaini",
-   "cat": "def",
-   "cible": "Mets l'article défini :",
-   "langueDepart": "it",
-   "note": "gli : pluriel masculin de lo et de l'."
-  },
-  {
-   "depart": "amici",
-   "solution": "gli amici",
-   "cat": "def",
-   "cible": "Mets l'article défini :",
-   "langueDepart": "it",
-   "note": "gli : pluriel masculin de lo et de l'."
-  },
-  {
-   "depart": "amiche",
-   "solution": "le amiche",
-   "cat": "def",
-   "cible": "Mets l'article défini :",
-   "langueDepart": "it",
-   "note": "le : pluriel féminin."
-  },
-  {
-   "depart": "libro",
-   "solution": "un libro",
-   "cat": "indef",
-   "cible": "Mets l'article indéfini (un, uno, una, un') :",
-   "langueDepart": "it",
-   "note": "un : masculin devant consonne ou voyelle."
-  },
-  {
-   "depart": "zaino",
-   "solution": "uno zaino",
-   "cat": "indef",
-   "cible": "Mets l'article indéfini (un, uno, una, un') :",
-   "langueDepart": "it",
-   "note": "uno : masculin devant s+consonne, z, gn, ps."
-  },
-  {
-   "depart": "amica",
-   "solution": "un'amica",
-   "cat": "indef",
-   "cible": "Mets l'article indéfini (un, uno, una, un') :",
-   "langueDepart": "it",
-   "note": "un' : féminin devant une voyelle."
-  },
-  {
-   "depart": "amico",
-   "solution": "un amico",
-   "cat": "indef",
-   "cible": "Mets l'article indéfini (un, uno, una, un') :",
-   "langueDepart": "it",
-   "note": "un : masculin devant consonne ou voyelle."
-  },
-  {
-   "depart": "casa",
-   "solution": "una casa",
-   "cat": "indef",
-   "cible": "Mets l'article indéfini (un, uno, una, un') :",
-   "langueDepart": "it",
-   "note": "una : féminin devant une consonne."
-  },
-  {
-   "depart": "studente",
-   "solution": "uno studente",
-   "cat": "indef",
-   "cible": "Mets l'article indéfini (un, uno, una, un') :",
-   "langueDepart": "it",
-   "note": "uno : masculin devant s+consonne, z, gn, ps."
-  },
-  {
-   "depart": "studentessa",
-   "solution": "una studentessa",
-   "cat": "indef",
-   "cible": "Mets l'article indéfini (un, uno, una, un') :",
-   "langueDepart": "it",
-   "note": "una : féminin devant une consonne."
-  },
-  {
-   "depart": "psicologa",
-   "solution": "una psicologa",
-   "cat": "indef",
-   "cible": "Mets l'article indéfini (un, uno, una, un') :",
-   "langueDepart": "it",
-   "note": "una : féminin devant une consonne."
-  },
-  {
-   "depart": "zio",
-   "solution": "uno zio",
-   "cat": "indef",
-   "cible": "Mets l'article indéfini (un, uno, una, un') :",
-   "langueDepart": "it",
-   "note": "uno : masculin devant s+consonne, z, gn, ps."
-  },
-  {
-   "depart": "arancia",
-   "solution": "un'arancia",
-   "cat": "indef",
-   "cible": "Mets l'article indéfini (un, uno, una, un') :",
-   "langueDepart": "it",
-   "note": "un' : féminin devant une voyelle."
-  },
-  {
-   "depart": "scuola",
-   "solution": "una scuola",
-   "cat": "indef",
-   "cible": "Mets l'article indéfini (un, uno, una, un') :",
-   "langueDepart": "it",
-   "note": "una : féminin devant une consonne."
-  },
-  {
-   "depart": "il libro",
-   "solution": "i libri",
-   "cat": "pluriel",
-   "cible": "Mets au pluriel (avec l'article) :",
-   "langueDepart": "it",
-   "note": "-o → -i."
-  },
-  {
-   "depart": "la casa",
-   "solution": "le case",
-   "cat": "pluriel",
-   "cible": "Mets au pluriel (avec l'article) :",
-   "langueDepart": "it",
-   "note": "-a → -e."
-  },
-  {
-   "depart": "lo zaino",
-   "solution": "gli zaini",
-   "cat": "pluriel",
-   "cible": "Mets au pluriel (avec l'article) :",
-   "langueDepart": "it",
-   "note": "lo → gli ; -o → -i."
-  },
-  {
-   "depart": "l'amico",
-   "solution": "gli amici",
-   "cat": "pluriel",
-   "cible": "Mets au pluriel (avec l'article) :",
-   "langueDepart": "it",
-   "note": "amico → amici (exception à -chi)."
-  },
-  {
-   "depart": "l'amica",
-   "solution": "le amiche",
-   "cat": "pluriel",
-   "cible": "Mets au pluriel (avec l'article) :",
-   "langueDepart": "it",
-   "note": "-ca → -che."
-  },
-  {
-   "depart": "il lago",
-   "solution": "i laghi",
-   "cat": "pluriel",
-   "cible": "Mets au pluriel (avec l'article) :",
-   "langueDepart": "it",
-   "note": "-go → -ghi."
-  },
-  {
-   "depart": "la città",
-   "solution": "le città",
-   "cat": "pluriel",
-   "cible": "Mets au pluriel (avec l'article) :",
-   "langueDepart": "it",
-   "note": "Invariable."
-  },
-  {
-   "depart": "il caffè",
-   "solution": "i caffè",
-   "cat": "pluriel",
-   "cible": "Mets au pluriel (avec l'article) :",
-   "langueDepart": "it",
-   "note": "Invariable."
-  },
-  {
-   "depart": "l'uomo",
-   "solution": "gli uomini",
-   "cat": "pluriel",
-   "cible": "Mets au pluriel (avec l'article) :",
-   "langueDepart": "it",
-   "note": "Pluriel irrégulier."
-  },
-  {
-   "depart": "il medico",
-   "solution": "i medici",
-   "cat": "pluriel",
-   "cible": "Mets au pluriel (avec l'article) :",
-   "langueDepart": "it",
-   "note": "medico → medici."
-  },
-  {
-   "depart": "il problema",
-   "solution": "i problemi",
-   "cat": "pluriel",
-   "cible": "Mets au pluriel (avec l'article) :",
-   "langueDepart": "it",
-   "note": "Masculin en -a : -i."
-  },
-  {
-   "depart": "il bacio",
-   "solution": "i baci",
-   "cat": "pluriel",
-   "cible": "Mets au pluriel (avec l'article) :",
-   "langueDepart": "it",
-   "note": "-io → -i."
-  },
-  {
-   "depart": "il film",
-   "solution": "i film",
-   "cat": "pluriel",
-   "cible": "Mets au pluriel (avec l'article) :",
-   "langueDepart": "it",
-   "note": "Invariable."
-  },
-  {
-   "depart": "le livre",
-   "solution": "il libro",
-   "cat": "traduction",
-   "cible": "Traduis en italien (avec l'article) :",
-   "langueDepart": "fr",
-   "note": "Masculin devant consonne : il."
-  },
-  {
-   "depart": "l'étudiant",
-   "solution": "lo studente",
-   "cat": "traduction",
-   "cible": "Traduis en italien (avec l'article) :",
-   "langueDepart": "fr",
-   "note": "studente : s+consonne → lo."
-  },
-  {
-   "depart": "les amies",
-   "solution": "le amiche",
-   "cat": "traduction",
-   "cible": "Traduis en italien (avec l'article) :",
-   "langueDepart": "fr",
-   "note": "Pluriel féminin : le ; -ca → -che."
-  },
-  {
-   "depart": "un sac à dos",
-   "solution": "uno zaino",
-   "cat": "traduction",
-   "cible": "Traduis en italien (avec l'article) :",
-   "langueDepart": "fr",
-   "note": "z → uno."
-  },
-  {
-   "depart": "les hommes",
-   "solution": "gli uomini",
-   "cat": "traduction",
-   "cible": "Traduis en italien (avec l'article) :",
-   "langueDepart": "fr",
-   "note": "Pluriel irrégulier : gli uomini."
-  },
-  {
-   "depart": "une orange",
-   "solution": "un'arancia",
-   "cat": "traduction",
-   "cible": "Traduis en italien (avec l'article) :",
-   "langueDepart": "fr",
-   "note": "Féminin devant voyelle : un'."
-  },
-  {
-   "depart": "les cafés",
-   "solution": "i caffè",
-   "cat": "traduction",
-   "cible": "Traduis en italien (avec l'article) :",
-   "langueDepart": "fr",
-   "note": "Invariable : i caffè."
-  },
-  {
-   "depart": "il zaino",
-   "solution": "lo zaino",
-   "cat": "correction",
-   "cible": "Corrige l'article :",
-   "langueDepart": "it",
-   "note": "z → lo."
-  },
-  {
-   "depart": "la amica",
-   "solution": "l'amica",
-   "cat": "correction",
-   "cible": "Corrige l'article :",
-   "langueDepart": "it",
-   "note": "Devant une voyelle : l'."
-  },
-  {
-   "depart": "gli libri",
-   "solution": "i libri",
-   "cat": "correction",
-   "cible": "Corrige l'article :",
-   "langueDepart": "it",
-   "note": "Devant une consonne : i."
-  },
-  {
-   "depart": "uno amico",
-   "solution": "un amico",
-   "cat": "correction",
-   "cible": "Corrige l'article :",
-   "langueDepart": "it",
-   "note": "Devant une voyelle (masc.) : un."
-  },
-  {
-   "depart": "un'amico",
-   "solution": "un amico",
-   "cat": "correction",
-   "cible": "Corrige l'article :",
-   "langueDepart": "it",
-   "note": "un' seulement au féminin."
-  },
-  {
-   "depart": "le uomini",
-   "solution": "gli uomini",
-   "cat": "correction",
-   "cible": "Corrige l'article :",
-   "langueDepart": "it",
-   "note": "uomo est masculin : gli uomini."
-  },
-  {
-   "depart": "i zaini",
-   "solution": "gli zaini",
-   "cat": "correction",
-   "cible": "Corrige l'article :",
-   "langueDepart": "it",
-   "note": "z → gli."
-  }
- ]
 }

@@ -1,4 +1,7 @@
-// Réglages propres à la langue : définis dans config.js (window.CONFIG_LANGUE), valeurs italiennes par défaut.
+// ============================================================================
+// MOTEUR ATELIER LANGUES (Version optimisée 2026-12)
+// ============================================================================
+
 const CFG = Object.assign({
     langue: "it", prefixeLangue: "atelier_it_",
     githubOwner: "LGD2607", githubRepo: "Langues_DG", githubRef: "HEAD",
@@ -9,6 +12,7 @@ const CFG = Object.assign({
     articlesApos: ["l", "un", "dell", "all"],
     regroupeFormes: true, promptExtra: "", socle: null, cheminSW: "sw.js"
 }, window.CONFIG_LANGUE || {});
+
 const GITHUB_OWNER = CFG.githubOwner;
 const GITHUB_REPO  = CFG.githubRepo;
 const GITHUB_REF   = CFG.githubRef;
@@ -21,9 +25,6 @@ const LISTE_MODELES_FREE_PAR_DEFAUT = [
     "google/gemma-4-31b-it:free",
     "google/gemma-4-26b-a4b-it:free",
     "nvidia/nemotron-3-ultra-550b-a55b:free",
-    "inclusionai/ling-3.2-flash:free",
-    "baidu/ernie-5.5-flash-preview:free",
-    "nvidia/nemotron-3.5-lightning:free",
     "openrouter/free"
 ];
 
@@ -52,16 +53,43 @@ let sensCourant = "FR_IT";
 let bonnes = 0;
 let total = 0;
 
-document.getElementById("dicoDateAjout").value = new Date().toISOString().slice(0, 10);
+const elDateAjout = document.getElementById("dicoDateAjout");
+if(elDateAjout) elDateAjout.value = new Date().toISOString().slice(0, 10);
 
-function normaliser(txt){
-    return (txt || "")
-        .toLowerCase()
-        .normalize("NFD")
-        .replace(/[\u0300-\u036f]/g, "")
-        .replace(/[.,!?;:()«»"'’‘`]/g, "")
+// ============================================================================
+// NORMALISATION LINGUISTIQUE (ACCENTS & CONTRACTIONS)
+// ============================================================================
+
+function normaliser(txt, garderAccents = false){
+    let s = (txt || "").toLowerCase();
+    if(!garderAccents){
+        s = s.normalize("NFD").replace(/[\u0300-\u036f]/g, "");
+    }
+    return s
+        .replace(/[.,!?;:()«»"“”„]/g, "")
+        .replace(/[’‘`]/g, "'")
         .replace(/\s+/g, " ")
         .trim();
+}
+
+function normaliserAnglais(txt){
+    let s = normaliser(txt);
+    const contractions = [
+        [/\bi'm\b/g, "i am"], [/\byou're\b/g, "you are"], [/\bhe's\b/g, "he is"],
+        [/\bshe's\b/g, "she is"], [/\bit's\b/g, "it is"], [/\bwe're\b/g, "we are"],
+        [/\bthey're\b/g, "they are"], [/\bcan't\b/g, "cannot"], [/\bwon't\b/g, "will not"],
+        [/\bdon't\b/g, "do not"], [/\bdoesn't\b/g, "does not"], [/\bdidn't\b/g, "did not"],
+        [/\bisn't\b/g, "is not"], [/\baren't\b/g, "are not"], [/\bwasn't\b/g, "was not"],
+        [/\bweren't\b/g, "were not"], [/\bhaven't\b/g, "have not"], [/\bhasn't\b/g, "has not"],
+        [/\bhadn't\b/g, "had not"], [/\bwouldn't\b/g, "would not"], [/\bcouldn't\b/g, "could not"],
+        [/\bshouldn't\b/g, "should not"], [/\bi've\b/g, "i have"], [/\byou've\b/g, "you have"],
+        [/\bwe've\b/g, "we have"], [/\bthey've\b/g, "they have"], [/\bi'll\b/g, "i will"],
+        [/\byou'll\b/g, "you will"], [/\bhe'll\b/g, "he will"], [/\bshe'll\b/g, "she will"],
+        [/\bwe'll\b/g, "we will"], [/\bthey'll\b/g, "they will"], [/\bi'd\b/g, "i would"],
+        [/\bthere's\b/g, "there is"], [/\bthat's\b/g, "that is"], [/\bwhat's\b/g, "what is"]
+    ];
+    for(const [rx, rep] of contractions) s = s.replace(rx, rep);
+    return s.replace(/'/g, "");
 }
 
 function slugifier(txt){
@@ -73,17 +101,14 @@ function slugifier(txt){
         .replace(/^_+|_+$/g, "") || "element";
 }
 
-function pauseMs(ms){
-    return new Promise(resolve => setTimeout(resolve, ms));
-}
-
+function pauseMs(ms){ return new Promise(resolve => setTimeout(resolve, ms)); }
 function toggleDrawer(id){
     const el = document.getElementById(id);
-    el.style.display = (el.style.display === "block") ? "none" : "block";
+    if(el) el.style.display = (el.style.display === "block") ? "none" : "block";
 }
 
 // ============================================================================
-// NORMALISATION & CHARGEMENT GITHUB (FICHES + DERNIÈRE SAUVEGARDE UNIQUEMENT)
+// NORMALISATION & CHARGEMENT RAPIDE (CATALOGUE PARALLÈLE + CACHE LOCAL)
 // ============================================================================
 
 function normaliserCategories(rawCats){
@@ -161,8 +186,7 @@ function ajouterOuRemplacerFiche(ficheNorm){
             fiches[idx] = ficheNorm;
             sauverLocal();
         } else fiches[idx] = ficheNorm;
-    }
-    else fiches.push(ficheNorm);
+    } else fiches.push(ficheNorm);
 }
 
 function appliquerSauvegardeJson(data){
@@ -181,42 +205,67 @@ function appliquerSauvegardeJson(data){
     if(st) st.textContent = String(total);
 }
 
+const CLE_CACHE_FICHES = CFG.prefixeLangue + "cache_fiches_v1";
+
+function sauverCacheFiches(){
+    try {
+        const grammaire = fiches.filter(f => f.activite !== "dictionnaire");
+        if(grammaire.length) localStorage.setItem(CLE_CACHE_FICHES, JSON.stringify(grammaire));
+    } catch(e){}
+}
+
+function chargerCacheFiches(){
+    try {
+        const raw = localStorage.getItem(CLE_CACHE_FICHES);
+        if(!raw) return 0;
+        const arr = JSON.parse(raw);
+        let n = 0;
+        if(Array.isArray(arr)){
+            arr.forEach(f => { const norm = normaliserFicheJson(f); if(norm){ ajouterOuRemplacerFiche(norm); n++; } });
+        }
+        return n;
+    } catch(e){ return 0; }
+}
+
 async function chargerJsonDepuisGitHub(){
     const statutEl = document.getElementById("statutSeance");
-    if(statutEl){
-        statutEl.textContent = "Récupération des fiches et de la dernière sauvegarde depuis GitHub...";
-    }
+    if(statutEl) statutEl.textContent = "Chargement des fiches...";
+
+    const estLocal = ["localhost", "127.0.0.1"].includes(location.hostname);
+const baseRaw = estLocal ? ".." : `https://raw.githubusercontent.com/${GITHUB_OWNER}/${GITHUB_REPO}/${GITHUB_REF}`;
+    const dossierLangue = CFG.dossierFiches.split("/")[0]; // "italien" ou "anglais"
+    let cheminsFiches = [];
 
     try {
-        const treeUrl = `https://api.github.com/repos/${GITHUB_OWNER}/${GITHUB_REPO}/git/trees/${GITHUB_REF}?recursive=1`;
-        const treeResp = await fetch(treeUrl, { cache: "no-store" });
-        if(!treeResp.ok){
-            throw new Error(`API GitHub HTTP ${treeResp.status}`);
+        // 1. Tentative rapide via catalogue.json (1 seule requête au lieu de l'API Trees)
+        const catResp = await fetch(`${baseRaw}/${dossierLangue}/catalogue.json`, { cache: "no-cache" });
+        if(catResp.ok){
+            const catData = await catResp.json();
+            cheminsFiches = (catData.fiches || []).map(f => f.fichier).filter(Boolean);
+        } else {
+            // 2. Repli sur l'API GitHub Trees si catalogue.json n'existe pas encore
+            const treeUrl = `https://api.github.com/repos/${GITHUB_OWNER}/${GITHUB_REPO}/git/trees/${GITHUB_REF}?recursive=1`;
+            const treeResp = await fetch(treeUrl, { cache: "no-store" });
+            if(!treeResp.ok) throw new Error(`API GitHub HTTP ${treeResp.status}`);
+            const treeData = await treeResp.json();
+            cheminsFiches = (treeData.tree || [])
+                .filter(b => b.type === "blob" && regexDossier(CFG.dossierFiches).test(b.path))
+                .map(b => b.path)
+                .sort();
         }
 
-        const treeData = await treeResp.json();
-        const blobs = Array.isArray(treeData.tree) ? treeData.tree : [];
-
-        const cheminsFiches = blobs
-            .filter(b => b.type === "blob" && regexDossier(CFG.dossierFiches).test(b.path))
-            .map(b => b.path)
-            .sort();
-
-        const cheminsSauvegardes = blobs
-            .filter(b => b.type === "blob" && regexDossier(CFG.dossierSauvegardes).test(b.path))
-            .map(b => b.path)
-            .sort();
-
-        const derniereSauvegardePath = cheminsSauvegardes.length
-            ? cheminsSauvegardes[cheminsSauvegardes.length - 1]
-            : null;
+        // 3. Téléchargement parallèle de toutes les fiches (Promise.all)
+        const resultats = await Promise.all(
+            cheminsFiches.map(async chemin => {
+                try {
+                    const r = await fetch(`${baseRaw}/${chemin}`, { cache: "no-cache" });
+                    return r.ok ? await r.json() : null;
+                } catch(_){ return null; }
+            })
+        );
 
         let nbFiches = 0;
-        for(const chemin of cheminsFiches){
-            const rawUrl = `https://raw.githubusercontent.com/${GITHUB_OWNER}/${GITHUB_REPO}/${GITHUB_REF}/${chemin}`;
-            const resp = await fetch(rawUrl, { cache: "no-store" });
-            if(!resp.ok) continue;
-            const data = await resp.json();
+        for(const data of resultats){
             const ficheNorm = normaliserFicheJson(data);
             if(ficheNorm){
                 ajouterOuRemplacerFiche(ficheNorm);
@@ -224,37 +273,19 @@ async function chargerJsonDepuisGitHub(){
             }
         }
 
-        let nomSavChargee = "";
-        if(derniereSauvegardePath){
-            const rawSavUrl = `https://raw.githubusercontent.com/${GITHUB_OWNER}/${GITHUB_REPO}/${GITHUB_REF}/${derniereSauvegardePath}`;
-            const savResp = await fetch(rawSavUrl, { cache: "no-store" });
-            if(savResp.ok){
-                const savData = await savResp.json();
-                appliquerSauvegardeJson(savData);
-                nomSavChargee = derniereSauvegardePath.split("/").pop();
-            }
-        }
-
+        if(nbFiches > 0) sauverCacheFiches();
         peuplerSelectFiches();
         changerFiche();
 
-        if(statutEl){
-            statutEl.textContent = nomSavChargee
-                ? `GitHub OK : ${nbFiches} fiche(s) + sauvegarde la plus récente (${nomSavChargee}).`
-                : `GitHub OK : ${nbFiches} fiche(s) chargée(s).`;
-        }
+        if(statutEl) statutEl.textContent = `Prêt : ${nbFiches} fiche(s) chargée(s).`;
     } catch(err){
         peuplerSelectFiches();
         changerFiche();
-        if(statutEl){
-            statutEl.textContent = `GitHub indisponible (${err.message}) — socle local actif.`;
-        }
+        if(statutEl) statutEl.textContent = `Mode hors ligne / cache local actif (${err.message}).`;
     }
 }
 
-function ouvertureSeanceFichiers(){
-    document.getElementById("inputOuvertureJson").click();
-}
+function ouvertureSeanceFichiers(){ document.getElementById("inputOuvertureJson").click(); }
 
 async function traiterOuvertureJson(event){
     const files = Array.from(event.target.files || []);
@@ -263,10 +294,8 @@ async function traiterOuvertureJson(event){
     for(const f of files){
         try {
             const data = JSON.parse(await f.text());
-            if(Array.isArray(data.fiches)){
-                appliquerSauvegardeJson(data);
-                nb++;
-            } else {
+            if(Array.isArray(data.fiches)){ appliquerSauvegardeJson(data); nb++; }
+            else {
                 const norm = normaliserFicheJson(data);
                 if(norm){ ajouterOuRemplacerFiche(norm); nb++; }
             }
@@ -307,9 +336,22 @@ function peuplerSelectFiches(){
     sel.innerHTML = "";
     const themeDe = f => f.theme || (f.activite === "dictionnaire" ? "Vocabulaire" : "Autres exercices");
     const rangTheme = f => f.themeOrdre || (f.activite === "dictionnaire" ? 900 : 950);
+
+    // Tri global par thème puis ordre interne avant regroupement
+    const triees = liste.slice().sort((x, y) =>
+        rangTheme(x) - rangTheme(y) ||
+        (x.ordre || 0) - (y.ordre || 0) ||
+        String(x.niveau).localeCompare(String(y.niveau)) ||
+        x.titre.localeCompare(y.titre)
+    );
+
     const groupes = new Map();
-    liste.slice().sort((x, y) => rangTheme(x) - rangTheme(y) || x.ordre - y.ordre || String(x.niveau).localeCompare(String(y.niveau)) || x.titre.localeCompare(y.titre))
-        .forEach(f => { const t = themeDe(f); if(!groupes.has(t)) groupes.set(t, []); groupes.get(t).push(f); });
+    triees.forEach(f => {
+        const t = themeDe(f);
+        if(!groupes.has(t)) groupes.set(t, []);
+        groupes.get(t).push(f);
+    });
+
     groupes.forEach((l, t) => {
         const og = document.createElement("optgroup");
         og.label = t;
@@ -327,16 +369,14 @@ function peuplerSelectFiches(){
     if(!ficheChoisieParUtilisateur && dernier && liste.some(f => f.id === dernier)) sel.value = dernier;
     else if(ancienId && liste.some(f => f.id === ancienId)) sel.value = ancienId;
 }
+
 let ficheChoisieParUtilisateur = false;
 document.getElementById("selectFiche").addEventListener("change", e => {
     ficheChoisieParUtilisateur = true;
     try { localStorage.setItem(CFG.prefixeLangue + "derniere_fiche", e.target.value); } catch(x){}
 });
 
-function filtrerParCecrl(){
-    peuplerSelectFiches();
-    changerFiche();
-}
+function filtrerParCecrl(){ peuplerSelectFiches(); changerFiche(); }
 
 function changerFiche(){
     const idSel = document.getElementById("selectFiche").value;
@@ -382,7 +422,6 @@ function onChangementCategorieFiltre(){
         selSous.innerHTML = `<option value="TOUTES">Toutes les sous-catégories</option>`;
         blocSous.style.display = "none";
     }
-
     appliquerFiltres();
 }
 
@@ -453,9 +492,7 @@ function estVocabulaire(item){ return Boolean(item.mot && item.traduction) && !i
 function obtenirReponsesAcceptees(item){
     const estDico = estVocabulaire(item);
     if(estDico){
-        if(sensCourant === "IT_FR"){
-            return [item.traduction, ...(item.variantesFr || [])].filter(Boolean);
-        }
+        if(sensCourant === "IT_FR") return [item.traduction, ...(item.variantesFr || [])].filter(Boolean);
         return [item.mot, ...(item.variantesIt || [])].filter(Boolean);
     }
     return [item.solution, ...(item.variantesIt || [])].filter(Boolean);
@@ -463,10 +500,26 @@ function obtenirReponsesAcceptees(item){
 
 function verifier(){
     if(!courant) return;
-    const saisie = normaliser(document.getElementById("reponse").value);
-    const attendues = obtenirReponsesAcceptees(courant);
     const brute = document.getElementById("reponse").value;
-    const ok = attendues.some(a => normaliser(a) === saisie || (estVocabulaire(courant) && sansArticle(a) === sansArticle(brute)));
+    const saisie = normaliser(brute);
+    const attendues = obtenirReponsesAcceptees(courant);
+
+    const ok = attendues.some(a => {
+        if(normaliser(a) === saisie) return true;
+        if(estVocabulaire(courant) && sansArticle(a) === sansArticle(brute)) return true;
+        if(CFG.langue === "en" && normaliserAnglais(a) === normaliserAnglais(brute)) return true;
+        return false;
+    });
+
+    // Vérification fine de l'accentuation italienne (ex: perché, città)
+    let alerteAccent = "";
+    if(ok && CFG.langue === "it"){
+        const saisieAcc = normaliser(brute, true).replace(/'/g, "");
+        const exactAcc = attendues.some(a => normaliser(a, true).replace(/'/g, "") === saisieAcc);
+        if(!exactAcc && /[àèéìòù]/.test(attendues[0].toLowerCase())){
+            alerteAccent = ` <span style="color:#b36b00;">(Attention à l'accent : <b>${esc(attendues[0])}</b>)</span>`;
+        }
+    }
 
     total++;
     if(ok) bonnes++;
@@ -482,17 +535,17 @@ function verifier(){
     ].filter(Boolean).join("<br>");
 
     msg.innerHTML = ok
-        ? `<b>Correct !</b> (${attendues[0]})${extra ? "<br>" + extra : ""}`
-        : `<b>Attendu :</b> ${attendues.join(" / ")}${extra ? "<br>" + extra : ""}`;
+        ? `<b>Correct !</b> (${esc(attendues[0])})${alerteAccent}${extra ? "<br>" + extra : ""}`
+        : `<b>Attendu :</b> ${esc(attendues.join(" / "))}${extra ? "<br>" + extra : ""}`;
     if(document.getElementById("audioAuto")?.checked) parler("mot");
 }
 
 // ============================================================================
-// DICTIONNAIRE, CONFIGURATION API & SÉQUENCE :FREE
+// DICTIONNAIRE, CONFIGURATION API & SÉQUENCE :FREE (Clés partagées inter-langues)
 // ============================================================================
 
-const CLE_TOKENS_STORAGE = "atelier_it_tokens_liste";
-const CLE_TOKEN_ACTIF_STORAGE = "atelier_it_token_actif_id";
+const CLE_TOKENS_STORAGE = "atelier_langues_tokens_liste";
+const CLE_TOKEN_ACTIF_STORAGE = "atelier_langues_token_actif_id";
 
 function obtenirListeModelesFree(){
     const txt = (document.getElementById("apiListeFreeTextarea")?.value || "").trim();
@@ -519,7 +572,7 @@ async function actualiserModelesFree(){
         try { localStorage.setItem(CLE_IDS_GRATUITS, JSON.stringify(liste)); } catch(e){}
         document.getElementById("apiListeFreeTextarea").value = liste.join("\n");
         sauvegarderConfigApi();
-        dire(`${liste.length - 1} modèles gratuits récupérés (modèles sans raisonnement en premier).`, "#0b6e29");
+        dire(`${liste.length - 1} modèles gratuits récupérés.`, "#0b6e29");
     } catch(e){ dire("Échec de la récupération : " + e.message, "#b00000"); }
 }
 
@@ -534,9 +587,7 @@ const URL_HUGGINGFACE = "https://router.huggingface.co/v1/chat/completions";
 const MODELE_HF_PAR_DEFAUT = "meta-llama/Llama-3.3-70B-Instruct";
 
 function deduireUrlDepuisToken(token){
-    const t = (token || "").trim();
-    if(t.startsWith("hf_")) return URL_HUGGINGFACE;
-    return URL_OPENROUTER;
+    return (token || "").trim().startsWith("hf_") ? URL_HUGGINGFACE : URL_OPENROUTER;
 }
 function nomFournisseur(url){
     const u = (url || "").toLowerCase();
@@ -550,7 +601,7 @@ function modeleActuelSaisi(){
     return (select && select.value && select.value !== "__CUSTOM__") ? select.value.trim() : (input.value || "").trim();
 }
 function lireListeTokens(){
-    try { return JSON.parse(localStorage.getItem(CLE_TOKENS_STORAGE) || "[]"); } catch(e){ return []; }
+    try { return JSON.parse(localStorage.getItem(CLE_TOKENS_STORAGE) || localStorage.getItem("atelier_it_tokens_liste") || "[]"); } catch(e){ return []; }
 }
 function ecrireListeTokens(liste){
     try { localStorage.setItem(CLE_TOKENS_STORAGE, JSON.stringify(liste)); } catch(e){}
@@ -559,7 +610,7 @@ function rafraichirSelectTokens(selectionId = null){
     const select = document.getElementById("apiTokenSelect");
     if(!select) return;
     const tokens = lireListeTokens();
-    const actifId = selectionId !== null ? selectionId : (localStorage.getItem(CLE_TOKEN_ACTIF_STORAGE) || "");
+    const actifId = selectionId !== null ? selectionId : (localStorage.getItem(CLE_TOKEN_ACTIF_STORAGE) || localStorage.getItem("atelier_it_token_actif_id") || "");
     select.innerHTML = '<option value="">-- Clé saisie manuellement --</option>';
     tokens.forEach(t => {
         const opt = document.createElement("option");
@@ -641,12 +692,12 @@ function onChangementChampModeleManuel(){
 function chargerConfigApi(){
     const ta = document.getElementById("apiListeFreeTextarea");
     try {
-        const savedToken = localStorage.getItem("atelier_it_token");
-        const savedUrl = localStorage.getItem("atelier_it_url");
-        const savedModel = localStorage.getItem("atelier_it_model");
-        const savedFallback = localStorage.getItem("atelier_it_fallback");
-        const savedDelai = localStorage.getItem("atelier_it_delai_fallback");
-        const savedListe = localStorage.getItem("atelier_it_liste_free");
+        const savedToken = localStorage.getItem("atelier_langues_token") || localStorage.getItem("atelier_it_token");
+        const savedUrl = localStorage.getItem("atelier_langues_url") || localStorage.getItem("atelier_it_url");
+        const savedModel = localStorage.getItem("atelier_langues_model") || localStorage.getItem("atelier_it_model");
+        const savedFallback = localStorage.getItem("atelier_langues_fallback") || localStorage.getItem("atelier_it_fallback");
+        const savedDelai = localStorage.getItem("atelier_langues_delai_fallback") || localStorage.getItem("atelier_it_delai_fallback");
+        const savedListe = localStorage.getItem("atelier_langues_liste_free") || localStorage.getItem("atelier_it_liste_free");
 
         if(savedToken) document.getElementById("apiTokenInput").value = savedToken;
         if(savedUrl) document.getElementById("apiUrlInput").value = savedUrl.trim();
@@ -655,9 +706,7 @@ function chargerConfigApi(){
         synchroniserSelectAvecModele(modeleInitial);
         if(savedFallback !== null) document.getElementById("apiFallbackAuto").checked = (savedFallback === "true");
         if(savedDelai !== null) document.getElementById("apiDelaiFallback").value = savedDelai;
-        if(ta){
-            ta.value = (savedListe && savedListe.trim()) ? savedListe : LISTE_MODELES_FREE_PAR_DEFAUT.join("\n");
-        }
+        if(ta) ta.value = (savedListe && savedListe.trim()) ? savedListe : LISTE_MODELES_FREE_PAR_DEFAUT.join("\n");
     } catch(e){
         if(ta) ta.value = LISTE_MODELES_FREE_PAR_DEFAUT.join("\n");
     }
@@ -670,12 +719,12 @@ function sauvegarderConfigApi(){
         const select = document.getElementById("apiModelSelect");
         const inputModele = document.getElementById("apiModelInput");
         const modeleActif = (select && select.value && select.value !== "__CUSTOM__") ? select.value.trim() : (inputModele.value || "").trim();
-        localStorage.setItem("atelier_it_token", (document.getElementById("apiTokenInput").value || "").trim());
-        localStorage.setItem("atelier_it_url", (document.getElementById("apiUrlInput").value || "").trim());
-        localStorage.setItem("atelier_it_model", modeleActif);
-        localStorage.setItem("atelier_it_fallback", String(Boolean(document.getElementById("apiFallbackAuto")?.checked)));
-        localStorage.setItem("atelier_it_delai_fallback", document.getElementById("apiDelaiFallback")?.value || "1000");
-        localStorage.setItem("atelier_it_liste_free", document.getElementById("apiListeFreeTextarea")?.value || "");
+        localStorage.setItem("atelier_langues_token", (document.getElementById("apiTokenInput").value || "").trim());
+        localStorage.setItem("atelier_langues_url", (document.getElementById("apiUrlInput").value || "").trim());
+        localStorage.setItem("atelier_langues_model", modeleActif);
+        localStorage.setItem("atelier_langues_fallback", String(Boolean(document.getElementById("apiFallbackAuto")?.checked)));
+        localStorage.setItem("atelier_langues_delai_fallback", document.getElementById("apiDelaiFallback")?.value || "1000");
+        localStorage.setItem("atelier_langues_liste_free", document.getElementById("apiListeFreeTextarea")?.value || "");
         const idActif = document.getElementById("apiTokenSelect")?.value;
         if(idActif){
             const tokens = lireListeTokens();
@@ -694,9 +743,7 @@ function extraireMessageErreurApi(texteBrut, status){
     try {
         const j = JSON.parse(texteBrut);
         return `HTTP ${status} : ${j?.error?.message || j?.message || texteBrut}`;
-    } catch(_){
-        return `HTTP ${status} : ${texteBrut.slice(0, 180)}`;
-    }
+    } catch(_){ return `HTTP ${status} : ${texteBrut.slice(0, 180)}`; }
 }
 
 function reparerJsonTronque(s){
@@ -714,17 +761,18 @@ function reparerJsonTronque(s){
     sortie = sortie.replace(/[,:\s]+$/, "").replace(/,?\s*"[^"]*"\s*$/, m => /:\s*$/.test(m) ? "" : m);
     return sortie + pile.reverse().join("");
 }
+
 function extraireObjetJsonDepuisTexte(texteBrut){
     if(!texteBrut || typeof texteBrut !== "string") throw new Error("Réponse texte vide");
     let propre = texteBrut.replace(/<think>[\s\S]*?<\/think>/gi, "").trim().replace(/^```(?:json)?\s*/i, "").replace(/\s*```$/i, "").trim();
     const debut = propre.indexOf("{");
-    if(debut === -1) throw new Error("pas de JSON dans la réponse (modèle de raisonnement ou réponse tronquée)");
+    if(debut === -1) throw new Error("pas de JSON dans la réponse");
     const fin = propre.lastIndexOf("}");
     const candidat = (fin > debut) ? propre.slice(debut, fin + 1) : propre.slice(debut);
     try { return JSON.parse(candidat); }
     catch(e){
-        const reparee = JSON.parse(reparerJsonTronque(propre.slice(debut)));   // réponse coupée : on récupère les champs déjà écrits
-        if(!reparee.mot_it && !reparee.traduction_fr) throw new Error("JSON tronqué sans les champs essentiels");
+        const reparee = JSON.parse(reparerJsonTronque(propre.slice(debut)));
+        if(!reparee.mot_cible && !reparee.mot_it && !reparee.traduction_fr) throw new Error("JSON tronqué sans les champs essentiels");
         return reparee;
     }
 }
@@ -732,10 +780,7 @@ function extraireObjetJsonDepuisTexte(texteBrut){
 async function appelerUnModele(apiUrl, token, modele, promptComplet){
     apiUrl = String(apiUrl || "").trim().replace(/^http:\/\//i, "https://").replace(/\/+$/, "");
     token = String(token || "").replace(/\s+/g, "");
-    const headers = {
-        "Content-Type": "application/json",
-        "Authorization": `Bearer ${token}`
-    };
+    const headers = { "Content-Type": "application/json", "Authorization": `Bearer ${token}` };
     if(apiUrl.includes("openrouter.ai")){
         headers["HTTP-Referer"] = window.location.origin && window.location.origin !== "null" ? window.location.origin : "https://localhost";
         headers["X-Title"] = CFG.nomApp;
@@ -744,7 +789,7 @@ async function appelerUnModele(apiUrl, token, modele, promptComplet){
     const payant = !estModeleGratuit(modele), urlOr = apiUrl.includes("openrouter.ai");
     if(payant && urlOr){
         const c = lireCoutApi(), plafond = lirePlafondApi();
-        if(c.total >= plafond) throw new Error(`plafond de dépense atteint (${fmtCout(c.total)} sur ${plafond} $) : augmentez-le ou remettez le compteur à zéro`);
+        if(c.total >= plafond) throw new Error(`plafond de dépense atteint (${fmtCout(c.total)} sur ${plafond} $)`);
         if(usageRun.echecsPayants >= 2) throw new Error("2 échecs payants dans cette série : arrêt pour limiter les frais");
     }
     const essais = !urlOr ? [null] : (payant ? [{ effort: "none" }, { effort: "minimal" }, null] : [{ effort: "low" }, null]);
@@ -766,7 +811,7 @@ async function appelerUnModele(apiUrl, token, modele, promptComplet){
     }
     if(!resp.ok){
         let m = extraireMessageErreurApi(corpsTexte, resp.status);
-        if(resp.redirected) m += ` — l'adresse a été redirigée vers ${resp.url} : corrigez l'URL, car la clé est perdue lors d'une redirection`;
+        if(resp.redirected) m += ` — redirection vers ${resp.url}`;
         throw new Error(m);
     }
 
@@ -775,26 +820,16 @@ async function appelerUnModele(apiUrl, token, modele, promptComplet){
     comptabiliser(modele, data.usage);
 
     try {
-    const msg = data?.choices?.[0]?.message || {};
-    const brut = (typeof msg.content === "string" && msg.content.trim()) ? msg.content : (msg.reasoning_content || msg.reasoning || "");
-    const texte = String(brut);
-    if(!(typeof msg.content === "string" && msg.content.trim()) && !texte.includes("{")) throw new Error("modèle de raisonnement : réponse vide ou coupée (essayez un autre modèle)");
-
-    if(!texte || !String(texte).trim()) throw new Error("Réponse vide du modèle");
-    return extraireObjetJsonDepuisTexte(String(texte));
+        const msg = data?.choices?.[0]?.message || {};
+        const brut = (typeof msg.content === "string" && msg.content.trim()) ? msg.content : (msg.reasoning_content || msg.reasoning || "");
+        const texte = String(brut);
+        if(!texte || !texte.trim()) throw new Error("Réponse vide du modèle");
+        return extraireObjetJsonDepuisTexte(texte);
     } catch(e){ if(payant) usageRun.echecsPayants++; throw e; }
 }
 
-function construireCandidatsOrdonnes(modelePrincipal, fallbackAuto){
-    const listeFree = obtenirListeModelesFree();
-    const urlActuelle = (document.getElementById("apiUrlInput").value || "");
-    if(!fallbackAuto || !urlActuelle.includes("openrouter.ai")) return [modelePrincipal];
-    const fusion = [modelePrincipal, ...listeFree];
-    return fusion.filter((m, idx) => m && fusion.indexOf(m) === idx);
-}
-
 async function executerAvecSequenceFree(apiUrl, token, candidats, promptComplet, delaiMs, onEtape){
-    if(!candidats.length) throw new Error("aucun modèle utilisable dans ce mode (payant : choisissez un modèle payant dans le champ Modèle ; gratuit : actualisez la liste)");
+    if(!candidats.length) throw new Error("aucun modèle utilisable dans ce mode");
     let derniereErreur = null;
     const erreurs = [];
     for(let i = 0; i < candidats.length; i++){
@@ -806,22 +841,17 @@ async function executerAvecSequenceFree(apiUrl, token, candidats, promptComplet,
         } catch(err){
             derniereErreur = err;
             erreurs.push(`${modele} → ${err.message}`);
-            if(i < candidats.length - 1 && delaiMs > 0){
-                await pauseMs(delaiMs);
-            }
+            if(i < candidats.length - 1 && delaiMs > 0) await pauseMs(delaiMs);
         }
     }
-    if(erreurs.length > 1) throw new Error(erreurs.slice(0, 3).join(" | ") + (erreurs.length > 3 ? ` | (+${erreurs.length - 3} autres)` : ""));
+    if(erreurs.length > 1) throw new Error(erreurs.slice(0, 3).join(" | "));
     throw derniereErreur || new Error("Aucun modèle disponible");
 }
 
 async function testerConnexionApi(){
     const token = document.getElementById("apiTokenInput").value.trim();
     const apiUrl = document.getElementById("apiUrlInput").value.trim();
-    const selectModele = document.getElementById("apiModelSelect");
-    const modele = (selectModele && selectModele.value && selectModele.value !== "__CUSTOM__")
-        ? selectModele.value.trim()
-        : document.getElementById("apiModelInput").value.trim();
+    const modele = modeleActuelSaisi();
     const statut = document.getElementById("statutAutoFill");
 
     if(!token){ statut.style.color = "#b00000"; statut.textContent = "Renseigne d'abord une clé API."; return; }
@@ -832,7 +862,7 @@ async function testerConnexionApi(){
     try {
         const res = await appelerUnModele(apiUrl, token, modele, 'Réponds UNIQUEMENT par {"ok":"bonjour"}');
         statut.style.color = "#0b6e29";
-        statut.textContent = `Connexion OK avec « ${modele} » (réponse : ${res.ok || "valide"}).`;
+        statut.textContent = `Connexion OK avec « ${modele} » (${res.ok || "valide"}).`;
     } catch(err){
         statut.style.color = "#b00000";
         statut.textContent = `Échec du test (${modele}) → ${err.message}`;
@@ -851,25 +881,26 @@ async function testerSequenceFree(){
 
     try {
         const { modeleUtilise } = await executerAvecSequenceFree(
-            apiUrl,
-            token,
-            sequence,
-            'Réponds UNIQUEMENT par {"ok":"pret"}',
-            delaiMs,
-            (idx, total, m) => {
-                statut.style.color = "#003366";
-                statut.textContent = `Test séquence :free (${idx}/${total}) → ${m}...`;
-            }
+            apiUrl, token, sequence, 'Réponds UNIQUEMENT par {"ok":"pret"}', delaiMs,
+            (idx, total, m) => { statut.style.color = "#003366"; statut.textContent = `Test séquence (${idx}/${total}) → ${m}...`; }
         );
         document.getElementById("apiModelInput").value = modeleUtilise;
         synchroniserSelectAvecModele(modeleUtilise);
         sauvegarderConfigApi();
         statut.style.color = "#0b6e29";
-        statut.textContent = `Modèle fonctionnel trouvé : « ${modeleUtilise} » (sélectionné).`;
+        statut.textContent = `Modèle fonctionnel trouvé : « ${modeleUtilise} ».`;
     } catch(err){
         statut.style.color = "#b00000";
-        statut.textContent = `Aucun modèle de la séquence n'a répondu (${sequence.length} testés). Dernière erreur → ${err.message}`;
+        statut.textContent = `Aucun modèle n'a répondu. Dernière erreur → ${err.message}`;
     }
+}
+
+function construirePromptDico(motSaisi, sens, listeCats){
+    return `Tu es un lexicographe bilingue français <-> ${CFG.nomLangue}.
+Réponds UNIQUEMENT avec un objet JSON valide (sans markdown) :
+{"mot_cible":"mot ou expression en ${CFG.nomLangue} avec article si nom","traduction_fr":"traduction en français","categorie_suggeree":"parmi: ${listeCats}","sous_categorie_suggeree":"","phrase_cible":"exemple naturel en ${CFG.nomLangue}","phrase_fr":"traduction de l'exemple en français","accords":"pluriel ou féminin si pertinent","irreguliers_conjugaison":"formes irrégulières si verbe","est_irregulier":false,"note":"remarque grammaticale brève"}
+Entrée : "${motSaisi}" | Direction : ${sens}
+${CFG.promptExtra}`.trim();
 }
 
 async function preremplirFicheAuto(){
@@ -877,11 +908,7 @@ async function preremplirFicheAuto(){
     const sens = document.getElementById("dicoSensAuto").value;
     const token = document.getElementById("apiTokenInput").value.trim();
     const apiUrl = document.getElementById("apiUrlInput").value.trim();
-    const selectModele = document.getElementById("apiModelSelect");
-    const modelePrincipal = (selectModele && selectModele.value && selectModele.value !== "__CUSTOM__")
-        ? selectModele.value.trim()
-        : document.getElementById("apiModelInput").value.trim();
-    const fallbackAuto = Boolean(document.getElementById("apiFallbackAuto")?.checked);
+    const modelePrincipal = modeleActuelSaisi();
     const delaiMs = Number(document.getElementById("apiDelaiFallback")?.value || "1000");
     const statut = document.getElementById("statutAutoFill");
 
@@ -891,30 +918,20 @@ async function preremplirFicheAuto(){
     sauvegarderConfigApi();
     const dico = obtenirOuCreerDictionnairePerso();
     const listeCats = dico.categories.map(c => c.valeur).join(", ");
-    const promptComplet = `Réponds UNIQUEMENT avec un objet JSON valide (sans markdown) :
-{"mot_it":"...","traduction_fr":"...","categorie_suggeree":"${listeCats}","sous_categorie_suggeree":"","phrase_it":"...","phrase_fr":"...","accords":"","irreguliers_conjugaison":"","est_irregulier":false,"note":""}
-Entrée : "${motSaisi}" | Direction : ${sens}
-${consignePromptLangue()}`;
+    const promptComplet = construirePromptDico(motSaisi, sens, listeCats);
 
     const candidats = construireCandidatsSelonMode(modelePrincipal);
     usageRun = { jetons: 0, cout: 0, appels: 0, echecsPayants: 0 };
 
     try {
         const { resultat: fiche, modeleUtilise } = await executerAvecSequenceFree(
-            apiUrl,
-            token,
-            candidats,
-            promptComplet,
-            delaiMs,
-            (idx, total, m) => {
-                statut.style.color = "#003366";
-                statut.textContent = `Essai ${idx}/${total} via ${m}...`;
-            }
+            apiUrl, token, candidats, promptComplet, delaiMs,
+            (idx, total, m) => { statut.style.color = "#003366"; statut.textContent = `Essai ${idx}/${total} via ${m}...`; }
         );
 
-        document.getElementById("dicoMotIt").value = fiche.mot_it || "";
+        document.getElementById("dicoMotIt").value = fiche.mot_cible || fiche.mot_it || "";
         document.getElementById("dicoTradFr").value = fiche.traduction_fr || "";
-        document.getElementById("dicoPhraseIt").value = fiche.phrase_it || "";
+        document.getElementById("dicoPhraseIt").value = fiche.phrase_cible || fiche.phrase_it || "";
         document.getElementById("dicoPhraseFr").value = fiche.phrase_fr || "";
         document.getElementById("dicoAccords").value = fiche.accords || "";
         document.getElementById("dicoIrregConj").value = fiche.irreguliers_conjugaison || "";
@@ -952,8 +969,7 @@ function ouvrirFormulaireAjoutDico(){
     s.innerHTML = "";
     dico.categories.forEach(c => {
         const o = document.createElement("option");
-        o.value = c.valeur;
-        o.textContent = c.label;
+        o.value = c.valeur; o.textContent = c.label;
         s.appendChild(o);
     });
     actualiserSelectSousCatFormulaire();
@@ -967,8 +983,7 @@ function actualiserSelectSousCatFormulaire(sousSel = null){
     sel.innerHTML = `<option value="">(Aucune sous-catégorie)</option>`;
     (cat?.sousCategories || []).forEach(sc => {
         const o = document.createElement("option");
-        o.value = sc.valeur;
-        o.textContent = sc.label;
+        o.value = sc.valeur; o.textContent = sc.label;
         sel.appendChild(o);
     });
     if(sousSel) sel.value = sousSel;
@@ -993,7 +1008,8 @@ function ajouterEntreeDictionnaire(){
         accords: document.getElementById("dicoAccords").value.trim(),
         irreguliersConjugaison: document.getElementById("dicoIrregConj").value.trim(),
         note: document.getElementById("dicoNote").value.trim(),
-        dateAjout: document.getElementById("dicoDateAjout").value || new Date().toISOString().slice(0, 10)
+        dateAjout: document.getElementById("dicoDateAjout").value || new Date().toISOString().slice(0, 10),
+        maj: Date.now()
     });
     sauverLocal();
 
@@ -1009,7 +1025,7 @@ document.getElementById("reponse").addEventListener("keydown", function(e){
 // ============================================================================
 // SAUVEGARDE LOCALE, AJOUT RAPIDE, AUDIO
 // ============================================================================
-const CLE_DICO_LOCAL = (CFG.prefixeLangue + "dico_v1");
+const CLE_DICO_LOCAL = CFG.prefixeLangue + "dico_v1";
 const CLE_VOIX = CFG.prefixeLangue + "voix";
 const FEM = /elsa|isabella|alice|federica|paola|elena|emma|samantha|karen|victoria|zira|aria|jenny|hazel|susan|am[eé]lie|audrey|julie|hortense|denise|female|femme/i;
 const MASC = /diego|luca|cosimo|giorgio|daniel|alex|david|mark|guy|ryan|thomas|paul|henri|claude|male|homme/i;
@@ -1035,6 +1051,7 @@ function fusionnerItemsDico(existants, entrants){
     const supprimes = lireSupprimes();
     return res.filter(i => !supprimes[i.id]);
 }
+
 function sauverLocal(){
     try {
         const d = fiches.find(f => f.activite === "dictionnaire");
@@ -1044,6 +1061,7 @@ function sauverLocal(){
     if(document.body.classList.contains("vue-dico") && idEdition === null) rendreDico();
     planifierSync();
 }
+
 function chargerLocal(){
     try {
         const raw = localStorage.getItem(CLE_DICO_LOCAL);
@@ -1052,16 +1070,19 @@ function chargerLocal(){
         if(n) ajouterOuRemplacerFiche(n);
     } catch(e){}
 }
+
 function majBadgeRapide(){
     const d = fiches.find(f => f.activite === "dictionnaire");
     const n = d ? d.items.filter(i => i.aCompleter).length : 0;
     const el = document.getElementById("nbAttente");
     if(el) el.textContent = String(n);
 }
+
 function statutRapide(txt, couleur){
     const el = document.getElementById("statutRapide");
     if(el){ el.textContent = txt; el.style.color = couleur || "#333"; }
 }
+
 function ajoutRapide(){
     const inp = document.getElementById("rapideMot");
     const txt = inp.value.trim();
@@ -1077,43 +1098,43 @@ function ajoutRapide(){
         id: "voc_" + Date.now(), cat: dico.categories[0].valeur, sousCat: "",
         mot: txt, traduction: "", depart: "", solution: "", phrase: "", traductionPhrase: "",
         accords: "", irreguliersConjugaison: "", note: "", variantesFr: [], variantesIt: [],
-        dateAjout: new Date().toISOString().slice(0, 10), aCompleter: true
+        dateAjout: new Date().toISOString().slice(0, 10), aCompleter: true, maj: Date.now()
     });
     inp.value = "";
     sauverLocal();
     statutRapide("Noté : " + txt, "#0b6e29");
     inp.focus();
 }
+
 async function completerEnAttente(){
     const dico = obtenirOuCreerDictionnairePerso();
     const liste = dico.items.filter(i => i.aCompleter);
     if(!liste.length){ statutRapide("Rien à compléter.", "#555"); return; }
     const token = document.getElementById("apiTokenInput").value.trim();
     const apiUrl = document.getElementById("apiUrlInput").value.trim();
-    if(!token){ statutRapide("Renseigne d'abord une clé API (section « Ajouter un mot »).", "#b00000"); return; }
-    const fallbackAuto = Boolean(document.getElementById("apiFallbackAuto")?.checked);
+    if(!token){ statutRapide("Renseigne d'abord une clé API.", "#b00000"); return; }
     const delaiMs = Number(document.getElementById("apiDelaiFallback")?.value || "1000");
     const candidats = construireCandidatsSelonMode(modeleActuelSaisi());
     usageRun = { jetons: 0, cout: 0, appels: 0, echecsPayants: 0 };
     const listeCats = dico.categories.map(c => c.valeur).join(", ");
     let ok = 0, ko = 0, derniereErr = "";
+
     for(let k = 0; k < liste.length; k++){
         const it = liste[k];
         statutRapide(`Complétion ${k + 1}/${liste.length} : ${it.mot}…`, "#003366");
-        const prompt = `Réponds UNIQUEMENT avec un objet JSON valide (sans markdown) :
-{"mot_it":"...","traduction_fr":"...","categorie_suggeree":"${listeCats}","sous_categorie_suggeree":"","phrase_it":"...","phrase_fr":"...","accords":"","irreguliers_conjugaison":"","est_irregulier":false,"note":""}
-${consignePromptLangue()}
-Entrée : "${it.mot}"`;
+        const prompt = construirePromptDico(it.mot, "AUTO", listeCats);
         try {
             const { resultat: f } = await executerAvecSequenceFree(apiUrl, token, candidats, prompt, delaiMs);
-            if(!f.mot_it || !f.traduction_fr) throw new Error("Réponse incomplète");
-            it.mot = f.mot_it; it.traduction = f.traduction_fr;
+            const motCible = f.mot_cible || f.mot_it;
+            if(!motCible || !f.traduction_fr) throw new Error("Réponse incomplète");
+            it.mot = motCible; it.traduction = f.traduction_fr;
             it.depart = it.traduction; it.solution = it.mot;
-            it.phrase = f.phrase_it || ""; it.traductionPhrase = f.phrase_fr || "";
+            it.phrase = f.phrase_cible || f.phrase_it || ""; it.traductionPhrase = f.phrase_fr || "";
             it.accords = f.accords || ""; it.irreguliersConjugaison = f.irreguliers_conjugaison || "";
             it.note = f.note || "";
             if(f.categorie_suggeree && dico.categories.some(c => c.valeur === f.categorie_suggeree)) it.cat = f.categorie_suggeree;
             it.aCompleter = false;
+            it.maj = Date.now();
             ok++;
             sauverLocal();
         } catch(e){ ko++; derniereErr = e.message; }
@@ -1124,7 +1145,7 @@ Entrée : "${it.mot}"`;
     changerFiche();
 }
 
-// --- Audio : 2 voix par langue (1 = féminine, 2 = masculine si l'appareil les propose)
+// --- Audio : 2 voix par langue
 let voixCache = [];
 let slotVoix = 1;
 function lireVoixPrefs(){ try { return JSON.parse(localStorage.getItem(CLE_VOIX) || "{}"); } catch(e){ return {}; } }
@@ -1189,11 +1210,13 @@ if("speechSynthesis" in window){
 document.getElementById("rapideMot").addEventListener("keydown", e => { if(e.key === "Enter") ajoutRapide(); });
 
 // --- Synchronisation entre appareils (Gist GitHub secret)
-const CLE_GH_TOKEN = "atelier_it_gh_token";
-const CLE_GIST_ID = (CFG.prefixeLangue + "gist_id");
+const CLE_GH_TOKEN = "atelier_langues_gh_token";
+const CLE_GIST_ID = CFG.prefixeLangue + "gist_id";
 const DESC_GIST = CFG.descGist;
 const FICHIER_GIST = "dictionnaire.json";
 let enSync = false, minuterieSync = null;
+
+function lireGhToken(){ return localStorage.getItem(CLE_GH_TOKEN) || localStorage.getItem("atelier_it_gh_token") || ""; }
 
 function statutSync(t, c){
     const e = document.getElementById("statutSync");
@@ -1202,14 +1225,14 @@ function statutSync(t, c){
     if(m){ m.textContent = t.startsWith("Synchronisé") ? "☁✓" : (t.startsWith("Échec") ? "☁⚠" : "☁…"); m.title = t; }
 }
 function planifierSync(){
-    if(enSync || !localStorage.getItem(CLE_GH_TOKEN)) return;
+    if(enSync || !lireGhToken()) return;
     clearTimeout(minuterieSync);
     minuterieSync = setTimeout(syncGist, 3000);
 }
 async function ghFetch(url, opts = {}){
     const r = await fetch(url, { ...opts, headers: {
         "Accept": "application/vnd.github+json",
-        "Authorization": "Bearer " + localStorage.getItem(CLE_GH_TOKEN),
+        "Authorization": "Bearer " + lireGhToken(),
         "Content-Type": "application/json" } });
     if(!r.ok){
         const e = new Error(r.status === 401 ? "jeton refusé (401)" : "GitHub HTTP " + r.status);
@@ -1231,7 +1254,7 @@ function oublierSync(){
     statutSync("Synchronisation désactivée sur cet appareil.", "#555");
 }
 async function syncGist(){
-    if(enSync || !localStorage.getItem(CLE_GH_TOKEN)) return;
+    if(enSync || !lireGhToken()) return;
     if(!navigator.onLine){ statutSync("Hors ligne : synchro à la reconnexion.", "#b36b00"); return; }
     enSync = true;
     statutSync("Synchronisation…", "#003366");
@@ -1284,15 +1307,10 @@ async function syncGist(){
 document.addEventListener("visibilitychange", () => { if(!document.hidden) syncGist(); });
 window.addEventListener("online", syncGist);
 
-// --- Mot sans article (tri, recherche, comparaison) et détection de doublons
+// --- Mot sans article et détection de doublons
 const ART_MOTS = new RegExp("^(" + CFG.articles.join("|") + ")\\s+", "i");
 const ART_APOS = new RegExp("^(" + CFG.articlesApos.join("|") + ")['’]\\s*", "i");
-function consignePromptLangue(){
-    return `Les champs mot_it et phrase_it sont en ${CFG.nomLangue} (langue étudiée) ; traduction_fr et phrase_fr sont en français. Si l'entrée est en français, donne sa traduction en ${CFG.nomLangue} dans mot_it ; si elle est en ${CFG.nomLangue}, donne la traduction française. ${CFG.promptExtra}`.trim();
-}
-function articleRetire(t){
-    return String(t == null ? "" : t).trim().replace(ART_APOS, "").replace(ART_MOTS, "");
-}
+function articleRetire(t){ return String(t == null ? "" : t).trim().replace(ART_APOS, "").replace(ART_MOTS, ""); }
 function sansArticle(t){ return normaliser(articleRetire(t).toLowerCase()); }
 function estPlurielIt(ka, kb){
     return (/i$/.test(ka) && !/i$/.test(kb)) || (/e$/.test(ka) && !/[ie]$/.test(kb)) || (/a$/.test(ka) && /o$/.test(kb));
@@ -1308,7 +1326,7 @@ function ecartUn(a, b){
     }
     return e + (a.length - i) + (b.length - j) <= 1;
 }
-function lireIgnores(){ try { return JSON.parse(localStorage.getItem((CFG.prefixeLangue + "doublons_ignores")) || "{}"); } catch(e){ return {}; } }
+function lireIgnores(){ try { return JSON.parse(localStorage.getItem(CFG.prefixeLangue + "doublons_ignores") || "{}"); } catch(e){ return {}; } }
 function groupesDoublons(){
     const items = obtenirOuCreerDictionnairePerso().items, ign = lireIgnores(), g = [], parCle = new Map();
     items.forEach(i => { const k = sansArticle(i.mot); if(k){ if(!parCle.has(k)) parCle.set(k, []); parCle.get(k).push(i); } });
@@ -1361,7 +1379,7 @@ document.getElementById("panneauDoublons").addEventListener("click", e => {
     if(!g) return;
     if(b.dataset.gAction === "ignorer"){
         const ign = lireIgnores(); ign[g.items.map(i => i.id).sort().join("|")] = 1;
-        try { localStorage.setItem((CFG.prefixeLangue + "doublons_ignores"), JSON.stringify(ign)); } catch(x){}
+        try { localStorage.setItem(CFG.prefixeLangue + "doublons_ignores", JSON.stringify(ign)); } catch(x){}
     } else if(b.dataset.gAction === "regrouper"){
         const [sg, pl] = g.items, dico = obtenirOuCreerDictionnairePerso(), sup = lireSupprimes();
         const r = i => ["phrase", "traductionPhrase", "accords", "note"].filter(f => i[f]).length;
@@ -1395,7 +1413,7 @@ document.getElementById("panneauDoublons").addEventListener("click", e => {
 });
 
 // --- Vue « Dictionnaire » consultable
-const CLE_SUPPR = (CFG.prefixeLangue + "supprimes");
+const CLE_SUPPR = CFG.prefixeLangue + "supprimes";
 let idEdition = null, dicoModifie = false;
 function lireSupprimes(){ try { return JSON.parse(localStorage.getItem(CLE_SUPPR) || "{}"); } catch(e){ return {}; } }
 function ecrireSupprimes(o){ try { localStorage.setItem(CLE_SUPPR, JSON.stringify(o)); } catch(e){} }
@@ -1425,8 +1443,6 @@ function rendreDico(){
     const q2 = sansArticle(document.getElementById("dicoRecherche").value);
     const cat = document.getElementById("dicoFiltreCat").value || "TOUTES";
     const tri = document.getElementById("dicoTri").value;
-    const labels = {};
-    dico.categories.forEach(c => { labels[c.valeur] = c.label; });
     const horodatage = i => parseInt(String(i.id || "").replace(/\D/g, ""), 10) || 0;
     let items = dico.items.filter(i => {
         if(cat !== "TOUTES" && i.cat !== cat) return false;
@@ -1460,7 +1476,7 @@ ${i.phrase ? `<div class="cd-phrase">${esc(i.phrase)} <button type="button" data
 ${i.irreguliersConjugaison ? `<div class="cd-note">Irrégulier : ${esc(i.irreguliersConjugaison)}</div>` : ""}${i.note ? `<div class="cd-note">${esc(i.note)}</div>` : ""}</div>`;
     };
     document.getElementById("dicoCompte").textContent =
-        `${items.length} mot(s)` + (attente.length ? ` · ${attente.length} à compléter` : "") + (items.length > MAX ? ` · affichage des ${MAX} premiers, affinez la recherche` : "");
+        `${items.length} mot(s)` + (attente.length ? ` · ${attente.length} à compléter` : "") + (items.length > MAX ? ` · affichage des ${MAX} premiers` : "");
     const liste = document.getElementById("dicoListe");
     liste.classList.toggle("masquer", document.getElementById("dicoMasquer").checked);
     liste.innerHTML = attente.map(i => carte(i, true)).join("") + items.slice(0, MAX).map(i => carte(i, false)).join("") ||
@@ -1506,8 +1522,8 @@ document.getElementById("dicoListe").addEventListener("change", e => {
     sauverLocal();
 });
 
-// --- Mode écoute (voiture) : mot français → pause → mot + phrase italiens → pause pour répéter
-const CLE_VOITURE = (CFG.prefixeLangue + "voiture");
+// --- Mode écoute (voiture)
+const CLE_VOITURE = CFG.prefixeLangue + "voiture";
 const voiture = { actif: false, token: 0, file: [], idx: 0, annule: null };
 let verrou = null;
 function lireReglagesVoiture(){ try { return JSON.parse(localStorage.getItem(CLE_VOITURE) || "{}"); } catch(e){ return {}; } }
@@ -1549,7 +1565,6 @@ function preparerVoiture(){
     });
     if(!document.getElementById("vCat").value) document.getElementById("vCat").value = "TOUTES";
 }
-// --- Grammaire à l'écoute : rubrique + rappel, consigne, phrase, pause, réponse (autre voix), pause pour répéter
 function langueDepart(it){
     if(it.langueDepart === "fr") return "fr";
     if(["it", "en", "cible"].includes(it.langueDepart)) return "it";
@@ -1668,7 +1683,7 @@ function lancerVoiture(){
     voiture.derniereCat = null;
     if(voiture.source === "gram" && !voiture.fiche){ document.getElementById("vEtat").textContent = "Aucune fiche de grammaire chargée."; return; }
     if(!voiture.file.length || voiture.idx >= voiture.file.length){ voiture.file = construireFileVoiture(); voiture.idx = 0; }
-    if(!voiture.file.length){ document.getElementById("vEtat").textContent = "Aucun mot disponible (catégorie vide ou mots non complétés)."; return; }
+    if(!voiture.file.length){ document.getElementById("vEtat").textContent = "Aucun mot disponible."; return; }
     voiture.actif = true; voiture.token++;
     document.getElementById("vPlay").textContent = "⏸";
     verrouEcran(true);
@@ -1702,7 +1717,7 @@ document.getElementById("vFiche").addEventListener("change", () => { remplirCats
     document.getElementById(id).addEventListener("change", () => { memoVoiture(); if(id === "vCat" || id === "vOrdre"){ voiture.file = []; voiture.idx = 0; } });
 });
 
-// --- Cours de grammaire (champ « cours » des fiches JSON)
+// --- Cours de grammaire
 function mdCours(t){ return esc(t).replace(/\*\*(.+?)\*\*/g, "<b>$1</b>"); }
 function rendreCours(){
     const box = document.getElementById("coursBox");
@@ -1733,17 +1748,19 @@ document.getElementById("coursContenu").addEventListener("click", e => {
     if(b) parlerTexte(b.dataset.ex, "it");
 });
 
+const CLE_RAPPEL_AUTO = CFG.prefixeLangue + "rappel_auto";
 function basculerRappel(){
     const rb = document.getElementById("rappelBox");
     rb.style.display = rb.style.display === "none" ? "block" : "none";
 }
 function majRappelAuto(){
-    try { localStorage.setItem("atelier_it_rappel_auto", document.getElementById("rappelAuto").checked ? "1" : "0"); } catch(e){}
+    try { localStorage.setItem(CLE_RAPPEL_AUTO, document.getElementById("rappelAuto").checked ? "1" : "0"); } catch(e){}
     if(courant) document.getElementById("rappelBox").style.display = document.getElementById("rappelAuto").checked ? "block" : "none";
 }
-try { document.getElementById("rappelAuto").checked = localStorage.getItem("atelier_it_rappel_auto") === "1"; } catch(e){}
-// --- Mode simple (quotidien) / complet (administration)
-const CLE_MODE = "atelier_it_mode";
+try { document.getElementById("rappelAuto").checked = localStorage.getItem(CLE_RAPPEL_AUTO) === "1"; } catch(e){}
+
+// --- Mode simple / complet (préfixé par langue)
+const CLE_MODE = CFG.prefixeLangue + "mode";
 function appliquerMode(simple){
     document.body.classList.toggle("simple", simple);
     const b = document.getElementById("btnMode");
@@ -1759,7 +1776,7 @@ function basculerMode(){ appliquerMode(!document.body.classList.contains("simple
     appliquerMode(m === "simple");
 })();
 
-// --- Sélecteur de fiche lisible (remplace le menu natif, peu clair sur téléphone)
+// --- Sélecteur de fiche lisible
 function majBoutonFiche(){
     const b = document.getElementById("btnFiche");
     if(!b) return;
@@ -1829,7 +1846,7 @@ function ouvrirSelecteurFiches(){
     sel.parentNode.insertBefore(b, sel.nextSibling);
 })();
 
-// --- Export vers Anki (fichier texte avec tabulations, type de note « Basique (et carte inversée) »)
+// --- Export vers Anki
 const CLE_ANKI = CFG.prefixeLangue + "anki_exportes";
 function lireAnkiExportes(){ try { return JSON.parse(localStorage.getItem(CLE_ANKI) || "{}"); } catch(e){ return {}; } }
 function champAnki(t){ return String(t == null ? "" : t).replace(/\t/g, " ").replace(/\r?\n/g, " "); }
@@ -1843,7 +1860,7 @@ function noteAnki(i){
     const gram = [i.accords, i.irreguliersConjugaison].filter(Boolean).join(" • ");
     if(gram) verso += `<br><small>${e(gram)}</small>`;
     if(i.note) verso += `<br><small>${e(i.note)}</small>`;
-    const tags = [CFG.nomLangue, i.cat, i.irreg ? "irregulier" : ""].filter(Boolean).map(t => String(t).replace(/\s+/g, "_")).join(" ");
+    const tags = [CFG.nomLangue, i.cat].filter(Boolean).map(t => String(t).replace(/\s+/g, "_")).join(" ");
     return [recto, verso, tags].join("\t");
 }
 function motsPourAnki(tout){
@@ -1858,7 +1875,7 @@ function rendrePanneauAnki(msg){
 ${msg ? `<div style="margin:6px 0;color:#0b6e29;">${esc(msg)}</div>` : ""}
 <button type="button" data-anki="nouveaux"${nNouveaux ? "" : " disabled"}>Exporter les nouveaux (${nNouveaux})</button>
 <button type="button" data-anki="tout">Tout exporter (${nTotal})</button>
-<div class="cd-note" style="margin-top:8px;">Dans Anki (PC) : <b>Fichier → Importer</b>, choisissez le fichier. <b>Type de note</b> : « Basique (et carte inversée) » (Basic and reversed card). <b>Paquet</b> : « ${esc(nomPaquet)} » (à créer au premier import). Cochez « Autoriser le HTML dans les champs » si ce n'est pas déjà fait, puis <b>Importer</b>. Chaque mot donne 2 cartes : français → ${esc(CFG.nomLangue)} (la première) et ${esc(CFG.nomLangue)} → français. Si vous aviez déjà importé une version précédente, supprimez ces notes dans Anki avant de réimporter avec « Tout exporter ».</div></div>`;
+<div class="cd-note" style="margin-top:8px;">Dans Anki : <b>Fichier → Importer</b>, type « Basique (et carte inversée) », paquet « ${esc(nomPaquet)} », cochez « Autoriser le HTML dans les champs ».</div></div>`;
 }
 function telechargerAnki(tout){
     const l = motsPourAnki(tout);
@@ -1873,7 +1890,7 @@ function telechargerAnki(tout){
     const deja = lireAnkiExportes();
     l.forEach(i => { deja[i.id] = Date.now(); });
     try { localStorage.setItem(CLE_ANKI, JSON.stringify(deja)); } catch(e){}
-    rendrePanneauAnki(`${l.length} mot(s) exporté(s) : fichier ${a.download}.`);
+    rendrePanneauAnki(`${l.length} mot(s) exporté(s) : ${a.download}.`);
 }
 (function installerExportAnki(){
     const barre = document.querySelector("#vueDico .dico-outils"), apres = document.getElementById("panneauDoublons") || barre;
@@ -1888,7 +1905,7 @@ function telechargerAnki(tout){
     apres.after(p);
 })();
 
-const VERSION_MOTEUR = "2026-12-05";
+const VERSION_MOTEUR = "2026-12-06";
 (function afficherVersion(){
     const d = document.createElement("div");
     d.id = "versionMoteur";
@@ -1897,13 +1914,13 @@ const VERSION_MOTEUR = "2026-12-05";
     document.body.appendChild(d);
 })();
 
-// --- Mode d'API (gratuit d'abord), compteur de dépenses et plafond
-const CLE_MODE_API = "atelier_it_mode_api", CLE_COUT_API = "atelier_it_cout_api", CLE_PLAFOND_API = "atelier_it_plafond_api", CLE_IDS_GRATUITS = "atelier_it_ids_gratuits";
+// --- Mode d'API, compteur de dépenses et plafond (partagés inter-langues)
+const CLE_MODE_API = "atelier_langues_mode_api", CLE_COUT_API = "atelier_langues_cout_api", CLE_PLAFOND_API = "atelier_langues_plafond_api", CLE_IDS_GRATUITS = "atelier_langues_ids_gratuits";
 let usageRun = { jetons: 0, cout: 0, appels: 0, echecsPayants: 0 };
-function lireModeApi(){ try { const m = localStorage.getItem(CLE_MODE_API); return ["gratuit", "mixte", "payant"].includes(m) ? m : "mixte"; } catch(e){ return "mixte"; } }
+function lireModeApi(){ try { const m = localStorage.getItem(CLE_MODE_API) || localStorage.getItem("atelier_it_mode_api"); return ["gratuit", "mixte", "payant"].includes(m) ? m : "mixte"; } catch(e){ return "mixte"; } }
 function lireJson(cle, defaut){ try { return JSON.parse(localStorage.getItem(cle) || "") || defaut; } catch(e){ return defaut; } }
-function lireCoutApi(){ const c = lireJson(CLE_COUT_API, {}); return Object.assign({ total: 0, jetons: 0, appels: 0, raisonnement: 0, parModele: {} }, c); }
-function lirePlafondApi(){ const p = parseFloat(localStorage.getItem(CLE_PLAFOND_API)); return isFinite(p) && p > 0 ? p : 2; }
+function lireCoutApi(){ const c = lireJson(CLE_COUT_API, lireJson("atelier_it_cout_api", {})); return Object.assign({ total: 0, jetons: 0, appels: 0, raisonnement: 0, parModele: {} }, c); }
+function lirePlafondApi(){ const p = parseFloat(localStorage.getItem(CLE_PLAFOND_API) || localStorage.getItem("atelier_it_plafond_api")); return isFinite(p) && p > 0 ? p : 2; }
 function estModeleGratuit(m){ return /:free$/.test(m) || m === "openrouter/free" || lireJson(CLE_IDS_GRATUITS, []).includes(m); }
 function fmtCout(x){ return Number(x || 0).toLocaleString("fr-FR", { minimumFractionDigits: 4, maximumFractionDigits: 4 }) + " $"; }
 function resumeUsage(){ return usageRun.appels ? ` · ${usageRun.appels} appel(s), ${usageRun.jetons.toLocaleString("fr-FR")} jetons, ${fmtCout(usageRun.cout)}` : ""; }
@@ -1930,12 +1947,12 @@ function construireCandidatsSelonMode(modelePrincipal){
 const LIBELLES_MODE = { gratuit: ["🆓", "Gratuit seulement"], mixte: ["🆓→💲", "Gratuit d'abord, payant en dernier recours"], payant: ["💲", "Payant seulement"] };
 function majAffichageCout(){
     const b = document.getElementById("btnModeApi"), mode = lireModeApi();
-    if(b){ b.textContent = LIBELLES_MODE[mode][0]; b.title = "Mode API : " + LIBELLES_MODE[mode][1] + " (toucher pour changer)"; }
+    if(b){ b.textContent = LIBELLES_MODE[mode][0]; b.title = "Mode API : " + LIBELLES_MODE[mode][1]; }
     const s = document.getElementById("apiModeSel"); if(s) s.value = mode;
     const el = document.getElementById("apiCoutResume"); if(!el) return;
     const c = lireCoutApi(), top = Object.entries(c.parModele).sort((a, b) => b[1].cout - a[1].cout).slice(0, 5);
-    el.innerHTML = `<b>${fmtCout(c.total)}</b> dépensés par l'appli sur cet appareil · ${c.appels} appel(s) · ${c.jetons.toLocaleString("fr-FR")} jetons dont ${c.raisonnement.toLocaleString("fr-FR")} de raisonnement` +
-        (top.length ? "<br>" + top.map(([k, v]) => `${esc(k)} : ${fmtCout(v.cout)} (${v.appels} appel(s), ${v.jetons.toLocaleString("fr-FR")} jetons)`).join("<br>") : "");
+    el.innerHTML = `<b>${fmtCout(c.total)}</b> dépensés · ${c.appels} appel(s) · ${c.jetons.toLocaleString("fr-FR")} jetons` +
+        (top.length ? "<br>" + top.map(([k, v]) => `${esc(k)} : ${fmtCout(v.cout)} (${v.appels} appel(s))`).join("<br>") : "");
 }
 function changerModeApi(m){ try { localStorage.setItem(CLE_MODE_API, m); } catch(e){} majAffichageCout(); }
 (function installerModeApi(){
@@ -1951,8 +1968,7 @@ function changerModeApi(m){ try { localStorage.setItem(CLE_MODE_API, m); } catch
         const d = document.createElement("div");
         d.style.cssText = "margin:8px 0;padding:8px;border:1px solid #cfd8e3;border-radius:8px;background:#f7fafd;font-size:13px;";
         d.innerHTML = `<b>Mode d'API</b> : <select id="apiModeSel"><option value="mixte">Gratuit d'abord, payant en dernier recours</option><option value="gratuit">Gratuit seulement</option><option value="payant">Payant seulement</option></select>
-<br>Plafond de dépense : <input id="apiPlafond" type="number" min="0.1" step="0.5" style="width:70px"> $ <small>(les appels payants s'arrêtent au-delà)</small>
-<div id="apiCoutResume" style="margin-top:6px;"></div><button type="button" class="btn-mini" id="apiCoutRaz">Remettre le compteur à zéro</button>`;
+<br>Plafond : <input id="apiPlafond" type="number" min="0.1" step="0.5" style="width:70px"> $ <div id="apiCoutResume" style="margin-top:6px;"></div><button type="button" class="btn-mini" id="apiCoutRaz">Remettre à zéro</button>`;
         ref.parentElement.after(d);
         const pl = d.querySelector("#apiPlafond"); pl.value = lirePlafondApi();
         d.querySelector("#apiModeSel").addEventListener("change", e => changerModeApi(e.target.value));
@@ -1962,7 +1978,6 @@ function changerModeApi(m){ try { localStorage.setItem(CLE_MODE_API, m); } catch
     majAffichageCout();
 })();
 
-// --- Modèles payants proposés et vérification d'un identifiant de modèle
 async function verifierModele(){
     const st = document.getElementById("statutAutoFill") || document.getElementById("statutRapide");
     const dire = (t, c) => { if(st){ st.textContent = t; st.style.color = c || "#333"; } };
@@ -1974,38 +1989,20 @@ async function verifierModele(){
         if(!r.ok) throw new Error("HTTP " + r.status);
         const liste = (await r.json()).data || [];
         const m = liste.find(x => x.id === id);
-        if(!m){
-            const mot = (id.split("/").pop().replace(/[:\-.0-9]+/g, " ").trim().split(" ")[0] || id).toLowerCase();
-            const proches = liste.filter(x => x.id.toLowerCase().includes(mot)).slice(0, 5).map(x => x.id);
-            dire(`Modèle introuvable : ${id}.` + (proches.length ? ` Identifiants proches : ${proches.join(", ")}` : ""), "#b00000");
-            return;
-        }
+        if(!m){ dire(`Modèle introuvable : ${id}.`, "#b00000"); return; }
         const pe = Number(m.pricing?.prompt) || 0, ps = Number(m.pricing?.completion) || 0;
-        const raison = (m.supported_parameters || []).includes("reasoning") || Boolean(m.reasoning);
-        const prix = (pe === 0 && ps === 0) ? "gratuit" : `payant : ${(pe * 1e6).toFixed(2)} $ en entrée et ${(ps * 1e6).toFixed(2)} $ en sortie par million de jetons (environ ${fmtCout(200 * pe + 300 * ps)} par mot)`;
-        dire(`${m.name || m.id} · ${prix} · contexte ${(m.context_length || 0).toLocaleString("fr-FR")} jetons${raison ? " · raisonnement possible (l'appli le coupe pour les modèles payants)" : ""}`, "#0b6e29");
+        const prix = (pe === 0 && ps === 0) ? "gratuit" : `payant : ${(pe * 1e6).toFixed(2)} $ / ${(ps * 1e6).toFixed(2)} $ par M jetons`;
+        dire(`${m.name || m.id} · ${prix} · contexte ${(m.context_length || 0).toLocaleString("fr-FR")} jetons`, "#0b6e29");
     } catch(e){ dire("Vérification impossible : " + e.message, "#b00000"); }
 }
-(function installerModelesPayants(){
-    const sel = document.getElementById("apiModelSelect");
-    if(!sel) return;
-    [...sel.options].forEach(o => { if(o.value === "meta-llama/llama-3.3-70b-instruct:free") o.remove(); });
-    const og = document.createElement("optgroup");
-    og.label = "Payants (derniers recours du mode 🆓→💲)";
-    const o = document.createElement("option");
-    o.value = "anthropic/claude-haiku-5.5"; o.textContent = "anthropic/claude-haiku-5.5 · payant (0,10 $ / 0,50 $ par million de jetons)";
-    og.appendChild(o);
-    sel.insertBefore(og, [...sel.children].find(x => x.value === "__CUSTOM__") || null);
-    const ref = document.querySelector('button[onclick="actualiserModelesFree()"]');
-    if(ref){
-        const b = document.createElement("button");
-        b.type = "button"; b.className = "btn-mini"; b.textContent = "Vérifier ce modèle"; b.onclick = verifierModele;
-        ref.after(b);
-    }
-})();
+
+// ============================================================================
+// INITIALISATION & TEST LOCAL UBUNTU
+// ============================================================================
 
 function initialiserApplication(){
     fiches = SOCLE_FICHES_DEFAUT.map(normaliserFicheJson).filter(Boolean);
+    chargerCacheFiches(); // Affichage immédiat depuis le cache local
     chargerLocal();
     majBadgeRapide();
     peuplerSelectFiches();
