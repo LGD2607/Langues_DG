@@ -132,8 +132,22 @@ function normaliserFicheJson(raw){
     if(!raw || !Array.isArray(raw.items)) return null;
     const id = raw.id || ((raw.activite || "activite") + "_" + (raw.niveau || "A2"));
     const categories = normaliserCategories(raw.categories);
+    const extraireSegmentCible = (dep, sol) => {
+        const d = String(dep || "").trim(), s = String(sol || "").trim();
+        if(!d || !s || !/\([^)]+\)/.test(d)) return s;
+        const motsD = d.replace(/\([^)]+\)/g, " __TROU__ ").split(/\s+/).filter(Boolean);
+        const motsS = s.split(/\s+/).filter(Boolean);
+        let debut = 0;
+        while(debut < motsD.length && debut < motsS.length && motsD[debut] !== "__TROU__" && motsD[debut].toLowerCase() === motsS[debut].toLowerCase()) debut++;
+        let finD = motsD.length - 1, finS = motsS.length - 1;
+        while(finD > debut && finS >= debut && motsD[finD] !== "__TROU__" && motsD[finD].toLowerCase() === motsS[finS].toLowerCase()){ finD--; finS--; }
+        const extrait = motsS.slice(debut, finS + 1).join(" ").replace(/^[.,;:!?]+|[.,;:!?]+$/g, "");
+        return extrait || s;
+    };
     const items = raw.items.map((it, idx) => {
-        const motIt = it.mot || it.solution || it.reponse || "";
+        const estEx = Boolean(!it.mot && !it.traduction && it.depart && it.solution);
+        const sol = it.solution || it.reponse || it.mot || "";
+        const motIt = it.mot || (estEx ? extraireSegmentCible(it.depart, sol) : sol);
         const tradFr = it.traduction || it.depart || "";
         const cible = it.cible || it.formeCible || it.temps || "";
         return {
@@ -143,18 +157,18 @@ function normaliserFicheJson(raw){
             mot: motIt,
             traduction: tradFr,
             depart: it.depart || tradFr,
-            solution: it.solution || it.reponse || motIt,
+            solution: sol,
             cible: cible,
             variantesFr: Array.isArray(it.variantesFr) ? it.variantesFr : [],
             variantesIt: Array.isArray(it.variantesIt) ? it.variantesIt : (Array.isArray(it.variantesCible) ? it.variantesCible : (Array.isArray(it.variantes) ? it.variantes : [])),
-            phrase: it.phrase || it.exemple || "",
+            phrase: it.phrase || it.exemple || (estEx ? sol : ""),
             traductionPhrase: it.traductionPhrase || "",
             accords: it.accords || "",
             irreguliersConjugaison: it.irreguliersConjugaison || "",
             note: it.note || "",
             dateAjout: it.dateAjout || "",
             aCompleter: Boolean(it.aCompleter),
-            exercice: Boolean(!it.mot && !it.traduction && it.depart && it.solution),
+            exercice: estEx,
             maj: Number(it.maj) || 0
         };
     }).filter(it => it.aCompleter || (it.depart && it.solution) || (it.mot && it.traduction));
