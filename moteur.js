@@ -1643,7 +1643,7 @@ let verrou = null;
 function lireReglagesVoiture(){ try { return JSON.parse(localStorage.getItem(CLE_VOITURE) || "{}"); } catch(e){ return {}; } }
 function memoVoiture(){
     const r = {};
-    ["vSource", "vFiche", "vCat", "vOrdre", "vPauseRep", "vPauseRepet", "vVitesse"].forEach(id => { r[id] = document.getElementById(id).value; });
+    ["vSource", "vFiche", "vCat", "vSousCat", "vOrdre", "vPauseRep", "vPauseRepet", "vVitesse"].forEach(id => { r[id] = document.getElementById(id).value; });
     ["vMotIt", "vBoucle", "vRappel", "vNote"].forEach(id => { r[id] = document.getElementById(id).checked; });
     try { localStorage.setItem(CLE_VOITURE, JSON.stringify(r)); } catch(e){}
 }
@@ -1661,10 +1661,27 @@ function majSourceVoiture(){
     remplirCatsVoiture();
     voiture.file = []; voiture.idx = 0;
 }
+function remplirSousCatsVoiture(){
+    const gram = document.getElementById("vSource").value === "gram";
+    const lbl = document.getElementById("lblVSousCat");
+    const sel = document.getElementById("vSousCat");
+    if(!lbl || !sel) return;
+    const catVal = document.getElementById("vCat").value;
+    if(gram || !catVal || catVal === "TOUTES"){
+        lbl.style.display = "none";
+        sel.innerHTML = '<option value="TOUTES">Toutes</option>';
+        return;
+    }
+    const catObj = obtenirOuCreerDictionnairePerso().categories.find(c => c.valeur === catVal);
+    const subs = catObj?.sousCategories || [];
+    sel.innerHTML = '<option value="TOUTES">Toutes</option>' + subs.map(s => `<option value="${esc(s.valeur)}">${esc(s.label)}</option>`).join("");
+    lbl.style.display = subs.length ? "" : "none";
+}
 function remplirCatsVoiture(){
     const gram = document.getElementById("vSource").value === "gram";
     const cats = gram ? ((fiches.find(f => f.id === document.getElementById("vFiche").value) || {}).categories || []) : obtenirOuCreerDictionnairePerso().categories;
     document.getElementById("vCat").innerHTML = '<option value="TOUTES">Toutes</option>' + cats.map(c => `<option value="${esc(c.valeur)}">${esc(c.label)}</option>`).join("");
+    remplirSousCatsVoiture();
 }
 function preparerVoiture(){
     const r = lireReglagesVoiture();
@@ -1678,6 +1695,10 @@ function preparerVoiture(){
         if(typeof r[id] === "boolean") el.checked = r[id]; else el.value = r[id];
     });
     if(!document.getElementById("vCat").value) document.getElementById("vCat").value = "TOUTES";
+    remplirSousCatsVoiture();
+    if(r.vSousCat && [...document.getElementById("vSousCat").options].some(o => o.value === r.vSousCat)){
+        document.getElementById("vSousCat").value = r.vSousCat;
+    }
 }
 function langueDepart(it){
     if(it.langueDepart === "fr") return "fr";
@@ -1727,8 +1748,9 @@ function construireFileVoiture(){
     if(document.getElementById("vSource").value === "gram") return construireFileGrammaire();
     const dico = obtenirOuCreerDictionnairePerso();
     const cat = document.getElementById("vCat").value;
+    const sousCat = document.getElementById("vSousCat")?.value || "TOUTES";
     const ordre = document.getElementById("vOrdre").value;
-    const l = dico.items.filter(i => !i.aCompleter && i.mot && i.traduction && (cat === "TOUTES" || i.cat === cat));
+    const l = dico.items.filter(i => !i.aCompleter && i.mot && i.traduction && (cat === "TOUTES" || i.cat === cat) && (cat === "TOUTES" || sousCat === "TOUTES" || i.sousCat === sousCat));
     if(ordre === "alea"){
         for(let k = l.length - 1; k > 0; k--){ const j = Math.floor(Math.random() * (k + 1)); [l[k], l[j]] = [l[j], l[k]]; }
     } else if(ordre === "recent"){
@@ -1765,8 +1787,19 @@ function attendreVoiture(sec){
 }
 function afficherVoiture(it, etat, phase){
     document.getElementById("vEtat").textContent = etat;
-    document.getElementById("vMain").textContent = phase === "fr" ? it.traduction : it.mot;
-    document.getElementById("vSub").textContent = phase === "fr" ? "" : (it.phrase || "");
+    if(phase === "fr"){
+        document.getElementById("vMain").textContent = it.traduction;
+        document.getElementById("vSub").textContent = "";
+    } else if(phase === "it"){
+        document.getElementById("vMain").textContent = it.mot;
+        document.getElementById("vSub").textContent = it.traduction;
+    } else if(phase === "phrase_fr"){
+        document.getElementById("vMain").textContent = it.mot;
+        document.getElementById("vSub").textContent = it.traductionPhrase || "";
+    } else {
+        document.getElementById("vMain").textContent = it.phrase || it.mot;
+        document.getElementById("vSub").textContent = it.traductionPhrase || it.traduction;
+    }
     document.getElementById("vCompteur").textContent = `${voiture.idx + 1} / ${voiture.file.length}`;
 }
 async function boucleVoiture(token){
@@ -1779,13 +1812,26 @@ async function boucleVoiture(token){
         }
         const it = voiture.file[voiture.idx];
         if(voiture.source === "gram"){ await tourGrammaire(it, ok); if(!ok()) return; voiture.idx++; continue; }
-        afficherVoiture(it, `Traduis en ${CFG.nomLangue}…`, "fr");
+
+        // 1. Mot en français -> pause -> Mot dans la langue cible
+        afficherVoiture(it, `Mot · traduis en ${CFG.nomLangue}…`, "fr");
         await parlerPromesse(it.traduction, "fr"); if(!ok()) return;
         await attendreVoiture(document.getElementById("vPauseRep").value); if(!ok()) return;
-        afficherVoiture(it, "Écoute puis répète", "it");
-        const motAvant = document.getElementById("vMotIt").checked;
-        if(motAvant || !it.phrase){ await parlerPromesse(it.mot, "it"); if(!ok()) return; }
-        if(it.phrase){ await parlerPromesse(it.phrase, "it"); if(!ok()) return; }
+        afficherVoiture(it, "Mot · écoute puis répète", "it");
+        await parlerPromesse(it.mot, "it"); if(!ok()) return;
+
+        // 2. Phrase d'exemple en français (si présente) -> pause -> Phrase d'exemple dans la langue cible
+        if(it.phrase){
+            await attendreVoiture(Math.min(2, parseFloat(document.getElementById("vPauseRepet").value) || 2)); if(!ok()) return;
+            if(it.traductionPhrase){
+                afficherVoiture(it, `Exemple · traduis en ${CFG.nomLangue}…`, "phrase_fr");
+                await parlerPromesse(it.traductionPhrase, "fr"); if(!ok()) return;
+                const motsPh = it.phrase.trim().split(/\s+/).length;
+                await attendreVoiture((parseFloat(document.getElementById("vPauseRep").value) || 4) + 0.25 * motsPh); if(!ok()) return;
+            }
+            afficherVoiture(it, "Exemple · écoute puis répète", "phrase_it");
+            await parlerPromesse(it.phrase, "it"); if(!ok()) return;
+        }
         await attendreVoiture(document.getElementById("vPauseRepet").value); if(!ok()) return;
         voiture.idx++;
     }
@@ -1827,8 +1873,14 @@ function suivantVoiture(){ sauterVoiture(1); }
 function precedentVoiture(){ sauterVoiture(-1); }
 document.getElementById("vSource").addEventListener("change", () => { majSourceVoiture(); memoVoiture(); });
 document.getElementById("vFiche").addEventListener("change", () => { remplirCatsVoiture(); voiture.file = []; voiture.idx = 0; memoVoiture(); });
-["vCat", "vOrdre", "vPauseRep", "vPauseRepet", "vVitesse", "vMotIt", "vBoucle", "vRappel", "vNote"].forEach(id => {
-    document.getElementById(id).addEventListener("change", () => { memoVoiture(); if(id === "vCat" || id === "vOrdre"){ voiture.file = []; voiture.idx = 0; } });
+["vCat", "vSousCat", "vOrdre", "vPauseRep", "vPauseRepet", "vVitesse", "vMotIt", "vBoucle", "vRappel", "vNote"].forEach(id => {
+    const el = document.getElementById(id);
+    if(!el) return;
+    el.addEventListener("change", () => {
+        if(id === "vCat") remplirSousCatsVoiture();
+        memoVoiture();
+        if(id === "vCat" || id === "vSousCat" || id === "vOrdre"){ voiture.file = []; voiture.idx = 0; }
+    });
 });
 
 // --- Cours de grammaire
