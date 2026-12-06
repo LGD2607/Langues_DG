@@ -516,6 +516,7 @@ async function actualiserModelesFree(){
         const liste = libres.slice(0, 12).map(m => m.id);
         if(!liste.length) throw new Error("aucun modèle gratuit trouvé");
         liste.push("openrouter/free");
+        try { localStorage.setItem(CLE_IDS_GRATUITS, JSON.stringify(liste)); } catch(e){}
         document.getElementById("apiListeFreeTextarea").value = liste.join("\n");
         sauvegarderConfigApi();
         dire(`${liste.length - 1} modèles gratuits récupérés (modèles sans raisonnement en premier).`, "#0b6e29");
@@ -740,19 +741,29 @@ async function appelerUnModele(apiUrl, token, modele, promptComplet){
         headers["X-Title"] = CFG.nomApp;
     }
 
-    const resp = await fetch(apiUrl, {
-        method: "POST",
-        headers,
-        body: JSON.stringify({
-            model: modele,
-            messages: [{ role: "user", content: promptComplet }],
-            temperature: 0.2,
-            max_tokens: 1800,
-            ...(apiUrl.includes("openrouter.ai") ? { reasoning: { effort: "low" } } : {})
-        })
-    });
-
-    const corpsTexte = await resp.text();
+    const payant = !estModeleGratuit(modele), urlOr = apiUrl.includes("openrouter.ai");
+    if(payant && urlOr){
+        const c = lireCoutApi(), plafond = lirePlafondApi();
+        if(c.total >= plafond) throw new Error(`plafond de dépense atteint (${fmtCout(c.total)} sur ${plafond} $) : augmentez-le ou remettez le compteur à zéro`);
+        if(usageRun.echecsPayants >= 2) throw new Error("2 échecs payants dans cette série : arrêt pour limiter les frais");
+    }
+    const essais = !urlOr ? [null] : (payant ? [{ effort: "none" }, { effort: "minimal" }, null] : [{ effort: "low" }, null]);
+    let resp, corpsTexte;
+    for(const r of essais){
+        resp = await fetch(apiUrl, {
+            method: "POST",
+            headers,
+            body: JSON.stringify({
+                model: modele,
+                messages: [{ role: "user", content: promptComplet }],
+                temperature: 0.2,
+                max_tokens: payant ? 900 : 1800,
+                ...(r ? { reasoning: r } : {})
+            })
+        });
+        corpsTexte = await resp.text();
+        if(resp.ok || resp.status !== 400 || !/reason|effort/i.test(corpsTexte)) break;
+    }
     if(!resp.ok){
         let m = extraireMessageErreurApi(corpsTexte, resp.status);
         if(resp.redirected) m += ` — l'adresse a été redirigée vers ${resp.url} : corrigez l'URL, car la clé est perdue lors d'une redirection`;
@@ -761,7 +772,9 @@ async function appelerUnModele(apiUrl, token, modele, promptComplet){
 
     const data = JSON.parse(corpsTexte);
     if(data?.error) throw new Error(data.error.message || "Erreur JSON API");
+    comptabiliser(modele, data.usage);
 
+    try {
     const msg = data?.choices?.[0]?.message || {};
     const brut = (typeof msg.content === "string" && msg.content.trim()) ? msg.content : (msg.reasoning_content || msg.reasoning || "");
     const texte = String(brut);
@@ -769,6 +782,7 @@ async function appelerUnModele(apiUrl, token, modele, promptComplet){
 
     if(!texte || !String(texte).trim()) throw new Error("Réponse vide du modèle");
     return extraireObjetJsonDepuisTexte(String(texte));
+    } catch(e){ if(payant) usageRun.echecsPayants++; throw e; }
 }
 
 function construireCandidatsOrdonnes(modelePrincipal, fallbackAuto){
@@ -780,6 +794,7 @@ function construireCandidatsOrdonnes(modelePrincipal, fallbackAuto){
 }
 
 async function executerAvecSequenceFree(apiUrl, token, candidats, promptComplet, delaiMs, onEtape){
+    if(!candidats.length) throw new Error("aucun modèle utilisable dans ce mode (payant : choisissez un modèle payant dans le champ Modèle ; gratuit : actualisez la liste)");
     let derniereErreur = null;
     const erreurs = [];
     for(let i = 0; i < candidats.length; i++){
@@ -881,7 +896,8 @@ async function preremplirFicheAuto(){
 Entrée : "${motSaisi}" | Direction : ${sens}
 ${consignePromptLangue()}`;
 
-    const candidats = construireCandidatsOrdonnes(modelePrincipal, fallbackAuto);
+    const candidats = construireCandidatsSelonMode(modelePrincipal);
+    usageRun = { jetons: 0, cout: 0, appels: 0, echecsPayants: 0 };
 
     try {
         const { resultat: fiche, modeleUtilise } = await executerAvecSequenceFree(
@@ -1077,7 +1093,8 @@ async function completerEnAttente(){
     if(!token){ statutRapide("Renseigne d'abord une clé API (section « Ajouter un mot »).", "#b00000"); return; }
     const fallbackAuto = Boolean(document.getElementById("apiFallbackAuto")?.checked);
     const delaiMs = Number(document.getElementById("apiDelaiFallback")?.value || "1000");
-    const candidats = construireCandidatsOrdonnes(modeleActuelSaisi(), fallbackAuto);
+    const candidats = construireCandidatsSelonMode(modeleActuelSaisi());
+    usageRun = { jetons: 0, cout: 0, appels: 0, echecsPayants: 0 };
     const listeCats = dico.categories.map(c => c.valeur).join(", ");
     let ok = 0, ko = 0, derniereErr = "";
     for(let k = 0; k < liste.length; k++){
@@ -1102,7 +1119,7 @@ Entrée : "${it.mot}"`;
         } catch(e){ ko++; derniereErr = e.message; }
         await pauseMs(300);
     }
-    statutRapide(`${ok} complété(s)` + (ko ? `, ${ko} échec(s) → ${derniereErr}` : ""), ko ? "#b00000" : "#0b6e29");
+    statutRapide(`${ok} complété(s)` + (ko ? `, ${ko} échec(s) → ${derniereErr}` : "") + resumeUsage(), ko ? "#b00000" : "#0b6e29");
     peuplerSelectFiches();
     changerFiche();
 }
@@ -1818,13 +1835,14 @@ function lireAnkiExportes(){ try { return JSON.parse(localStorage.getItem(CLE_AN
 function champAnki(t){ return String(t == null ? "" : t).replace(/\t/g, " ").replace(/\r?\n/g, " "); }
 function noteAnki(i){
     const e = x => esc(champAnki(x));
-    let recto = `<b>${e(i.mot)}</b>`;
-    if(i.phrase) recto += `<br><i>${e(i.phrase)}</i>`;
+    let recto = `<b>${e(i.traduction)}</b>`;
+    if(i.traductionPhrase) recto += `<br><i>${e(i.traductionPhrase)}</i>`;
+    recto += `<!--${CFG.langue}:${champAnki(i.id).replace(/-+/g, "_")}-->`;
+    let verso = `<b>${e(i.mot)}</b>`;
+    if(i.phrase) verso += `<br><i>${e(i.phrase)}</i>`;
     const gram = [i.accords, i.irreguliersConjugaison].filter(Boolean).join(" • ");
-    if(gram) recto += `<br><small>${e(gram)}</small>`;
-    if(i.note) recto += `<br><small>${e(i.note)}</small>`;
-    let verso = `<b>${e(i.traduction)}</b>`;
-    if(i.traductionPhrase) verso += `<br><i>${e(i.traductionPhrase)}</i>`;
+    if(gram) verso += `<br><small>${e(gram)}</small>`;
+    if(i.note) verso += `<br><small>${e(i.note)}</small>`;
     const tags = [CFG.nomLangue, i.cat, i.irreg ? "irregulier" : ""].filter(Boolean).map(t => String(t).replace(/\s+/g, "_")).join(" ");
     return [recto, verso, tags].join("\t");
 }
@@ -1840,7 +1858,7 @@ function rendrePanneauAnki(msg){
 ${msg ? `<div style="margin:6px 0;color:#0b6e29;">${esc(msg)}</div>` : ""}
 <button type="button" data-anki="nouveaux"${nNouveaux ? "" : " disabled"}>Exporter les nouveaux (${nNouveaux})</button>
 <button type="button" data-anki="tout">Tout exporter (${nTotal})</button>
-<div class="cd-note" style="margin-top:8px;">Dans Anki (PC) : <b>Fichier → Importer</b>, choisissez le fichier. <b>Type de note</b> : « Basique (et carte inversée) » (Basic and reversed card). <b>Paquet</b> : « ${esc(nomPaquet)} » (à créer au premier import). Cochez « Autoriser le HTML dans les champs » si ce n'est pas déjà fait, puis <b>Importer</b>. Chaque mot donne 2 cartes : ${esc(CFG.nomLangue)} → français et français → ${esc(CFG.nomLangue)}.</div></div>`;
+<div class="cd-note" style="margin-top:8px;">Dans Anki (PC) : <b>Fichier → Importer</b>, choisissez le fichier. <b>Type de note</b> : « Basique (et carte inversée) » (Basic and reversed card). <b>Paquet</b> : « ${esc(nomPaquet)} » (à créer au premier import). Cochez « Autoriser le HTML dans les champs » si ce n'est pas déjà fait, puis <b>Importer</b>. Chaque mot donne 2 cartes : français → ${esc(CFG.nomLangue)} (la première) et ${esc(CFG.nomLangue)} → français. Si vous aviez déjà importé une version précédente, supprimez ces notes dans Anki avant de réimporter avec « Tout exporter ».</div></div>`;
 }
 function telechargerAnki(tout){
     const l = motsPourAnki(tout);
@@ -1858,8 +1876,8 @@ function telechargerAnki(tout){
     rendrePanneauAnki(`${l.length} mot(s) exporté(s) : fichier ${a.download}.`);
 }
 (function installerExportAnki(){
-    const barre = document.querySelector("#vueDico .dico-outils"), apres = document.getElementById("panneauDoublons");
-    if(!barre || !apres) return;
+    const barre = document.querySelector("#vueDico .dico-outils"), apres = document.getElementById("panneauDoublons") || barre;
+    if(!barre) return;
     const b = document.createElement("button");
     b.type = "button"; b.className = "btn-mini"; b.textContent = "🎴 Anki";
     b.onclick = () => { const p = document.getElementById("panneauAnki"); if(p.style.display === "block"){ p.style.display = "none"; } else { rendrePanneauAnki(); p.style.display = "block"; } };
@@ -1868,6 +1886,122 @@ function telechargerAnki(tout){
     p.id = "panneauAnki"; p.style.display = "none";
     p.addEventListener("click", e => { const x = e.target.closest("[data-anki]"); if(x) telechargerAnki(x.dataset.anki === "tout"); });
     apres.after(p);
+})();
+
+const VERSION_MOTEUR = "2026-12-05";
+(function afficherVersion(){
+    const d = document.createElement("div");
+    d.id = "versionMoteur";
+    d.style.cssText = "text-align:center;font-size:11px;color:#8a97a5;margin:18px 0 10px;";
+    d.textContent = `moteur ${VERSION_MOTEUR} · ${CFG.nomLangue}`;
+    document.body.appendChild(d);
+})();
+
+// --- Mode d'API (gratuit d'abord), compteur de dépenses et plafond
+const CLE_MODE_API = "atelier_it_mode_api", CLE_COUT_API = "atelier_it_cout_api", CLE_PLAFOND_API = "atelier_it_plafond_api", CLE_IDS_GRATUITS = "atelier_it_ids_gratuits";
+let usageRun = { jetons: 0, cout: 0, appels: 0, echecsPayants: 0 };
+function lireModeApi(){ try { const m = localStorage.getItem(CLE_MODE_API); return ["gratuit", "mixte", "payant"].includes(m) ? m : "mixte"; } catch(e){ return "mixte"; } }
+function lireJson(cle, defaut){ try { return JSON.parse(localStorage.getItem(cle) || "") || defaut; } catch(e){ return defaut; } }
+function lireCoutApi(){ const c = lireJson(CLE_COUT_API, {}); return Object.assign({ total: 0, jetons: 0, appels: 0, raisonnement: 0, parModele: {} }, c); }
+function lirePlafondApi(){ const p = parseFloat(localStorage.getItem(CLE_PLAFOND_API)); return isFinite(p) && p > 0 ? p : 2; }
+function estModeleGratuit(m){ return /:free$/.test(m) || m === "openrouter/free" || lireJson(CLE_IDS_GRATUITS, []).includes(m); }
+function fmtCout(x){ return Number(x || 0).toLocaleString("fr-FR", { minimumFractionDigits: 4, maximumFractionDigits: 4 }) + " $"; }
+function resumeUsage(){ return usageRun.appels ? ` · ${usageRun.appels} appel(s), ${usageRun.jetons.toLocaleString("fr-FR")} jetons, ${fmtCout(usageRun.cout)}` : ""; }
+function comptabiliser(modele, u){
+    if(!u) return;
+    const cout = Number(u.cost) || 0, pj = Number(u.prompt_tokens) || 0, cj = Number(u.completion_tokens) || 0, rj = Number(u.completion_tokens_details?.reasoning_tokens) || 0;
+    const c = lireCoutApi();
+    c.total += cout; c.jetons += pj + cj; c.appels++; c.raisonnement += rj;
+    const m = c.parModele[modele] || (c.parModele[modele] = { appels: 0, jetons: 0, cout: 0, raisonnement: 0 });
+    m.appels++; m.jetons += pj + cj; m.cout += cout; m.raisonnement += rj;
+    try { localStorage.setItem(CLE_COUT_API, JSON.stringify(c)); } catch(e){}
+    usageRun.jetons += pj + cj; usageRun.cout += cout; usageRun.appels++;
+    majAffichageCout();
+}
+function construireCandidatsSelonMode(modelePrincipal){
+    if(!(document.getElementById("apiUrlInput").value || "").includes("openrouter.ai")) return [modelePrincipal];
+    const mode = lireModeApi();
+    const gratuits = obtenirListeModelesFree().filter(estModeleGratuit);
+    if(estModeleGratuit(modelePrincipal) && !gratuits.includes(modelePrincipal)) gratuits.unshift(modelePrincipal);
+    const payant = estModeleGratuit(modelePrincipal) ? [] : [modelePrincipal];
+    if(mode === "payant") return payant;
+    return mode === "gratuit" ? gratuits.slice(0, 8) : [...gratuits.slice(0, 8), ...payant];
+}
+const LIBELLES_MODE = { gratuit: ["🆓", "Gratuit seulement"], mixte: ["🆓→💲", "Gratuit d'abord, payant en dernier recours"], payant: ["💲", "Payant seulement"] };
+function majAffichageCout(){
+    const b = document.getElementById("btnModeApi"), mode = lireModeApi();
+    if(b){ b.textContent = LIBELLES_MODE[mode][0]; b.title = "Mode API : " + LIBELLES_MODE[mode][1] + " (toucher pour changer)"; }
+    const s = document.getElementById("apiModeSel"); if(s) s.value = mode;
+    const el = document.getElementById("apiCoutResume"); if(!el) return;
+    const c = lireCoutApi(), top = Object.entries(c.parModele).sort((a, b) => b[1].cout - a[1].cout).slice(0, 5);
+    el.innerHTML = `<b>${fmtCout(c.total)}</b> dépensés par l'appli sur cet appareil · ${c.appels} appel(s) · ${c.jetons.toLocaleString("fr-FR")} jetons dont ${c.raisonnement.toLocaleString("fr-FR")} de raisonnement` +
+        (top.length ? "<br>" + top.map(([k, v]) => `${esc(k)} : ${fmtCout(v.cout)} (${v.appels} appel(s), ${v.jetons.toLocaleString("fr-FR")} jetons)`).join("<br>") : "");
+}
+function changerModeApi(m){ try { localStorage.setItem(CLE_MODE_API, m); } catch(e){} majAffichageCout(); }
+(function installerModeApi(){
+    const completer = document.querySelector('.barre-rapide button[onclick="completerEnAttente()"]');
+    if(completer){
+        const b = document.createElement("button");
+        b.type = "button"; b.id = "btnModeApi";
+        b.onclick = () => { const o = ["mixte", "gratuit", "payant"]; changerModeApi(o[(o.indexOf(lireModeApi()) + 1) % 3]); };
+        completer.after(b);
+    }
+    const ref = document.querySelector('button[onclick="actualiserModelesFree()"]');
+    if(ref && ref.parentElement){
+        const d = document.createElement("div");
+        d.style.cssText = "margin:8px 0;padding:8px;border:1px solid #cfd8e3;border-radius:8px;background:#f7fafd;font-size:13px;";
+        d.innerHTML = `<b>Mode d'API</b> : <select id="apiModeSel"><option value="mixte">Gratuit d'abord, payant en dernier recours</option><option value="gratuit">Gratuit seulement</option><option value="payant">Payant seulement</option></select>
+<br>Plafond de dépense : <input id="apiPlafond" type="number" min="0.1" step="0.5" style="width:70px"> $ <small>(les appels payants s'arrêtent au-delà)</small>
+<div id="apiCoutResume" style="margin-top:6px;"></div><button type="button" class="btn-mini" id="apiCoutRaz">Remettre le compteur à zéro</button>`;
+        ref.parentElement.after(d);
+        const pl = d.querySelector("#apiPlafond"); pl.value = lirePlafondApi();
+        d.querySelector("#apiModeSel").addEventListener("change", e => changerModeApi(e.target.value));
+        pl.addEventListener("change", () => { try { localStorage.setItem(CLE_PLAFOND_API, pl.value); } catch(e){} });
+        d.querySelector("#apiCoutRaz").addEventListener("click", () => { try { localStorage.removeItem(CLE_COUT_API); } catch(e){} majAffichageCout(); });
+    }
+    majAffichageCout();
+})();
+
+// --- Modèles payants proposés et vérification d'un identifiant de modèle
+async function verifierModele(){
+    const st = document.getElementById("statutAutoFill") || document.getElementById("statutRapide");
+    const dire = (t, c) => { if(st){ st.textContent = t; st.style.color = c || "#333"; } };
+    const id = modeleActuelSaisi().trim();
+    if(!id){ dire("Saisissez d'abord un identifiant de modèle.", "#b00000"); return; }
+    dire("Vérification auprès d'OpenRouter…", "#003366");
+    try {
+        const r = await fetch("https://openrouter.ai/api/v1/models");
+        if(!r.ok) throw new Error("HTTP " + r.status);
+        const liste = (await r.json()).data || [];
+        const m = liste.find(x => x.id === id);
+        if(!m){
+            const mot = (id.split("/").pop().replace(/[:\-.0-9]+/g, " ").trim().split(" ")[0] || id).toLowerCase();
+            const proches = liste.filter(x => x.id.toLowerCase().includes(mot)).slice(0, 5).map(x => x.id);
+            dire(`Modèle introuvable : ${id}.` + (proches.length ? ` Identifiants proches : ${proches.join(", ")}` : ""), "#b00000");
+            return;
+        }
+        const pe = Number(m.pricing?.prompt) || 0, ps = Number(m.pricing?.completion) || 0;
+        const raison = (m.supported_parameters || []).includes("reasoning") || Boolean(m.reasoning);
+        const prix = (pe === 0 && ps === 0) ? "gratuit" : `payant : ${(pe * 1e6).toFixed(2)} $ en entrée et ${(ps * 1e6).toFixed(2)} $ en sortie par million de jetons (environ ${fmtCout(200 * pe + 300 * ps)} par mot)`;
+        dire(`${m.name || m.id} · ${prix} · contexte ${(m.context_length || 0).toLocaleString("fr-FR")} jetons${raison ? " · raisonnement possible (l'appli le coupe pour les modèles payants)" : ""}`, "#0b6e29");
+    } catch(e){ dire("Vérification impossible : " + e.message, "#b00000"); }
+}
+(function installerModelesPayants(){
+    const sel = document.getElementById("apiModelSelect");
+    if(!sel) return;
+    [...sel.options].forEach(o => { if(o.value === "meta-llama/llama-3.3-70b-instruct:free") o.remove(); });
+    const og = document.createElement("optgroup");
+    og.label = "Payants (derniers recours du mode 🆓→💲)";
+    const o = document.createElement("option");
+    o.value = "anthropic/claude-haiku-5.5"; o.textContent = "anthropic/claude-haiku-5.5 · payant (0,10 $ / 0,50 $ par million de jetons)";
+    og.appendChild(o);
+    sel.insertBefore(og, [...sel.children].find(x => x.value === "__CUSTOM__") || null);
+    const ref = document.querySelector('button[onclick="actualiserModelesFree()"]');
+    if(ref){
+        const b = document.createElement("button");
+        b.type = "button"; b.className = "btn-mini"; b.textContent = "Vérifier ce modèle"; b.onclick = verifierModele;
+        ref.after(b);
+    }
 })();
 
 function initialiserApplication(){
