@@ -948,7 +948,7 @@ function assurerCategorieEtSousCat(dico, catBrute, sousCatBrute){
 
 function construirePromptDico(motSaisi, sens, listeCats){
     return `JSON strict sans markdown pour "${motSaisi}" (${sens}, fr <-> ${CFG.nomLangue}). Privilégie le sens idiomatique et les nuances d'usage :
-{"mot_cible":"mot ${CFG.nomLangue} + article","traduction_fr":"traduction précise et nuancée (2-3 sens si polysémique)","categorie_suggeree":"parmi ${listeCats} ou nouvelle","sous_categorie_suggeree":"entre [] ou nouvelle courte","phrase_cible":"phrase idiomatique naturelle en ${CFG.nomLangue}","phrase_fr":"traduction française naturelle (non littérale)","accords":"pluriel/féminin si utile","irreguliers_conjugaison":"temps irréguliers clés si verbe","est_irregulier":false,"note":"nuances de sens, registre ou contexte d'emploi (20 mots max)"}
+{"mot_cible":"mot ${CFG.nomLangue} + article","traduction_fr":"traduction précise et nuancée (2-3 sens si polysémique)","categorie_suggeree":"parmi ${listeCats} ou nouvelle","sous_categorie_suggeree":"entre [] ou nouvelle courte","phrase_cible":"OBLIGATOIRE (jamais vide) : phrase idiomatique naturelle en ${CFG.nomLangue}","phrase_fr":"OBLIGATOIRE (jamais vide) : traduction française naturelle","accords":"pluriel/féminin si utile","irreguliers_conjugaison":"temps irréguliers clés si verbe","est_irregulier":false,"note":"nuances de sens, registre ou contexte d'emploi (20 mots max)"}
 ${CFG.promptExtra}`.trim();
 }
 
@@ -1205,7 +1205,7 @@ async function completerEnAttente(){
         try {
             const { resultat: f } = await executerAvecSequenceFree(apiUrl, token, candidats, prompt, delaiMs);
             const motCible = f.mot_cible || f.mot_it;
-            if(!motCible || !f.traduction_fr) throw new Error("Réponse incomplète");
+            if(!motCible || !f.traduction_fr || !(f.phrase_cible || f.phrase_it)) throw new Error("Réponse sans phrase");
             it.mot = motCible; it.traduction = f.traduction_fr;
             it.depart = it.traduction; it.solution = it.mot;
             it.phrase = f.phrase_cible || f.phrase_it || ""; it.traductionPhrase = f.phrase_fr || "";
@@ -1527,8 +1527,11 @@ function rendreDico(){
     const cat = document.getElementById("dicoFiltreCat").value || "TOUTES";
     const tri = document.getElementById("dicoTri").value;
     const horodatage = i => parseInt(String(i.id || "").replace(/\D/g, ""), 10) || 0;
+    const nbSp = document.getElementById("nbSansPhrase");
+    if(nbSp) nbSp.textContent = String(dico.items.filter(i => !i.aCompleter && (!String(i.phrase || "").trim() || !String(i.traductionPhrase || "").trim())).length);
     let items = dico.items.filter(i => {
         if(cat !== "TOUTES" && i.cat !== cat) return false;
+        if(tri === "sans_phrase" && String(i.phrase || "").trim() && String(i.traductionPhrase || "").trim()) return false;
         if(!q) return true;
         const h = normaliser([i.mot, i.traduction, i.phrase, i.traductionPhrase, i.accords, i.irreguliersConjugaison, i.note].join(" "));
         return h.includes(q) || (q2 && h.includes(q2));
@@ -2360,4 +2363,42 @@ function exporterFicheExActuelle(){
     a.download = `${f.id}.json`;
     a.click();
     URL.revokeObjectURL(a.href);
+}
+
+
+async function completerMotsSansPhrase(){
+    const dico = obtenirOuCreerDictionnairePerso();
+    const liste = dico.items.filter(i => !i.aCompleter && (!String(i.phrase || "").trim() || !String(i.traductionPhrase || "").trim()));
+    if(!liste.length){ statutRapide("Tous les mots ont déjà une phrase !", "#0b6e29"); return; }
+    const token = document.getElementById("apiTokenInput").value.trim();
+    const apiUrl = document.getElementById("apiUrlInput").value.trim();
+    if(!token){ statutRapide("Renseigne d'abord une clé API.", "#b00000"); return; }
+    const delaiMs = Number(document.getElementById("apiDelaiFallback")?.value || "1000");
+    const candidats = construireCandidatsSelonMode(modeleActuelSaisi());
+    usageRun = { jetons: 0, cout: 0, appels: 0, echecsPayants: 0 };
+    let ok = 0, ko = 0, derniereErr = "";
+
+    for(let k = 0; k < liste.length; k++){
+        const it = liste[k];
+        statutRapide(`Ajout phrase ${k + 1}/${liste.length} : ${it.mot}…`, "#003366");
+        const prompt = construirePromptDico(`${it.mot} (${it.traduction})`, "AUTO", resumerCategoriesPourPrompt(dico));
+        try {
+            const { resultat: f } = await executerAvecSequenceFree(apiUrl, token, candidats, prompt, delaiMs);
+            const phCible = f.phrase_cible || f.phrase_it || "";
+            const phFr = f.phrase_fr || "";
+            if(!phCible || !phFr) throw new Error("Phrase manquante");
+            it.phrase = phCible;
+            it.traductionPhrase = phFr;
+            if(!String(it.note || "").trim() && f.note) it.note = f.note;
+            if(!String(it.accords || "").trim() && f.accords) it.accords = f.accords;
+            if(!String(it.irreguliersConjugaison || "").trim() && f.irreguliers_conjugaison) it.irreguliersConjugaison = f.irreguliers_conjugaison;
+            it.maj = Date.now();
+            ok++;
+            sauverLocal();
+            rendreDico();
+        } catch(e){ ko++; derniereErr = e.message; }
+        await pauseMs(300);
+    }
+    statutRapide(`${ok} phrase(s) ajoutée(s)` + (ko ? `, ${ko} échec(s) → ${derniereErr}` : "") + resumeUsage(), ko ? "#b00000" : "#0b6e29");
+    rendreDico();
 }
