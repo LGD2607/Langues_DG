@@ -815,7 +815,7 @@ async function appelerUnModele(apiUrl, token, modele, promptComplet){
                 model: modele,
                 messages: [{ role: "user", content: promptComplet }],
                 temperature: 0.2,
-                max_tokens: payant ? 280 : 340,
+                max_tokens: payant ? 360 : 460,
                 ...(r ? { reasoning: r } : {})
             })
         });
@@ -947,8 +947,8 @@ function assurerCategorieEtSousCat(dico, catBrute, sousCatBrute){
 }
 
 function construirePromptDico(motSaisi, sens, listeCats){
-    return `JSON compact (<180 tokens, sans markdown, champs inutiles="") pour "${motSaisi}" (${sens}, fr <-> ${CFG.nomLangue}) :
-{"mot_cible":"mot ${CFG.nomLangue}+article","traduction_fr":"fr","categorie_suggeree":"parmi ${listeCats} ou nouvelle","sous_categorie_suggeree":"entre [] ou courte","phrase_cible":"exemple court","phrase_fr":"traduction","accords":"pluriel/fém","irreguliers_conjugaison":"si verbe irrég","est_irregulier":false,"note":"10 mots max"}
+    return `JSON strict sans markdown pour "${motSaisi}" (${sens}, fr <-> ${CFG.nomLangue}). Privilégie le sens idiomatique et les nuances d'usage :
+{"mot_cible":"mot ${CFG.nomLangue} + article","traduction_fr":"traduction précise et nuancée (2-3 sens si polysémique)","categorie_suggeree":"parmi ${listeCats} ou nouvelle","sous_categorie_suggeree":"entre [] ou nouvelle courte","phrase_cible":"phrase idiomatique naturelle en ${CFG.nomLangue}","phrase_fr":"traduction française naturelle (non littérale)","accords":"pluriel/féminin si utile","irreguliers_conjugaison":"temps irréguliers clés si verbe","est_irregulier":false,"note":"nuances de sens, registre ou contexte d'emploi (20 mots max)"}
 ${CFG.promptExtra}`.trim();
 }
 
