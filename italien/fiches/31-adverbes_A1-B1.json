@@ -1,0 +1,347 @@
+{
+  "id": "adverbes_A1_B1",
+  "activite": "grammaire_adverbes",
+  "niveau": "A1-B1",
+  "titre": "Les adverbes (temps, fréquence, manière et place)",
+  "description": "Formation des adverbes en -mente, formes irrégulières (bene, male, presto, tardi), fréquence, intensité et place dans la phrase.",
+  "cours": {
+    "intro": "L'adverbe italien est invariable. Il précise un verbe, un adjectif ou un autre adverbe.",
+    "sections": [
+      {
+        "titre": "1. Formation en -mente et formes irrégulières",
+        "explication": "On ajoute -mente au féminin singulier des adjectifs en -o/-a, et directement aux adjectifs en -e (en supprimant le -e final après -l ou -r sans consonne double).",
+        "tableau": [
+          [
+            "Adjectif",
+            "Adverbe",
+            "Traduction",
+            "Règle"
+          ],
+          [
+            "lento → lenta",
+            "lentamente",
+            "lentement",
+            "Féminin + -mente"
+          ],
+          [
+            "veloce",
+            "velocemente",
+            "rapidement",
+            "Adjectif en -e + -mente"
+          ],
+          [
+            "facile / regolare",
+            "facilmente / regolarmente",
+            "facilement / régulièrement",
+            "Chute du -e après l / r"
+          ],
+          [
+            "buono / cattivo",
+            "bene / male",
+            "bien / mal",
+            "Formes irrégulières"
+          ]
+        ],
+        "exemples": [
+          {
+            "it": "Parla lentamente, per favore.",
+            "fr": "Parle lentement, s'il te plaît."
+          },
+          {
+            "it": "Oggi sto molto bene.",
+            "fr": "Aujourd'hui je vais très bien."
+          }
+        ]
+      },
+      {
+        "titre": "2. Temps, fréquence, quantité et place dans la phrase",
+        "explication": "Les adverbes courts de temps ou de manière (sempre, mai, già, ancora, appena, più) se placent généralement juste après le verbe simple, ou entre l'auxiliaire et le participe passé aux temps composés.",
+        "tableau": [
+          [
+            "Italien",
+            "Français",
+            "Exemple"
+          ],
+          [
+            "sempre / spesso / mai",
+            "toujours / souvent / jamais",
+            "Non vado mai al cinema."
+          ],
+          [
+            "già / ancora / appena",
+            "déjà / encore / à peine (venir de)",
+            "Ho appena finito."
+          ],
+          [
+            "abbastanza / troppo / parecchio",
+            "assez / trop / pas mal",
+            "È abbastanza facile."
+          ]
+        ],
+        "astuce": "Avec « mai » (jamais) après le verbe, « non » est obligatoire devant le verbe : Non ho mai visto questo film."
+      }
+    ]
+  },
+  "categories": [
+    {
+      "valeur": "maniere",
+      "label": "Manière (-mente et irréguliers)",
+      "rappel": "Féminin en -a + -mente ; chute du -e après -le/-re (facilmente). Buono -> bene, cattivo -> male.",
+      "rappelOral": "Adverbes de manière."
+    },
+    {
+      "valeur": "temps_freq",
+      "label": "Temps, fréquence & place",
+      "rappel": "Aux temps composés, sempre, mai, già, appena se placent entre l'auxiliaire et le participe passé.",
+      "rappelOral": "Temps et fréquence."
+    },
+    {
+      "valeur": "intensite_doute",
+      "label": "Intensité, quantité & nuance",
+      "rappel": "abbastanza (assez), troppo (trop), purtroppo (malheureusement), magari (peut-être / si seulement).",
+      "rappelOral": "Intensité et nuance."
+    }
+  ],
+  "items": [
+    {
+      "id": "adv_it_1",
+      "cat": "maniere",
+      "exercice": true,
+      "langueDepart": "cible",
+      "depart": "Parla (lento) __________, non capisco.",
+      "solution": "Parla lentamente, non capisco.",
+      "cible": "Adverbe en -mente :",
+      "note": "lenta + -mente"
+    },
+    {
+      "id": "adv_it_2",
+      "cat": "maniere",
+      "exercice": true,
+      "langueDepart": "cible",
+      "depart": "Abbiamo risolto il problema (facile) __________.",
+      "solution": "Abbiamo risolto il problema facilmente.",
+      "cible": "Adverbe en -mente :",
+      "note": "facile perd le -e final devant -mente"
+    },
+    {
+      "id": "adv_it_3",
+      "cat": "maniere",
+      "exercice": true,
+      "langueDepart": "cible",
+      "depart": "Il treno viaggia (veloce) __________.",
+      "solution": "Il treno viaggia velocemente.",
+      "cible": "Adverbe en -mente :",
+      "note": "veloce + -mente"
+    },
+    {
+      "id": "adv_it_4",
+      "cat": "maniere",
+      "exercice": true,
+      "langueDepart": "cible",
+      "depart": "Controlliamo la pressione (regolare) __________.",
+      "solution": "Controlliamo la pressione regolarmente.",
+      "cible": "Adverbe en -mente :",
+      "note": "regolare perd le -e final devant -mente"
+    },
+    {
+      "id": "adv_it_5",
+      "cat": "maniere",
+      "exercice": true,
+      "langueDepart": "fr",
+      "depart": "Elle cuisine très bien.",
+      "solution": "Cucina molto bene.",
+      "cible": "Traduis :",
+      "note": "bene est invariable"
+    },
+    {
+      "id": "adv_it_6",
+      "cat": "maniere",
+      "exercice": true,
+      "langueDepart": "fr",
+      "depart": "Il a mal dormi cette nuit.",
+      "solution": "Ha dormito male stanotte.",
+      "cible": "Traduis :",
+      "note": "male (mal), opposé à bene"
+    },
+    {
+      "id": "adv_it_7",
+      "cat": "maniere",
+      "exercice": true,
+      "langueDepart": "fr",
+      "depart": "Agis prudemment sur la route mouillée.",
+      "solution": "Guida prudentemente sulla strada bagnata.",
+      "cible": "Traduis :",
+      "note": "prudente + -mente"
+    },
+    {
+      "id": "adv_it_8",
+      "cat": "maniere",
+      "exercice": true,
+      "langueDepart": "fr",
+      "depart": "Nous sommes arrivés tôt à la gare.",
+      "solution": "Siamo arrivati presto alla stazione.",
+      "cible": "Traduis :",
+      "note": "presto = tôt"
+    },
+    {
+      "id": "adv_it_9",
+      "cat": "temps_freq",
+      "exercice": true,
+      "langueDepart": "fr",
+      "depart": "Je viens juste d'arriver.",
+      "solution": "Sono appena arrivato.",
+      "cible": "Traduis :",
+      "note": "appena entre l'auxiliaire et le participe"
+    },
+    {
+      "id": "adv_it_10",
+      "cat": "temps_freq",
+      "exercice": true,
+      "langueDepart": "fr",
+      "depart": "Tu as déjà lu ce livre ?",
+      "solution": "Hai già letto questo libro?",
+      "cible": "Traduis :",
+      "note": "già se place entre l'auxiliaire et le participe"
+    },
+    {
+      "id": "adv_it_11",
+      "cat": "temps_freq",
+      "exercice": true,
+      "langueDepart": "fr",
+      "depart": "Je n'ai jamais visité Naples.",
+      "solution": "Non ho mai visitato Napoli.",
+      "cible": "Traduis :",
+      "note": "non + auxiliaire + mai + participe"
+    },
+    {
+      "id": "adv_it_12",
+      "cat": "temps_freq",
+      "exercice": true,
+      "langueDepart": "fr",
+      "depart": "Il n'est pas encore prêt.",
+      "solution": "Non è ancora pronto.",
+      "cible": "Traduis :",
+      "note": "non ... ancora = pas encore"
+    },
+    {
+      "id": "adv_it_13",
+      "cat": "temps_freq",
+      "exercice": true,
+      "langueDepart": "fr",
+      "depart": "Nous allons souvent en Italie.",
+      "solution": "Andiamo spesso in Italia.",
+      "cible": "Traduis :",
+      "note": "spesso après le verbe conjugué"
+    },
+    {
+      "id": "adv_it_14",
+      "cat": "temps_freq",
+      "exercice": true,
+      "langueDepart": "fr",
+      "depart": "Ils arrivent toujours en retard.",
+      "solution": "Arrivano sempre in ritardo.",
+      "cible": "Traduis :",
+      "note": "sempre après le verbe simple"
+    },
+    {
+      "id": "adv_it_15",
+      "cat": "temps_freq",
+      "exercice": true,
+      "langueDepart": "fr",
+      "depart": "Autrefois, il n'y avait pas d'autoroute.",
+      "solution": "Una volta non c'era l'autostrada.",
+      "cible": "Traduis :",
+      "note": "una volta / un tempo = autrefois"
+    },
+    {
+      "id": "adv_it_16",
+      "cat": "temps_freq",
+      "exercice": true,
+      "langueDepart": "fr",
+      "depart": "Tout de suite, je t'appelle.",
+      "solution": "Ti chiamo subito.",
+      "cible": "Traduis :",
+      "note": "subito = tout de suite"
+    },
+    {
+      "id": "adv_it_17",
+      "cat": "intensite_doute",
+      "exercice": true,
+      "langueDepart": "fr",
+      "depart": "Malheureusement, le magasin est fermé.",
+      "solution": "Purtroppo il negozio è chiuso.",
+      "cible": "Traduis :",
+      "note": "purtroppo = malheureusement"
+    },
+    {
+      "id": "adv_it_18",
+      "cat": "intensite_doute",
+      "exercice": true,
+      "langueDepart": "fr",
+      "depart": "Cette valise est trop lourde.",
+      "solution": "Questa valigia è troppo pesante.",
+      "cible": "Traduis :",
+      "note": "troppo devant adjectif est invariable"
+    },
+    {
+      "id": "adv_it_19",
+      "cat": "intensite_doute",
+      "exercice": true,
+      "langueDepart": "fr",
+      "depart": "Le café est assez chaud.",
+      "solution": "Il caffè è abbastanza caldo.",
+      "cible": "Traduis :",
+      "note": "abbastanza = assez"
+    },
+    {
+      "id": "adv_it_20",
+      "cat": "intensite_doute",
+      "exercice": true,
+      "langueDepart": "fr",
+      "depart": "Peut-être qu'il viendra demain.",
+      "solution": "Forse verrà domani.",
+      "cible": "Traduis :",
+      "note": "forse = peut-être"
+    },
+    {
+      "id": "adv_it_21",
+      "cat": "intensite_doute",
+      "exercice": true,
+      "langueDepart": "fr",
+      "depart": "J'aimerais bien ! / Si seulement !",
+      "solution": "Magari!",
+      "cible": "Traduis :",
+      "note": "magari exprime le souhait ou l'éventualité"
+    },
+    {
+      "id": "adv_it_22",
+      "cat": "intensite_doute",
+      "exercice": true,
+      "langueDepart": "fr",
+      "depart": "Presque tous les billets sont vendus.",
+      "solution": "Quasi tutti i biglietti sono venduti.",
+      "cible": "Traduis :",
+      "note": "quasi = presque"
+    },
+    {
+      "id": "adv_it_23",
+      "cat": "intensite_doute",
+      "exercice": true,
+      "langueDepart": "fr",
+      "depart": "Surtout, n'oublie pas les clés.",
+      "solution": "Soprattutto non dimenticare le chiavi.",
+      "cible": "Traduis :",
+      "note": "soprattutto = surtout"
+    },
+    {
+      "id": "adv_it_24",
+      "cat": "intensite_doute",
+      "exercice": true,
+      "langueDepart": "fr",
+      "depart": "Vraiment, je ne savais pas.",
+      "solution": "Davvero non lo sapevo.",
+      "cible": "Traduis :",
+      "note": "davvero = vraiment"
+    }
+  ]
+}

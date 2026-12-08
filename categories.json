@@ -114,5 +114,27 @@
         "label": "Expressions idiomatiques"
       }
     ]
+  },
+  {
+    "valeur": "adverbes",
+    "label": "Adverbes & locutions",
+    "sousCategories": [
+      {
+        "valeur": "temps_frequence",
+        "label": "Temps & fréquence"
+      },
+      {
+        "valeur": "lieu_direction",
+        "label": "Lieu & direction"
+      },
+      {
+        "valeur": "maniere_intensite",
+        "label": "Manière & intensité"
+      },
+      {
+        "valeur": "doute_liaison",
+        "label": "Doute, affirmation & liaison"
+      }
+    ]
   }
 ]

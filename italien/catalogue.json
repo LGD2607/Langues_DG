@@ -1,6 +1,6 @@
 {
   "langue": "italien",
-  "totalFiches": 29,
+  "totalFiches": 30,
   "fiches": [
     {
       "fichier": "italien/fiches/05-present-essere-avere_A1.json",
@@ -291,6 +291,13 @@
       "ordre": 29,
       "titre": "Déjouer les pièges du français en italien",
       "nbItems": 3
+    },
+    {
+      "id": "adverbes_A1_B1",
+      "fichier": "fiches/31-adverbes_A1-B1.json",
+      "niveau": "A1-B1",
+      "titre": "Les adverbes (temps, fréquence, manière et place)",
+      "nbItems": 24
     }
   ]
 }

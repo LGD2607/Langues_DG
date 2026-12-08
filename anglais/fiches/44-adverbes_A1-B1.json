@@ -1,0 +1,342 @@
+{
+  "id": "adverbes_A1_B1",
+  "activite": "grammaire_adverbes",
+  "niveau": "A1-B1",
+  "titre": "Les adverbes (manière, fréquence, pièges et place)",
+  "description": "Formation en -ly, irréguliers et faux-amis (well, fast, hard vs hardly), place des adverbes de fréquence et ordre dans la phrase.",
+  "cours": {
+    "intro": "En anglais, l'adverbe est invariable et sa position obéit à des règles précises selon son type.",
+    "sections": [
+      {
+        "titre": "1. Formation en -ly et pièges courants",
+        "explication": "La majorité des adverbes de manière se forment avec adjectif + -ly. Attention aux adverbes identiques à l'adjectif et aux changements de sens.",
+        "tableau": [
+          [
+            "Adjectif",
+            "Adverbe",
+            "Piège à éviter"
+          ],
+          [
+            "quick / careful",
+            "quickly / carefully",
+            "Double L pour careful -> carefully"
+          ],
+          [
+            "easy / happy",
+            "easily / happily",
+            "Le -y devient -i devant -ly"
+          ],
+          [
+            "good",
+            "well",
+            "Good est adjectif, well est adverbe"
+          ],
+          [
+            "fast / hard / late",
+            "fast / hard / late",
+            "Hardly = à peine ; lately = récemment"
+          ]
+        ],
+        "exemples": [
+          {
+            "it": "She speaks English very well.",
+            "fr": "Elle parle très bien anglais."
+          },
+          {
+            "it": "He works hard, he hardly ever rests.",
+            "fr": "Il travaille dur, il se repose à peine."
+          }
+        ]
+      },
+      {
+        "titre": "2. Place dans la phrase (fréquence et ordre)",
+        "explication": "Les adverbes de fréquence (always, often, sometimes, rarely, never) se placent AVANT le verbe principal, mais APRÈS l'auxiliaire BE (et entre l'auxiliaire et le verbe aux temps composés).",
+        "tableau": [
+          [
+            "Structure",
+            "Exemple",
+            "Traduction"
+          ],
+          [
+            "Sujet + fréquence + verbe",
+            "I always drink coffee.",
+            "Je bois toujours du café."
+          ],
+          [
+            "Sujet + BE + fréquence",
+            "She is never late.",
+            "Elle n'est jamais en retard."
+          ],
+          [
+            "Sujet + aux. + fréquence + V",
+            "I have never seen that.",
+            "Je n'ai jamais vu cela."
+          ]
+        ],
+        "astuce": "En fin de phrase, l'ordre naturel est : Manière + Lieu + Temps (He played well in London yesterday)."
+      }
+    ]
+  },
+  "categories": [
+    {
+      "valeur": "maniere_pieges",
+      "label": "Manière (-ly) & faux-amis",
+      "rappel": "good -> well ; fast / hard / late invariables ; hardly = à peine ; lately = récemment.",
+      "rappelOral": "Adverbes de manière et pièges."
+    },
+    {
+      "valeur": "frequence_place",
+      "label": "Fréquence & place dans la phrase",
+      "rappel": "AVANT le verbe ordinaire (I often go), APRÈS be (He is always ready), entre auxiliaire et verbe.",
+      "rappelOral": "Adverbes de fréquence et place."
+    },
+    {
+      "valeur": "intensite_degre",
+      "label": "Degré, intensité & précision",
+      "rappel": "quite (assez/tout à fait), rather (plutôt), almost (presque), still / yet / already.",
+      "rappelOral": "Adverbes de degré et précision."
+    }
+  ],
+  "items": [
+    {
+      "id": "adv_en_1",
+      "cat": "maniere_pieges",
+      "exercice": true,
+      "langueDepart": "cible",
+      "depart": "She drives very (careful) __________ in the rain.",
+      "solution": "She drives very carefully in the rain.",
+      "cible": "Adverbe :",
+      "note": "careful + -ly = carefully"
+    },
+    {
+      "id": "adv_en_2",
+      "cat": "maniere_pieges",
+      "exercice": true,
+      "langueDepart": "cible",
+      "depart": "We solved the issue (easy) __________.",
+      "solution": "We solved the issue easily.",
+      "cible": "Adverbe :",
+      "note": "easy -> easily (-y devient -i)"
+    },
+    {
+      "id": "adv_en_3",
+      "cat": "maniere_pieges",
+      "exercice": true,
+      "langueDepart": "fr",
+      "depart": "Il parle très bien italien.",
+      "solution": "He speaks Italian very well.",
+      "cible": "Traduis :",
+      "note": "well (adverbe), jamais good"
+    },
+    {
+      "id": "adv_en_4",
+      "cat": "maniere_pieges",
+      "exercice": true,
+      "langueDepart": "fr",
+      "depart": "Ne conduis pas si vite !",
+      "solution": "Don't drive so fast!",
+      "cible": "Traduis :",
+      "note": "fastly n'existe pas : fast est adjectif et adverbe"
+    },
+    {
+      "id": "adv_en_5",
+      "cat": "maniere_pieges",
+      "exercice": true,
+      "langueDepart": "fr",
+      "depart": "Elle travaille dur toute la semaine.",
+      "solution": "She works hard all week.",
+      "cible": "Traduis :",
+      "note": "work hard = travailler dur"
+    },
+    {
+      "id": "adv_en_6",
+      "cat": "maniere_pieges",
+      "exercice": true,
+      "langueDepart": "fr",
+      "depart": "Je le connais à peine.",
+      "solution": "I hardly know him.",
+      "cible": "Traduis :",
+      "note": "hardly = à peine (sens quasi négatif)"
+    },
+    {
+      "id": "adv_en_7",
+      "cat": "maniere_pieges",
+      "exercice": true,
+      "langueDepart": "fr",
+      "depart": "As-tu voyagé récemment ?",
+      "solution": "Have you travelled lately?",
+      "cible": "Traduis :",
+      "note": "lately = récemment (≠ late = tard)"
+    },
+    {
+      "id": "adv_en_8",
+      "cat": "maniere_pieges",
+      "exercice": true,
+      "langueDepart": "fr",
+      "depart": "Heureusement, personne n'a été blessé.",
+      "solution": "Fortunately, nobody was hurt.",
+      "cible": "Traduis :",
+      "note": "fortunately / luckily en tête de phrase"
+    },
+    {
+      "id": "adv_en_9",
+      "cat": "frequence_place",
+      "exercice": true,
+      "langueDepart": "fr",
+      "depart": "Je prends toujours le train pour aller à Lyon.",
+      "solution": "I always take the train to go to Lyon.",
+      "cible": "Traduis :",
+      "note": "always avant le verbe principal"
+    },
+    {
+      "id": "adv_en_10",
+      "cat": "frequence_place",
+      "exercice": true,
+      "langueDepart": "fr",
+      "depart": "Elle n'est jamais en retard.",
+      "solution": "She is never late.",
+      "cible": "Traduis :",
+      "note": "never après be, pas de double négation"
+    },
+    {
+      "id": "adv_en_11",
+      "cat": "frequence_place",
+      "exercice": true,
+      "langueDepart": "fr",
+      "depart": "Nous allons rarement au restaurant.",
+      "solution": "We rarely go to the restaurant.",
+      "cible": "Traduis :",
+      "note": "rarely / seldom avant le verbe"
+    },
+    {
+      "id": "adv_en_12",
+      "cat": "frequence_place",
+      "exercice": true,
+      "langueDepart": "fr",
+      "depart": "Je n'ai jamais essayé cette moto.",
+      "solution": "I have never tried this motorbike.",
+      "cible": "Traduis :",
+      "note": "never entre have et le participe passé"
+    },
+    {
+      "id": "adv_en_13",
+      "cat": "frequence_place",
+      "exercice": true,
+      "langueDepart": "fr",
+      "depart": "Ils se disputent souvent.",
+      "solution": "They often argue.",
+      "cible": "Traduis :",
+      "note": "often avant le verbe principal"
+    },
+    {
+      "id": "adv_en_14",
+      "cat": "frequence_place",
+      "exercice": true,
+      "langueDepart": "fr",
+      "depart": "Il est généralement à la maison le soir.",
+      "solution": "He is usually at home in the evening.",
+      "cible": "Traduis :",
+      "note": "usually après is"
+    },
+    {
+      "id": "adv_en_15",
+      "cat": "frequence_place",
+      "exercice": true,
+      "langueDepart": "fr",
+      "depart": "As-tu déjà visité Édimbourg ?",
+      "solution": "Have you ever visited Edinburgh?",
+      "cible": "Traduis :",
+      "note": "ever dans les questions d'expérience"
+    },
+    {
+      "id": "adv_en_16",
+      "cat": "frequence_place",
+      "exercice": true,
+      "langueDepart": "fr",
+      "depart": "Il a bien joué à Londres hier.",
+      "solution": "He played well in London yesterday.",
+      "cible": "Traduis :",
+      "note": "Ordre : manière (well) + lieu (in London) + temps (yesterday)"
+    },
+    {
+      "id": "adv_en_17",
+      "cat": "intensite_degre",
+      "exercice": true,
+      "langueDepart": "fr",
+      "depart": "Ce film est plutôt intéressant.",
+      "solution": "This film is rather interesting.",
+      "cible": "Traduis :",
+      "note": "rather / quite = plutôt / assez"
+    },
+    {
+      "id": "adv_en_18",
+      "cat": "intensite_degre",
+      "exercice": true,
+      "langueDepart": "fr",
+      "depart": "J'ai presque fini mon travail.",
+      "solution": "I have almost finished my work.",
+      "cible": "Traduis :",
+      "note": "almost entre have et finished"
+    },
+    {
+      "id": "adv_en_19",
+      "cat": "intensite_degre",
+      "exercice": true,
+      "langueDepart": "fr",
+      "depart": "Elle habite encore à Valence.",
+      "solution": "She still lives in Valence.",
+      "cible": "Traduis :",
+      "note": "still = encore (continuité), avant le verbe"
+    },
+    {
+      "id": "adv_en_20",
+      "cat": "intensite_degre",
+      "exercice": true,
+      "langueDepart": "fr",
+      "depart": "Le colis n'est pas encore arrivé.",
+      "solution": "The parcel hasn't arrived yet.",
+      "cible": "Traduis :",
+      "note": "yet en fin de phrase négative"
+    },
+    {
+      "id": "adv_en_21",
+      "cat": "intensite_degre",
+      "exercice": true,
+      "langueDepart": "fr",
+      "depart": "Nous avons déjà réservé les billets.",
+      "solution": "We have already booked the tickets.",
+      "cible": "Traduis :",
+      "note": "already entre have et le participe"
+    },
+    {
+      "id": "adv_en_22",
+      "cat": "intensite_degre",
+      "exercice": true,
+      "langueDepart": "fr",
+      "depart": "C'est trop cher pour moi.",
+      "solution": "It is too expensive for me.",
+      "cible": "Traduis :",
+      "note": "too devant un adjectif"
+    },
+    {
+      "id": "adv_en_23",
+      "cat": "intensite_degre",
+      "exercice": true,
+      "langueDepart": "fr",
+      "depart": "Ce café est assez fort.",
+      "solution": "This coffee is strong enough.",
+      "cible": "Traduis :",
+      "note": "enough se place APRÈS l'adjectif"
+    },
+    {
+      "id": "adv_en_24",
+      "cat": "intensite_degre",
+      "exercice": true,
+      "langueDepart": "fr",
+      "depart": "Probablement qu'il pleuvra demain.",
+      "solution": "It will probably rain tomorrow.",
+      "cible": "Traduis :",
+      "note": "probably après will"
+    }
+  ]
+}
