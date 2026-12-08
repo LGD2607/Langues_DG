@@ -297,7 +297,10 @@
       "fichier": "italien/fiches/31-adverbes_A1-B1.json",
       "niveau": "A1-B1",
       "titre": "Les adverbes (temps, fréquence, manière et place)",
-      "nbItems": 24
+      "nbItems": 24,
+      "theme": "Les adverbes et locutions adverbiales",
+      "themeOrdre": 31,
+      "ordre": 31
     }
   ]
 }
