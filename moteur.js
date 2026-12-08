@@ -455,6 +455,8 @@ function appliquerFiltres(){
 }
 
 function nouvelleQuestion(focus){
+    const boxApercu = document.getElementById("apercuTraduction");
+    if(boxApercu){ boxApercu.style.display = "none"; boxApercu.innerHTML = ""; }
     if(!itemsFiltres.length){
         courant = null;
         document.getElementById("phraseDepart").textContent = "Aucun élément dans ce filtre";
@@ -2401,4 +2403,32 @@ async function completerMotsSansPhrase(){
     }
     statutRapide(`${ok} phrase(s) ajoutée(s)` + (ko ? `, ${ko} échec(s) → ${derniereErr}` : "") + resumeUsage(), ko ? "#b00000" : "#0b6e29");
     rendreDico();
+}
+
+
+function basculerApercuTraduction(){
+    const box = document.getElementById("apercuTraduction");
+    if(!box || !courant) return;
+    if(box.style.display === "block"){
+        box.style.display = "none";
+        return;
+    }
+    const attendu = sensCourant === "IT_FR"
+        ? (courant.traduction || courant.depart || "")
+        : (courant.mot || courant.solution || "");
+    const variantes = sensCourant === "IT_FR"
+        ? (courant.variantesFr || [])
+        : (courant.variantesIt || []);
+    let html = `<div><b>Réponse écrite :</b> <span style="color:#003366; font-weight:bold;">${esc(attendu)}</span></div>`;
+    if(variantes.length){
+        html += `<div style="font-size:13px; color:#555; margin-top:3px;"><b>Variantes :</b> ${esc(variantes.join(" / "))}</div>`;
+    }
+    if(courant.phrase && courant.phrase !== attendu){
+        html += `<div style="font-size:13px; color:#333; margin-top:4px;"><b>Exemple :</b> <i>${esc(courant.phrase)}</i>${courant.traductionPhrase ? " — " + esc(courant.traductionPhrase) : ""}</div>`;
+    }
+    if(courant.note){
+        html += `<div style="font-size:13px; color:#555; margin-top:4px;"><b>Note :</b> ${esc(courant.note)}</div>`;
+    }
+    box.innerHTML = html;
+    box.style.display = "block";
 }

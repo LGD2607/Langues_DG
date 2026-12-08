@@ -774,6 +774,8 @@ body:is(.vue-dico,.vue-voiture) :is(#coursBox,.nav-bar,.fiche-meta,#fiche-meta,.
         <input id="reponse" autocomplete="off" placeholder="Écris la réponse attendue...">
         <button class="action-btn primary-btn" onclick="verifier()">Valider</button>
         <button class="action-btn" onclick="nouvelleQuestion(true)">Suivante</button>
+        <button type="button" class="action-btn" id="btnVoirTrad" onclick="basculerApercuTraduction()">👁 Traduction</button>
+        <div id="apercuTraduction" style="display:none; margin-top:10px; padding:10px 12px; background:#f4f8ff; border-left:4px solid #003366; border-radius:6px; font-size:15px;"></div>
         <div id="message"></div>
     </div>
 </div>
