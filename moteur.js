@@ -950,7 +950,7 @@ function assurerCategorieEtSousCat(dico, catBrute, sousCatBrute){
 
 function construirePromptDico(motSaisi, sens, listeCats){
     return `JSON strict sans markdown pour "${motSaisi}" (${sens}, fr <-> ${CFG.nomLangue}). Privilégie le sens idiomatique et les nuances d'usage :
-{"mot_cible":"mot ${CFG.nomLangue} + article","traduction_fr":"traduction précise et nuancée (2-3 sens si polysémique)","categorie_suggeree":"parmi ${listeCats} ou nouvelle","sous_categorie_suggeree":"entre [] ou nouvelle courte","phrase_cible":"OBLIGATOIRE (jamais vide) : phrase idiomatique naturelle en ${CFG.nomLangue}","phrase_fr":"OBLIGATOIRE (jamais vide) : traduction française naturelle","accords":"pluriel/féminin si utile","irreguliers_conjugaison":"temps irréguliers clés si verbe","est_irregulier":false,"note":"nuances de sens, registre ou contexte d'emploi (20 mots max)"}
+{"mot_cible":"mot ${CFG.nomLangue} propre précédé de son article défini si nom commun (ex: la merenda, il libro) ou infinitif (ex: parlare, to speak), SANS aucune consigne ni symbole +","traduction_fr":"traduction précise et nuancée (2-3 sens si polysémique)","categorie_suggeree":"parmi ${listeCats} ou nouvelle","sous_categorie_suggeree":"entre [] ou nouvelle courte","phrase_cible":"OBLIGATOIRE (jamais vide) : phrase idiomatique naturelle en ${CFG.nomLangue}","phrase_fr":"OBLIGATOIRE (jamais vide) : traduction française naturelle","accords":"pluriel/féminin si utile","irreguliers_conjugaison":"temps irréguliers clés si verbe","est_irregulier":false,"note":"nuances de sens, registre ou contexte d'emploi (20 mots max)"}
 ${CFG.promptExtra}`.trim();
 }
 
