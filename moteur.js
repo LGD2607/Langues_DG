@@ -969,9 +969,23 @@ function assurerCategorieEtSousCat(dico, catBrute, sousCatBrute){
 }
 
 function construirePromptDico(motSaisi, sens, listeCats){
-    return `JSON strict (sans markdown) pour "${motSaisi}" (${sens}, fr <-> ${CFG.nomLangue}).
-RÈGLE 1 : Si mot_cible est un nom commun, commence OBLIGATOIREMENT par son article défini (ex: "il fiocco", "la merenda", "l'acqua", "the book").
-RÈGLE 2 : Choisis UNE SEULE categorie_suggeree parmi : ${listeCats}. Pour sous_categorie_suggeree, donne 1 thème général (ex: météo, maison, couture) sans répéter le mot ni la catégorie. Pour note, laisse "" ou écris une vraie précision d'usage (12 mots max, jamais cette consigne).
+    const dir = sens === "FR_VERS_CIBLE"
+        ? `du FRANÇAIS vers l'${CFG.nomLangue.toUpperCase()}`
+        : sens === "CIBLE_VERS_FR"
+            ? `de l'${CFG.nomLangue.toUpperCase()} vers le FRANÇAIS`
+            : `français <-> ${CFG.nomLangue}`;
+    return `Traduis et crée la fiche dictionnaire UNIQUEMENT pour l'entrée : "${motSaisi}" (${dir}).
+Réponds par un objet JSON strict sans markdown :
+- "mot_cible" : traduction/forme en ${CFG.nomLangue} de "${motSaisi}" (avec article défini si nom commun, ou à l'infinitif si verbe).
+- "traduction_fr" : traduction française de "${motSaisi}" (2 à 3 sens séparés par des virgules).
+- "categorie_suggeree" : choisis UNE SEULE catégorie parmi : ${listeCats}.
+- "sous_categorie_suggeree" : 1 thème général en français (1 mot) sans répéter le mot ni la catégorie.
+- "phrase_cible" : courte phrase naturelle en ${CFG.nomLangue} utilisant la traduction de "${motSaisi}".
+- "phrase_fr" : traduction française de cette phrase.
+- "accords" : genre/nombre ou type grammatical.
+- "irreguliers_conjugaison" : formes irrégulières si verbe irrégulier, sinon "".
+- "est_irregulier" : true ou false.
+- "note" : brève remarque d'usage utile (ou "").
 {"mot_cible":"","traduction_fr":"","categorie_suggeree":"","sous_categorie_suggeree":"","phrase_cible":"","phrase_fr":"","accords":"","irreguliers_conjugaison":"","est_irregulier":false,"note":""}`.trim();
 }
 
@@ -1002,9 +1016,15 @@ async function preremplirFicheAuto(){
     usageRun = { jetons: 0, cout: 0, appels: 0, echecsPayants: 0 };
 
     try {
+        const validerCoherence = obj => {
+            const mc = String(obj.mot_cible || obj.mot_it || "").trim().toLowerCase();
+            if(!mc || (!/fiocco/i.test(motSaisi) && /fiocco/i.test(mc)))
+                throw new Error("Réponse hors sujet du modèle");
+        };
         const { resultat: fiche, modeleUtilise } = await executerAvecSequenceFree(
             apiUrl, token, candidats, promptComplet, delaiMs,
-            (idx, total, m) => { statut.style.color = "#003366"; statut.textContent = `Essai ${idx}/${total} via ${m}...`; }
+            (idx, total, m) => { statut.style.color = "#003366"; statut.textContent = `Essai ${idx}/${total} via ${m}...`; },
+            validerCoherence
         );
 
         document.getElementById("dicoMotIt").value = fiche.mot_cible || fiche.mot_it || "";
