@@ -1332,14 +1332,20 @@ function basculerVoix(){
     slotVoix = slotVoix === 1 ? 2 : 1;
     document.getElementById("btnVoix").textContent = "Voix " + slotVoix;
 }
-function parlerTexte(txt, l2){
+function parlerTexte(txt, l2, slotForce){
     if(!txt || !("speechSynthesis" in window)) return;
+    if(!voixCache.length){
+        voixCache = speechSynthesis.getVoices();
+        if(voixCache.length) peuplerSelectsVoix();
+    }
     speechSynthesis.cancel();
     const u = new SpeechSynthesisUtterance(txt);
-    const nom = document.getElementById(`voix_${l2}_${slotVoix}`)?.value;
-    const v = voixCache.find(x => x.name === nom);
+    const s = slotForce || slotVoix || 1;
+    const nom = document.getElementById(`voix_${l2}_${s}`)?.value;
+    const v = voixCache.find(x => x.name === nom) || voixCache.find(x => x.lang && x.lang.toLowerCase().startsWith(l2) && /natural|online|google/i.test(x.name));
     if(v){ u.voice = v; u.lang = v.lang; } else u.lang = l2 === "it" ? CFG.codeVoix : "fr-FR";
-    u.rate = 0.9;
+    const vit = parseFloat(document.getElementById("vVitesse")?.value);
+    u.rate = (!isNaN(vit) && vit > 0) ? vit : 1.0;
     speechSynthesis.speak(u);
 }
 function parler(quoi){
