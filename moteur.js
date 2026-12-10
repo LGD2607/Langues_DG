@@ -962,7 +962,7 @@ function assurerCategorieEtSousCat(dico, catBrute, sousCatBrute){
 function construirePromptDico(motSaisi, sens, listeCats){
     return `JSON strict (sans markdown) pour "${motSaisi}" (${sens}, fr <-> ${CFG.nomLangue}).
 RÈGLE 1 : Si mot_cible est un nom commun, commence OBLIGATOIREMENT par son article défini (ex: "il fiocco", "la merenda", "l'acqua", "the book").
-{"mot_cible":"article + nom ou infinitif","traduction_fr":"1 à 2 sens précis","categorie_suggeree":"${listeCats}","sous_categorie_suggeree":"1 mot-clé (ex: météo, maison) sans répéter la catégorie","phrase_cible":"phrase courte et naturelle en ${CFG.nomLangue}","phrase_fr":"traduction française exacte","accords":"genre/pluriel","irreguliers_conjugaison":"","est_irregulier":false,"note":"usage en 12 mots max"}`.trim();
+{"mot_cible":"article + nom ou infinitif","traduction_fr":"2 à 3 sens principaux séparés par des virgules (ex: ruban, nœud, flocon)","categorie_suggeree":"${listeCats}","sous_categorie_suggeree":"1 mot-clé (ex: météo, maison) sans répéter la catégorie","phrase_cible":"phrase courte et naturelle en ${CFG.nomLangue}","phrase_fr":"traduction française exacte","accords":"genre/pluriel","irreguliers_conjugaison":"","est_irregulier":false,"note":"usage en 12 mots max"}`.trim();
 }
 
 async function preremplirFicheAuto(){
@@ -1579,7 +1579,7 @@ function rendreDico(){
 <input data-f="irreguliersConjugaison" value="${esc(i.irreguliersConjugaison || "")}" placeholder="Irréguliers / Conjugaison / Auxiliaire">
 <input data-f="note" value="${esc(i.note)}" placeholder="Note">
 <button type="button" data-action="save">✔ Enregistrer</button> <button type="button" data-action="cancel">Annuler</button></div>`;
-        const actions = `<span class="cd-actions"><button type="button" data-action="edit" title="Modifier">✏️</button> <button type="button" data-action="del" title="Supprimer">🗑</button></span>`;
+        const actions = `<span class="cd-actions"><button type="button" data-action="regen" title="Régénérer par IA">✨</button> <button type="button" data-action="edit" title="Modifier">✏️</button> <button type="button" data-action="del" title="Supprimer">🗑</button></span>`;
         if(enAttente) return `<div class="carte-dico cd-attente" data-id="${esc(i.id)}"><div class="cd-it">${esc(i.mot)} ${actions}</div><div class="cd-meta">À compléter · noté le ${esc(i.dateAjout || "?")}</div></div>`;
         return `<div class="carte-dico" data-id="${esc(i.id)}"><div class="cd-it">${esc(i.mot)} <button type="button" data-parler="mot">🔊</button> ${actions}</div>
 <div class="cd-fr">${esc(i.traduction)}</div>
@@ -1594,12 +1594,59 @@ ${i.irreguliersConjugaison ? `<div class="cd-note">Irrégulier : ${esc(i.irregul
     liste.innerHTML = attente.map(i => carte(i, true)).join("") + items.slice(0, MAX).map(i => carte(i, false)).join("") ||
         '<div style="padding:16px;color:#555;">Aucun mot trouvé.</div>';
 }
+async function regenererFicheIa(it, btn){
+    const token = document.getElementById("apiTokenInput").value.trim();
+    const apiUrl = document.getElementById("apiUrlInput").value.trim();
+    if(!token){ statutRapide("Renseigne d'abord une clé API.", "#b00000"); return; }
+    const dico = obtenirOuCreerDictionnairePerso();
+    const delaiMs = Number(document.getElementById("apiDelaiFallback")?.value || "1000");
+    const candidats = construireCandidatsSelonMode(modeleActuelSaisi());
+    const txtOrig = btn ? btn.textContent : "✨";
+    if(btn){ btn.disabled = true; btn.textContent = "⏳"; }
+    statutRapide(`Régénération IA : ${it.mot}…`, "#003366");
+    usageRun = { jetons: 0, cout: 0, appels: 0, echecsPayants: 0 };
+    try {
+        const validerDico = obj => {
+            if(!(obj.mot_cible || obj.mot_it) || !obj.traduction_fr || !(obj.phrase_cible || obj.phrase_it))
+                throw new Error("Réponse sans phrase");
+        };
+        const prompt = construirePromptDico(it.mot, "CIBLE_VERS_FR", resumerCategoriesPourPrompt(dico));
+        const { resultat: f } = await executerAvecSequenceFree(apiUrl, token, candidats, prompt, delaiMs, null, validerDico);
+        const motCible = f.mot_cible || f.mot_it;
+        it.mot = motCible;
+        it.traduction = f.traduction_fr;
+        it.depart = it.traduction;
+        it.solution = it.mot;
+        it.phrase = f.phrase_cible || f.phrase_it || "";
+        it.traductionPhrase = f.phrase_fr || "";
+        it.accords = f.accords || "";
+        it.irreguliersConjugaison = f.irreguliers_conjugaison || "";
+        it.note = f.note || "";
+        if((!it.cat || it.cat === "general") && f.categorie_suggeree){
+            const { cat, sousCat } = assurerCategorieEtSousCat(dico, f.categorie_suggeree, f.sous_categorie_suggeree);
+            it.cat = cat;
+            if(sousCat) it.sousCat = sousCat;
+        }
+        it.aCompleter = false;
+        it.maj = Date.now();
+        sauverLocal();
+        afficherDictionnaire();
+        statutRapide(`Fiche régénérée : ${it.mot} · ${usageRun.appels} appel(s), ${usageRun.jetons.toLocaleString("fr-FR")} jetons`, "#0b6e29");
+    } catch(e){
+        statutRapide(`Échec régénération (${it.mot}) : ${e.message}`, "#b00000");
+    } finally {
+        if(btn){ btn.disabled = false; btn.textContent = txtOrig; }
+    }
+}
+
 document.getElementById("dicoListe").addEventListener("click", e => {
     const c = e.target.closest(".carte-dico");
     if(!c) return;
     const dico = obtenirOuCreerDictionnairePerso();
     const it = dico.items.find(x => x.id === c.dataset.id);
     if(!it) return;
+    const btnRegen = e.target.closest('[data-action="regen"]');
+    if(btnRegen){ regenererFicheIa(it, btnRegen); return; }
     const act = e.target.closest("[data-action]");
     if(act){
         const a = act.dataset.action;
