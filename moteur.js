@@ -827,7 +827,7 @@ async function appelerUnModele(apiUrl, token, modele, promptComplet){
                 model: modele,
                 messages: [{ role: "user", content: promptComplet }],
                 temperature: 0.2,
-                max_tokens: payant ? 360 : 460,
+                max_tokens: payant ? 240 : 260,
                 ...(r ? { reasoning: r } : {})
             })
         });
@@ -960,9 +960,9 @@ function assurerCategorieEtSousCat(dico, catBrute, sousCatBrute){
 }
 
 function construirePromptDico(motSaisi, sens, listeCats){
-    return `JSON strict sans markdown pour "${motSaisi}" (${sens}, fr <-> ${CFG.nomLangue}). Privilégie le sens idiomatique et les nuances d'usage :
-{"mot_cible":"mot ${CFG.nomLangue} propre précédé de son article défini si nom commun (ex: la merenda, il libro) ou infinitif (ex: parlare, to speak), SANS aucune consigne ni symbole +","traduction_fr":"traduction précise et nuancée (2-3 sens si polysémique)","categorie_suggeree":"parmi ${listeCats} ou nouvelle","sous_categorie_suggeree":"une sous-catégorie existante entre [] ou un seul mot-clé thématique (ex: maison, cuisine, vêtements)","phrase_cible":"OBLIGATOIRE (jamais vide) : phrase idiomatique naturelle en ${CFG.nomLangue}","phrase_fr":"OBLIGATOIRE (jamais vide) : traduction française naturelle","accords":"pluriel/féminin si utile","irreguliers_conjugaison":"temps irréguliers clés si verbe","est_irregulier":false,"note":"nuances de sens, registre ou contexte d'emploi (20 mots max)"}
-${CFG.promptExtra}`.trim();
+    return `JSON strict (sans markdown) pour "${motSaisi}" (${sens}, fr <-> ${CFG.nomLangue}).
+RÈGLE 1 : Si mot_cible est un nom commun, commence OBLIGATOIREMENT par son article défini (ex: "il fiocco", "la merenda", "l'acqua", "the book").
+{"mot_cible":"article + nom ou infinitif","traduction_fr":"1 à 2 sens précis","categorie_suggeree":"${listeCats}","sous_categorie_suggeree":"1 mot-clé (ex: météo, maison) sans répéter la catégorie","phrase_cible":"phrase courte et naturelle en ${CFG.nomLangue}","phrase_fr":"traduction française exacte","accords":"genre/pluriel","irreguliers_conjugaison":"","est_irregulier":false,"note":"usage en 12 mots max"}`.trim();
 }
 
 async function preremplirFicheAuto(){
