@@ -949,7 +949,8 @@ function resumerCategoriesPourPrompt(dico){
 
 function assurerCategorieEtSousCat(dico, catBrute, sousCatBrute){
     if(!Array.isArray(dico.categories)) dico.categories = [];
-    let catVal = slugifierCategorie(catBrute);
+    const catNettoyee = String(catBrute || "").split("[")[0].split(",")[0].trim();
+    let catVal = slugifierCategorie(catNettoyee);
     if(!catVal) return { cat: dico.categories[0]?.valeur || "general", sousCat: "" };
     let catObj = dico.categories.find(c => c.valeur === catVal || slugifierCategorie(c.label) === catVal);
     if(!catObj){
@@ -970,20 +971,27 @@ function assurerCategorieEtSousCat(dico, catBrute, sousCatBrute){
 function construirePromptDico(motSaisi, sens, listeCats){
     return `JSON strict (sans markdown) pour "${motSaisi}" (${sens}, fr <-> ${CFG.nomLangue}).
 RÈGLE 1 : Si mot_cible est un nom commun, commence OBLIGATOIREMENT par son article défini (ex: "il fiocco", "la merenda", "l'acqua", "the book").
-{"mot_cible":"article + nom ou infinitif","traduction_fr":"2 à 3 sens principaux séparés par des virgules (ex: ruban, nœud, flocon)","categorie_suggeree":"${listeCats}","sous_categorie_suggeree":"1 mot-clé (ex: météo, maison) sans répéter la catégorie","phrase_cible":"phrase courte et naturelle en ${CFG.nomLangue}","phrase_fr":"traduction française exacte","accords":"genre/pluriel","irreguliers_conjugaison":"","est_irregulier":false,"note":"usage en 12 mots max"}`.trim();
+RÈGLE 2 : Choisis UNE SEULE categorie_suggeree parmi : ${listeCats}. Pour sous_categorie_suggeree, donne 1 thème général (ex: météo, maison, couture) sans répéter le mot ni la catégorie. Pour note, laisse "" ou écris une vraie précision d'usage (12 mots max, jamais cette consigne).
+{"mot_cible":"","traduction_fr":"","categorie_suggeree":"","sous_categorie_suggeree":"","phrase_cible":"","phrase_fr":"","accords":"","irreguliers_conjugaison":"","est_irregulier":false,"note":""}`.trim();
 }
 
 async function preremplirFicheAuto(){
-    const motSaisi = document.getElementById("dicoMotAuto").value.trim();
-    const sens = document.getElementById("dicoSensAuto").value;
-    const token = document.getElementById("apiTokenInput").value.trim();
-    const apiUrl = document.getElementById("apiUrlInput").value.trim();
+    const inpMot = document.getElementById("dicoMotAuto");
+    const motSaisi = (inpMot?.value || "").trim();
+    const sens = document.getElementById("dicoSensAuto")?.value || "AUTO";
+    const token = (document.getElementById("apiTokenInput")?.value || "").trim();
+    const apiUrl = (document.getElementById("apiUrlInput")?.value || "").trim();
     const modelePrincipal = modeleActuelSaisi();
     const delaiMs = Number(document.getElementById("apiDelaiFallback")?.value || "1000");
     const statut = document.getElementById("statutAutoFill");
+    const btnAuto = document.querySelector('[onclick*="preremplirFicheAuto"]');
 
-    if(!motSaisi){ statut.style.color = "#b00000"; statut.textContent = "Saisis d'abord un mot."; return; }
-    if(!token){ statut.style.color = "#b00000"; statut.textContent = "Renseigne une clé API."; return; }
+    if(!motSaisi){ if(statut){ statut.style.color = "#b00000"; statut.textContent = "Saisis d'abord un mot."; } inpMot?.focus(); return; }
+    if(!token){ if(statut){ statut.style.color = "#b00000"; statut.textContent = "Renseigne une clé API."; } return; }
+
+    const txtBtnOrig = btnAuto ? btnAuto.textContent : "";
+    if(btnAuto){ btnAuto.disabled = true; btnAuto.textContent = "⏳ Génération..."; }
+    if(statut){ statut.style.color = "#003366"; statut.textContent = `Recherche IA pour « ${motSaisi} »...`; }
 
     sauvegarderConfigApi();
     const dico = obtenirOuCreerDictionnairePerso();
@@ -1005,7 +1013,8 @@ async function preremplirFicheAuto(){
         document.getElementById("dicoPhraseFr").value = fiche.phrase_fr || "";
         document.getElementById("dicoAccords").value = fiche.accords || "";
         document.getElementById("dicoIrregConj").value = fiche.irreguliers_conjugaison || "";
-        document.getElementById("dicoNote").value = fiche.note || "";
+        const notePropre = /12 mots max/i.test(fiche.note || "") ? "" : (fiche.note || "");
+        document.getElementById("dicoNote").value = notePropre;
         document.getElementById("dicoEstIrreg").checked = Boolean(fiche.est_irregulier);
         if(fiche.categorie_suggeree){
             const { cat, sousCat } = assurerCategorieEtSousCat(dico, fiche.categorie_suggeree, fiche.sous_categorie_suggeree);
@@ -1028,8 +1037,12 @@ async function preremplirFicheAuto(){
         statut.style.color = "#0b6e29";
         statut.textContent = `Fiche préremplie avec « ${modeleUtilise} ».`;
     } catch(err){
-        statut.style.color = "#b00000";
-        statut.textContent = `Échec après ${candidats.length} modèle(s) → ${err.message}`;
+        if(statut){
+            statut.style.color = "#b00000";
+            statut.textContent = `Échec après ${candidats.length} modèle(s) → ${err.message}`;
+        }
+    } finally {
+        if(btnAuto){ btnAuto.disabled = false; btnAuto.textContent = txtBtnOrig; }
     }
 }
 
@@ -1154,6 +1167,15 @@ function ajouterEntreeDictionnaire(){
     sauverLocal();
 
     document.getElementById("msgAjoutDico").textContent = `Ajouté : ${mot} ↔ ${traduction}`;
+    ["dicoMotAuto", "dicoMotIt", "dicoTradFr", "dicoPhraseIt", "dicoPhraseFr", "dicoAccords", "dicoIrregConj", "dicoNote"].forEach(id => {
+        const el = document.getElementById(id);
+        if(el) el.value = "";
+    });
+    const chkIrreg = document.getElementById("dicoEstIrreg");
+    if(chkIrreg) chkIrreg.checked = false;
+    const stAuto = document.getElementById("statutAutoFill");
+    if(stAuto) stAuto.textContent = "";
+    document.getElementById("dicoMotAuto")?.focus();
     peuplerSelectFiches();
     changerFiche();
 }
@@ -2546,3 +2568,5 @@ function basculerApercuTraduction(){
     box.innerHTML = html;
     box.style.display = "block";
 }
+
+document.getElementById("dicoMotAuto")?.addEventListener("keydown", e => { if(e.key === "Enter"){ e.preventDefault(); preremplirFicheAuto(); } });
