@@ -656,6 +656,196 @@
       "cible": "Traduis en anglais :",
       "langueDepart": "fr",
       "note": "have + participe passé (written)."
+    },
+    {
+      "depart": "He (set) the alarm for six o'clock yesterday evening.",
+      "solution": "He set the alarm for six o'clock yesterday evening.",
+      "cat": "aaa",
+      "cible": "Past Simple (A-A-A) :",
+      "langueDepart": "en",
+      "note": "set – set – set."
+    },
+    {
+      "depart": "They (let) us visit the workshop last Saturday.",
+      "solution": "They let us visit the workshop last Saturday.",
+      "cat": "aaa",
+      "cible": "Past Simple (A-A-A) :",
+      "langueDepart": "en",
+      "note": "let – let – let."
+    },
+    {
+      "depart": "The hail (hit) the car roof all night long.",
+      "solution": "The hail hit the car roof all night long.",
+      "cat": "aaa",
+      "cible": "Past Simple (A-A-A) :",
+      "langueDepart": "en",
+      "note": "hit – hit – hit."
+    },
+    {
+      "depart": "Have you already (read) today's newspaper?",
+      "solution": "Have you already read today's newspaper?",
+      "cat": "aaa",
+      "cible": "Present Perfect (A-A-A) :",
+      "langueDepart": "en",
+      "note": "read – read [red] – read [red]."
+    },
+    {
+      "depart": "We (catch) the last bus back to town yesterday.",
+      "solution": "We caught the last bus back to town yesterday.",
+      "cat": "abb",
+      "cible": "Past Simple (A-B-B) :",
+      "langueDepart": "en",
+      "note": "catch – caught – caught."
+    },
+    {
+      "depart": "He (teach) Italian to adults for ten years.",
+      "solution": "He taught Italian to adults for ten years.",
+      "cat": "abb",
+      "cible": "Past Simple (A-B-B) :",
+      "langueDepart": "en",
+      "note": "teach – taught – taught."
+    },
+    {
+      "depart": "I (keep) the receipt in my wallet.",
+      "solution": "I kept the receipt in my wallet.",
+      "cat": "abb",
+      "cible": "Past Simple (A-B-B) :",
+      "langueDepart": "en",
+      "note": "keep – kept – kept."
+    },
+    {
+      "depart": "She (feel) much better after resting.",
+      "solution": "She felt much better after resting.",
+      "cat": "abb",
+      "cible": "Past Simple (A-B-B) :",
+      "langueDepart": "en",
+      "note": "feel – felt – felt."
+    },
+    {
+      "depart": "I (lose) my umbrella on the train yesterday.",
+      "solution": "I lost my umbrella on the train yesterday.",
+      "cat": "abb",
+      "cible": "Past Simple (A-B-B) :",
+      "langueDepart": "en",
+      "note": "lose – lost – lost (un seul o)."
+    },
+    {
+      "depart": "I (understand) his explanation immediately.",
+      "solution": "I understood his explanation immediately.",
+      "cat": "abb",
+      "cible": "Past Simple (A-B-B) :",
+      "langueDepart": "en",
+      "note": "understand – understood – understood."
+    },
+    {
+      "depart": "The phone (ring) while I was cooking dinner.",
+      "solution": "The phone rang while I was cooking dinner.",
+      "cat": "iau",
+      "cible": "Past Simple (i – a – u) :",
+      "langueDepart": "en",
+      "note": "ring – rang – rung."
+    },
+    {
+      "depart": "Has the movie already (begin)?",
+      "solution": "Has the movie already begun?",
+      "cat": "iau",
+      "cible": "Present Perfect (i – a – u) :",
+      "langueDepart": "en",
+      "note": "begin – began – begun."
+    },
+    {
+      "depart": "She has never (swim) in cold water.",
+      "solution": "She has never swum in cold water.",
+      "cat": "iau",
+      "cible": "Present Perfect (i – a – u) :",
+      "langueDepart": "en",
+      "note": "swim – swam – swum."
+    },
+    {
+      "depart": "He (become) a skilled mechanic over the years.",
+      "solution": "He became a skilled mechanic over the years.",
+      "cat": "iau",
+      "cible": "Past Simple (A-B-A) :",
+      "langueDepart": "en",
+      "note": "become – became – become."
+    },
+    {
+      "depart": "We (drive) along the coast for three hours.",
+      "solution": "We drove along the coast for three hours.",
+      "cat": "abc",
+      "cible": "Past Simple (A-B-C) :",
+      "langueDepart": "en",
+      "note": "drive – drove – driven."
+    },
+    {
+      "depart": "Be careful, someone has (break) that glass!",
+      "solution": "Be careful, someone has broken that glass!",
+      "cat": "abc",
+      "cible": "Present Perfect (A-B-C) :",
+      "langueDepart": "en",
+      "note": "break – broke – broken."
+    },
+    {
+      "depart": "We (fly) directly from Lyon to Dublin.",
+      "solution": "We flew directly from Lyon to Dublin.",
+      "cat": "abc",
+      "cible": "Past Simple (A-B-C) :",
+      "langueDepart": "en",
+      "note": "fly – flew – flown."
+    },
+    {
+      "depart": "He (wear) a leather jacket on the track.",
+      "solution": "He wore a leather jacket on the track.",
+      "cat": "abc",
+      "cible": "Past Simple (A-B-C) :",
+      "langueDepart": "en",
+      "note": "wear – wore – worn."
+    },
+    {
+      "depart": "Tomatoes have (grow) very fast this summer.",
+      "solution": "Tomatoes have grown very fast this summer.",
+      "cat": "abc",
+      "cible": "Present Perfect (A-B-C) :",
+      "langueDepart": "en",
+      "note": "grow – grew – grown."
+    },
+    {
+      "depart": "They (not / can) open the gate because of the power cut.",
+      "solution": "They couldn't open the gate because of the power cut.",
+      "variantes": [
+        "They could not open the gate because of the power cut."
+      ],
+      "cat": "modaux",
+      "cible": "Impossibilité au passé :",
+      "langueDepart": "en",
+      "note": "can → couldn't + base sans 'to'."
+    },
+    {
+      "depart": "Did you (must) wait long at the station?",
+      "solution": "Did you have to wait long at the station?",
+      "cat": "modaux",
+      "cible": "Obligation à la question :",
+      "langueDepart": "en",
+      "note": "Après Did, on utilise have to (jamais must)."
+    },
+    {
+      "depart": "Nous avons acheté cette voiture il y a deux ans.",
+      "solution": "We bought this car two years ago.",
+      "cat": "emplois",
+      "cible": "Traduis en anglais :",
+      "langueDepart": "fr",
+      "note": "buy → bought (passé daté : two years ago)."
+    },
+    {
+      "depart": "Ils ne sont pas venus à la réunion hier.",
+      "solution": "They didn't come to the meeting yesterday.",
+      "variantes": [
+        "They did not come to the meeting yesterday."
+      ],
+      "cat": "emplois",
+      "cible": "Traduis en anglais :",
+      "langueDepart": "fr",
+      "note": "didn't + base verbale (come, pas came)."
     }
   ]
 }
