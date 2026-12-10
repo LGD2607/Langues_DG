@@ -1048,10 +1048,19 @@ function fusionnerDictionnaireBase(baseRawData){
     const dico = obtenirOuCreerDictionnairePerso();
     let modifie = false;
     (base.categories || []).forEach(c => {
-        if(!(dico.categories || []).some(x => x.valeur === c.valeur)){
+        const existante = (dico.categories || []).find(x => x.valeur === c.valeur);
+        if(!existante){
             if(c.valeur === "irreguliers") dico.categories.unshift(JSON.parse(JSON.stringify(c)));
             else dico.categories.push(JSON.parse(JSON.stringify(c)));
             modifie = true;
+        } else if(Array.isArray(c.sousCategories)){
+            existante.sousCategories = existante.sousCategories || [];
+            c.sousCategories.forEach(sc => {
+                if(!existante.sousCategories.some(x => x.valeur === sc.valeur)){
+                    existante.sousCategories.push(JSON.parse(JSON.stringify(sc)));
+                    modifie = true;
+                }
+            });
         }
     });
     const sup = lireSupprimes();
