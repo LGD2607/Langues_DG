@@ -286,6 +286,14 @@ const baseRaw = estLocal ? ".." : `https://raw.githubusercontent.com/${GITHUB_OW
             }
         }
 
+        try {
+            const dicoResp = await fetch(`${baseRaw}/${CFG.dossierFiches}/dictionnaire.json`, { cache: "no-cache" });
+            if(dicoResp.ok){
+                const baseDico = await dicoResp.json();
+                fusionnerDictionnaireBase(baseDico);
+            }
+        } catch(_){}
+
         if(nbFiches > 0) sauverCacheFiches();
         peuplerSelectFiches();
         changerFiche();
@@ -1031,20 +1039,37 @@ function obtenirOuCreerDictionnairePerso(){
         dico = normaliserFicheJson(SOCLE_FICHES_DEFAUT[0]);
         fiches.push(dico);
     }
-    const base = SOCLE_FICHES_DEFAUT.find(f => f.activite === "dictionnaire");
-    if(base){
-        const catIrr = (base.categories || []).find(c => c.valeur === "irreguliers");
-        if(catIrr && !(dico.categories || []).some(c => c.valeur === "irreguliers")){
-            dico.categories.unshift(JSON.parse(JSON.stringify(catIrr)));
+    return dico;
+}
+
+function fusionnerDictionnaireBase(baseRawData){
+    const base = normaliserFicheJson(baseRawData);
+    if(!base) return 0;
+    const dico = obtenirOuCreerDictionnairePerso();
+    let modifie = false;
+    (base.categories || []).forEach(c => {
+        if(!(dico.categories || []).some(x => x.valeur === c.valeur)){
+            if(c.valeur === "irreguliers") dico.categories.unshift(JSON.parse(JSON.stringify(c)));
+            else dico.categories.push(JSON.parse(JSON.stringify(c)));
+            modifie = true;
         }
-        const sup = lireSupprimes();
-        const connus = new Set((dico.items || []).map(i => normaliser(i.mot)));
-        (base.items || []).filter(i => i.cat === "irreguliers" && !sup[i.id] && !connus.has(normaliser(i.mot))).forEach(i => {
+    });
+    const sup = lireSupprimes();
+    const connus = new Set((dico.items || []).map(i => normaliser(i.mot)));
+    let ajoutes = 0;
+    (base.items || []).forEach(i => {
+        if(i.cat === "irreguliers" && !sup[i.id] && !connus.has(normaliser(i.mot))){
             dico.items.push(JSON.parse(JSON.stringify(i)));
             connus.add(normaliser(i.mot));
-        });
+            ajoutes++;
+            modifie = true;
+        }
+    });
+    if(modifie){
+        sauverLocal();
+        if(typeof planifierSync === "function") planifierSync();
     }
-    return dico;
+    return ajoutes;
 }
 
 function ouvrirFormulaireAjoutDico(){
