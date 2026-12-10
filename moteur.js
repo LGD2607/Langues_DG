@@ -846,14 +846,14 @@ async function appelerUnModele(apiUrl, token, modele, promptComplet){
 
     try {
         const msg = data?.choices?.[0]?.message || {};
-        const brut = (typeof msg.content === "string" && msg.content.trim()) ? msg.content : (msg.reasoning_content || msg.reasoning || "");
+        const brut = (typeof msg.content === "string" && msg.content.trim()) ? msg.content : "";
         const texte = String(brut);
         if(!texte || !texte.trim()) throw new Error("Réponse vide du modèle");
         return extraireObjetJsonDepuisTexte(texte);
     } catch(e){ if(payant) usageRun.echecsPayants++; throw e; }
 }
 
-async function executerAvecSequenceFree(apiUrl, token, candidats, promptComplet, delaiMs, onEtape){
+async function executerAvecSequenceFree(apiUrl, token, candidats, promptComplet, delaiMs, onEtape, validerFn){
     if(!candidats.length) throw new Error("aucun modèle utilisable dans ce mode");
     let derniereErreur = null;
     const erreurs = [];
@@ -862,6 +862,7 @@ async function executerAvecSequenceFree(apiUrl, token, candidats, promptComplet,
         if(onEtape) onEtape(i + 1, candidats.length, modele);
         try {
             const resultat = await appelerUnModele(apiUrl, token, modele, promptComplet);
+            if(validerFn) validerFn(resultat);
             return { resultat, modeleUtilise: modele };
         } catch(err){
             derniereErreur = err;
@@ -1215,14 +1216,12 @@ async function completerEnAttente(){
         statutRapide(`Complétion ${k + 1}/${liste.length} : ${it.mot}…`, "#003366");
         const prompt = construirePromptDico(it.mot, "AUTO", resumerCategoriesPourPrompt(dico));
         try {
-            let { resultat: f, modele: modUtilise } = await executerAvecSequenceFree(apiUrl, token, candidats, prompt, delaiMs);
-            let motCible = f.mot_cible || f.mot_it;
-            if((!motCible || !f.traduction_fr || !(f.phrase_cible || f.phrase_it)) && candidats.length > 1){
-                const autres = candidats.filter(m => m !== modUtilise);
-                ({ resultat: f } = await executerAvecSequenceFree(apiUrl, token, autres, prompt, delaiMs));
-                motCible = f.mot_cible || f.mot_it;
-            }
-            if(!motCible || !f.traduction_fr || !(f.phrase_cible || f.phrase_it)) throw new Error("Réponse sans phrase");
+            const validerDico = obj => {
+                if(!(obj.mot_cible || obj.mot_it) || !obj.traduction_fr || !(obj.phrase_cible || obj.phrase_it))
+                    throw new Error("Réponse sans phrase");
+            };
+            const { resultat: f } = await executerAvecSequenceFree(apiUrl, token, candidats, prompt, delaiMs, null, validerDico);
+            const motCible = f.mot_cible || f.mot_it;
             it.mot = motCible; it.traduction = f.traduction_fr;
             it.depart = it.traduction; it.solution = it.mot;
             it.phrase = f.phrase_cible || f.phrase_it || ""; it.traductionPhrase = f.phrase_fr || "";
