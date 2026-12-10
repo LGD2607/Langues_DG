@@ -280,6 +280,1218 @@
       "ttsMot": "rimandare",
       "ttsPhrase": "Abbiamo dovuto rimandare la riunione alla settimana prossima.",
       "note": "Verbe transitif très fréquent."
+    },
+    {
+      "id": "irr_001",
+      "dateAjout": "2026-12-10",
+      "cat": "irreguliers",
+      "sousCat": "auxiliaires_modaux",
+      "mot": "essere",
+      "traduction": "être",
+      "variantesFr": [
+        "être"
+      ],
+      "variantesIt": [
+        "essere"
+      ],
+      "phrase": "Sono molto contento di vederti.",
+      "traductionPhrase": "Je suis très content de te voir.",
+      "irreg": true,
+      "accords": "aux. essere · pp. stato/a",
+      "irreguliersConjugaison": "prés. sono, sei, è, siamo, siete, sono · fut. sarò · subj. sia",
+      "note": "Verbe d'état et auxiliaire des verbes de mouvement ou pronominaux."
+    },
+    {
+      "id": "irr_002",
+      "dateAjout": "2026-12-10",
+      "cat": "irreguliers",
+      "sousCat": "auxiliaires_modaux",
+      "mot": "avere",
+      "traduction": "avoir",
+      "variantesFr": [
+        "avoir"
+      ],
+      "variantesIt": [
+        "avere"
+      ],
+      "phrase": "Abbiamo due biglietti per il concerto.",
+      "traductionPhrase": "Nous avons deux billets pour le concert.",
+      "irreg": true,
+      "accords": "aux. avere · pp. avuto",
+      "irreguliersConjugaison": "prés. ho, hai, ha, abbiamo, avete, hanno · fut. avrò · subj. abbia",
+      "note": "Auxiliaire transitif ; radical futur avr-."
+    },
+    {
+      "id": "irr_003",
+      "dateAjout": "2026-12-10",
+      "cat": "irreguliers",
+      "sousCat": "auxiliaires_modaux",
+      "mot": "dovere",
+      "traduction": "devoir",
+      "variantesFr": [
+        "devoir"
+      ],
+      "variantesIt": [
+        "dovere"
+      ],
+      "phrase": "Devo partire presto domani mattina.",
+      "traductionPhrase": "Je dois partir tôt demain matin.",
+      "irreg": true,
+      "accords": "aux. avere (ou être si suivi d'un v. avec essere) · pp. dovuto",
+      "irreguliersConjugaison": "prés. devo, devi, deve, dobbiamo, dovete, devono · fut. dovrò",
+      "note": "Suivi de l'infinitif sans préposition ; radical futur dovr-."
+    },
+    {
+      "id": "irr_004",
+      "dateAjout": "2026-12-10",
+      "cat": "irreguliers",
+      "sousCat": "auxiliaires_modaux",
+      "mot": "potere",
+      "traduction": "pouvoir",
+      "variantesFr": [
+        "pouvoir"
+      ],
+      "variantesIt": [
+        "potere"
+      ],
+      "phrase": "Non posso venire oggi pomeriggio.",
+      "traductionPhrase": "Je ne peux pas venir cet après-midi.",
+      "irreg": true,
+      "accords": "aux. avere · pp. potuto",
+      "irreguliersConjugaison": "prés. posso, puoi, può, possiamo, potete, possono · fut. potrò · subj. possa",
+      "note": "Radical futur potr- ; subjonctif possa."
+    },
+    {
+      "id": "irr_005",
+      "dateAjout": "2026-12-10",
+      "cat": "irreguliers",
+      "sousCat": "auxiliaires_modaux",
+      "mot": "volere",
+      "traduction": "vouloir",
+      "variantesFr": [
+        "vouloir"
+      ],
+      "variantesIt": [
+        "volere"
+      ],
+      "phrase": "Vorrei un caffè macchiato, per favore.",
+      "traductionPhrase": "Je voudrais un café noisette, s'il vous plaît.",
+      "irreg": true,
+      "accords": "aux. avere · pp. voluto",
+      "irreguliersConjugaison": "prés. voglio, vuoi, vuole, vogliamo, volete, vogliono · fut. vorrò · cond. vorrei",
+      "note": "Doublement du r au futur/conditionnel (vorr-)."
+    },
+    {
+      "id": "irr_006",
+      "dateAjout": "2026-12-10",
+      "cat": "irreguliers",
+      "sousCat": "auxiliaires_modaux",
+      "mot": "sapere",
+      "traduction": "savoir",
+      "variantesFr": [
+        "savoir"
+      ],
+      "variantesIt": [
+        "sapere"
+      ],
+      "phrase": "Sai nuotare bene?",
+      "traductionPhrase": "Sais-tu bien nager ?",
+      "irreg": true,
+      "accords": "aux. avere · pp. saputo",
+      "irreguliersConjugaison": "prés. so, sai, sa, sappiamo, sapete, sanno · fut. saprò · subj. sappia",
+      "note": "Désigne un fait ou un savoir-faire (≠ conoscere)."
+    },
+    {
+      "id": "irr_007",
+      "dateAjout": "2026-12-10",
+      "cat": "irreguliers",
+      "sousCat": "essentiels_quotidiens",
+      "mot": "andare",
+      "traduction": "aller",
+      "variantesFr": [
+        "aller"
+      ],
+      "variantesIt": [
+        "andare"
+      ],
+      "phrase": "Andiamo a scuola insieme ogni mattina.",
+      "traductionPhrase": "Nous allons à l'école ensemble chaque matin.",
+      "irreg": true,
+      "accords": "aux. essere · pp. andato/a",
+      "irreguliersConjugaison": "prés. vado, vai, va, andiamo, andate, vanno · fut. andrò · subj. vada",
+      "note": "Expressions : andare via (partir), andare d'accordo."
+    },
+    {
+      "id": "irr_008",
+      "dateAjout": "2026-12-10",
+      "cat": "irreguliers",
+      "sousCat": "essentiels_quotidiens",
+      "mot": "fare",
+      "traduction": "faire",
+      "variantesFr": [
+        "faire"
+      ],
+      "variantesIt": [
+        "fare"
+      ],
+      "phrase": "Facciamo una passeggiata nel parco.",
+      "traductionPhrase": "Nous faisons une promenade dans le parc.",
+      "irreg": true,
+      "accords": "aux. avere · pp. fatto",
+      "irreguliersConjugaison": "prés. faccio, fai, fa, facciamo, fate, fanno · impf. facevo · fut. farò · subj. faccia",
+      "note": "Suppression de voyelle au futur (far-) ; participe fatto."
+    },
+    {
+      "id": "irr_009",
+      "dateAjout": "2026-12-10",
+      "cat": "irreguliers",
+      "sousCat": "essentiels_quotidiens",
+      "mot": "dire",
+      "traduction": "dire",
+      "variantesFr": [
+        "dire"
+      ],
+      "variantesIt": [
+        "dire"
+      ],
+      "phrase": "Ti dico che sarà delizioso!",
+      "traductionPhrase": "Je te dis que ce sera délicieux !",
+      "irreg": true,
+      "accords": "aux. avere · pp. detto",
+      "irreguliersConjugaison": "prés. dico, dici, dice, diciamo, dite, dicono · impf. dicevo · fut. dirò",
+      "note": "Même modèle pour benedire, maledire, contraddire, predire."
+    },
+    {
+      "id": "irr_010",
+      "dateAjout": "2026-12-10",
+      "cat": "irreguliers",
+      "sousCat": "essentiels_quotidiens",
+      "mot": "venire",
+      "traduction": "venir",
+      "variantesFr": [
+        "venir"
+      ],
+      "variantesIt": [
+        "venire"
+      ],
+      "phrase": "Vengo subito in cucina ad aiutarti.",
+      "traductionPhrase": "Je viens tout de suite à la cuisine t'aider.",
+      "irreg": true,
+      "accords": "aux. essere · pp. venuto/a",
+      "irreguliersConjugaison": "prés. vengo, vieni, viene, veniamo, venite, vengono · fut. verrò · cond. verrei",
+      "note": "Doublement du r (verr-) ; idem pour divenire, convenire, intervenire."
+    },
+    {
+      "id": "irr_011",
+      "dateAjout": "2026-12-10",
+      "cat": "irreguliers",
+      "sousCat": "essentiels_quotidiens",
+      "mot": "stare",
+      "traduction": "rester, être (état)",
+      "variantesFr": [
+        "rester",
+        "être (état)"
+      ],
+      "variantesIt": [
+        "stare"
+      ],
+      "phrase": "Come stai oggi? Sto benissimo!",
+      "traductionPhrase": "Comment vas-tu aujourd'hui ? Je vais très bien !",
+      "irreg": true,
+      "accords": "aux. essere · pp. stato/a",
+      "irreguliersConjugaison": "prés. sto, stai, sta, stiamo, state, stanno · fut. starò · subj. stia",
+      "note": "Utilisé dans stare bene/male, stare zitto, stare per + inf."
+    },
+    {
+      "id": "irr_012",
+      "dateAjout": "2026-12-10",
+      "cat": "irreguliers",
+      "sousCat": "essentiels_quotidiens",
+      "mot": "dare",
+      "traduction": "donner",
+      "variantesFr": [
+        "donner"
+      ],
+      "variantesIt": [
+        "dare"
+      ],
+      "phrase": "Ti do una mano con le valigie.",
+      "traductionPhrase": "Je te donne un coup de main avec les valises.",
+      "irreg": true,
+      "accords": "aux. avere · pp. dato",
+      "irreguliersConjugaison": "prés. do, dai, dà, diamo, date, danno · fut. darò · subj. dia",
+      "note": "Accent sur lui/lei dà (≠ préposition da)."
+    },
+    {
+      "id": "irr_013",
+      "dateAjout": "2026-12-10",
+      "cat": "irreguliers",
+      "sousCat": "essentiels_quotidiens",
+      "mot": "uscire",
+      "traduction": "sortir",
+      "variantesFr": [
+        "sortir"
+      ],
+      "variantesIt": [
+        "uscire"
+      ],
+      "phrase": "Esco con gli amici stasera.",
+      "traductionPhrase": "Je sors avec des amis ce soir.",
+      "irreg": true,
+      "accords": "aux. essere · pp. uscito/a",
+      "irreguliersConjugaison": "prés. esco, esci, esce, usciamo, uscite, escono · fut. uscirò",
+      "note": "Alternance radical esco / usciamo."
+    },
+    {
+      "id": "irr_014",
+      "dateAjout": "2026-12-10",
+      "cat": "irreguliers",
+      "sousCat": "essentiels_quotidiens",
+      "mot": "piacere",
+      "traduction": "plaire, aimer",
+      "variantesFr": [
+        "plaire",
+        "aimer"
+      ],
+      "variantesIt": [
+        "piacere"
+      ],
+      "phrase": "Mi piacciono molto i libri italiani.",
+      "traductionPhrase": "J'aime beaucoup les livres italiens.",
+      "irreg": true,
+      "accords": "aux. essere · pp. piaciuto/a",
+      "irreguliersConjugaison": "prés. piaccio, piaci, piace, piacciamo, piacete, piacciono · fut. piacerò",
+      "note": "Construction inversée : s'accorde avec ce qui plaît."
+    },
+    {
+      "id": "irr_015",
+      "dateAjout": "2026-12-10",
+      "cat": "irreguliers",
+      "sousCat": "essentiels_quotidiens",
+      "mot": "parere",
+      "traduction": "paraître, sembler",
+      "variantesFr": [
+        "paraître",
+        "sembler"
+      ],
+      "variantesIt": [
+        "parere"
+      ],
+      "phrase": "Mi pare una buona idea.",
+      "traductionPhrase": "Cela me semble une bonne idée.",
+      "irreg": true,
+      "accords": "aux. essere · pp. parso/a",
+      "irreguliersConjugaison": "prés. paio, pari, pare, paiamo, parete, paiono · fut. parrò",
+      "note": "Même construction inversée que piacere."
+    },
+    {
+      "id": "irr_016",
+      "dateAjout": "2026-12-10",
+      "cat": "irreguliers",
+      "sousCat": "essentiels_quotidiens",
+      "mot": "bere",
+      "traduction": "boire",
+      "variantesFr": [
+        "boire"
+      ],
+      "variantesIt": [
+        "bere"
+      ],
+      "phrase": "Bevo un bicchiere d'acqua fresca.",
+      "traductionPhrase": "Je bois un verre d'eau fraîche.",
+      "irreg": true,
+      "accords": "aux. avere · pp. bevuto",
+      "irreguliersConjugaison": "prés. bevo, bevi, beve, beviamo, bevete, bevono · fut. berrò · cond. berrei",
+      "note": "Radical contracté bev- et futur en -rr- (berr-)."
+    },
+    {
+      "id": "irr_017",
+      "dateAjout": "2026-12-10",
+      "cat": "irreguliers",
+      "sousCat": "essentiels_quotidiens",
+      "mot": "cadere",
+      "traduction": "tomber",
+      "variantesFr": [
+        "tomber"
+      ],
+      "variantesIt": [
+        "cadere"
+      ],
+      "phrase": "Le foglie cadono in autunno.",
+      "traductionPhrase": "Les feuilles tombent en automne.",
+      "irreg": true,
+      "accords": "aux. essere · pp. caduto/a",
+      "irreguliersConjugaison": "prés. cado, cadi, cade, cadiamo, cadete, cadono · fut. cadrò · pr. caddi",
+      "note": "Chute de voyelle au futur (cadr-)."
+    },
+    {
+      "id": "irr_018",
+      "dateAjout": "2026-12-10",
+      "cat": "irreguliers",
+      "sousCat": "essentiels_quotidiens",
+      "mot": "vivere",
+      "traduction": "vivre",
+      "variantesFr": [
+        "vivre"
+      ],
+      "variantesIt": [
+        "vivere"
+      ],
+      "phrase": "Viviamo in Francia da molti anni.",
+      "traductionPhrase": "Nous vivons en France depuis de nombreuses années.",
+      "irreg": true,
+      "accords": "aux. avere / essere · pp. vissuto/a",
+      "irreguliersConjugaison": "prés. vivo, vivi, vive, viviamo, vivete, vivono · fut. vivrò · pr. vissi",
+      "note": "Chute de voyelle au futur (vivr-) ; participe vissuto."
+    },
+    {
+      "id": "irr_019",
+      "dateAjout": "2026-12-10",
+      "cat": "irreguliers",
+      "sousCat": "suffixe_isc",
+      "mot": "finire",
+      "traduction": "finir, terminer",
+      "variantesFr": [
+        "finir",
+        "terminer"
+      ],
+      "variantesIt": [
+        "finire"
+      ],
+      "phrase": "Finisco di lavorare alle sei.",
+      "traductionPhrase": "Je finis de travailler à six heures.",
+      "irreg": true,
+      "accords": "aux. avere · pp. finito",
+      "irreguliersConjugaison": "prés. finisco, finisci, finisce, finiamo, finite, finiscono",
+      "note": "Modèle des verbes en -ire avec suffixe -isc-."
+    },
+    {
+      "id": "irr_020",
+      "dateAjout": "2026-12-10",
+      "cat": "irreguliers",
+      "sousCat": "suffixe_isc",
+      "mot": "capire",
+      "traduction": "comprendre",
+      "variantesFr": [
+        "comprendre"
+      ],
+      "variantesIt": [
+        "capire"
+      ],
+      "phrase": "Capisco perfettamente quello che dici.",
+      "traductionPhrase": "Je comprends parfaitement ce que tu dis.",
+      "irreg": true,
+      "accords": "aux. avere · pp. capito",
+      "irreguliersConjugaison": "prés. capisco, capisci, capisce, capiamo, capite, capiscono",
+      "note": "Suffixe -isc- (sauf noi capiamo, voi capite)."
+    },
+    {
+      "id": "irr_021",
+      "dateAjout": "2026-12-10",
+      "cat": "irreguliers",
+      "sousCat": "suffixe_isc",
+      "mot": "preferire",
+      "traduction": "préférer",
+      "variantesFr": [
+        "préférer"
+      ],
+      "variantesIt": [
+        "preferire"
+      ],
+      "phrase": "Preferisco il tè al caffè.",
+      "traductionPhrase": "Je préfère le thé au café.",
+      "irreg": true,
+      "accords": "aux. avere · pp. preferito",
+      "irreguliersConjugaison": "prés. preferisco, preferisci, preferisce, preferiamo, preferite, preferiscono",
+      "note": "Suffixe -isc-."
+    },
+    {
+      "id": "irr_022",
+      "dateAjout": "2026-12-10",
+      "cat": "irreguliers",
+      "sousCat": "suffixe_isc",
+      "mot": "pulire",
+      "traduction": "nettoyer",
+      "variantesFr": [
+        "nettoyer"
+      ],
+      "variantesIt": [
+        "pulire"
+      ],
+      "phrase": "Pulisco la casa il sabato mattina.",
+      "traductionPhrase": "Je nettoie la maison le samedi matin.",
+      "irreg": true,
+      "accords": "aux. avere · pp. pulito",
+      "irreguliersConjugaison": "prés. pulisco, pulisci, pulisce, puliamo, pulite, puliscono",
+      "note": "Suffixe -isc-."
+    },
+    {
+      "id": "irr_023",
+      "dateAjout": "2026-12-10",
+      "cat": "irreguliers",
+      "sousCat": "suffixe_isc",
+      "mot": "spedire",
+      "traduction": "envoyer, expédier",
+      "variantesFr": [
+        "envoyer",
+        "expédier"
+      ],
+      "variantesIt": [
+        "spedire"
+      ],
+      "phrase": "Spedisco il pacco oggi stesso.",
+      "traductionPhrase": "J'envoie le colis aujourd'hui même.",
+      "irreg": true,
+      "accords": "aux. avere · pp. spedito",
+      "irreguliersConjugaison": "prés. spedisco, spedisci, spedisce, spediamo, spedite, spediscono",
+      "note": "Suffixe -isc-."
+    },
+    {
+      "id": "irr_024",
+      "dateAjout": "2026-12-10",
+      "cat": "irreguliers",
+      "sousCat": "suffixe_isc",
+      "mot": "costruire",
+      "traduction": "construire",
+      "variantesFr": [
+        "construire"
+      ],
+      "variantesIt": [
+        "costruire"
+      ],
+      "phrase": "Costruiscono una nuova scuola nel quartiere.",
+      "traductionPhrase": "Ils construisent une nouvelle école dans le quartier.",
+      "irreg": true,
+      "accords": "aux. avere · pp. costruito",
+      "irreguliersConjugaison": "prés. costruisco, costruisci, costruisce, costruiamo, costruite, costruiscono",
+      "note": "Suffixe -isc-."
+    },
+    {
+      "id": "irr_025",
+      "dateAjout": "2026-12-10",
+      "cat": "irreguliers",
+      "sousCat": "suffixe_isc",
+      "mot": "suggerire",
+      "traduction": "suggérer",
+      "variantesFr": [
+        "suggérer"
+      ],
+      "variantesIt": [
+        "suggerire"
+      ],
+      "phrase": "Ti suggerisco di leggere questo romanzo.",
+      "traductionPhrase": "Je te suggère de lire ce roman.",
+      "irreg": true,
+      "accords": "aux. avere · pp. suggerito",
+      "irreguliersConjugaison": "prés. suggerisco, suggerisci, suggerisce, suggeriamo, suggerite, suggeriscono",
+      "note": "Suffixe -isc-."
+    },
+    {
+      "id": "irr_026",
+      "dateAjout": "2026-12-10",
+      "cat": "irreguliers",
+      "sousCat": "suffixe_isc",
+      "mot": "guarire",
+      "traduction": "guérir",
+      "variantesFr": [
+        "guérir"
+      ],
+      "variantesIt": [
+        "guarire"
+      ],
+      "phrase": "È guarito in pochi giorni.",
+      "traductionPhrase": "Il a guéri en quelques jours.",
+      "irreg": true,
+      "accords": "aux. essere / avere · pp. guarito/a",
+      "irreguliersConjugaison": "prés. guarisco, guarisci, guarisce, guariamo, guarite, guariscono",
+      "note": "Suffixe -isc-."
+    },
+    {
+      "id": "irr_027",
+      "dateAjout": "2026-12-10",
+      "cat": "irreguliers",
+      "sousCat": "familles_urre_porre_trarre",
+      "mot": "tradurre",
+      "traduction": "traduire",
+      "variantesFr": [
+        "traduire"
+      ],
+      "variantesIt": [
+        "tradurre"
+      ],
+      "phrase": "Traduco il testo dall'italiano al francese.",
+      "traductionPhrase": "Je traduis le texte de l'italien au français.",
+      "irreg": true,
+      "accords": "aux. avere · pp. tradotto",
+      "irreguliersConjugaison": "prés. traduco, traduci, traduce, traduciamo, traducete, traducono · impf. traducevo · pr. tradussi",
+      "note": "Modèle -urre (radical latin traduc-)."
+    },
+    {
+      "id": "irr_028",
+      "dateAjout": "2026-12-10",
+      "cat": "irreguliers",
+      "sousCat": "familles_urre_porre_trarre",
+      "mot": "produrre",
+      "traduction": "produire",
+      "variantesFr": [
+        "produire"
+      ],
+      "variantesIt": [
+        "produrre"
+      ],
+      "phrase": "Questa regione produce un ottimo vino.",
+      "traductionPhrase": "Cette région produit un excellent vin.",
+      "irreg": true,
+      "accords": "aux. avere · pp. prodotto",
+      "irreguliersConjugaison": "prés. produco, produci, produce, produciamo, producete, producono · pr. produssi",
+      "note": "Famille -urre (pp. prodotto)."
+    },
+    {
+      "id": "irr_029",
+      "dateAjout": "2026-12-10",
+      "cat": "irreguliers",
+      "sousCat": "familles_urre_porre_trarre",
+      "mot": "condurre",
+      "traduction": "conduire, mener",
+      "variantesFr": [
+        "conduire",
+        "mener"
+      ],
+      "variantesIt": [
+        "condurre"
+      ],
+      "phrase": "Conduce una vita molto tranquilla.",
+      "traductionPhrase": "Il mène une vie très tranquille.",
+      "irreg": true,
+      "accords": "aux. avere · pp. condotto",
+      "irreguliersConjugaison": "prés. conduco, conduci, conduce, conduciamo, conducete, conducono · pr. condussi",
+      "note": "Famille -urre (idem ridurre, introdurre, sedurre)."
+    },
+    {
+      "id": "irr_030",
+      "dateAjout": "2026-12-10",
+      "cat": "irreguliers",
+      "sousCat": "familles_urre_porre_trarre",
+      "mot": "ridurre",
+      "traduction": "réduire",
+      "variantesFr": [
+        "réduire"
+      ],
+      "variantesIt": [
+        "ridurre"
+      ],
+      "phrase": "Riduco lo zucchero per renderla più leggera.",
+      "traductionPhrase": "Je réduis le sucre pour la rendre plus légère.",
+      "irreg": true,
+      "accords": "aux. avere · pp. ridotto",
+      "irreguliersConjugaison": "prés. riduco, riduci, riduce, riduciamo, riducete, riducono · pr. ridussi",
+      "note": "Famille -urre (pp. ridotto)."
+    },
+    {
+      "id": "irr_031",
+      "dateAjout": "2026-12-10",
+      "cat": "irreguliers",
+      "sousCat": "familles_urre_porre_trarre",
+      "mot": "proporre",
+      "traduction": "proposer",
+      "variantesFr": [
+        "proposer"
+      ],
+      "variantesIt": [
+        "proporre"
+      ],
+      "phrase": "Propongo di fare una pausa.",
+      "traductionPhrase": "Je propose de faire une pause.",
+      "irreg": true,
+      "accords": "aux. avere · pp. proposto",
+      "irreguliersConjugaison": "prés. propongo, proponi, propone, proponiamo, proponete, propongono · fut. proporrò · pr. proposi",
+      "note": "Modèle -porre (comporre, disporre, supporre, opporre, esporre, riporre, imporre)."
+    },
+    {
+      "id": "irr_032",
+      "dateAjout": "2026-12-10",
+      "cat": "irreguliers",
+      "sousCat": "familles_urre_porre_trarre",
+      "mot": "comporre",
+      "traduction": "composer",
+      "variantesFr": [
+        "composer"
+      ],
+      "variantesIt": [
+        "comporre"
+      ],
+      "phrase": "Compone musica per il cinema.",
+      "traductionPhrase": "Il compose de la musique pour le cinéma.",
+      "irreg": true,
+      "accords": "aux. avere · pp. composto",
+      "irreguliersConjugaison": "prés. compongo, componi, compone, componiamo, componete, compongono · pr. composi",
+      "note": "Famille -porre (pp. composto)."
+    },
+    {
+      "id": "irr_033",
+      "dateAjout": "2026-12-10",
+      "cat": "irreguliers",
+      "sousCat": "familles_urre_porre_trarre",
+      "mot": "disporre",
+      "traduction": "disposer, arranger",
+      "variantesFr": [
+        "disposer",
+        "arranger"
+      ],
+      "variantesIt": [
+        "disporre"
+      ],
+      "phrase": "Disponiamo le sedie intorno al tavolo.",
+      "traductionPhrase": "Nous disposons les chaises autour de la table.",
+      "irreg": true,
+      "accords": "aux. avere · pp. disposto",
+      "irreguliersConjugaison": "prés. dispongo, disponi, dispone, disponiamo, disponete, dispongono · pr. disposi",
+      "note": "Famille -porre (pp. disposto)."
+    },
+    {
+      "id": "irr_034",
+      "dateAjout": "2026-12-10",
+      "cat": "irreguliers",
+      "sousCat": "familles_urre_porre_trarre",
+      "mot": "attrarre",
+      "traduction": "attirer",
+      "variantesFr": [
+        "attirer"
+      ],
+      "variantesIt": [
+        "attrarre"
+      ],
+      "phrase": "Questo museo attrae molti visitatori.",
+      "traductionPhrase": "Ce musée attire beaucoup de visiteurs.",
+      "irreg": true,
+      "accords": "aux. avere · pp. attratto",
+      "irreguliersConjugaison": "prés. attraggo, attrai, attrae, attraiamo, attraete, attraggono · fut. attrarrò · pr. attrassi",
+      "note": "Modèle -trarre (contrarre, distrarre, sottrarre, ritrarre, estrarre, detrarre)."
+    },
+    {
+      "id": "irr_035",
+      "dateAjout": "2026-12-10",
+      "cat": "irreguliers",
+      "sousCat": "familles_urre_porre_trarre",
+      "mot": "estrarre",
+      "traduction": "extraire, sortir",
+      "variantesFr": [
+        "extraire",
+        "sortir"
+      ],
+      "variantesIt": [
+        "estrarre"
+      ],
+      "phrase": "Estraggo la teglia dal forno.",
+      "traductionPhrase": "Je sors le moule du four.",
+      "irreg": true,
+      "accords": "aux. avere · pp. estratto",
+      "irreguliersConjugaison": "prés. estraggo, estrai, estrae, estraiamo, estraete, estraggono · pr. estrassi",
+      "note": "Famille -trarre (pp. estratto)."
+    },
+    {
+      "id": "irr_036",
+      "dateAjout": "2026-12-10",
+      "cat": "irreguliers",
+      "sousCat": "familles_urre_porre_trarre",
+      "mot": "distrarre",
+      "traduction": "distraire",
+      "variantesFr": [
+        "distraire"
+      ],
+      "variantesIt": [
+        "distrarre"
+      ],
+      "phrase": "Non distrarre l'autista mentre guida.",
+      "traductionPhrase": "Ne distrais pas le conducteur pendant qu'il conduit.",
+      "irreg": true,
+      "accords": "aux. avere · pp. distratto",
+      "irreguliersConjugaison": "prés. distraggo, distrai, distrae, distraiamo, distraete, distraggono · pr. distrassi",
+      "note": "Famille -trarre (pp. distratto)."
+    },
+    {
+      "id": "irr_037",
+      "dateAjout": "2026-12-10",
+      "cat": "irreguliers",
+      "sousCat": "familles_gliere_tenere",
+      "mot": "scegliere",
+      "traduction": "choisir",
+      "variantesFr": [
+        "choisir"
+      ],
+      "variantesIt": [
+        "scegliere"
+      ],
+      "phrase": "Scelgo sempre il posto vicino al finestrino.",
+      "traductionPhrase": "Je choisis toujours la place près de la fenêtre.",
+      "irreg": true,
+      "accords": "aux. avere · pp. scelto",
+      "irreguliersConjugaison": "prés. scelgo, scegli, sceglie, scegliamo, scegliete, scelgono · pr. scelsi",
+      "note": "Modèle -gliere (cogliere, togliere, raccogliere, accogliere)."
+    },
+    {
+      "id": "irr_038",
+      "dateAjout": "2026-12-10",
+      "cat": "irreguliers",
+      "sousCat": "familles_gliere_tenere",
+      "mot": "raccogliere",
+      "traduction": "ramasser, recueillir",
+      "variantesFr": [
+        "ramasser",
+        "recueillir"
+      ],
+      "variantesIt": [
+        "raccogliere"
+      ],
+      "phrase": "Raccolgo le mele nel giardino.",
+      "traductionPhrase": "Je ramasse les pommes dans le jardin.",
+      "irreg": true,
+      "accords": "aux. avere · pp. raccolto",
+      "irreguliersConjugaison": "prés. raccolgo, raccogli, raccoglie, raccogliamo, raccogliete, raccolgono · pr. raccolsi",
+      "note": "Famille -gliere (pp. raccolto)."
+    },
+    {
+      "id": "irr_039",
+      "dateAjout": "2026-12-10",
+      "cat": "irreguliers",
+      "sousCat": "familles_gliere_tenere",
+      "mot": "accogliere",
+      "traduction": "accueillir",
+      "variantesFr": [
+        "accueillir"
+      ],
+      "variantesIt": [
+        "accogliere"
+      ],
+      "phrase": "Accogliamo gli ospiti con un sorriso.",
+      "traductionPhrase": "Nous accueillons les invités avec un sourire.",
+      "irreg": true,
+      "accords": "aux. avere · pp. accolto",
+      "irreguliersConjugaison": "prés. accolgo, accogli, accoglie, accogliamo, accogliete, accolgono · pr. accolsi",
+      "note": "Famille -gliere (pp. accolto)."
+    },
+    {
+      "id": "irr_040",
+      "dateAjout": "2026-12-10",
+      "cat": "irreguliers",
+      "sousCat": "familles_gliere_tenere",
+      "mot": "togliere",
+      "traduction": "ôter, enlever",
+      "variantesFr": [
+        "ôter",
+        "enlever"
+      ],
+      "variantesIt": [
+        "togliere"
+      ],
+      "phrase": "Togli le scarpe prima di entrare.",
+      "traductionPhrase": "Enlève tes chaussures avant d'entrer.",
+      "irreg": true,
+      "accords": "aux. avere · pp. tolto",
+      "irreguliersConjugaison": "prés. tolgo, togli, toglie, togliamo, togliete, tolgono · pr. tolsi",
+      "note": "Famille -gliere (pp. tolto)."
+    },
+    {
+      "id": "irr_041",
+      "dateAjout": "2026-12-10",
+      "cat": "irreguliers",
+      "sousCat": "familles_gliere_tenere",
+      "mot": "tenere",
+      "traduction": "tenir, garder",
+      "variantesFr": [
+        "tenir",
+        "garder"
+      ],
+      "variantesIt": [
+        "tenere"
+      ],
+      "phrase": "Tieni la porta aperta, per favore.",
+      "traductionPhrase": "Tiens la porte ouverte, s'il te plaît.",
+      "irreg": true,
+      "accords": "aux. avere · pp. tenuto",
+      "irreguliersConjugaison": "prés. tengo, tieni, tiene, teniamo, tenete, tengono · fut. terrò · pr. tenni",
+      "note": "Modèle -tenere (mantenere, ottenere, contenere, ritenere, appartenere) ; futur terr-."
+    },
+    {
+      "id": "irr_042",
+      "dateAjout": "2026-12-10",
+      "cat": "irreguliers",
+      "sousCat": "familles_gliere_tenere",
+      "mot": "mantenere",
+      "traduction": "maintenir, tenir (promesse)",
+      "variantesFr": [
+        "maintenir",
+        "tenir (promesse)"
+      ],
+      "variantesIt": [
+        "mantenere"
+      ],
+      "phrase": "Mantengo sempre la mia promessa.",
+      "traductionPhrase": "Je tiens toujours ma promesse.",
+      "irreg": true,
+      "accords": "aux. avere · pp. mantenuto",
+      "irreguliersConjugaison": "prés. mantengo, mantieni, mantiene, manteniamo, mantenete, mantengono · fut. manterrò",
+      "note": "Famille -tenere."
+    },
+    {
+      "id": "irr_043",
+      "dateAjout": "2026-12-10",
+      "cat": "irreguliers",
+      "sousCat": "familles_gliere_tenere",
+      "mot": "rimanere",
+      "traduction": "rester",
+      "variantesFr": [
+        "rester"
+      ],
+      "variantesIt": [
+        "rimanere"
+      ],
+      "phrase": "Rimaniamo a cena da voi stasera.",
+      "traductionPhrase": "Nous restons dîner chez vous ce soir.",
+      "irreg": true,
+      "accords": "aux. essere · pp. rimasto/a",
+      "irreguliersConjugaison": "prés. rimango, rimani, rimane, rimaniamo, rimanete, rimangono · fut. rimarrò · pr. rimasi",
+      "note": "Doublement du r au futur (rimarr-) ; participe rimasto."
+    },
+    {
+      "id": "irr_044",
+      "dateAjout": "2026-12-10",
+      "cat": "irreguliers",
+      "sousCat": "familles_gliere_tenere",
+      "mot": "salire",
+      "traduction": "monter",
+      "variantesFr": [
+        "monter"
+      ],
+      "variantesIt": [
+        "salire"
+      ],
+      "phrase": "Salgo al terzo piano a piedi.",
+      "traductionPhrase": "Je monte au troisième étage à pied.",
+      "irreg": true,
+      "accords": "aux. essere (ou avere + COD) · pp. salito/a",
+      "irreguliersConjugaison": "prés. salgo, sali, sale, saliamo, salite, salgono · fut. salirò",
+      "note": "Opposé : scendere (descendre)."
+    },
+    {
+      "id": "irr_045",
+      "dateAjout": "2026-12-10",
+      "cat": "irreguliers",
+      "sousCat": "familles_gliere_tenere",
+      "mot": "sedere",
+      "traduction": "s'asseoir",
+      "variantesFr": [
+        "s'asseoir"
+      ],
+      "variantesIt": [
+        "sedere"
+      ],
+      "phrase": "Siediti pure qui accanto a me.",
+      "traductionPhrase": "Assieds-toi donc ici à côté de moi.",
+      "irreg": true,
+      "accords": "aux. essere / avere · pp. seduto/a",
+      "irreguliersConjugaison": "prés. siedo/seggo, siedi, siede, sediamo, sedete, siedono/seggono · fut. siederò",
+      "note": "Double radical siedo / seggo."
+    },
+    {
+      "id": "irr_046",
+      "dateAjout": "2026-12-10",
+      "cat": "irreguliers",
+      "sousCat": "pp_passato_remoto",
+      "mot": "scuotere",
+      "traduction": "secouer",
+      "variantesFr": [
+        "secouer"
+      ],
+      "variantesIt": [
+        "scuotere"
+      ],
+      "phrase": "Il vento ha scosso i rami degli alberi.",
+      "traductionPhrase": "Le vent a secoué les branches des arbres.",
+      "irreg": true,
+      "accords": "aux. avere · pp. scosso",
+      "irreguliersConjugaison": "prés. scuoto, scuoti, scuote, scuotiamo, scuotete, scuotono · pr. io scossi",
+      "note": "Radical du participe passé (scoss-) repris au passato remoto (scossi)."
+    },
+    {
+      "id": "irr_047",
+      "dateAjout": "2026-12-10",
+      "cat": "irreguliers",
+      "sousCat": "pp_passato_remoto",
+      "mot": "chiudere",
+      "traduction": "fermer",
+      "variantesFr": [
+        "fermer"
+      ],
+      "variantesIt": [
+        "chiudere"
+      ],
+      "phrase": "Ho chiuso la finestra perché fa freddo.",
+      "traductionPhrase": "J'ai fermé la fenêtre parce qu'il fait froid.",
+      "irreg": true,
+      "accords": "aux. avere · pp. chiuso",
+      "irreguliersConjugaison": "prés. chiudo · pp. chiuso · pr. io chiusi",
+      "note": "Radical chius- partagé entre participe passé et passato remoto."
+    },
+    {
+      "id": "irr_048",
+      "dateAjout": "2026-12-10",
+      "cat": "irreguliers",
+      "sousCat": "pp_passato_remoto",
+      "mot": "correre",
+      "traduction": "courir",
+      "variantesFr": [
+        "courir"
+      ],
+      "variantesIt": [
+        "correre"
+      ],
+      "phrase": "Siamo corsi subito alla stazione.",
+      "traductionPhrase": "Nous avons couru tout de suite à la gare.",
+      "irreg": true,
+      "accords": "aux. essere / avere · pp. corso",
+      "irreguliersConjugaison": "prés. corro · pp. corso · pr. io corsi",
+      "note": "Radical cors- partagé entre participe passé et passato remoto."
+    },
+    {
+      "id": "irr_049",
+      "dateAjout": "2026-12-10",
+      "cat": "irreguliers",
+      "sousCat": "pp_passato_remoto",
+      "mot": "muovere",
+      "traduction": "mouvoir, déplacer",
+      "variantesFr": [
+        "mouvoir",
+        "déplacer"
+      ],
+      "variantesIt": [
+        "muovere"
+      ],
+      "phrase": "Non muovere il tavolo, per favore.",
+      "traductionPhrase": "Ne déplace pas la table, s'il te plaît.",
+      "irreg": true,
+      "accords": "aux. avere · pp. mosso",
+      "irreguliersConjugaison": "prés. muovo · pp. mosso · pr. io mossi",
+      "note": "Radical moss- partagé entre participe passé et passato remoto."
+    },
+    {
+      "id": "irr_050",
+      "dateAjout": "2026-12-10",
+      "cat": "irreguliers",
+      "sousCat": "pp_passato_remoto",
+      "mot": "rompere",
+      "traduction": "rompre, casser",
+      "variantesFr": [
+        "rompre",
+        "casser"
+      ],
+      "variantesIt": [
+        "rompere"
+      ],
+      "phrase": "Ho rotto il bicchiere per sbaglio.",
+      "traductionPhrase": "J'ai cassé le verre par erreur.",
+      "irreg": true,
+      "accords": "aux. avere · pp. rotto",
+      "irreguliersConjugaison": "prés. rompo · pp. rotto · pr. io ruppi",
+      "note": "Participe rotto ; passato remoto io ruppi."
+    },
+    {
+      "id": "irr_051",
+      "dateAjout": "2026-12-10",
+      "cat": "irreguliers",
+      "sousCat": "pp_passato_remoto",
+      "mot": "leggere",
+      "traduction": "lire",
+      "variantesFr": [
+        "lire"
+      ],
+      "variantesIt": [
+        "leggere"
+      ],
+      "phrase": "Ho già letto questo libro due volte.",
+      "traductionPhrase": "J'ai déjà lu ce livre deux fois.",
+      "irreg": true,
+      "accords": "aux. avere · pp. letto",
+      "irreguliersConjugaison": "prés. leggo · pp. letto · pr. io lessi",
+      "note": "Participe letto ; passato remoto io lessi."
+    },
+    {
+      "id": "irr_052",
+      "dateAjout": "2026-12-10",
+      "cat": "irreguliers",
+      "sousCat": "pp_passato_remoto",
+      "mot": "mettere",
+      "traduction": "mettre",
+      "variantesFr": [
+        "mettre"
+      ],
+      "variantesIt": [
+        "mettere"
+      ],
+      "phrase": "Dove hai messo le chiavi di casa?",
+      "traductionPhrase": "Où as-tu mis les clés de la maison ?",
+      "irreg": true,
+      "accords": "aux. avere · pp. messo",
+      "irreguliersConjugaison": "prés. metto · pp. messo · pr. io misi",
+      "note": "Participe messo ; passato remoto io misi."
+    },
+    {
+      "id": "irr_053",
+      "dateAjout": "2026-12-10",
+      "cat": "irreguliers",
+      "sousCat": "pp_passato_remoto",
+      "mot": "prendere",
+      "traduction": "prendre",
+      "variantesFr": [
+        "prendre"
+      ],
+      "variantesIt": [
+        "prendere"
+      ],
+      "phrase": "Prendiamo un caffè insieme?",
+      "traductionPhrase": "On prend un café ensemble ?",
+      "irreg": true,
+      "accords": "aux. avere · pp. preso",
+      "irreguliersConjugaison": "prés. prendo · pp. preso · pr. io presi",
+      "note": "Radical pres- partagé entre participe passé et passato remoto."
+    },
+    {
+      "id": "irr_054",
+      "dateAjout": "2026-12-10",
+      "cat": "irreguliers",
+      "sousCat": "pp_passato_remoto",
+      "mot": "vedere",
+      "traduction": "voir",
+      "variantesFr": [
+        "voir"
+      ],
+      "variantesIt": [
+        "vedere"
+      ],
+      "phrase": "Ci vediamo domani alle dieci!",
+      "traductionPhrase": "On se voit demain à dix heures !",
+      "irreg": true,
+      "accords": "aux. avere · pp. visto (veduto)",
+      "irreguliersConjugaison": "prés. vedo · pp. visto · pr. io vidi · fut. vedrò",
+      "note": "Chute de voyelle au futur (vedr-) ; pr. io vidi."
+    },
+    {
+      "id": "irr_055",
+      "dateAjout": "2026-12-10",
+      "cat": "irreguliers",
+      "sousCat": "pp_passato_remoto",
+      "mot": "chiedere",
+      "traduction": "demander",
+      "variantesFr": [
+        "demander"
+      ],
+      "variantesIt": [
+        "chiedere"
+      ],
+      "phrase": "Ti chiedo un piccolo favore.",
+      "traductionPhrase": "Je te demande une petite faveur.",
+      "irreg": true,
+      "accords": "aux. avere · pp. chiesto",
+      "irreguliersConjugaison": "prés. chiedo · pp. chiesto · pr. io chiesi",
+      "note": "Participe chiesto ; passato remoto io chiesi."
+    },
+    {
+      "id": "irr_056",
+      "dateAjout": "2026-12-10",
+      "cat": "irreguliers",
+      "sousCat": "orthographe_care_gare",
+      "mot": "pagare",
+      "traduction": "payer",
+      "variantesFr": [
+        "payer"
+      ],
+      "variantesIt": [
+        "pagare"
+      ],
+      "phrase": "Domani pagherò il conto al ristorante.",
+      "traductionPhrase": "Demain je paierai l'addition au restaurant.",
+      "irreg": true,
+      "accords": "aux. avere · pp. pagato",
+      "irreguliersConjugaison": "prés. pago, paghi, paga, paghiamo, pagate, pagano · fut. pagherò",
+      "note": "Ajout d'un h devant e/i pour conserver le son dur [g]."
+    },
+    {
+      "id": "irr_057",
+      "dateAjout": "2026-12-10",
+      "cat": "irreguliers",
+      "sousCat": "orthographe_care_gare",
+      "mot": "giocare",
+      "traduction": "jouer",
+      "variantesFr": [
+        "jouer"
+      ],
+      "variantesIt": [
+        "giocare"
+      ],
+      "phrase": "I bambini giocheranno in giardino.",
+      "traductionPhrase": "Les enfants joueront dans le jardin.",
+      "irreg": true,
+      "accords": "aux. avere · pp. giocato",
+      "irreguliersConjugaison": "prés. gioco, giochi, gioca, giochiamo, giocate, giocano · fut. giocherò",
+      "note": "Ajout d'un h devant e/i pour conserver le son dur [k]."
+    },
+    {
+      "id": "irr_058",
+      "dateAjout": "2026-12-10",
+      "cat": "irreguliers",
+      "sousCat": "orthographe_care_gare",
+      "mot": "cercare",
+      "traduction": "chercher",
+      "variantesFr": [
+        "chercher"
+      ],
+      "variantesIt": [
+        "cercare"
+      ],
+      "phrase": "Cercherai l'indirizzo su Internet.",
+      "traductionPhrase": "Tu chercheras l'adresse sur Internet.",
+      "irreg": true,
+      "accords": "aux. avere · pp. cercato",
+      "irreguliersConjugaison": "prés. cerco, cerchi, cerca, cerchiamo, cercate, cercano · fut. cercherò",
+      "note": "Ajout d'un h devant e/i (idem caricare, masticare, delegare, navigare)."
+    }
+  ],
+  "categories": [
+    {
+      "valeur": "irreguliers",
+      "label": "Irréguliers",
+      "rappel": "Verbes irréguliers classés par famille morphologique (-isc-, -urre, -porre, -trarre, -gliere, auxiliaires, passato remoto, futur).",
+      "rappelOral": "Vérifie la conjugaison irrégulière et l'auxiliaire.",
+      "sousCategories": [
+        {
+          "valeur": "auxiliaires_modaux",
+          "label": "Auxiliaires & Modaux"
+        },
+        {
+          "valeur": "essentiels_quotidiens",
+          "label": "Essentiels quotidiens"
+        },
+        {
+          "valeur": "suffixe_isc",
+          "label": "Suffixe -isc- (-ire)"
+        },
+        {
+          "valeur": "familles_urre_porre_trarre",
+          "label": "Familles -urre / -porre / -trarre"
+        },
+        {
+          "valeur": "familles_gliere_tenere",
+          "label": "Familles -gliere / -tenere / -dere"
+        },
+        {
+          "valeur": "pp_passato_remoto",
+          "label": "Participe passé = Passato remoto"
+        },
+        {
+          "valeur": "orthographe_care_gare",
+          "label": "Orthographe -care / -gare"
+        }
+      ]
     }
   ]
 }

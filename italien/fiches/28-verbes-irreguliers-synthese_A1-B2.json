@@ -5,61 +5,355 @@
   "theme": "Verbes irréguliers de haute fréquence (présent, passé, futur, subjonctif)",
   "themeOrdre": 28,
   "ordre": 28,
-  "titre": "Synthèse des verbes irréguliers de haute fréquence",
-  "description": "Révision croisée des verbes clés (andare, fare, dire, venire, uscire, sapere, conoscere, rimanere, tenere) sur plusieurs temps et modes.",
+  "titre": "Synthèse des verbes irréguliers essentiels",
+  "description": "Révision complète par familles morphologiques : présent (-isc-, -urre, -porre, -trarre, -gliere), auxiliaires, piacere, règle -care/-gare, passato remoto et radicaux du futur/conditionnel.",
   "consigne": "Réponds en italien.",
   "placeholder": "Écris la réponse en italien...",
   "cours": {
-    "titre": "Cours : verbes irréguliers essentiels",
+    "titre": "Cours : verbes irréguliers essentiels par familles",
     "sections": [
       {
-        "titre": "Participes passés irréguliers fréquents",
+        "titre": "1. Verbes en -IRE avec suffixe -isc- (présent)",
+        "texte": "De nombreux verbes en -ire (processus mentaux, transformations, émotions) insèrent -isc- aux personnes 1, 2, 3 du singulier et 3 du pluriel (io, tu, lui/lei, loro). Noi et voi restent réguliers. Exemples : capire, preferire, suggerire, chiarire, definire, stabilire, garantire, spedire, riferire, sostituire, distribuire, finire, costruire, pulire, reagire, unire, condire, guarire, svanire, obbedire, punire, gradire, tradire, colpire.",
+        "tableau": {
+          "entetes": [
+            "Infinitif",
+            "io",
+            "tu",
+            "lui/lei",
+            "noi",
+            "voi",
+            "loro",
+            "Participe passé"
+          ],
+          "lignes": [
+            [
+              "finire (finir)",
+              "finisco",
+              "finisci",
+              "finisce",
+              "finiamo",
+              "finite",
+              "finiscono",
+              "finito"
+            ],
+            [
+              "capire (comprendre)",
+              "capisco",
+              "capisci",
+              "capisce",
+              "capiamo",
+              "capite",
+              "capiscono",
+              "capito"
+            ],
+            [
+              "preferire (préférer)",
+              "preferisco",
+              "preferisci",
+              "preferisce",
+              "preferiamo",
+              "preferite",
+              "preferiscono",
+              "preferito"
+            ],
+            [
+              "pulire (nettoyer)",
+              "pulisco",
+              "pulisci",
+              "pulisce",
+              "puliamo",
+              "pulite",
+              "puliscono",
+              "pulito"
+            ],
+            [
+              "spedire (envoyer)",
+              "spedisco",
+              "spedisci",
+              "spedisce",
+              "spediamo",
+              "spedite",
+              "spediscono",
+              "spedito"
+            ]
+          ]
+        }
+      },
+      {
+        "titre": "2. Familles régulières par dérivation (-urre, -porre, -trarre, -gliere, -venire, -tenere)",
+        "texte": "Apprendre le verbe modèle permet de conjuguer toute la famille : -urre (produrre, ridurre, condurre, introdurre, sedurre), -porre (proporre, comporre, disporre, supporre, riporre, esporre, opporre, imporre), -trarre (attrarre, contrarre, distrarre, sottrarre, ritrarre, estrarre, detrarre), -gliere (scegliere, cogliere, togliere, raccogliere, accogliere), -venire (divenire, convenire, intervenire, prevenire), -tenere (mantenere, ottenere, contenere, ritenere, appartenere).",
+        "tableau": {
+          "entetes": [
+            "Famille / Modèle",
+            "Présent (io / tu / lui / noi / voi / loro)",
+            "Participe passé"
+          ],
+          "lignes": [
+            [
+              "-urre → tradurre",
+              "traduco, traduci, traduce, traduciamo, traducete, traducono",
+              "tradotto"
+            ],
+            [
+              "-porre → proporre",
+              "propongo, proponi, propone, proponiamo, proponete, propongono",
+              "proposto"
+            ],
+            [
+              "-trarre → attrarre",
+              "attraggo, attrai, attrae, attraiamo, attraete, attraggono",
+              "attratto"
+            ],
+            [
+              "-gliere → raccogliere",
+              "raccolgo, raccogli, raccoglie, raccogliamo, raccogliete, raccolgono",
+              "raccolto"
+            ],
+            [
+              "-gliere → scegliere",
+              "scelgo, scegli, sceglie, scegliamo, scegliete, scelgono",
+              "scelto"
+            ],
+            [
+              "-dire → dire",
+              "dico, dici, dice, diciamo, dite, dicono",
+              "detto"
+            ],
+            [
+              "-venire → venire",
+              "vengo, vieni, viene, veniamo, venite, vengono",
+              "venuto"
+            ],
+            [
+              "-tenere → tenere",
+              "tengo, tieni, tiene, teniamo, tenete, tengono",
+              "tenuto"
+            ]
+          ]
+        }
+      },
+      {
+        "titre": "3. Verbes fondamentaux et modaux",
+        "tableau": {
+          "entetes": [
+            "Verbe",
+            "Présent (io / tu / lui / noi / voi / loro)",
+            "Passé composé",
+            "Futur (io)"
+          ],
+          "lignes": [
+            [
+              "essere (être)",
+              "sono, sei, è, siamo, siete, sono",
+              "sono stato/a",
+              "sarò"
+            ],
+            [
+              "avere (avoir)",
+              "ho, hai, ha, abbiamo, avete, hanno",
+              "ho avuto",
+              "avrò"
+            ],
+            [
+              "andare (aller)",
+              "vado, vai, va, andiamo, andate, vanno",
+              "sono andato/a",
+              "andrò"
+            ],
+            [
+              "fare (faire)",
+              "faccio, fai, fa, facciamo, fate, fanno",
+              "ho fatto",
+              "farò"
+            ],
+            [
+              "stare (rester/être)",
+              "sto, stai, sta, stiamo, state, stanno",
+              "sono stato/a",
+              "starò"
+            ],
+            [
+              "dare (donner)",
+              "do, dai, dà, diamo, date, danno",
+              "ho dato",
+              "darò"
+            ],
+            [
+              "sapere (savoir)",
+              "so, sai, sa, sappiamo, sapete, sanno",
+              "ho saputo",
+              "saprò"
+            ],
+            [
+              "uscire (sortir)",
+              "esco, esci, esce, usciamo, uscite, escono",
+              "sono uscito/a",
+              "uscirò"
+            ],
+            [
+              "dovere (devoir)",
+              "devo, devi, deve, dobbiamo, dovete, devono",
+              "ho dovuto",
+              "dovrò"
+            ],
+            [
+              "potere (pouvoir)",
+              "posso, puoi, può, possiamo, potete, possono",
+              "ho potuto",
+              "potrò"
+            ],
+            [
+              "volere (vouloir)",
+              "voglio, vuoi, vuole, vogliamo, volete, vogliono",
+              "ho voluto",
+              "vorrò"
+            ],
+            [
+              "salire (monter)",
+              "salgo, sali, sale, saliamo, salite, salgono",
+              "sono salito/a",
+              "salirò"
+            ],
+            [
+              "sedere (s'asseoir)",
+              "siedo/seggo, siedi, siede, sediamo, sedete, siedono/seggono",
+              "sono seduto/a",
+              "siederò"
+            ]
+          ]
+        }
+      },
+      {
+        "titre": "4. Construction inversée (piacere, parere) & orthographe (-care, -gare)",
+        "texte": "Piacere se conjugue avec essere au passé composé et s'accorde avec le sujet réel (ce qui plaît) : Mi piace il gelato / Mi piacciono i libri / Gli è piaciuta la cena. Parere : io paio, tu pari, pare, paiamo, parete, paiono (pp. parso). Règle orthographique : les verbes en -care et -gare (pagare, giocare, cercare, litigare, masticare, navigare, delegare, placare, caricare) ajoutent un h devant e ou i pour garder le son dur : tu paghi, noi paghiamo, io pagherò, tu giocherai, noi cercheremo.",
+        "tableau": {
+          "entetes": [
+            "Verbe",
+            "Présent",
+            "Futur / Conditionnel",
+            "Passé composé"
+          ],
+          "lignes": [
+            [
+              "piacere",
+              "piaccio, piaci, piace, piacciamo, piacete, piacciono",
+              "piacerò / piacerei",
+              "sono piaciuto/a"
+            ],
+            [
+              "pagare",
+              "pago, paghi, paga, paghiamo, pagate, pagano",
+              "pagherò / pagherei",
+              "ho pagato"
+            ],
+            [
+              "cercare",
+              "cerco, cerchi, cerca, cerchiamo, cercate, cercano",
+              "cercherò / cercherei",
+              "ho cercato"
+            ]
+          ]
+        }
+      },
+      {
+        "titre": "5. Radical du participe passé réutilisé au passato remoto",
+        "texte": "Le radical irrégulier du participio passato sert souvent de base à la 1re personne (io) et aux 3es personnes (lui/lei, loro) du passato remoto.",
         "tableau": {
           "entetes": [
             "Infinitif",
             "Participe passé",
-            "Présent (io / loro)"
+            "Passato remoto (io)",
+            "Traduction"
           ],
           "lignes": [
             [
-              "fare",
-              "fatto",
-              "faccio / fanno"
+              "scuotere",
+              "scosso",
+              "io scossi",
+              "secouer"
             ],
             [
-              "dire",
-              "detto",
-              "dico / dicono"
+              "chiudere",
+              "chiuso",
+              "io chiusi",
+              "fermer"
+            ],
+            [
+              "correre",
+              "corso",
+              "io corsi",
+              "courir"
+            ],
+            [
+              "muovere",
+              "mosso",
+              "io mossi",
+              "mouvoir / déplacer"
+            ],
+            [
+              "rompere",
+              "rotto",
+              "io ruppi",
+              "rompre"
             ],
             [
               "leggere",
               "letto",
-              "leggo / leggono"
+              "io lessi",
+              "lire"
             ],
             [
-              "scrivere",
-              "scritto",
-              "scrivo / scrivono"
+              "mettere",
+              "messo",
+              "io misi",
+              "mettre"
             ],
             [
               "prendere",
               "preso",
-              "prendo / prendono"
+              "io presi",
+              "prendre"
             ],
             [
-              "rimanere",
-              "rimasto",
-              "rimango / rimangono"
+              "vedere",
+              "visto",
+              "io vidi",
+              "voir"
             ],
             [
-              "tenere",
-              "tenuto",
-              "tengo / tengono"
+              "chiedere",
+              "chiesto",
+              "io chiesi",
+              "demander"
+            ]
+          ]
+        }
+      },
+      {
+        "titre": "6. Radicaux modifiés au futur simple et au conditionnel présent",
+        "texte": "Les terminaisons du futur (-ò, -ai, -à, -emo, -ete, -anno) et du conditionnel (-ei, -esti, -ebbe, -emmo, -este, -ebbero) restent régulières ; seul le radical est contracté.",
+        "tableau": {
+          "entetes": [
+            "Type de modification",
+            "Verbes et radicaux",
+            "Exemples (futur / conditionnel)"
+          ],
+          "lignes": [
+            [
+              "Chute de voyelle (-r-)",
+              "avere (avr-), sapere (sapr-), dovere (dovr-), vedere (vedr-), vivere (vivr-), cadere (cadr-), potere (potr-), andare (andr-)",
+              "avrò / avrei · saprò / saprei · vedrò / vedrei · andrò / andrei"
             ],
             [
-              "uscire",
-              "uscito",
-              "esco / escono"
+              "Doublement du r (-rr-)",
+              "volere (vorr-), venire (verr-), tenere (terr-), rimanere (rimarr-), bere (berr-)",
+              "vorrò / vorrei · verrò / verrei · terrò / terrei · rimarrò / rimarrei · berrò / berrei"
+            ],
+            [
+              "Suppression de voyelle",
+              "fare (far-), dire (dir-), stare (star-), dare (dar-)",
+              "farò / farei · dirò / direi · starò / starei · darò / darei"
             ]
           ]
         }
@@ -68,59 +362,296 @@
   },
   "categories": [
     {
-      "valeur": "participes",
-      "label": "Participes passés irréguliers",
-      "rappel": "**fatto, detto, letto, scritto, preso, rimasto, tenuto, aperto, chiuso**.",
-      "rappelOral": "Vérifie les participes passés irréguliers : fatto, detto, letto, scritto, preso, rimasto."
+      "valeur": "isc",
+      "label": "Verbes en -isc-",
+      "rappel": "Suffixe **-isc-** avec io, tu, lui/lei, loro : **finisco, capisci, preferisce, puliscono**.",
+      "rappelOral": "N'oublie pas le suffixe isc avec io, tu, lui et loro."
     },
     {
-      "valeur": "present_irreg",
-      "label": "Présent irrégulier",
-      "rappel": "**esco, vengo, rimango, tengo, so, dico, faccio**.",
-      "rappelOral": "Conjugue les présents irréguliers comme esco, vengo, rimango ou tengo."
+      "valeur": "familles",
+      "label": "Familles -urre / -porre / -trarre / -gliere",
+      "rappel": "**traduco, propongo, attraggo, scelgo, raccolgo, vengo, tengo**.",
+      "rappelOral": "Vérifie le radical irrégulier de la famille : traduco, propongo, attraggo, scelgo."
+    },
+    {
+      "valeur": "essentiels",
+      "label": "Auxiliaires, modaux & piacere",
+      "rappel": "**vado, faccio, esco, devo, posso, voglio, mi piace / mi piacciono**.",
+      "rappelOral": "Conjugue les verbes essentiels et accorde piacere avec le sujet."
+    },
+    {
+      "valeur": "orthographe_futur",
+      "label": "Orthographe -care/-gare & radicaux futur/cond.",
+      "rappel": "**pagherò, cercherai** (ajout du h) ; radicaux **avr-, vorr-, verr-, rimarr-, far-**.",
+      "rappelOral": "Ajoute un h après c ou g devant e ou i, et contracte le radical du futur."
+    },
+    {
+      "valeur": "participes_remoto",
+      "label": "Participe passé & Passato remoto",
+      "rappel": "**scosso/scossi, chiuso/chiusi, rotto/ruppi, letto/lessi, preso/presi, visto/vidi**.",
+      "rappelOral": "Relie le participe passé irrégulier au passato remoto."
     }
   ],
   "items": [
     {
+      "depart": "Io (capire) molto bene l'italiano.",
+      "solution": "Io capisco molto bene l'italiano.",
+      "variantes": [
+        "Capisco molto bene l'italiano."
+      ],
+      "cat": "isc",
+      "cible": "Présent (-isc-) :",
+      "langueDepart": "it",
+      "note": "capire → io capisco."
+    },
+    {
+      "depart": "Loro (preferire) il caffè senza zucchero.",
+      "solution": "Loro preferiscono il caffè senza zucchero.",
+      "variantes": [
+        "Preferiscono il caffè senza zucchero."
+      ],
+      "cat": "isc",
+      "cible": "Présent (-isc-) :",
+      "langueDepart": "it",
+      "note": "preferire → loro preferiscono."
+    },
+    {
+      "depart": "Noi (pulire) la cucina ogni sera.",
+      "solution": "Noi puliamo la cucina ogni sera.",
+      "variantes": [
+        "Puliamo la cucina ogni sera."
+      ],
+      "cat": "isc",
+      "cible": "Présent (noi sans -isc-) :",
+      "langueDepart": "it",
+      "note": "À noi et voi, pas de -isc- : puliamo."
+    },
+    {
+      "depart": "Io (tradurre) la ricetta dal francese all'italiano.",
+      "solution": "Io traduco la ricetta dal francese all'italiano.",
+      "variantes": [
+        "Traduco la ricetta dal francese all'italiano."
+      ],
+      "cat": "familles",
+      "cible": "Famille -urre :",
+      "langueDepart": "it",
+      "note": "tradurre → io traduco (pp. tradotto)."
+    },
+    {
+      "depart": "Noi (produrre) insieme un dolce speciale.",
+      "solution": "Noi produciamo insieme un dolce speciale.",
+      "variantes": [
+        "Produciamo insieme un dolce speciale."
+      ],
+      "cat": "familles",
+      "cible": "Famille -urre :",
+      "langueDepart": "it",
+      "note": "produrre → noi produciamo (pp. prodotto)."
+    },
+    {
+      "depart": "Io (proporre) di fare una torta di mele.",
+      "solution": "Io propongo di fare una torta di mele.",
+      "variantes": [
+        "Propongo di fare una torta di mele."
+      ],
+      "cat": "familles",
+      "cible": "Famille -porre :",
+      "langueDepart": "it",
+      "note": "proporre → io propongo, loro propongono (pp. proposto)."
+    },
+    {
+      "depart": "Io (estrarre) la teglia dal forno.",
+      "solution": "Io estraggo la teglia dal forno.",
+      "variantes": [
+        "Estraggo la teglia dal forno."
+      ],
+      "cat": "familles",
+      "cible": "Famille -trarre :",
+      "langueDepart": "it",
+      "note": "estrarre → io estraggo (pp. estratto)."
+    },
+    {
+      "depart": "Tu (scegliere) le mele più mature.",
+      "solution": "Tu scegli le mele più mature.",
+      "variantes": [
+        "Scegli le mele più mature."
+      ],
+      "cat": "familles",
+      "cible": "Famille -gliere :",
+      "langueDepart": "it",
+      "note": "scegliere : io scelgo, tu scegli (pp. scelto)."
+    },
+    {
+      "depart": "Io (raccogliere) le mele nel giardino.",
+      "solution": "Io raccolgo le mele nel giardino.",
+      "variantes": [
+        "Raccolgo le mele nel giardino."
+      ],
+      "cat": "familles",
+      "cible": "Famille -gliere :",
+      "langueDepart": "it",
+      "note": "raccogliere → io raccolgo (pp. raccolto)."
+    },
+    {
+      "depart": "Io (mantenere) sempre la promessa.",
+      "solution": "Io mantengo sempre la promessa.",
+      "variantes": [
+        "Mantengo sempre la promessa."
+      ],
+      "cat": "familles",
+      "cible": "Famille -tenere :",
+      "langueDepart": "it",
+      "note": "mantenere → io mantengo (pp. mantenuto)."
+    },
+    {
+      "depart": "Di solito io (uscire) di casa alle sette.",
+      "solution": "Di solito io esco di casa alle sette.",
+      "variantes": [
+        "Di solito esco di casa alle sette."
+      ],
+      "cat": "essentiels",
+      "cible": "Présent irrégulier :",
+      "langueDepart": "it",
+      "note": "uscire → io esco, loro escono (pp. uscito)."
+    },
+    {
+      "depart": "Marco (salire) le scale fino al terzo piano.",
+      "solution": "Marco sale le scale fino al terzo piano.",
+      "cat": "essentiels",
+      "cible": "Présent (salire) :",
+      "langueDepart": "it",
+      "note": "salire : io salgo, lui sale, loro salgono."
+    },
+    {
+      "depart": "A me (piacere) molto i film italiani.",
+      "solution": "Mi piacciono molto i film italiani.",
+      "variantes": [
+        "A me piacciono molto i film italiani."
+      ],
+      "cat": "essentiels",
+      "cible": "Accord de piacere :",
+      "langueDepart": "it",
+      "note": "Sujet pluriel (i film) → piacciono."
+    },
+    {
+      "depart": "Ieri sera Giulia (piacere - passato prossimo) molto la cena.",
+      "solution": "Ieri sera a Giulia è piaciuta molto la cena.",
+      "variantes": [
+        "Ieri sera gli è piaciuta molto la cena.",
+        "Ieri sera le è piaciuta molto la cena."
+      ],
+      "cat": "essentiels",
+      "cible": "Piacere au passé composé :",
+      "langueDepart": "it",
+      "note": "essere + accord avec le sujet réel (la cena → è piaciuta)."
+    },
+    {
+      "depart": "Io (sedere) accanto alla finestra.",
+      "solution": "Io siedo accanto alla finestra.",
+      "variantes": [
+        "Io seggo accanto alla finestra.",
+        "Siedo accanto alla finestra."
+      ],
+      "cat": "essentiels",
+      "cible": "Présent (sedere) :",
+      "langueDepart": "it",
+      "note": "sedere → io siedo / seggo."
+    },
+    {
+      "depart": "Domani io (pagare) il conto al ristorante.",
+      "solution": "Domani io pagherò il conto al ristorante.",
+      "variantes": [
+        "Domani pagherò il conto al ristorante."
+      ],
+      "cat": "orthographe_futur",
+      "cible": "Futur (-gare → +h) :",
+      "langueDepart": "it",
+      "note": "pagare → pagherò (h devant e pour garder le son dur)."
+    },
+    {
+      "depart": "Tu (cercare) le chiavi in borsa.",
+      "solution": "Tu cercherai le chiavi in borsa.",
+      "variantes": [
+        "Cercherai le chiavi in borsa."
+      ],
+      "cat": "orthographe_futur",
+      "cible": "Futur (-care → +h) :",
+      "langueDepart": "it",
+      "note": "cercare → cercherai."
+    },
+    {
+      "depart": "Noi (rimanere) a Venezia tre giorni.",
+      "solution": "Noi rimarremo a Venezia tre giorni.",
+      "variantes": [
+        "Rimarremo a Venezia tre giorni."
+      ],
+      "cat": "orthographe_futur",
+      "cible": "Futur (-rr-) :",
+      "langueDepart": "it",
+      "note": "rimanere → radical rimarr- → rimarremo."
+    },
+    {
+      "depart": "Io (volere - condizionale) un caffè macchiato.",
+      "solution": "Vorrei un caffè macchiato.",
+      "variantes": [
+        "Io vorrei un caffè macchiato."
+      ],
+      "cat": "orthographe_futur",
+      "cible": "Conditionnel (-rr-) :",
+      "langueDepart": "it",
+      "note": "volere → radical vorr- → vorrei."
+    },
+    {
+      "depart": "Loro (venire) alla festa domani sera.",
+      "solution": "Loro verranno alla festa domani sera.",
+      "variantes": [
+        "Verranno alla festa domani sera."
+      ],
+      "cat": "orthographe_futur",
+      "cible": "Futur (-rr-) :",
+      "langueDepart": "it",
+      "note": "venire → radical verr- → verranno."
+    },
+    {
       "depart": "Ieri sera (rimanere - noi) a casa.",
       "solution": "Ieri sera siamo rimasti a casa.",
-      "cat": "participes",
       "variantes": [
         "Ieri sera siamo rimaste a casa."
       ],
-      "cible": "Conjugue au passato prossimo :",
+      "cat": "participes_remoto",
+      "cible": "Passato prossimo :",
       "langueDepart": "it",
-      "note": "rimanere + essere + participe rimasto → siamo rimasti/e."
+      "note": "rimanere + essere + rimasto → siamo rimasti/e."
     },
     {
-      "depart": "Hai già (leggere) questo libro?",
-      "solution": "Hai già letto questo libro?",
-      "cat": "participes",
-      "cible": "Complète avec le participe passé :",
+      "depart": "Il vento forte (scuotere - passato remoto, lui) gli alberi.",
+      "solution": "Il vento forte scosse gli alberi.",
+      "cat": "participes_remoto",
+      "cible": "Passato remoto :",
       "langueDepart": "it",
-      "note": "leggere → letto."
+      "note": "scuotere → pp. scosso → pr. io scossi, lui scosse."
     },
     {
-      "depart": "Di solito io (uscire) alle sette.",
-      "solution": "Di solito io esco alle sette.",
-      "cat": "present_irreg",
+      "depart": "Io (rompere - passato remoto) il bicchiere per sbaglio.",
+      "solution": "Io ruppi il bicchiere per sbaglio.",
       "variantes": [
-        "Di solito esco alle sette."
+        "Ruppi il bicchiere per sbaglio."
       ],
-      "cible": "Conjugue au présent :",
+      "cat": "participes_remoto",
+      "cible": "Passato remoto :",
       "langueDepart": "it",
-      "note": "uscire (io) → esco."
+      "note": "rompere → pp. rotto → pr. io ruppi."
     },
     {
-      "depart": "Loro (tenere) sempre la porta chiusa.",
-      "solution": "Loro tengono sempre la porta chiusa.",
-      "cat": "present_irreg",
+      "depart": "Quando (vedere - passato remoto, io) il mare, fui felice.",
+      "solution": "Quando vidi il mare, fui felice.",
       "variantes": [
-        "Loro tengono sempre la porta chiusa."
+        "Quando io vidi il mare, fui felice."
       ],
-      "cible": "Conjugue au présent :",
+      "cat": "participes_remoto",
+      "cible": "Passato remoto :",
       "langueDepart": "it",
-      "note": "tenere (loro) → tengono."
+      "note": "vedere → pp. visto → pr. io vidi."
     }
   ]
 }

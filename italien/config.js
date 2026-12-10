@@ -7,5 +7,6 @@ window.CONFIG_LANGUE = {
     githubRef: "HEAD",
     dossierFiches: "italien/fiches",
     dossierSauvegardes: "italien/Sauvegardes",
-    descGist: "Atelier Italien dictionnaire"
+    descGist: "Atelier Italien dictionnaire",
+    promptExtra: "Si mot_cible est un verbe italien, indique dans accords l'auxiliaire + participe passé (ex: aux. avere · pp. fatto) et dans irreguliers_conjugaison les formes clés (présent irrégulier, passato remoto io, radical futur/conditionnel)."
 };

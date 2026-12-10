@@ -1031,6 +1031,19 @@ function obtenirOuCreerDictionnairePerso(){
         dico = normaliserFicheJson(SOCLE_FICHES_DEFAUT[0]);
         fiches.push(dico);
     }
+    const base = SOCLE_FICHES_DEFAUT.find(f => f.activite === "dictionnaire");
+    if(base){
+        const catIrr = (base.categories || []).find(c => c.valeur === "irreguliers");
+        if(catIrr && !(dico.categories || []).some(c => c.valeur === "irreguliers")){
+            dico.categories.unshift(JSON.parse(JSON.stringify(catIrr)));
+        }
+        const sup = lireSupprimes();
+        const connus = new Set((dico.items || []).map(i => normaliser(i.mot)));
+        (base.items || []).filter(i => i.cat === "irreguliers" && !sup[i.id] && !connus.has(normaliser(i.mot))).forEach(i => {
+            dico.items.push(JSON.parse(JSON.stringify(i)));
+            connus.add(normaliser(i.mot));
+        });
+    }
     return dico;
 }
 
