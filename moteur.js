@@ -817,7 +817,7 @@ async function appelerUnModele(apiUrl, token, modele, promptComplet){
         if(c.total >= plafond) throw new Error(`plafond de dépense atteint (${fmtCout(c.total)} sur ${plafond} $)`);
         if(usageRun.echecsPayants >= 2) throw new Error("2 échecs payants dans cette série : arrêt pour limiter les frais");
     }
-    const essais = !urlOr ? [null] : [{ effort: "none", exclude: true }, { effort: "none" }, null];
+    const essais = !urlOr ? [null] : [{ enabled: false }, { effort: "none", exclude: true }, { effort: "none" }, null];
     let resp, corpsTexte;
     for(const r of essais){
         resp = await fetch(apiUrl, {
@@ -1215,8 +1215,13 @@ async function completerEnAttente(){
         statutRapide(`Complétion ${k + 1}/${liste.length} : ${it.mot}…`, "#003366");
         const prompt = construirePromptDico(it.mot, "AUTO", resumerCategoriesPourPrompt(dico));
         try {
-            const { resultat: f } = await executerAvecSequenceFree(apiUrl, token, candidats, prompt, delaiMs);
-            const motCible = f.mot_cible || f.mot_it;
+            let { resultat: f, modele: modUtilise } = await executerAvecSequenceFree(apiUrl, token, candidats, prompt, delaiMs);
+            let motCible = f.mot_cible || f.mot_it;
+            if((!motCible || !f.traduction_fr || !(f.phrase_cible || f.phrase_it)) && candidats.length > 1){
+                const autres = candidats.filter(m => m !== modUtilise);
+                ({ resultat: f } = await executerAvecSequenceFree(apiUrl, token, autres, prompt, delaiMs));
+                motCible = f.mot_cible || f.mot_it;
+            }
             if(!motCible || !f.traduction_fr || !(f.phrase_cible || f.phrase_it)) throw new Error("Réponse sans phrase");
             it.mot = motCible; it.traduction = f.traduction_fr;
             it.depart = it.traduction; it.solution = it.mot;
