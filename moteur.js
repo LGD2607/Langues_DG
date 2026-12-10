@@ -1630,7 +1630,7 @@ async function regenererFicheIa(it, btn){
         it.aCompleter = false;
         it.maj = Date.now();
         sauverLocal();
-        afficherDictionnaire();
+        rendreDico();
         statutRapide(`Fiche régénérée : ${it.mot} · ${usageRun.appels} appel(s), ${usageRun.jetons.toLocaleString("fr-FR")} jetons`, "#0b6e29");
     } catch(e){
         statutRapide(`Échec régénération (${it.mot}) : ${e.message}`, "#b00000");
