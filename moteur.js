@@ -576,13 +576,15 @@ async function actualiserModelesFree(){
         const r = await fetch("https://openrouter.ai/api/v1/models");
         if(!r.ok) throw new Error("HTTP " + r.status);
         const data = (await r.json()).data || [];
-        const libres = data.filter(m => Number(m.pricing?.prompt) === 0 && Number(m.pricing?.completion) === 0 && (m.context_length || 0) >= 8000 && m.id !== "openrouter/free" && !m.id.startsWith("nvidia/"));
+        const exclus = /lyria|whisper|tts|embed|speech|audio/i;
+        const libres = data.filter(m => Number(m.pricing?.prompt) === 0 && Number(m.pricing?.completion) === 0 && (m.context_length || 0) >= 8000 && m.id !== "openrouter/free" && !exclus.test(m.id));
         const ps = m => m.supported_parameters || [];
         const scoreFournisseur = id => {
             if(id.startsWith("google/gemma")) return 0;
-            if(id.startsWith("meta-llama/")) return 1;
+            if(id.startsWith("meta-llama/") || id.startsWith("meta/")) return 1;
             if(id.startsWith("mistralai/")) return 2;
             if(id.startsWith("qwen/")) return 3;
+            if(id.startsWith("nvidia/")) return 8;
             return 4;
         };
         libres.sort((a, b) => (ps(a).includes("reasoning") ? 1 : 0) - (ps(b).includes("reasoning") ? 1 : 0)
