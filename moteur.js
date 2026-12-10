@@ -576,9 +576,17 @@ async function actualiserModelesFree(){
         const r = await fetch("https://openrouter.ai/api/v1/models");
         if(!r.ok) throw new Error("HTTP " + r.status);
         const data = (await r.json()).data || [];
-        const libres = data.filter(m => Number(m.pricing?.prompt) === 0 && Number(m.pricing?.completion) === 0 && (m.context_length || 0) >= 8000 && m.id !== "openrouter/free");
+        const libres = data.filter(m => Number(m.pricing?.prompt) === 0 && Number(m.pricing?.completion) === 0 && (m.context_length || 0) >= 8000 && m.id !== "openrouter/free" && !m.id.startsWith("nvidia/"));
         const ps = m => m.supported_parameters || [];
+        const scoreFournisseur = id => {
+            if(id.startsWith("google/gemma")) return 0;
+            if(id.startsWith("meta-llama/")) return 1;
+            if(id.startsWith("mistralai/")) return 2;
+            if(id.startsWith("qwen/")) return 3;
+            return 4;
+        };
         libres.sort((a, b) => (ps(a).includes("reasoning") ? 1 : 0) - (ps(b).includes("reasoning") ? 1 : 0)
+            || scoreFournisseur(a.id) - scoreFournisseur(b.id)
             || ((ps(b).includes("response_format") || ps(b).includes("structured_outputs")) ? 1 : 0) - ((ps(a).includes("response_format") || ps(a).includes("structured_outputs")) ? 1 : 0)
             || (b.context_length || 0) - (a.context_length || 0));
         const liste = libres.slice(0, 12).map(m => m.id);
