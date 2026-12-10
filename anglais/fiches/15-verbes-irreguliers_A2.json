@@ -1,16 +1,16 @@
 {
-  "id": "verbes_irreguliers_A2",
+  "id": "15_verbes_irreguliers_A2",
   "activite": "grammaire",
   "niveau": "A2",
-  "theme": "Verbes irréguliers anglais par schémas sonores",
+  "theme": "Verbes irréguliers anglais : Base, Past Simple & Past Participle (5 familles)",
   "themeOrdre": 15,
   "ordre": 15,
-  "titre": "Synthèse des verbes irréguliers anglais (5 familles)",
-  "description": "Mémorisation structurée des verbes irréguliers anglais par schémas morphologiques : invariables (A-A-A), prétérit = participe (A-B-B), alternance i-a-u, participe en -en/-n et modaux.",
+  "titre": "Verbes irréguliers anglais : synthèse complète (5 familles & emplois)",
+  "description": "Maîtrise complète des verbes irréguliers anglais (Base, Past Simple, Past Participle) classés par schémas sonores, ainsi que les règles du prétérit (did/didn't + base, was/were) et du present perfect.",
   "consigne": "Réponds en anglais.",
   "placeholder": "Écris la réponse en anglais...",
   "cours": {
-    "titre": "Cours : les 5 familles de verbes irréguliers anglais",
+    "titre": "Cours : verbes irréguliers anglais par familles et règles d'emploi",
     "sections": [
       {
         "titre": "1. Invariables (A-A-A) — les 3 formes identiques",
@@ -18,8 +18,8 @@
         "tableau": {
           "entetes": [
             "Base",
-            "Prétérit",
-            "Participe passé",
+            "Past Simple",
+            "Past Participle",
             "Traduction"
           ],
           "lignes": [
@@ -86,8 +86,8 @@
         "tableau": {
           "entetes": [
             "Base",
-            "Prétérit",
-            "Participe passé",
+            "Past Simple",
+            "Past Participle",
             "Traduction"
           ],
           "lignes": [
@@ -135,8 +135,8 @@
         "tableau": {
           "entetes": [
             "Base",
-            "Prétérit",
-            "Participe passé",
+            "Past Simple",
+            "Past Participle",
             "Traduction"
           ],
           "lignes": [
@@ -190,8 +190,8 @@
         "tableau": {
           "entetes": [
             "Base",
-            "Prétérit",
-            "Participe passé",
+            "Past Simple",
+            "Past Participle",
             "Traduction"
           ],
           "lignes": [
@@ -254,39 +254,53 @@
             ]
           ]
         }
+      },
+      {
+        "titre": "6. Règles d'emploi et pièges fréquents",
+        "points": [
+          "**Forme affirmative vs négative/interrogative au Past Simple :** la forme irrégulière ne s'emploie **qu'à l'affirmatif** (*He **went** home*). Avec **didn't** ou **Did**, on revient toujours à la **base verbale** (*He **didn't go** home*, *Did he **go** home?*).",
+          "**Be au Past Simple :** seul verbe qui varie selon le sujet (**I/he/she/it was** · **you/we/they were**). Il n'utilise jamais *did* (*Were you tired?* / *She wasn't here*).",
+          "**Past Simple vs Past Participle :** la 2e colonne sert seule au passé daté (*I **saw** him yesterday*), la 3e colonne s'emploie après **have / has / had** (*I have **seen** him*) ou au passif (*It was **written** in 1920*)."
+        ]
       }
     ]
   },
   "categories": [
     {
       "valeur": "aaa",
-      "label": "Invariables (A-A-A)",
+      "label": "1. Invariables (A-A-A)",
       "rappel": "**cut, put, set, shut, let, cost, hit, hurt, read**.",
       "rappelOral": "Les trois formes sont identiques."
     },
     {
       "valeur": "abb",
-      "label": "Prétérit = Participe (A-B-B)",
+      "label": "2. Prétérit = Participe (A-B-B)",
       "rappel": "**bought, brought, thought, kept, left, sent, spent, built, found, made**.",
       "rappelOral": "Le prétérit et le participe passé ont la même forme."
     },
     {
       "valeur": "iau",
-      "label": "Alternance i – a – u / A-B-A",
+      "label": "3. Alternance i – a – u / A-B-A",
       "rappel": "**began/begun, drank/drunk, sang/sung, swam/swum, ran/run, came/come**.",
       "rappelOral": "Applique l'alternance i, a, u."
     },
     {
       "valeur": "abc",
-      "label": "Participe en -en / -n (A-B-C)",
-      "rappel": "**went/gone, saw/seen, wrote/written, took/taken, spoke/spoken, broke/broken**.",
+      "label": "4. Participe en -en / -n (A-B-C)",
+      "rappel": "**was-were/been, went/gone, saw/seen, wrote/written, took/taken, spoke/spoken**.",
       "rappelOral": "Utilise le participe passé en en ou n."
     },
     {
       "valeur": "modaux",
-      "label": "Modaux & Défectifs",
+      "label": "5. Modaux & Défectifs",
       "rappel": "**can/could, must/had to, may/might, should**.",
       "rappelOral": "Pas de s ni de to avec les modaux."
+    },
+    {
+      "valeur": "emplois",
+      "label": "6. Négations, questions & traductions",
+      "rappel": "**didn't + base**, **Did + sujet + base?**, **was / were**.",
+      "rappelOral": "Après did ou didn't, reviens toujours à la base verbale."
     }
   ],
   "items": [
@@ -294,7 +308,7 @@
       "depart": "Yesterday I (read) an interesting article.",
       "solution": "Yesterday I read an interesting article.",
       "cat": "aaa",
-      "cible": "Prétérit (A-A-A) :",
+      "cible": "Past Simple (A-A-A) :",
       "langueDepart": "en",
       "note": "read – read [red] – read [red]."
     },
@@ -310,15 +324,39 @@
       "depart": "She (put) the keys on the table an hour ago.",
       "solution": "She put the keys on the table an hour ago.",
       "cat": "aaa",
-      "cible": "Prétérit (A-A-A) :",
+      "cible": "Past Simple (A-A-A) :",
       "langueDepart": "en",
       "note": "put – put – put."
+    },
+    {
+      "depart": "Be careful! He has (cut) his finger.",
+      "solution": "Be careful! He has cut his finger.",
+      "cat": "aaa",
+      "cible": "Present Perfect (A-A-A) :",
+      "langueDepart": "en",
+      "note": "cut – cut – cut."
+    },
+    {
+      "depart": "Please (shut) the window before leaving.",
+      "solution": "Please shut the window before leaving.",
+      "cat": "aaa",
+      "cible": "Impératif (A-A-A) :",
+      "langueDepart": "en",
+      "note": "shut – shut – shut."
+    },
+    {
+      "depart": "My back (hurt) yesterday after moving the boxes.",
+      "solution": "My back hurt yesterday after moving the boxes.",
+      "cat": "aaa",
+      "cible": "Past Simple (A-A-A) :",
+      "langueDepart": "en",
+      "note": "hurt – hurt – hurt."
     },
     {
       "depart": "We (buy) fresh bread this morning.",
       "solution": "We bought fresh bread this morning.",
       "cat": "abb",
-      "cible": "Prétérit (A-B-B) :",
+      "cible": "Past Simple (A-B-B) :",
       "langueDepart": "en",
       "note": "buy – bought – bought."
     },
@@ -326,7 +364,7 @@
       "depart": "She (bring) homemade lasagna for dinner.",
       "solution": "She brought homemade lasagna for dinner.",
       "cat": "abb",
-      "cible": "Prétérit (A-B-B) :",
+      "cible": "Past Simple (A-B-B) :",
       "langueDepart": "en",
       "note": "bring – brought – brought."
     },
@@ -334,7 +372,7 @@
       "depart": "The train (leave) five minutes ago.",
       "solution": "The train left five minutes ago.",
       "cat": "abb",
-      "cible": "Prétérit (A-B-B) :",
+      "cible": "Past Simple (A-B-B) :",
       "langueDepart": "en",
       "note": "leave – left – left."
     },
@@ -342,7 +380,7 @@
       "depart": "I have finally (find) my glasses!",
       "solution": "I have finally found my glasses!",
       "cat": "abb",
-      "cible": "Present perfect (A-B-B) :",
+      "cible": "Present Perfect (A-B-B) :",
       "langueDepart": "en",
       "note": "find – found – found."
     },
@@ -350,7 +388,7 @@
       "depart": "We (spend) three days in Florence last spring.",
       "solution": "We spent three days in Florence last spring.",
       "cat": "abb",
-      "cible": "Prétérit (A-B-B) :",
+      "cible": "Past Simple (A-B-B) :",
       "langueDepart": "en",
       "note": "spend – spent – spent."
     },
@@ -358,15 +396,47 @@
       "depart": "They (build) this bridge in 1890.",
       "solution": "They built this bridge in 1890.",
       "cat": "abb",
-      "cible": "Prétérit (A-B-B) :",
+      "cible": "Past Simple (A-B-B) :",
       "langueDepart": "en",
       "note": "build – built – built."
+    },
+    {
+      "depart": "He (tell) us a very funny story last night.",
+      "solution": "He told us a very funny story last night.",
+      "cat": "abb",
+      "cible": "Past Simple (A-B-B) :",
+      "langueDepart": "en",
+      "note": "tell – told – told."
+    },
+    {
+      "depart": "I (think) the meeting started at nine.",
+      "solution": "I thought the meeting started at nine.",
+      "cat": "abb",
+      "cible": "Past Simple (A-B-B) :",
+      "langueDepart": "en",
+      "note": "think – thought – thought."
+    },
+    {
+      "depart": "Have you (send) the email yet?",
+      "solution": "Have you sent the email yet?",
+      "cat": "abb",
+      "cible": "Present Perfect (A-B-B) :",
+      "langueDepart": "en",
+      "note": "send – sent – sent."
+    },
+    {
+      "depart": "She (sleep) very well after the hike.",
+      "solution": "She slept very well after the hike.",
+      "cat": "abb",
+      "cible": "Past Simple (A-B-B) :",
+      "langueDepart": "en",
+      "note": "sleep – slept – slept."
     },
     {
       "depart": "The concert (begin) at eight sharp.",
       "solution": "The concert began at eight sharp.",
       "cat": "iau",
-      "cible": "Prétérit (i – a – u) :",
+      "cible": "Past Simple (i – a – u) :",
       "langueDepart": "en",
       "note": "begin – began – begun."
     },
@@ -374,7 +444,7 @@
       "depart": "He has already (drink) two coffees.",
       "solution": "He has already drunk two coffees.",
       "cat": "iau",
-      "cible": "Present perfect (i – a – u) :",
+      "cible": "Present Perfect (i – a – u) :",
       "langueDepart": "en",
       "note": "drink – drank – drunk."
     },
@@ -382,7 +452,7 @@
       "depart": "We (swim) across the lake yesterday.",
       "solution": "We swam across the lake yesterday.",
       "cat": "iau",
-      "cible": "Prétérit (i – a – u) :",
+      "cible": "Past Simple (i – a – u) :",
       "langueDepart": "en",
       "note": "swim – swam – swum."
     },
@@ -390,15 +460,31 @@
       "depart": "She has (run) ten kilometers today.",
       "solution": "She has run ten kilometers today.",
       "cat": "iau",
-      "cible": "Present perfect (A-B-A) :",
+      "cible": "Present Perfect (A-B-A) :",
       "langueDepart": "en",
       "note": "run – ran – run."
+    },
+    {
+      "depart": "They (come) to visit us last weekend.",
+      "solution": "They came to visit us last weekend.",
+      "cat": "iau",
+      "cible": "Past Simple (A-B-A) :",
+      "langueDepart": "en",
+      "note": "come – came – come."
+    },
+    {
+      "depart": "Everyone (sing) the chorus together.",
+      "solution": "Everyone sang the chorus together.",
+      "cat": "iau",
+      "cible": "Past Simple (i – a – u) :",
+      "langueDepart": "en",
+      "note": "sing – sang – sung."
     },
     {
       "depart": "Have you (see) my keys anywhere?",
       "solution": "Have you seen my keys anywhere?",
       "cat": "abc",
-      "cible": "Present perfect (A-B-C) :",
+      "cible": "Present Perfect (A-B-C) :",
       "langueDepart": "en",
       "note": "see – saw – seen."
     },
@@ -406,7 +492,7 @@
       "depart": "She has (write) three books on history.",
       "solution": "She has written three books on history.",
       "cat": "abc",
-      "cible": "Present perfect (A-B-C) :",
+      "cible": "Present Perfect (A-B-C) :",
       "langueDepart": "en",
       "note": "write – wrote – written (2 t)."
     },
@@ -414,7 +500,7 @@
       "depart": "It (take) two hours to fix the car.",
       "solution": "It took two hours to fix the car.",
       "cat": "abc",
-      "cible": "Prétérit (A-B-C) :",
+      "cible": "Past Simple (A-B-C) :",
       "langueDepart": "en",
       "note": "take – took – taken."
     },
@@ -422,7 +508,7 @@
       "depart": "I (speak) with the mechanic this morning.",
       "solution": "I spoke with the mechanic this morning.",
       "cat": "abc",
-      "cible": "Prétérit (A-B-C) :",
+      "cible": "Past Simple (A-B-C) :",
       "langueDepart": "en",
       "note": "speak – spoke – spoken."
     },
@@ -430,7 +516,7 @@
       "depart": "They (choose) the red car in the end.",
       "solution": "They chose the red car in the end.",
       "cat": "abc",
-      "cible": "Prétérit (A-B-C) :",
+      "cible": "Past Simple (A-B-C) :",
       "langueDepart": "en",
       "note": "choose – chose – chosen (1 seul o)."
     },
@@ -438,9 +524,41 @@
       "depart": "I have (know) him since high school.",
       "solution": "I have known him since high school.",
       "cat": "abc",
-      "cible": "Present perfect (A-B-C) :",
+      "cible": "Present Perfect (A-B-C) :",
       "langueDepart": "en",
       "note": "know – knew – known."
+    },
+    {
+      "depart": "We (go) to Italy last summer.",
+      "solution": "We went to Italy last summer.",
+      "cat": "abc",
+      "cible": "Past Simple (A-B-C) :",
+      "langueDepart": "en",
+      "note": "go – went – gone."
+    },
+    {
+      "depart": "Who (eat) the last slice of cake?",
+      "solution": "Who ate the last slice of cake?",
+      "cat": "abc",
+      "cible": "Past Simple (A-B-C) :",
+      "langueDepart": "en",
+      "note": "eat – ate – eaten."
+    },
+    {
+      "depart": "He (give) me very good advice.",
+      "solution": "He gave me very good advice.",
+      "cat": "abc",
+      "cible": "Past Simple (A-B-C) :",
+      "langueDepart": "en",
+      "note": "give – gave – given."
+    },
+    {
+      "depart": "I (forget) to lock the door this morning.",
+      "solution": "I forgot to lock the door this morning.",
+      "cat": "abc",
+      "cible": "Past Simple (A-B-C) :",
+      "langueDepart": "en",
+      "note": "forget – forgot – forgotten."
     },
     {
       "depart": "Yesterday we (must) leave early because of the traffic.",
@@ -449,6 +567,95 @@
       "cible": "Obligation au passé :",
       "langueDepart": "en",
       "note": "must n'a pas de prétérit → had to."
+    },
+    {
+      "depart": "When I was young, I (can) run very fast.",
+      "solution": "When I was young, I could run very fast.",
+      "cat": "modaux",
+      "cible": "Capacité au passé :",
+      "langueDepart": "en",
+      "note": "can → could."
+    },
+    {
+      "depart": "You (should) check the oil level before driving.",
+      "solution": "You should check the oil level before driving.",
+      "cat": "modaux",
+      "cible": "Conseil (modal) :",
+      "langueDepart": "en",
+      "note": "should + base sans 'to'."
+    },
+    {
+      "depart": "Take an umbrella, it (may) rain later.",
+      "solution": "Take an umbrella, it may rain later.",
+      "variantes": [
+        "Take an umbrella, it might rain later."
+      ],
+      "cat": "modaux",
+      "cible": "Probabilité (modal) :",
+      "langueDepart": "en",
+      "note": "may / might + base sans 'to'."
+    },
+    {
+      "depart": "He went home early. → (forme négative)",
+      "solution": "He didn't go home early.",
+      "variantes": [
+        "He did not go home early."
+      ],
+      "cat": "emplois",
+      "cible": "Transforme à la négation :",
+      "langueDepart": "en",
+      "note": "didn't + base verbale (go, pas went)."
+    },
+    {
+      "depart": "She bought a new jacket. → (question avec Did)",
+      "solution": "Did she buy a new jacket?",
+      "cat": "emplois",
+      "cible": "Transforme en question :",
+      "langueDepart": "en",
+      "note": "Did + sujet + base verbale (buy)."
+    },
+    {
+      "depart": "We (be) very tired after the long trip.",
+      "solution": "We were very tired after the long trip.",
+      "cat": "emplois",
+      "cible": "Be au Past Simple :",
+      "langueDepart": "en",
+      "note": "Avec we/you/they → were."
+    },
+    {
+      "depart": "She (not / be) at home yesterday evening.",
+      "solution": "She wasn't at home yesterday evening.",
+      "variantes": [
+        "She was not at home yesterday evening."
+      ],
+      "cat": "emplois",
+      "cible": "Be à la négation :",
+      "langueDepart": "en",
+      "note": "Avec I/he/she/it → wasn't (jamais didn't be)."
+    },
+    {
+      "depart": "Hier, j'ai vu un très bon film.",
+      "solution": "Yesterday, I saw a very good movie.",
+      "variantes": [
+        "Yesterday I saw a very good movie.",
+        "Yesterday, I saw a very good film.",
+        "Yesterday I saw a very good film."
+      ],
+      "cat": "emplois",
+      "cible": "Traduis en anglais :",
+      "langueDepart": "fr",
+      "note": "see → saw (passé daté : yesterday)."
+    },
+    {
+      "depart": "As-tu déjà écrit la lettre ?",
+      "solution": "Have you already written the letter?",
+      "variantes": [
+        "Have you written the letter yet?"
+      ],
+      "cat": "emplois",
+      "cible": "Traduis en anglais :",
+      "langueDepart": "fr",
+      "note": "have + participe passé (written)."
     }
   ]
 }

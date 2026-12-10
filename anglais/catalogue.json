@@ -1,6 +1,6 @@
 {
   "langue": "anglais",
-  "totalFiches": 44,
+  "totalFiches": 43,
   "fiches": [
     {
       "fichier": "anglais/fiches/03-be_A1.json",
@@ -133,24 +133,14 @@
       "nbItems": 20
     },
     {
-      "fichier": "anglais/fiches/14-past-simple-irreguliers_A2.json",
-      "id": "14_past_simple_irreguliers_A2",
-      "niveau": "A2",
-      "theme": "Le Past Simple des verbes irréguliers courants",
-      "themeOrdre": 14,
-      "ordre": 14,
-      "titre": "Le Past Simple des verbes irréguliers courants",
-      "nbItems": 20
-    },
-    {
       "fichier": "anglais/fiches/15-verbes-irreguliers_A2.json",
       "id": "15_verbes_irreguliers_A2",
       "niveau": "A2",
-      "theme": "Tableau des verbes irréguliers : Base, Past Simple et Past Participle",
+      "theme": "Verbes irréguliers anglais : Base, Past Simple & Past Participle (5 familles)",
       "themeOrdre": 15,
       "ordre": 15,
-      "titre": "Synthèse des verbes irréguliers anglais (5 familles)",
-      "nbItems": 20
+      "titre": "Verbes irréguliers anglais : synthèse complète (5 familles & emplois)",
+      "nbItems": 42
     },
     {
       "fichier": "anglais/fiches/16-futur-will_A2.json",
