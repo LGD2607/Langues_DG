@@ -1,290 +1,454 @@
 {
-  "id": "15_verbes_irreguliers_A2",
+  "id": "verbes_irreguliers_A2",
   "activite": "grammaire",
   "niveau": "A2",
-  "theme": "Tableau des verbes irréguliers : Base, Past Simple et Past Participle",
+  "theme": "Verbes irréguliers anglais par schémas sonores",
   "themeOrdre": 15,
   "ordre": 15,
-  "titre": "Tableau des verbes irréguliers : Base, Past Simple et Past Participle",
-  "description": "Mémorisation des 3 formes (infinitif, prétérit, participe passé) organisées par schémas phonétiques et morphologiques.",
+  "titre": "Synthèse des verbes irréguliers anglais (5 familles)",
+  "description": "Mémorisation structurée des verbes irréguliers anglais par schémas morphologiques : invariables (A-A-A), prétérit = participe (A-B-B), alternance i-a-u, participe en -en/-n et modaux.",
   "consigne": "Réponds en anglais.",
   "placeholder": "Écris la réponse en anglais...",
   "cours": {
-    "titre": "Cours : Tableau des verbes irréguliers : Base, Past Simple et Past Participle",
+    "titre": "Cours : les 5 familles de verbes irréguliers anglais",
     "sections": [
       {
-        "titre": "Familles de verbes irréguliers",
-        "texte": "• **3 formes identiques** : *cut-cut-cut, put-put-put, cost-cost-cost, read-read-read*.\n• **Prétérit = Participe passé** : *buy-bought-bought, bring-brought-brought, think-thought-thought, find-found-found, tell-told-told, feel-felt-felt*.\n• **Alternance voyelle i - a - u** : *drink-drank-drunk, sing-sang-sung, swim-swam-swum, begin-began-begun*.\n• **Participe passé en -en / -n** : *write-wrote-written, speak-spoke-spoken, take-took-taken, give-gave-given, see-saw-seen, know-knew-known*."
+        "titre": "1. Invariables (A-A-A) — les 3 formes identiques",
+        "texte": "Souvent terminés par -t ou -d, ils ne changent pas au prétérit ni au participe passé (attention à la prononciation de read : [riːd] → [red]).",
+        "tableau": {
+          "entetes": [
+            "Base",
+            "Prétérit",
+            "Participe passé",
+            "Traduction"
+          ],
+          "lignes": [
+            [
+              "cut",
+              "cut",
+              "cut",
+              "couper"
+            ],
+            [
+              "put",
+              "put",
+              "put",
+              "mettre, poser"
+            ],
+            [
+              "set",
+              "set",
+              "set",
+              "régler, fixer"
+            ],
+            [
+              "shut",
+              "shut",
+              "shut",
+              "fermer"
+            ],
+            [
+              "let",
+              "let",
+              "let",
+              "laisser"
+            ],
+            [
+              "cost",
+              "cost",
+              "cost",
+              "coûter"
+            ],
+            [
+              "hit",
+              "hit",
+              "hit",
+              "frapper"
+            ],
+            [
+              "hurt",
+              "hurt",
+              "hurt",
+              "blesser, faire mal"
+            ],
+            [
+              "read [riːd]",
+              "read [red]",
+              "read [red]",
+              "lire"
+            ]
+          ]
+        }
       },
       {
-        "titre": "Pièges fréquents",
-        "points": [
-          "Vérifie l'ordre des mots (auxiliaire, sujet, verbe, adverbes et pronoms).",
-          "Distinction entre forme de base, prétérit et participe passé pour les verbes irréguliers.",
-          "Attention aux faux amis syntaxiques entre le français et l'anglais."
-        ]
+        "titre": "2. Prétérit = Participe passé (A-B-B)",
+        "texte": "La 2e et la 3e colonnes sont identiques (séries en -ought / -aught, réduction -ee- → -e- + t, transformation -d → -t).",
+        "tableau": {
+          "entetes": [
+            "Base",
+            "Prétérit",
+            "Participe passé",
+            "Traduction"
+          ],
+          "lignes": [
+            [
+              "buy / bring / think",
+              "bought / brought / thought",
+              "bought / brought / thought",
+              "acheter / apporter / penser"
+            ],
+            [
+              "teach / catch",
+              "taught / caught",
+              "taught / caught",
+              "enseigner / attraper"
+            ],
+            [
+              "keep / sleep / feel / leave",
+              "kept / slept / felt / left",
+              "kept / slept / felt / left",
+              "garder / dormir / ressentir / partir"
+            ],
+            [
+              "send / spend / build",
+              "sent / spent / built",
+              "sent / spent / built",
+              "envoyer / dépenser / construire"
+            ],
+            [
+              "find / have / make / say / tell",
+              "found / had / made / said / told",
+              "found / had / made / said / told",
+              "trouver / avoir / faire / dire / raconter"
+            ],
+            [
+              "lose / get / sit / stand",
+              "lost / got / sat / stood",
+              "lost / got / sat / stood",
+              "perdre / obtenir / s'asseoir / se tenir"
+            ]
+          ]
+        }
       },
       {
-        "titre": "À retenir",
-        "points": [
-          "Mémorisation des 3 formes (infinitif, prétérit, participe passé) organisées par schémas phonétiques et morphologiques.",
-          "Relis la note explicative en cas d'hésitation."
-        ]
+        "titre": "3. Alternance vocalique i – a – u & schémas A-B-A",
+        "tableau": {
+          "entetes": [
+            "Base",
+            "Prétérit",
+            "Participe passé",
+            "Traduction"
+          ],
+          "lignes": [
+            [
+              "begin",
+              "began",
+              "begun",
+              "commencer"
+            ],
+            [
+              "drink",
+              "drank",
+              "drunk",
+              "boire"
+            ],
+            [
+              "sing",
+              "sang",
+              "sung",
+              "chanter"
+            ],
+            [
+              "swim",
+              "swam",
+              "swum",
+              "nager"
+            ],
+            [
+              "ring",
+              "rang",
+              "rung",
+              "sonner"
+            ],
+            [
+              "run (A-B-A)",
+              "ran",
+              "run",
+              "courir"
+            ],
+            [
+              "come (A-B-A)",
+              "came",
+              "come",
+              "venir"
+            ]
+          ]
+        }
+      },
+      {
+        "titre": "4. Trois formes distinctes avec participe en -en / -n (A-B-C)",
+        "tableau": {
+          "entetes": [
+            "Base",
+            "Prétérit",
+            "Participe passé",
+            "Traduction"
+          ],
+          "lignes": [
+            [
+              "be / do / go / see",
+              "was-were / did / went / saw",
+              "been / done / gone / seen",
+              "être / faire / aller / voir"
+            ],
+            [
+              "eat / give / take / write",
+              "ate / gave / took / wrote",
+              "eaten / given / taken / written",
+              "manger / donner / prendre / écrire"
+            ],
+            [
+              "drive / speak / break / choose",
+              "drove / spoke / broke / chose",
+              "driven / spoken / broken / chosen",
+              "conduire / parler / casser / choisir"
+            ],
+            [
+              "know / grow / fly / wear / forget",
+              "knew / grew / flew / wore / forgot",
+              "known / grown / flown / worn / forgotten",
+              "savoir / grandir / voler / porter / oublier"
+            ]
+          ]
+        }
+      },
+      {
+        "titre": "5. Modaux & verbes défectifs",
+        "texte": "Les modaux ne prennent ni 'to' devant l'infinitif suivant ni -s à la 3e personne du singulier. Aux temps manquants, on utilise une périphrase (be able to, have to, be allowed to).",
+        "tableau": {
+          "entetes": [
+            "Présent",
+            "Prétérit / Conditionnel",
+            "Équivalent aux temps composés"
+          ],
+          "lignes": [
+            [
+              "can",
+              "could",
+              "be able to"
+            ],
+            [
+              "must",
+              "had to (obligation passée)",
+              "have to"
+            ],
+            [
+              "may",
+              "might",
+              "be allowed to"
+            ],
+            [
+              "shall / will",
+              "should / would",
+              "—"
+            ]
+          ]
+        }
       }
     ]
   },
   "categories": [
     {
-      "valeur": "trois_formes",
-      "label": "Les 3 formes des verbes irréguliers",
-      "rappel": "Distingue bien le **Past Simple** (2e forme) du **Past Participle** (3e forme).",
-      "rappelOral": "Vérifie la deuxième et la troisième forme du verbe irrégulier."
+      "valeur": "aaa",
+      "label": "Invariables (A-A-A)",
+      "rappel": "**cut, put, set, shut, let, cost, hit, hurt, read**.",
+      "rappelOral": "Les trois formes sont identiques."
     },
     {
-      "valeur": "traduction",
-      "label": "Traduction",
-      "rappel": "Applique la règle grammaticale de la fiche.",
-      "rappelOral": "Traduis la phrase en anglais."
+      "valeur": "abb",
+      "label": "Prétérit = Participe (A-B-B)",
+      "rappel": "**bought, brought, thought, kept, left, sent, spent, built, found, made**.",
+      "rappelOral": "Le prétérit et le participe passé ont la même forme."
     },
     {
-      "valeur": "correction",
-      "label": "Correction d'erreurs",
-      "rappel": "Repère et corrige l'irrégularité ou l'erreur syntaxique.",
-      "rappelOral": "Corrige l'erreur dans la phrase."
+      "valeur": "iau",
+      "label": "Alternance i – a – u / A-B-A",
+      "rappel": "**began/begun, drank/drunk, sang/sung, swam/swum, ran/run, came/come**.",
+      "rappelOral": "Applique l'alternance i, a, u."
+    },
+    {
+      "valeur": "abc",
+      "label": "Participe en -en / -n (A-B-C)",
+      "rappel": "**went/gone, saw/seen, wrote/written, took/taken, spoke/spoken, broke/broken**.",
+      "rappelOral": "Utilise le participe passé en en ou n."
+    },
+    {
+      "valeur": "modaux",
+      "label": "Modaux & Défectifs",
+      "rappel": "**can/could, must/had to, may/might, should**.",
+      "rappelOral": "Pas de s ni de to avec les modaux."
     }
   ],
   "items": [
     {
-      "depart": "Donne le Past Simple et le Past Participle de : write",
-      "solution": "wrote, written",
-      "cat": "trois_formes",
-      "cible": "Complète les 2 formes manquantes :",
+      "depart": "Yesterday I (read) an interesting article.",
+      "solution": "Yesterday I read an interesting article.",
+      "cat": "aaa",
+      "cible": "Prétérit (A-A-A) :",
       "langueDepart": "en",
-      "note": "write → wrote → written.",
-      "variantes": [
-        "wrote / written",
-        "wrote - written"
-      ]
+      "note": "read – read [red] – read [red]."
     },
     {
-      "depart": "Donne le Past Simple et le Past Participle de : speak",
-      "solution": "spoke, spoken",
-      "cat": "trois_formes",
-      "cible": "Complète les 2 formes manquantes :",
+      "depart": "How much did the repair (cost)?",
+      "solution": "How much did the repair cost?",
+      "cat": "aaa",
+      "cible": "Base verbale après did :",
       "langueDepart": "en",
-      "note": "speak → spoke → spoken.",
-      "variantes": [
-        "spoke / spoken",
-        "spoke - spoken"
-      ]
+      "note": "cost – cost – cost."
     },
     {
-      "depart": "Donne le Past Simple et le Past Participle de : drink",
-      "solution": "drank, drunk",
-      "cat": "trois_formes",
-      "cible": "Complète les 2 formes manquantes :",
+      "depart": "She (put) the keys on the table an hour ago.",
+      "solution": "She put the keys on the table an hour ago.",
+      "cat": "aaa",
+      "cible": "Prétérit (A-A-A) :",
       "langueDepart": "en",
-      "note": "drink → drank → drunk.",
-      "variantes": [
-        "drank / drunk",
-        "drank - drunk"
-      ]
+      "note": "put – put – put."
     },
     {
-      "depart": "Donne le Past Simple et le Past Participle de : take",
-      "solution": "took, taken",
-      "cat": "trois_formes",
-      "cible": "Complète les 2 formes manquantes :",
+      "depart": "We (buy) fresh bread this morning.",
+      "solution": "We bought fresh bread this morning.",
+      "cat": "abb",
+      "cible": "Prétérit (A-B-B) :",
       "langueDepart": "en",
-      "note": "take → took → taken.",
-      "variantes": [
-        "took / taken",
-        "took - taken"
-      ]
+      "note": "buy – bought – bought."
     },
     {
-      "depart": "Donne le Past Simple et le Past Participle de : find",
-      "solution": "found, found",
-      "cat": "trois_formes",
-      "cible": "Complète les 2 formes manquantes :",
+      "depart": "She (bring) homemade lasagna for dinner.",
+      "solution": "She brought homemade lasagna for dinner.",
+      "cat": "abb",
+      "cible": "Prétérit (A-B-B) :",
       "langueDepart": "en",
-      "note": "find → found → found.",
-      "variantes": [
-        "found / found",
-        "found - found"
-      ]
+      "note": "bring – brought – brought."
     },
     {
-      "depart": "Donne le Past Simple et le Past Participle de : begin",
-      "solution": "began, begun",
-      "cat": "trois_formes",
-      "cible": "Complète les 2 formes manquantes :",
+      "depart": "The train (leave) five minutes ago.",
+      "solution": "The train left five minutes ago.",
+      "cat": "abb",
+      "cible": "Prétérit (A-B-B) :",
       "langueDepart": "en",
-      "note": "Alternance i-a-u : begin → began → begun.",
-      "variantes": [
-        "began / begun",
-        "began - begun"
-      ]
+      "note": "leave – left – left."
     },
     {
-      "depart": "Donne le Past Simple et le Past Participle de : see",
-      "solution": "saw, seen",
-      "cat": "trois_formes",
-      "cible": "Complète les 2 formes manquantes :",
+      "depart": "I have finally (find) my glasses!",
+      "solution": "I have finally found my glasses!",
+      "cat": "abb",
+      "cible": "Present perfect (A-B-B) :",
       "langueDepart": "en",
-      "note": "see → saw → seen.",
-      "variantes": [
-        "saw / seen",
-        "saw - seen"
-      ]
+      "note": "find – found – found."
     },
     {
-      "depart": "Donne le Past Simple et le Past Participle de : bring",
-      "solution": "brought, brought",
-      "cat": "trois_formes",
-      "cible": "Complète les 2 formes manquantes :",
+      "depart": "We (spend) three days in Florence last spring.",
+      "solution": "We spent three days in Florence last spring.",
+      "cat": "abb",
+      "cible": "Prétérit (A-B-B) :",
       "langueDepart": "en",
-      "note": "bring → brought → brought (attention à l'orthographe avec r).",
-      "variantes": [
-        "brought / brought",
-        "brought - brought"
-      ]
+      "note": "spend – spent – spent."
     },
     {
-      "depart": "Donne le Past Simple et le Past Participle de : know",
-      "solution": "knew, known",
-      "cat": "trois_formes",
-      "cible": "Complète les 2 formes manquantes :",
+      "depart": "They (build) this bridge in 1890.",
+      "solution": "They built this bridge in 1890.",
+      "cat": "abb",
+      "cible": "Prétérit (A-B-B) :",
       "langueDepart": "en",
-      "note": "know → knew → known.",
-      "variantes": [
-        "knew / known",
-        "knew - known"
-      ]
+      "note": "build – built – built."
     },
     {
-      "depart": "Donne le Past Simple et le Past Participle de : go",
-      "solution": "went, gone",
-      "cat": "trois_formes",
-      "cible": "Complète les 2 formes manquantes :",
+      "depart": "The concert (begin) at eight sharp.",
+      "solution": "The concert began at eight sharp.",
+      "cat": "iau",
+      "cible": "Prétérit (i – a – u) :",
       "langueDepart": "en",
-      "variantes": [
-        "went / gone",
-        "went - gone"
-      ]
+      "note": "begin – began – begun."
     },
     {
-      "depart": "Donne le Past Simple et le Past Participle de : do",
-      "solution": "did, done",
-      "cat": "trois_formes",
-      "cible": "Complète les 2 formes manquantes :",
+      "depart": "He has already (drink) two coffees.",
+      "solution": "He has already drunk two coffees.",
+      "cat": "iau",
+      "cible": "Present perfect (i – a – u) :",
       "langueDepart": "en",
-      "variantes": [
-        "did / done",
-        "did - done"
-      ]
+      "note": "drink – drank – drunk."
     },
     {
-      "depart": "Donne le Past Simple et le Past Participle de : buy",
-      "solution": "bought, bought",
-      "cat": "trois_formes",
-      "cible": "Complète les 2 formes manquantes :",
+      "depart": "We (swim) across the lake yesterday.",
+      "solution": "We swam across the lake yesterday.",
+      "cat": "iau",
+      "cible": "Prétérit (i – a – u) :",
       "langueDepart": "en",
-      "variantes": [
-        "bought / bought",
-        "bought - bought"
-      ]
+      "note": "swim – swam – swum."
     },
     {
-      "depart": "Donne le Past Simple et le Past Participle de : make",
-      "solution": "made, made",
-      "cat": "trois_formes",
-      "cible": "Complète les 2 formes manquantes :",
+      "depart": "She has (run) ten kilometers today.",
+      "solution": "She has run ten kilometers today.",
+      "cat": "iau",
+      "cible": "Present perfect (A-B-A) :",
       "langueDepart": "en",
-      "variantes": [
-        "made / made",
-        "made - made"
-      ]
+      "note": "run – ran – run."
     },
     {
-      "depart": "Donne le Past Simple et le Past Participle de : eat",
-      "solution": "ate, eaten",
-      "cat": "trois_formes",
-      "cible": "Complète les 2 formes manquantes :",
+      "depart": "Have you (see) my keys anywhere?",
+      "solution": "Have you seen my keys anywhere?",
+      "cat": "abc",
+      "cible": "Present perfect (A-B-C) :",
       "langueDepart": "en",
-      "variantes": [
-        "ate / eaten",
-        "ate - eaten"
-      ]
+      "note": "see – saw – seen."
     },
     {
-      "depart": "Donne le Past Simple et le Past Participle de : give",
-      "solution": "gave, given",
-      "cat": "trois_formes",
-      "cible": "Complète les 2 formes manquantes :",
+      "depart": "She has (write) three books on history.",
+      "solution": "She has written three books on history.",
+      "cat": "abc",
+      "cible": "Present perfect (A-B-C) :",
       "langueDepart": "en",
-      "variantes": [
-        "gave / given",
-        "gave - given"
-      ]
+      "note": "write – wrote – written (2 t)."
     },
     {
-      "depart": "Donne le Past Simple et le Past Participle de : think",
-      "solution": "thought, thought",
-      "cat": "trois_formes",
-      "cible": "Complète les 2 formes manquantes :",
+      "depart": "It (take) two hours to fix the car.",
+      "solution": "It took two hours to fix the car.",
+      "cat": "abc",
+      "cible": "Prétérit (A-B-C) :",
       "langueDepart": "en",
-      "variantes": [
-        "thought / thought",
-        "thought - thought"
-      ]
+      "note": "take – took – taken."
     },
     {
-      "depart": "Donne le Past Simple et le Past Participle de : tell",
-      "solution": "told, told",
-      "cat": "trois_formes",
-      "cible": "Complète les 2 formes manquantes :",
+      "depart": "I (speak) with the mechanic this morning.",
+      "solution": "I spoke with the mechanic this morning.",
+      "cat": "abc",
+      "cible": "Prétérit (A-B-C) :",
       "langueDepart": "en",
-      "variantes": [
-        "told / told",
-        "told - told"
-      ]
+      "note": "speak – spoke – spoken."
     },
     {
-      "depart": "Donne le Past Simple et le Past Participle de : put",
-      "solution": "put, put",
-      "cat": "trois_formes",
-      "cible": "Complète les 2 formes manquantes :",
+      "depart": "They (choose) the red car in the end.",
+      "solution": "They chose the red car in the end.",
+      "cat": "abc",
+      "cible": "Prétérit (A-B-C) :",
       "langueDepart": "en",
-      "variantes": [
-        "put / put",
-        "put - put"
-      ]
+      "note": "choose – chose – chosen (1 seul o)."
     },
     {
-      "depart": "Donne le Past Simple et le Past Participle de : read",
-      "solution": "read, read",
-      "cat": "trois_formes",
-      "cible": "Complète les 2 formes manquantes :",
+      "depart": "I have (know) him since high school.",
+      "solution": "I have known him since high school.",
+      "cat": "abc",
+      "cible": "Present perfect (A-B-C) :",
       "langueDepart": "en",
-      "variantes": [
-        "read / read",
-        "read - read"
-      ]
+      "note": "know – knew – known."
     },
     {
-      "depart": "Corrige la forme : write - wrote - writed",
-      "solution": "write - wrote - written",
-      "cat": "trois_formes",
-      "cible": "Corrige le participe passé :",
-      "langueDepart": "en"
-    },
-    {
-      "depart": "Corrige la forme : drink - drank - drinked",
-      "solution": "drink - drank - drunk",
-      "cat": "trois_formes",
-      "cible": "Corrige le participe passé :",
-      "langueDepart": "en"
+      "depart": "Yesterday we (must) leave early because of the traffic.",
+      "solution": "Yesterday we had to leave early because of the traffic.",
+      "cat": "modaux",
+      "cible": "Obligation au passé :",
+      "langueDepart": "en",
+      "note": "must n'a pas de prétérit → had to."
     }
   ]
 }

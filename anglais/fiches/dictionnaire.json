@@ -1,0 +1,1388 @@
+{
+  "id": "vocabulaire_dictionnaire_en",
+  "activite": "dictionnaire",
+  "niveau": "A2",
+  "titre": "Vocabulaire & Dictionnaire personnel (FR ↔ EN)",
+  "description": "Répertoire unifié de vocabulaire et dictionnaire personnel anglais, incluant la catégorie Irréguliers classée par schémas phonétiques et morphologiques.",
+  "filtresBooleens": [
+    {
+      "cle": "irreg",
+      "label": "Formes irrégulières / particularités"
+    }
+  ],
+  "labelDepart": "Entrée :",
+  "labelSaisie": "Traduction attendue :",
+  "placeholder": "Écris la traduction...",
+  "categories": [
+    {
+      "valeur": "irreguliers",
+      "label": "Irréguliers",
+      "rappel": "Verbes irréguliers anglais classés par schéma morphologique (A-A-A, A-B-B, i-a-u, participe en -en/-n, modaux).",
+      "rappelOral": "Vérifie le prétérit et le participe passé irréguliers.",
+      "sousCategories": [
+        {
+          "valeur": "invariables_aaa",
+          "label": "Invariables (A-A-A)"
+        },
+        {
+          "valeur": "identiques_abb",
+          "label": "Prétérit = Participe (A-B-B)"
+        },
+        {
+          "valeur": "alternance_in_an_un",
+          "label": "Alternance i – a – u / A-B-A"
+        },
+        {
+          "valeur": "participe_en_n",
+          "label": "Participe en -en / -n (A-B-C)"
+        },
+        {
+          "valeur": "modaux_defectifs",
+          "label": "Modaux & Défectifs"
+        }
+      ]
+    },
+    {
+      "valeur": "expressions_verbes",
+      "label": "Expressions & Verbes",
+      "sousCategories": []
+    },
+    {
+      "valeur": "corps_sante",
+      "label": "Corps & Santé",
+      "sousCategories": []
+    },
+    {
+      "valeur": "administration_demarches",
+      "label": "Administration & Démarches",
+      "sousCategories": []
+    }
+  ],
+  "items": [
+    {
+      "id": "irr_en_001",
+      "dateAjout": "2026-12-10",
+      "cat": "irreguliers",
+      "sousCat": "invariables_aaa",
+      "mot": "to cut",
+      "traduction": "couper",
+      "variantesFr": [
+        "couper"
+      ],
+      "variantesIt": [
+        "to cut",
+        "cut"
+      ],
+      "phrase": "Be careful not to cut your finger with that knife.",
+      "traductionPhrase": "Fais attention à ne pas te couper le doigt avec ce couteau.",
+      "irreg": true,
+      "accords": "Schéma A-A-A · -ing : cutting",
+      "irreguliersConjugaison": "cut – cut – cut",
+      "note": "Les trois formes sont identiques ; doublement du t au participe présent."
+    },
+    {
+      "id": "irr_en_002",
+      "dateAjout": "2026-12-10",
+      "cat": "irreguliers",
+      "sousCat": "invariables_aaa",
+      "mot": "to put",
+      "traduction": "mettre, poser",
+      "variantesFr": [
+        "mettre",
+        "poser"
+      ],
+      "variantesIt": [
+        "to put",
+        "put"
+      ],
+      "phrase": "Put the keys on the kitchen table.",
+      "traductionPhrase": "Mets les clés sur la table de la cuisine.",
+      "irreg": true,
+      "accords": "Schéma A-A-A · -ing : putting",
+      "irreguliersConjugaison": "put – put – put",
+      "note": "Les trois formes sont identiques."
+    },
+    {
+      "id": "irr_en_003",
+      "dateAjout": "2026-12-10",
+      "cat": "irreguliers",
+      "sousCat": "invariables_aaa",
+      "mot": "to set",
+      "traduction": "régler, fixer, poser",
+      "variantesFr": [
+        "régler",
+        "fixer",
+        "poser"
+      ],
+      "variantesIt": [
+        "to set",
+        "set"
+      ],
+      "phrase": "We need to set the alarm for six o'clock.",
+      "traductionPhrase": "Nous devons régler le réveil pour six heures.",
+      "irreg": true,
+      "accords": "Schéma A-A-A · -ing : setting",
+      "irreguliersConjugaison": "set – set – set",
+      "note": "Aussi dans set up (installer, créer)."
+    },
+    {
+      "id": "irr_en_004",
+      "dateAjout": "2026-12-10",
+      "cat": "irreguliers",
+      "sousCat": "invariables_aaa",
+      "mot": "to shut",
+      "traduction": "fermer",
+      "variantesFr": [
+        "fermer"
+      ],
+      "variantesIt": [
+        "to shut",
+        "shut"
+      ],
+      "phrase": "Please shut the door behind you.",
+      "traductionPhrase": "Ferme la porte derrière toi s'il te plaît.",
+      "irreg": true,
+      "accords": "Schéma A-A-A · -ing : shutting",
+      "irreguliersConjugaison": "shut – shut – shut",
+      "note": "Synonyme plus direct de to close."
+    },
+    {
+      "id": "irr_en_005",
+      "dateAjout": "2026-12-10",
+      "cat": "irreguliers",
+      "sousCat": "invariables_aaa",
+      "mot": "to let",
+      "traduction": "laisser, permettre",
+      "variantesFr": [
+        "laisser",
+        "permettre"
+      ],
+      "variantesIt": [
+        "to let",
+        "let"
+      ],
+      "phrase": "Let me know when you arrive at the station.",
+      "traductionPhrase": "Fais-moi savoir quand tu arrives à la gare.",
+      "irreg": true,
+      "accords": "Schéma A-A-A · -ing : letting",
+      "irreguliersConjugaison": "let – let – let",
+      "note": "Suivi de l'infinitif sans 'to' (let someone do)."
+    },
+    {
+      "id": "irr_en_006",
+      "dateAjout": "2026-12-10",
+      "cat": "irreguliers",
+      "sousCat": "invariables_aaa",
+      "mot": "to cost",
+      "traduction": "coûter",
+      "variantesFr": [
+        "coûter"
+      ],
+      "variantesIt": [
+        "to cost",
+        "cost"
+      ],
+      "phrase": "How much did the repair cost?",
+      "traductionPhrase": "Combien la réparation a-t-elle coûté ?",
+      "irreg": true,
+      "accords": "Schéma A-A-A",
+      "irreguliersConjugaison": "cost – cost – cost",
+      "note": "Invariable au sens financier."
+    },
+    {
+      "id": "irr_en_007",
+      "dateAjout": "2026-12-10",
+      "cat": "irreguliers",
+      "sousCat": "invariables_aaa",
+      "mot": "to hit",
+      "traduction": "frapper, heurter",
+      "variantesFr": [
+        "frapper",
+        "heurter"
+      ],
+      "variantesIt": [
+        "to hit",
+        "hit"
+      ],
+      "phrase": "The hail hit the roof all night long.",
+      "traductionPhrase": "La grêle a frappé le toit toute la nuit.",
+      "irreg": true,
+      "accords": "Schéma A-A-A · -ing : hitting",
+      "irreguliersConjugaison": "hit – hit – hit",
+      "note": "Les trois formes sont identiques."
+    },
+    {
+      "id": "irr_en_008",
+      "dateAjout": "2026-12-10",
+      "cat": "irreguliers",
+      "sousCat": "invariables_aaa",
+      "mot": "to hurt",
+      "traduction": "blesser, faire mal",
+      "variantesFr": [
+        "blesser",
+        "faire mal"
+      ],
+      "variantesIt": [
+        "to hurt",
+        "hurt"
+      ],
+      "phrase": "My back hurt after moving the boxes.",
+      "traductionPhrase": "J'avais mal au dos après avoir déplacé les cartons.",
+      "irreg": true,
+      "accords": "Schéma A-A-A",
+      "irreguliersConjugaison": "hurt – hurt – hurt",
+      "note": "Transitif ou intransitif (it hurts)."
+    },
+    {
+      "id": "irr_en_009",
+      "dateAjout": "2026-12-10",
+      "cat": "irreguliers",
+      "sousCat": "invariables_aaa",
+      "mot": "to read",
+      "traduction": "lire",
+      "variantesFr": [
+        "lire"
+      ],
+      "variantesIt": [
+        "to read",
+        "read"
+      ],
+      "phrase": "I read an interesting article yesterday evening.",
+      "traductionPhrase": "J'ai lu un article intéressant hier soir.",
+      "irreg": true,
+      "accords": "Orthographe A-A-A · phonétique [iː] → [e]",
+      "irreguliersConjugaison": "read [riːd] – read [red] – read [red]",
+      "note": "Même orthographe, mais prétérit et participe se prononcent comme 'red'."
+    },
+    {
+      "id": "irr_en_010",
+      "dateAjout": "2026-12-10",
+      "cat": "irreguliers",
+      "sousCat": "identiques_abb",
+      "mot": "to buy",
+      "traduction": "acheter",
+      "variantesFr": [
+        "acheter"
+      ],
+      "variantesIt": [
+        "to buy",
+        "buy"
+      ],
+      "phrase": "We bought fresh bread at the bakery this morning.",
+      "traductionPhrase": "Nous avons acheté du pain frais à la boulangerie ce matin.",
+      "irreg": true,
+      "accords": "Schéma A-B-B (-ought)",
+      "irreguliersConjugaison": "buy – bought – bought",
+      "note": "Série en -ought (avec bring, think, fight)."
+    },
+    {
+      "id": "irr_en_011",
+      "dateAjout": "2026-12-10",
+      "cat": "irreguliers",
+      "sousCat": "identiques_abb",
+      "mot": "to bring",
+      "traduction": "apporter, amener",
+      "variantesFr": [
+        "apporter",
+        "amener"
+      ],
+      "variantesIt": [
+        "to bring",
+        "bring"
+      ],
+      "phrase": "She brought homemade lasagna for dinner.",
+      "traductionPhrase": "Elle a apporté des lasagnes maison pour le dîner.",
+      "irreg": true,
+      "accords": "Schéma A-B-B (-ought)",
+      "irreguliersConjugaison": "bring – brought – brought",
+      "note": "Ne pas confondre avec to take (emporter)."
+    },
+    {
+      "id": "irr_en_012",
+      "dateAjout": "2026-12-10",
+      "cat": "irreguliers",
+      "sousCat": "identiques_abb",
+      "mot": "to think",
+      "traduction": "penser",
+      "variantesFr": [
+        "penser"
+      ],
+      "variantesIt": [
+        "to think",
+        "think"
+      ],
+      "phrase": "I thought the train left at eight.",
+      "traductionPhrase": "Je pensais que le train partait à huit heures.",
+      "irreg": true,
+      "accords": "Schéma A-B-B (-ought)",
+      "irreguliersConjugaison": "think – thought – thought",
+      "note": "Même terminaison -ought que buy et bring."
+    },
+    {
+      "id": "irr_en_013",
+      "dateAjout": "2026-12-10",
+      "cat": "irreguliers",
+      "sousCat": "identiques_abb",
+      "mot": "to teach",
+      "traduction": "enseigner, apprendre (à qqn)",
+      "variantesFr": [
+        "enseigner",
+        "apprendre (à qqn)"
+      ],
+      "variantesIt": [
+        "to teach",
+        "teach"
+      ],
+      "phrase": "He taught Italian to adult learners for ten years.",
+      "traductionPhrase": "Il a enseigné l'italien à des adultes pendant dix ans.",
+      "irreg": true,
+      "accords": "Schéma A-B-B (-aught)",
+      "irreguliersConjugaison": "teach – taught – taught",
+      "note": "Série en -aught (avec catch)."
+    },
+    {
+      "id": "irr_en_014",
+      "dateAjout": "2026-12-10",
+      "cat": "irreguliers",
+      "sousCat": "identiques_abb",
+      "mot": "to catch",
+      "traduction": "attraper",
+      "variantesFr": [
+        "attraper"
+      ],
+      "variantesIt": [
+        "to catch",
+        "catch"
+      ],
+      "phrase": "We caught the last bus back to town.",
+      "traductionPhrase": "Nous avons attrapé le dernier bus pour rentrer en ville.",
+      "irreg": true,
+      "accords": "Schéma A-B-B (-aught)",
+      "irreguliersConjugaison": "catch – caught – caught",
+      "note": "Terminaison en -aught [kɔːt]."
+    },
+    {
+      "id": "irr_en_015",
+      "dateAjout": "2026-12-10",
+      "cat": "irreguliers",
+      "sousCat": "identiques_abb",
+      "mot": "to keep",
+      "traduction": "garder, continuer",
+      "variantesFr": [
+        "garder",
+        "continuer"
+      ],
+      "variantesIt": [
+        "to keep",
+        "keep"
+      ],
+      "phrase": "Keep the receipt in case you need a refund.",
+      "traductionPhrase": "Garde le ticket de caisse au cas où tu aurais besoin d'un remboursement.",
+      "irreg": true,
+      "accords": "Schéma A-B-B (-ept)",
+      "irreguliersConjugaison": "keep – kept – kept",
+      "note": "Série en -ept (avec sleep, sweep, weep)."
+    },
+    {
+      "id": "irr_en_016",
+      "dateAjout": "2026-12-10",
+      "cat": "irreguliers",
+      "sousCat": "identiques_abb",
+      "mot": "to sleep",
+      "traduction": "dormir",
+      "variantesFr": [
+        "dormir"
+      ],
+      "variantesIt": [
+        "to sleep",
+        "sleep"
+      ],
+      "phrase": "I slept very well after the hike.",
+      "traductionPhrase": "J'ai très bien dormi après la randonnée.",
+      "irreg": true,
+      "accords": "Schéma A-B-B (-ept)",
+      "irreguliersConjugaison": "sleep – slept – slept",
+      "note": "Réduction de voyelle ee → e + t."
+    },
+    {
+      "id": "irr_en_017",
+      "dateAjout": "2026-12-10",
+      "cat": "irreguliers",
+      "sousCat": "identiques_abb",
+      "mot": "to feel",
+      "traduction": "sentir, ressentir",
+      "variantesFr": [
+        "sentir",
+        "ressentir"
+      ],
+      "variantesIt": [
+        "to feel",
+        "feel"
+      ],
+      "phrase": "She felt much better after resting.",
+      "traductionPhrase": "Elle s'est sentie beaucoup mieux après s'être reposée.",
+      "irreg": true,
+      "accords": "Schéma A-B-B (-elt)",
+      "irreguliersConjugaison": "feel – felt – felt",
+      "note": "Réduction de voyelle ee → e + t."
+    },
+    {
+      "id": "irr_en_018",
+      "dateAjout": "2026-12-10",
+      "cat": "irreguliers",
+      "sousCat": "identiques_abb",
+      "mot": "to leave",
+      "traduction": "partir, quitter, laisser",
+      "variantesFr": [
+        "partir",
+        "quitter",
+        "laisser"
+      ],
+      "variantesIt": [
+        "to leave",
+        "leave"
+      ],
+      "phrase": "The train left five minutes ago.",
+      "traductionPhrase": "Le train est parti il y a cinq minutes.",
+      "irreg": true,
+      "accords": "Schéma A-B-B (-eft)",
+      "irreguliersConjugaison": "leave – left – left",
+      "note": "Signifie quitter un lieu ou laisser un objet."
+    },
+    {
+      "id": "irr_en_019",
+      "dateAjout": "2026-12-10",
+      "cat": "irreguliers",
+      "sousCat": "identiques_abb",
+      "mot": "to find",
+      "traduction": "trouver",
+      "variantesFr": [
+        "trouver"
+      ],
+      "variantesIt": [
+        "to find",
+        "find"
+      ],
+      "phrase": "I finally found my glasses under the newspaper.",
+      "traductionPhrase": "J'ai finalement retrouvé mes lunettes sous le journal.",
+      "irreg": true,
+      "accords": "Schéma A-B-B (-ound)",
+      "irreguliersConjugaison": "find – found – found",
+      "note": "Ne pas confondre avec to found (fonder, régulier)."
+    },
+    {
+      "id": "irr_en_020",
+      "dateAjout": "2026-12-10",
+      "cat": "irreguliers",
+      "sousCat": "identiques_abb",
+      "mot": "to have",
+      "traduction": "avoir",
+      "variantesFr": [
+        "avoir"
+      ],
+      "variantesIt": [
+        "to have",
+        "have"
+      ],
+      "phrase": "We had a great time in Italy.",
+      "traductionPhrase": "Nous avons passé un très bon moment en Italie.",
+      "irreg": true,
+      "accords": "Schéma A-B-B · 3e sg. : has",
+      "irreguliersConjugaison": "have – had – had",
+      "note": "Auxiliaire du present perfect et du past perfect."
+    },
+    {
+      "id": "irr_en_021",
+      "dateAjout": "2026-12-10",
+      "cat": "irreguliers",
+      "sousCat": "identiques_abb",
+      "mot": "to make",
+      "traduction": "faire, fabriquer",
+      "variantesFr": [
+        "faire",
+        "fabriquer"
+      ],
+      "variantesIt": [
+        "to make",
+        "make"
+      ],
+      "phrase": "Who made this delicious cake?",
+      "traductionPhrase": "Qui a fait ce délicieux gâteau ?",
+      "irreg": true,
+      "accords": "Schéma A-B-B",
+      "irreguliersConjugaison": "make – made – made",
+      "note": "Fabriquer / créer (≠ to do pour une activité générale)."
+    },
+    {
+      "id": "irr_en_022",
+      "dateAjout": "2026-12-10",
+      "cat": "irreguliers",
+      "sousCat": "identiques_abb",
+      "mot": "to say",
+      "traduction": "dire",
+      "variantesFr": [
+        "dire"
+      ],
+      "variantesIt": [
+        "to say",
+        "say"
+      ],
+      "phrase": "He said he would call back later.",
+      "traductionPhrase": "Il a dit qu'il rappellerait plus tard.",
+      "irreg": true,
+      "accords": "Schéma A-B-B · phonétique [sed]",
+      "irreguliersConjugaison": "say – said – said",
+      "note": "Prononcé [sed] au prétérit et au participe."
+    },
+    {
+      "id": "irr_en_023",
+      "dateAjout": "2026-12-10",
+      "cat": "irreguliers",
+      "sousCat": "identiques_abb",
+      "mot": "to tell",
+      "traduction": "dire, raconter",
+      "variantesFr": [
+        "dire",
+        "raconter"
+      ],
+      "variantesIt": [
+        "to tell",
+        "tell"
+      ],
+      "phrase": "She told us the whole story.",
+      "traductionPhrase": "Elle nous a raconté toute l'histoire.",
+      "irreg": true,
+      "accords": "Schéma A-B-B (-old)",
+      "irreguliersConjugaison": "tell – told – told",
+      "note": "Suivi directement de la personne (tell someone)."
+    },
+    {
+      "id": "irr_en_024",
+      "dateAjout": "2026-12-10",
+      "cat": "irreguliers",
+      "sousCat": "identiques_abb",
+      "mot": "to send",
+      "traduction": "envoyer",
+      "variantesFr": [
+        "envoyer"
+      ],
+      "variantesIt": [
+        "to send",
+        "send"
+      ],
+      "phrase": "I sent you the updated file by email.",
+      "traductionPhrase": "Je t'ai envoyé le fichier mis à jour par e-mail.",
+      "irreg": true,
+      "accords": "Schéma A-B-B (-d → -t)",
+      "irreguliersConjugaison": "send – sent – sent",
+      "note": "Série -d → -t (avec lend, spend, build)."
+    },
+    {
+      "id": "irr_en_025",
+      "dateAjout": "2026-12-10",
+      "cat": "irreguliers",
+      "sousCat": "identiques_abb",
+      "mot": "to spend",
+      "traduction": "dépenser, passer (du temps)",
+      "variantesFr": [
+        "dépenser",
+        "passer (du temps)"
+      ],
+      "variantesIt": [
+        "to spend",
+        "spend"
+      ],
+      "phrase": "We spent three days in Florence.",
+      "traductionPhrase": "Nous avons passé trois jours à Florence.",
+      "irreg": true,
+      "accords": "Schéma A-B-B (-d → -t)",
+      "irreguliersConjugaison": "spend – spent – spent",
+      "note": "S'emploie pour l'argent et le temps."
+    },
+    {
+      "id": "irr_en_026",
+      "dateAjout": "2026-12-10",
+      "cat": "irreguliers",
+      "sousCat": "identiques_abb",
+      "mot": "to build",
+      "traduction": "construire",
+      "variantesFr": [
+        "construire"
+      ],
+      "variantesIt": [
+        "to build",
+        "build"
+      ],
+      "phrase": "They built this stone bridge in the nineteenth century.",
+      "traductionPhrase": "Ils ont construit ce pont de pierre au XIXe siècle.",
+      "irreg": true,
+      "accords": "Schéma A-B-B (-d → -t)",
+      "irreguliersConjugaison": "build – built – built",
+      "note": "Le u est muet [bɪld / bɪlt]."
+    },
+    {
+      "id": "irr_en_027",
+      "dateAjout": "2026-12-10",
+      "cat": "irreguliers",
+      "sousCat": "identiques_abb",
+      "mot": "to lose",
+      "traduction": "perdre",
+      "variantesFr": [
+        "perdre"
+      ],
+      "variantesIt": [
+        "to lose",
+        "lose"
+      ],
+      "phrase": "I lost my umbrella on the bus.",
+      "traductionPhrase": "J'ai perdu mon parapluie dans le bus.",
+      "irreg": true,
+      "accords": "Schéma A-B-B",
+      "irreguliersConjugaison": "lose – lost – lost",
+      "note": "Un seul 'o' (≠ loose = ample/desserré)."
+    },
+    {
+      "id": "irr_en_028",
+      "dateAjout": "2026-12-10",
+      "cat": "irreguliers",
+      "sousCat": "identiques_abb",
+      "mot": "to get",
+      "traduction": "obtenir, devenir, recevoir",
+      "variantesFr": [
+        "obtenir",
+        "devenir",
+        "recevoir"
+      ],
+      "variantesIt": [
+        "to get",
+        "get"
+      ],
+      "phrase": "Did you get my message yesterday?",
+      "traductionPhrase": "As-tu reçu mon message hier ?",
+      "irreg": true,
+      "accords": "Schéma A-B-B (UK) / A-B-C (US : gotten)",
+      "irreguliersConjugaison": "get – got – got (US: gotten)",
+      "note": "Participe 'got' au Royaume-Uni, 'gotten' aux États-Unis."
+    },
+    {
+      "id": "irr_en_029",
+      "dateAjout": "2026-12-10",
+      "cat": "irreguliers",
+      "sousCat": "identiques_abb",
+      "mot": "to sit",
+      "traduction": "s'asseoir, être assis",
+      "variantesFr": [
+        "s'asseoir",
+        "être assis"
+      ],
+      "variantesIt": [
+        "to sit",
+        "sit"
+      ],
+      "phrase": "We sat near the window to watch the rain.",
+      "traductionPhrase": "Nous nous sommes assis près de la fenêtre pour regarder la pluie.",
+      "irreg": true,
+      "accords": "Schéma A-B-B · -ing : sitting",
+      "irreguliersConjugaison": "sit – sat – sat",
+      "note": "Doublement du t au participe présent."
+    },
+    {
+      "id": "irr_en_030",
+      "dateAjout": "2026-12-10",
+      "cat": "irreguliers",
+      "sousCat": "identiques_abb",
+      "mot": "to stand",
+      "traduction": "être debout, se tenir",
+      "variantesFr": [
+        "être debout",
+        "se tenir"
+      ],
+      "variantesIt": [
+        "to stand",
+        "stand"
+      ],
+      "phrase": "She stood by the door waiting for the taxi.",
+      "traductionPhrase": "Elle se tenait près de la porte en attendant le taxi.",
+      "irreg": true,
+      "accords": "Schéma A-B-B (-ood)",
+      "irreguliersConjugaison": "stand – stood – stood",
+      "note": "Aussi dans understand – understood – understood."
+    },
+    {
+      "id": "irr_en_031",
+      "dateAjout": "2026-12-10",
+      "cat": "irreguliers",
+      "sousCat": "identiques_abb",
+      "mot": "to understand",
+      "traduction": "comprendre",
+      "variantesFr": [
+        "comprendre"
+      ],
+      "variantesIt": [
+        "to understand",
+        "understand"
+      ],
+      "phrase": "I understood the explanation immediately.",
+      "traductionPhrase": "J'ai compris l'explication immédiatement.",
+      "irreg": true,
+      "accords": "Schéma A-B-B (-ood)",
+      "irreguliersConjugaison": "understand – understood – understood",
+      "note": "Composé de under + stand."
+    },
+    {
+      "id": "irr_en_032",
+      "dateAjout": "2026-12-10",
+      "cat": "irreguliers",
+      "sousCat": "identiques_abb",
+      "mot": "to pay",
+      "traduction": "payer",
+      "variantesFr": [
+        "payer"
+      ],
+      "variantesIt": [
+        "to pay",
+        "pay"
+      ],
+      "phrase": "I paid the bill before leaving the restaurant.",
+      "traductionPhrase": "J'ai payé l'addition avant de quitter le restaurant.",
+      "irreg": true,
+      "accords": "Schéma A-B-B (-aid)",
+      "irreguliersConjugaison": "pay – paid – paid",
+      "note": "Orthographe : -ay → -aid."
+    },
+    {
+      "id": "irr_en_033",
+      "dateAjout": "2026-12-10",
+      "cat": "irreguliers",
+      "sousCat": "identiques_abb",
+      "mot": "to hear",
+      "traduction": "entendre",
+      "variantesFr": [
+        "entendre"
+      ],
+      "variantesIt": [
+        "to hear",
+        "hear"
+      ],
+      "phrase": "Have you heard the latest news?",
+      "traductionPhrase": "As-tu entendu les dernières nouvelles ?",
+      "irreg": true,
+      "accords": "Schéma A-B-B",
+      "irreguliersConjugaison": "hear – heard – heard",
+      "note": "Prononcé [hɜːd] au prétérit et au participe."
+    },
+    {
+      "id": "irr_en_034",
+      "dateAjout": "2026-12-10",
+      "cat": "irreguliers",
+      "sousCat": "identiques_abb",
+      "mot": "to hold",
+      "traduction": "tenir",
+      "variantesFr": [
+        "tenir"
+      ],
+      "variantesIt": [
+        "to hold",
+        "hold"
+      ],
+      "phrase": "Please hold the handrail on the stairs.",
+      "traductionPhrase": "Tiens la rampe dans l'escalier s'il te plaît.",
+      "irreg": true,
+      "accords": "Schéma A-B-B",
+      "irreguliersConjugaison": "hold – held – held",
+      "note": "Voyelle o → e."
+    },
+    {
+      "id": "irr_en_035",
+      "dateAjout": "2026-12-10",
+      "cat": "irreguliers",
+      "sousCat": "alternance_in_an_un",
+      "mot": "to begin",
+      "traduction": "commencer",
+      "variantesFr": [
+        "commencer"
+      ],
+      "variantesIt": [
+        "to begin",
+        "begin"
+      ],
+      "phrase": "The concert began at eight sharp.",
+      "traductionPhrase": "Le concert a commencé à huit heures précises.",
+      "irreg": true,
+      "accords": "Schéma A-B-C (i – a – u) · -ing : beginning",
+      "irreguliersConjugaison": "begin – began – begun",
+      "note": "Alternance vocalique i – a – u ; doublement du n en -ing."
+    },
+    {
+      "id": "irr_en_036",
+      "dateAjout": "2026-12-10",
+      "cat": "irreguliers",
+      "sousCat": "alternance_in_an_un",
+      "mot": "to drink",
+      "traduction": "boire",
+      "variantesFr": [
+        "boire"
+      ],
+      "variantesIt": [
+        "to drink",
+        "drink"
+      ],
+      "phrase": "He drank a large glass of cold water.",
+      "traductionPhrase": "Il a bu un grand verre d'eau fraîche.",
+      "irreg": true,
+      "accords": "Schéma A-B-C (i – a – u)",
+      "irreguliersConjugaison": "drink – drank – drunk",
+      "note": "Alternance vocalique i – a – u."
+    },
+    {
+      "id": "irr_en_037",
+      "dateAjout": "2026-12-10",
+      "cat": "irreguliers",
+      "sousCat": "alternance_in_an_un",
+      "mot": "to sing",
+      "traduction": "chanter",
+      "variantesFr": [
+        "chanter"
+      ],
+      "variantesIt": [
+        "to sing",
+        "sing"
+      ],
+      "phrase": "Everyone sang the chorus together.",
+      "traductionPhrase": "Tout le monde a chanté le refrain ensemble.",
+      "irreg": true,
+      "accords": "Schéma A-B-C (i – a – u)",
+      "irreguliersConjugaison": "sing – sang – sung",
+      "note": "Alternance vocalique i – a – u."
+    },
+    {
+      "id": "irr_en_038",
+      "dateAjout": "2026-12-10",
+      "cat": "irreguliers",
+      "sousCat": "alternance_in_an_un",
+      "mot": "to swim",
+      "traduction": "nager",
+      "variantesFr": [
+        "nager"
+      ],
+      "variantesIt": [
+        "to swim",
+        "swim"
+      ],
+      "phrase": "We swam across the lake before noon.",
+      "traductionPhrase": "Nous avons traversé le lac à la nage avant midi.",
+      "irreg": true,
+      "accords": "Schéma A-B-C (i – a – u) · -ing : swimming",
+      "irreguliersConjugaison": "swim – swam – swum",
+      "note": "Alternance i – a – u ; doublement du m en -ing."
+    },
+    {
+      "id": "irr_en_039",
+      "dateAjout": "2026-12-10",
+      "cat": "irreguliers",
+      "sousCat": "alternance_in_an_un",
+      "mot": "to ring",
+      "traduction": "sonner, téléphoner",
+      "variantesFr": [
+        "sonner",
+        "téléphoner"
+      ],
+      "variantesIt": [
+        "to ring",
+        "ring"
+      ],
+      "phrase": "The phone rang while I was cooking.",
+      "traductionPhrase": "Le téléphone a sonné pendant que je cuisinais.",
+      "irreg": true,
+      "accords": "Schéma A-B-C (i – a – u)",
+      "irreguliersConjugaison": "ring – rang – rung",
+      "note": "Alternance vocalique i – a – u."
+    },
+    {
+      "id": "irr_en_040",
+      "dateAjout": "2026-12-10",
+      "cat": "irreguliers",
+      "sousCat": "alternance_in_an_un",
+      "mot": "to run",
+      "traduction": "courir, gérer",
+      "variantesFr": [
+        "courir",
+        "gérer"
+      ],
+      "variantesIt": [
+        "to run",
+        "run"
+      ],
+      "phrase": "She ran five kilometers this morning.",
+      "traductionPhrase": "Elle a couru cinq kilomètres ce matin.",
+      "irreg": true,
+      "accords": "Schéma A-B-A · -ing : running",
+      "irreguliersConjugaison": "run – ran – run",
+      "note": "Le participe passé revient à la forme de base (A-B-A)."
+    },
+    {
+      "id": "irr_en_041",
+      "dateAjout": "2026-12-10",
+      "cat": "irreguliers",
+      "sousCat": "alternance_in_an_un",
+      "mot": "to come",
+      "traduction": "venir",
+      "variantesFr": [
+        "venir"
+      ],
+      "variantesIt": [
+        "to come",
+        "come"
+      ],
+      "phrase": "They came to visit us last weekend.",
+      "traductionPhrase": "Ils sont venus nous rendre visite le week-end dernier.",
+      "irreg": true,
+      "accords": "Schéma A-B-A",
+      "irreguliersConjugaison": "come – came – come",
+      "note": "Même schéma A-B-A que become (become – became – become)."
+    },
+    {
+      "id": "irr_en_042",
+      "dateAjout": "2026-12-10",
+      "cat": "irreguliers",
+      "sousCat": "participe_en_n",
+      "mot": "to be",
+      "traduction": "être",
+      "variantesFr": [
+        "être"
+      ],
+      "variantesIt": [
+        "to be",
+        "be"
+      ],
+      "phrase": "We were tired after the long trip.",
+      "traductionPhrase": "Nous étions fatigués après le long voyage.",
+      "irreg": true,
+      "accords": "Schéma A-B-C · présent : am / is / are",
+      "irreguliersConjugaison": "be – was / were – been",
+      "note": "Seul verbe anglais à distinguer singulier (was) et pluriel (were) au prétérit."
+    },
+    {
+      "id": "irr_en_043",
+      "dateAjout": "2026-12-10",
+      "cat": "irreguliers",
+      "sousCat": "participe_en_n",
+      "mot": "to do",
+      "traduction": "faire",
+      "variantesFr": [
+        "faire"
+      ],
+      "variantesIt": [
+        "to do",
+        "do"
+      ],
+      "phrase": "What did you do yesterday afternoon?",
+      "traductionPhrase": "Qu'as-tu fait hier après-midi ?",
+      "irreg": true,
+      "accords": "Schéma A-B-C · 3e sg. : does",
+      "irreguliersConjugaison": "do – did – done",
+      "note": "Auxiliaire des questions et négations au présent et prétérit."
+    },
+    {
+      "id": "irr_en_044",
+      "dateAjout": "2026-12-10",
+      "cat": "irreguliers",
+      "sousCat": "participe_en_n",
+      "mot": "to go",
+      "traduction": "aller",
+      "variantesFr": [
+        "aller"
+      ],
+      "variantesIt": [
+        "to go",
+        "go"
+      ],
+      "phrase": "She has gone to the market.",
+      "traductionPhrase": "Elle est allée au marché.",
+      "irreg": true,
+      "accords": "Schéma A-B-C · 3e sg. : goes",
+      "irreguliersConjugaison": "go – went – gone",
+      "note": "Prétérit supplétif 'went' ; participe 'gone' (ou 'been' pour un aller-retour)."
+    },
+    {
+      "id": "irr_en_045",
+      "dateAjout": "2026-12-10",
+      "cat": "irreguliers",
+      "sousCat": "participe_en_n",
+      "mot": "to see",
+      "traduction": "voir",
+      "variantesFr": [
+        "voir"
+      ],
+      "variantesIt": [
+        "to see",
+        "see"
+      ],
+      "phrase": "Have you seen my keys anywhere?",
+      "traductionPhrase": "As-tu vu mes clés quelque part ?",
+      "irreg": true,
+      "accords": "Schéma A-B-C",
+      "irreguliersConjugaison": "see – saw – seen",
+      "note": "Participe passé en -n (seen)."
+    },
+    {
+      "id": "irr_en_046",
+      "dateAjout": "2026-12-10",
+      "cat": "irreguliers",
+      "sousCat": "participe_en_n",
+      "mot": "to eat",
+      "traduction": "manger",
+      "variantesFr": [
+        "manger"
+      ],
+      "variantesIt": [
+        "to eat",
+        "eat"
+      ],
+      "phrase": "We ate outside on the terrace.",
+      "traductionPhrase": "Nous avons mangé dehors sur la terrasse.",
+      "irreg": true,
+      "accords": "Schéma A-B-C",
+      "irreguliersConjugaison": "eat – ate – eaten",
+      "note": "Participe passé en -en (eaten)."
+    },
+    {
+      "id": "irr_en_047",
+      "dateAjout": "2026-12-10",
+      "cat": "irreguliers",
+      "sousCat": "participe_en_n",
+      "mot": "to give",
+      "traduction": "donner",
+      "variantesFr": [
+        "donner"
+      ],
+      "variantesIt": [
+        "to give",
+        "give"
+      ],
+      "phrase": "He gave me very useful advice.",
+      "traductionPhrase": "Il m'a donné un conseil très utile.",
+      "irreg": true,
+      "accords": "Schéma A-B-C",
+      "irreguliersConjugaison": "give – gave – given",
+      "note": "Participe passé en -en (given)."
+    },
+    {
+      "id": "irr_en_048",
+      "dateAjout": "2026-12-10",
+      "cat": "irreguliers",
+      "sousCat": "participe_en_n",
+      "mot": "to take",
+      "traduction": "prendre, emmener",
+      "variantesFr": [
+        "prendre",
+        "emmener"
+      ],
+      "variantesIt": [
+        "to take",
+        "take"
+      ],
+      "phrase": "It took two hours to fix the alternator.",
+      "traductionPhrase": "Il a fallu deux heures pour réparer l'alternateur.",
+      "irreg": true,
+      "accords": "Schéma A-B-C",
+      "irreguliersConjugaison": "take – took – taken",
+      "note": "Participe passé en -en (taken)."
+    },
+    {
+      "id": "irr_en_049",
+      "dateAjout": "2026-12-10",
+      "cat": "irreguliers",
+      "sousCat": "participe_en_n",
+      "mot": "to write",
+      "traduction": "écrire",
+      "variantesFr": [
+        "écrire"
+      ],
+      "variantesIt": [
+        "to write",
+        "write"
+      ],
+      "phrase": "She has written three books on history.",
+      "traductionPhrase": "Elle a écrit trois livres sur l'histoire.",
+      "irreg": true,
+      "accords": "Schéma A-B-C · -ing : writing",
+      "irreguliersConjugaison": "write – wrote – written",
+      "note": "Doublement du t uniquement au participe passé (written)."
+    },
+    {
+      "id": "irr_en_050",
+      "dateAjout": "2026-12-10",
+      "cat": "irreguliers",
+      "sousCat": "participe_en_n",
+      "mot": "to drive",
+      "traduction": "conduire",
+      "variantesFr": [
+        "conduire"
+      ],
+      "variantesIt": [
+        "to drive",
+        "drive"
+      ],
+      "phrase": "We drove along the coast for hours.",
+      "traductionPhrase": "Nous avons conduit le long de la côte pendant des heures.",
+      "irreg": true,
+      "accords": "Schéma A-B-C",
+      "irreguliersConjugaison": "drive – drove – driven",
+      "note": "Voyelle longue au prétérit (drove), courte au participe (driven)."
+    },
+    {
+      "id": "irr_en_051",
+      "dateAjout": "2026-12-10",
+      "cat": "irreguliers",
+      "sousCat": "participe_en_n",
+      "mot": "to speak",
+      "traduction": "parler",
+      "variantesFr": [
+        "parler"
+      ],
+      "variantesIt": [
+        "to speak",
+        "speak"
+      ],
+      "phrase": "I spoke with the mechanic this morning.",
+      "traductionPhrase": "J'ai parlé avec le mécanicien ce matin.",
+      "irreg": true,
+      "accords": "Schéma A-B-C",
+      "irreguliersConjugaison": "speak – spoke – spoken",
+      "note": "Participe passé en -en (spoken)."
+    },
+    {
+      "id": "irr_en_052",
+      "dateAjout": "2026-12-10",
+      "cat": "irreguliers",
+      "sousCat": "participe_en_n",
+      "mot": "to break",
+      "traduction": "casser, rompre",
+      "variantesFr": [
+        "casser",
+        "rompre"
+      ],
+      "variantesIt": [
+        "to break",
+        "break"
+      ],
+      "phrase": "Be careful, you almost broke that cup.",
+      "traductionPhrase": "Fais attention, tu as failli casser cette tasse.",
+      "irreg": true,
+      "accords": "Schéma A-B-C",
+      "irreguliersConjugaison": "break – broke – broken",
+      "note": "Participe passé en -en (broken)."
+    },
+    {
+      "id": "irr_en_053",
+      "dateAjout": "2026-12-10",
+      "cat": "irreguliers",
+      "sousCat": "participe_en_n",
+      "mot": "to choose",
+      "traduction": "choisir",
+      "variantesFr": [
+        "choisir"
+      ],
+      "variantesIt": [
+        "to choose",
+        "choose"
+      ],
+      "phrase": "They chose the red car in the end.",
+      "traductionPhrase": "Ils ont finalement choisi la voiture rouge.",
+      "irreg": true,
+      "accords": "Schéma A-B-C",
+      "irreguliersConjugaison": "choose – chose – chosen",
+      "note": "Deux 'o' à l'infinitif (choose), un seul 'o' au prétérit (chose) et participe (chosen)."
+    },
+    {
+      "id": "irr_en_054",
+      "dateAjout": "2026-12-10",
+      "cat": "irreguliers",
+      "sousCat": "participe_en_n",
+      "mot": "to know",
+      "traduction": "savoir, connaître",
+      "variantesFr": [
+        "savoir",
+        "connaître"
+      ],
+      "variantesIt": [
+        "to know",
+        "know"
+      ],
+      "phrase": "I have known him since high school.",
+      "traductionPhrase": "Je le connais depuis le lycée.",
+      "irreg": true,
+      "accords": "Schéma A-B-C (-ew / -own)",
+      "irreguliersConjugaison": "know – knew – known",
+      "note": "Série -ow → -ew → -own (avec grow, throw, blow)."
+    },
+    {
+      "id": "irr_en_055",
+      "dateAjout": "2026-12-10",
+      "cat": "irreguliers",
+      "sousCat": "participe_en_n",
+      "mot": "to grow",
+      "traduction": "grandir, pousser, cultiver",
+      "variantesFr": [
+        "grandir",
+        "pousser",
+        "cultiver"
+      ],
+      "variantesIt": [
+        "to grow",
+        "grow"
+      ],
+      "phrase": "Tomatoes grow fast in sunny weather.",
+      "traductionPhrase": "Les tomates poussent vite par temps ensoleillé.",
+      "irreg": true,
+      "accords": "Schéma A-B-C (-ew / -own)",
+      "irreguliersConjugaison": "grow – grew – grown",
+      "note": "Même schéma que know."
+    },
+    {
+      "id": "irr_en_056",
+      "dateAjout": "2026-12-10",
+      "cat": "irreguliers",
+      "sousCat": "participe_en_n",
+      "mot": "to fly",
+      "traduction": "voler (dans les airs)",
+      "variantesFr": [
+        "voler (dans les airs)"
+      ],
+      "variantesIt": [
+        "to fly",
+        "fly"
+      ],
+      "phrase": "We flew directly from Lyon to Dublin.",
+      "traductionPhrase": "Nous avons pris un vol direct de Lyon à Dublin.",
+      "irreg": true,
+      "accords": "Schéma A-B-C",
+      "irreguliersConjugaison": "fly – flew – flown",
+      "note": "Prétérit flew, participe flown."
+    },
+    {
+      "id": "irr_en_057",
+      "dateAjout": "2026-12-10",
+      "cat": "irreguliers",
+      "sousCat": "participe_en_n",
+      "mot": "to wear",
+      "traduction": "porter (un vêtement)",
+      "variantesFr": [
+        "porter (un vêtement)"
+      ],
+      "variantesIt": [
+        "to wear",
+        "wear"
+      ],
+      "phrase": "He wore a leather jacket on the track.",
+      "traductionPhrase": "Il portait un blouson en cuir sur la piste.",
+      "irreg": true,
+      "accords": "Schéma A-B-C",
+      "irreguliersConjugaison": "wear – wore – worn",
+      "note": "Participe passé en -n (worn)."
+    },
+    {
+      "id": "irr_en_058",
+      "dateAjout": "2026-12-10",
+      "cat": "irreguliers",
+      "sousCat": "participe_en_n",
+      "mot": "to forget",
+      "traduction": "oublier",
+      "variantesFr": [
+        "oublier"
+      ],
+      "variantesIt": [
+        "to forget",
+        "forget"
+      ],
+      "phrase": "I forgot to lock the front door.",
+      "traductionPhrase": "J'ai oublié de verrouiller la porte d'entrée.",
+      "irreg": true,
+      "accords": "Schéma A-B-C · -ing : forgetting",
+      "irreguliersConjugaison": "forget – forgot – forgotten",
+      "note": "Doublement du t au participe passé (forgotten)."
+    },
+    {
+      "id": "irr_en_059",
+      "dateAjout": "2026-12-10",
+      "cat": "irreguliers",
+      "sousCat": "modaux_defectifs",
+      "mot": "can",
+      "traduction": "pouvoir, savoir faire",
+      "variantesFr": [
+        "pouvoir",
+        "savoir faire"
+      ],
+      "variantesIt": [
+        "can"
+      ],
+      "phrase": "Could you speak a little more slowly, please?",
+      "traductionPhrase": "Pourriez-vous parler un peu plus lentement, s'il vous plaît ?",
+      "irreg": true,
+      "accords": "Modal · pas de 'to' ni de -s",
+      "irreguliersConjugaison": "can – could – (been able to)",
+      "note": "Invariable à toutes les personnes ; remplacé par 'be able to' aux temps composés."
+    },
+    {
+      "id": "irr_en_060",
+      "dateAjout": "2026-12-10",
+      "cat": "irreguliers",
+      "sousCat": "modaux_defectifs",
+      "mot": "must",
+      "traduction": "devoir (obligation)",
+      "variantesFr": [
+        "devoir (obligation)"
+      ],
+      "variantesIt": [
+        "must"
+      ],
+      "phrase": "We had to leave early because of the traffic.",
+      "traductionPhrase": "Nous avons dû partir tôt à cause de la circulation.",
+      "irreg": true,
+      "accords": "Modal · pas de passé propre",
+      "irreguliersConjugaison": "must – (had to) – (had to)",
+      "note": "Pas de forme passée ni future : on utilise 'had to' et 'will have to'."
+    },
+    {
+      "id": "irr_en_061",
+      "dateAjout": "2026-12-10",
+      "cat": "irreguliers",
+      "sousCat": "modaux_defectifs",
+      "mot": "may",
+      "traduction": "pouvoir (permission / probabilité)",
+      "variantesFr": [
+        "pouvoir (permission / probabilité)"
+      ],
+      "variantesIt": [
+        "may"
+      ],
+      "phrase": "It might rain later this afternoon.",
+      "traductionPhrase": "Il se pourrait qu'il pleuve plus tard cet après-midi.",
+      "irreg": true,
+      "accords": "Modal · pas de 'to' ni de -s",
+      "irreguliersConjugaison": "may – might – (been allowed to)",
+      "note": "Might exprime une probabilité plus faible ou le conditionnel."
+    },
+    {
+      "id": "irr_en_062",
+      "dateAjout": "2026-12-10",
+      "cat": "irreguliers",
+      "sousCat": "modaux_defectifs",
+      "mot": "should",
+      "traduction": "devoir (conseil)",
+      "variantesFr": [
+        "devoir (conseil)"
+      ],
+      "variantesIt": [
+        "should"
+      ],
+      "phrase": "You should check the oil level before a long drive.",
+      "traductionPhrase": "Tu devrais vérifier le niveau d'huile avant un long trajet.",
+      "irreg": true,
+      "accords": "Modal · auxiliaire du conseil",
+      "irreguliersConjugaison": "shall – should – (pas de participe)",
+      "note": "Exprime le conseil ou le reproche (should have + pp.)."
+    }
+  ]
+}
