@@ -864,6 +864,10 @@ async function appelerUnModele(apiUrl, token, modele, promptComplet){
 
 async function executerAvecSequenceFree(apiUrl, token, candidats, promptComplet, delaiMs, onEtape, validerFn){
     candidats = (candidats || []).filter(c => !REGEX_MODELE_NON_CHAT.test(typeof c === "string" ? c : (c?.id || "")));
+    candidats = candidats.filter(c => {
+        const id = typeof c === "string" ? c : (c?.id || "");
+        return (echecsModeleSession.get(id) || 0) < 2;
+    });
     if(!candidats.length) throw new Error("aucun modèle utilisable dans ce mode");
     let derniereErreur = null;
     const erreurs = [];
