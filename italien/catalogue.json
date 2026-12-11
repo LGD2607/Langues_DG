@@ -1,6 +1,6 @@
 {
   "langue": "italien",
-  "totalFiches": 30,
+  "totalFiches": 31,
   "fiches": [
     {
       "fichier": "italien/fiches/05-present-essere-avere_A1.json",
@@ -301,6 +301,16 @@
       "theme": "Les adverbes et locutions adverbiales",
       "themeOrdre": 31,
       "ordre": 31
+    },
+    {
+      "id": "faux_amis_A2_B1",
+      "fichier": "italien/fiches/32-faux-amis_A2-B1.json",
+      "niveau": "A2-B1",
+      "titre": "Les faux amis italiens (Falsi amici)",
+      "nbItems": 45,
+      "theme": "Faux amis italiens et pièges lexicaux",
+      "themeOrdre": 32,
+      "ordre": 32
     }
   ]
 }
