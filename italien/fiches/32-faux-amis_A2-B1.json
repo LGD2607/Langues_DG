@@ -223,421 +223,408 @@
   },
   "categories": [
     {
-      "valeur": "it_vers_fr",
-      "label": "Italien → Français (déjouer le piège)",
-      "rappel": "Traduis en français en donnant le vrai sens italien, pas le faux ami."
+      "valeur": "maison_objets",
+      "label": "Maison, objets & lieux",
+      "rappel": "camera = chambre, libreria = librairie, negozio = magasin, busta = enveloppe, macchina = voiture."
     },
     {
-      "valeur": "fr_vers_it",
-      "label": "Français → Italien (choisir le bon mot)",
-      "rappel": "Traduis en italien sans calquer le mot français."
+      "valeur": "alimentation",
+      "label": "Alimentation & table",
+      "rappel": "burro = beurre, colazione = petit-déjeuner, pranzo = déjeuner, tazza = tasse, uva = raisin."
+    },
+    {
+      "valeur": "verbes_pieges",
+      "label": "Verbes d'action trompeurs",
+      "rappel": "salire = monter, fermare = arrêter, guardare = regarder, uscire = sortir, tornare = revenir."
+    },
+    {
+      "valeur": "personnes_adjectifs",
+      "label": "Famille, personnes & adjectifs",
+      "rappel": "parenti = proches, genitori = parents, nipote = neveu/petit-fils, autista = chauffeur, morbido = doux."
     }
   ],
   "items": [
     {
-      "depart": "Prenoto una camera doppia in albergo.",
-      "solution": "Je réserve une chambre double à l'hôtel.",
-      "cat": "it_vers_fr",
+      "depart": "Je réserve une chambre double à l'hôtel.",
+      "solution": "Prenoto una camera doppia in albergo.",
+      "cat": "maison_objets",
       "variantes": [
-        "Je réserve une chambre double à l'hôtel"
+        "Prenoto una camera doppia in hotel."
       ],
+      "langueDepart": "fr",
       "note": "camera = chambre (et non caméra) ; albergo = hôtel."
     },
     {
-      "depart": "Compro un romanzo in libreria.",
-      "solution": "J'achète un roman à la librairie.",
-      "cat": "it_vers_fr",
+      "depart": "J'achète un roman à la librairie.",
+      "solution": "Compro un romanzo in libreria.",
+      "cat": "maison_objets",
       "variantes": [
-        "J'achète un roman dans une librairie"
+        "Compro un romanzo nella libreria."
       ],
+      "langueDepart": "fr",
       "note": "libreria = librairie (pour emprunter un livre : biblioteca)."
     },
     {
-      "depart": "Studio tutto il pomeriggio in biblioteca.",
-      "solution": "J'étudie tout l'après-midi à la bibliothèque.",
-      "cat": "it_vers_fr",
+      "depart": "J'étudie tout l'après-midi à la bibliothèque.",
+      "solution": "Studio tutto il pomeriggio in biblioteca.",
+      "cat": "maison_objets",
       "variantes": [
-        "J'étudie tout l'après-midi dans la bibliothèque"
+        "Studio tutto il pomeriggio nella biblioteca."
       ],
+      "langueDepart": "fr",
       "note": "biblioteca = bibliothèque."
     },
     {
-      "depart": "Metto del burro sul pane tostato.",
-      "solution": "Je mets du beurre sur le pain grillé.",
-      "cat": "it_vers_fr",
-      "variantes": [
-        "Je mets du beurre sur du pain grillé"
-      ],
-      "note": "il burro = le beurre (l'âne = l'asino)."
+      "depart": "Ce magasin vend des produits typiques.",
+      "solution": "Questo negozio vende prodotti tipici.",
+      "cat": "maison_objets",
+      "variantes": [],
+      "langueDepart": "fr",
+      "note": "il negozio = le magasin, la boutique (l'affaire = l'affare)."
     },
     {
-      "depart": "Prendo una tazza di caffè a colazione.",
-      "solution": "Je prends une tasse de café au petit-déjeuner.",
-      "cat": "it_vers_fr",
-      "variantes": [
-        "Je prends une tasse de café au petit déjeuner"
-      ],
-      "note": "tazza = tasse ; colazione = petit-déjeuner."
-    },
-    {
-      "depart": "Saliamo al terzo piano a piedi.",
-      "solution": "Nous montons au troisième étage à pied.",
-      "cat": "it_vers_fr",
-      "variantes": [
-        "On monte au troisième étage à pied"
-      ],
-      "note": "salire = monter (salir = sporcare)."
-    },
-    {
-      "depart": "Non sporcare il tappeto nuovo!",
-      "solution": "Ne salis pas le tapis neuf !",
-      "cat": "it_vers_fr",
-      "variantes": [
-        "Ne salis pas le nouveau tapis !"
-      ],
-      "note": "sporcare = salir."
-    },
-    {
-      "depart": "L'autobus si ferma davanti alla stazione.",
-      "solution": "Le bus s'arrête devant la gare.",
-      "cat": "it_vers_fr",
-      "variantes": [
-        "L'autobus s'arrête devant la gare"
-      ],
-      "note": "fermarsi = s'arrêter (fermer = chiudere)."
-    },
-    {
-      "depart": "Puoi chiudere la finestra, per favore?",
-      "solution": "Peux-tu fermer la fenêtre, s'il te plaît ?",
-      "cat": "it_vers_fr",
-      "variantes": [
-        "Tu peux fermer la fenêtre, s'il te plaît ?"
-      ],
-      "note": "chiudere = fermer."
-    },
-    {
-      "depart": "Guardiamo un film insieme stasera.",
-      "solution": "Nous regardons un film ensemble ce soir.",
-      "cat": "it_vers_fr",
-      "variantes": [
-        "On regarde un film ensemble ce soir"
-      ],
-      "note": "guardare = regarder (garder = tenere / conservare)."
-    },
-    {
-      "depart": "Tieni pure questo libro, te lo regalo.",
-      "solution": "Garde donc ce livre, je te l'offre.",
-      "cat": "it_vers_fr",
-      "variantes": [
-        "Garde ce livre, je te l'offre"
-      ],
-      "note": "tenere = garder, conserver."
-    },
-    {
-      "depart": "Sento un buon profumo di pane fresco.",
-      "solution": "Je sens une bonne odeur de pain frais.",
-      "cat": "it_vers_fr",
-      "variantes": [
-        "J'ai une bonne odeur de pain frais"
-      ],
-      "note": "sentire = entendre ou sentir."
-    },
-    {
-      "depart": "Usciamo con gli amici sabato sera.",
-      "solution": "Nous sortons avec les amis samedi soir.",
-      "cat": "it_vers_fr",
-      "variantes": [
-        "On sort avec des amis samedi soir"
-      ],
-      "note": "uscire = sortir (réussir = riuscire)."
-    },
-    {
-      "depart": "Non riesco ad aprire questa bottiglia.",
-      "solution": "Je n'arrive pas à ouvrir cette bouteille.",
-      "cat": "it_vers_fr",
-      "variantes": [
-        "Je ne réussis pas à ouvrir cette bouteille"
-      ],
-      "note": "riuscire = réussir, parvenir à."
-    },
-    {
-      "depart": "Torno a casa verso le sette.",
-      "solution": "Je rentre à la maison vers sept heures.",
-      "cat": "it_vers_fr",
-      "variantes": [
-        "Je reviens à la maison vers sept heures"
-      ],
-      "note": "tornare = revenir, rentrer (tourner = girare)."
-    },
-    {
-      "depart": "Gira a destra dopo il semaforo.",
-      "solution": "Tourne à droite après le feu.",
-      "cat": "it_vers_fr",
-      "variantes": [
-        "Tournez à droite après le feu"
-      ],
-      "note": "girare = tourner."
-    },
-    {
-      "depart": "Domenica pranziamo da tutti i nostri parenti.",
-      "solution": "Dimanche nous déjeunons chez toute notre famille.",
-      "cat": "it_vers_fr",
-      "variantes": [
-        "Dimanche on déjeune chez tous nos proches"
-      ],
-      "note": "i parenti = les proches / la famille (père et mère = i genitori)."
-    },
-    {
-      "depart": "I miei genitori abitano a Torino.",
-      "solution": "Mes parents habitent à Turin.",
-      "cat": "it_vers_fr",
-      "variantes": [
-        "Mes parents vivent à Turin"
-      ],
-      "note": "i genitori = les parents (père et mère)."
-    },
-    {
-      "depart": "Mio nonno accompagna mio nipote a scuola.",
-      "solution": "Mon grand-père accompagne mon neveu à l'école.",
-      "cat": "it_vers_fr",
-      "variantes": [
-        "Mon grand-père accompagne mon petit-fils à l'école"
-      ],
-      "note": "il nipote = le neveu ou le petit-fils."
-    },
-    {
-      "depart": "Questo maglione è troppo largo per me.",
-      "solution": "Ce pull est trop grand pour moi.",
-      "cat": "it_vers_fr",
-      "variantes": [
-        "Ce pull est trop large pour moi"
-      ],
-      "note": "largo = ample, grand (vêtement)."
-    },
-    {
-      "depart": "Il vicolo è molto stretto.",
-      "solution": "La ruelle est très étroite.",
-      "cat": "it_vers_fr",
-      "variantes": [
-        "La ruelle est très serrée"
-      ],
-      "note": "stretto = étroit, serré (strict = severo)."
-    },
-    {
-      "depart": "Questo cuscino è davvero morbido.",
-      "solution": "Ce coussin est vraiment moelleux.",
-      "cat": "it_vers_fr",
-      "variantes": [
-        "Ce coussin est vraiment doux"
-      ],
-      "note": "morbido = doux, moelleux (morbide = morboso)."
-    },
-    {
-      "depart": "È una dottoressa molto brava.",
-      "solution": "C'est une médecin très compétente.",
-      "cat": "it_vers_fr",
-      "variantes": [
-        "C'est une doctoresse très douée"
-      ],
-      "note": "bravo = doué, compétent (courageux = coraggioso)."
-    },
-    {
-      "depart": "L'autista dell'autobus è stato gentilissimo.",
-      "solution": "Le chauffeur du bus a été très aimable.",
-      "cat": "it_vers_fr",
-      "variantes": [
-        "Le conducteur du bus a été très gentil"
-      ],
-      "note": "l'autista = le chauffeur, le conducteur."
-    },
-    {
-      "depart": "Metto la lettera nella busta.",
-      "solution": "Je mets la lettre dans l'enveloppe.",
-      "cat": "it_vers_fr",
-      "variantes": [
-        "Je glisse la lettre dans l'enveloppe"
-      ],
-      "note": "la busta = l'enveloppe ou le sachet."
-    },
-    {
-      "depart": "Scrivo l'indirizzo su un foglio di carta.",
-      "solution": "J'écris l'adresse sur une feuille de papier.",
-      "cat": "it_vers_fr",
-      "variantes": [
-        "J'écris l'adresse sur du papier"
-      ],
+      "depart": "J'écris l'adresse sur une feuille de papier.",
+      "solution": "Scrivo l'indirizzo su un foglio di carta.",
+      "cat": "maison_objets",
+      "variantes": [],
+      "langueDepart": "fr",
       "note": "la carta = le papier."
     },
     {
-      "depart": "Questo negozio vende prodotti tipici.",
-      "solution": "Ce magasin vend des produits typiques.",
-      "cat": "it_vers_fr",
+      "depart": "Je mets la lettre dans l'enveloppe.",
+      "solution": "Metto la lettera nella busta.",
+      "cat": "maison_objets",
       "variantes": [
-        "Cette boutique vend des produits typiques"
+        "Metto la lettera dentro la busta."
       ],
-      "note": "il negozio = le magasin, la boutique."
+      "langueDepart": "fr",
+      "note": "la busta = l'enveloppe ou le sachet (le buste = il busto)."
     },
     {
-      "depart": "Ho parcheggiato la macchina davanti al bar.",
-      "solution": "J'ai garé la voiture devant le bar.",
-      "cat": "it_vers_fr",
+      "depart": "J'ai garé la voiture devant le bar.",
+      "solution": "Ho parcheggiato la macchina davanti al bar.",
+      "cat": "maison_objets",
       "variantes": [
-        "J'ai garé ma voiture devant le bar"
+        "Ho parcheggiato l'auto davanti al bar."
       ],
+      "langueDepart": "fr",
       "note": "la macchina = la voiture."
     },
     {
-      "depart": "In autunno mangiamo molta uva.",
-      "solution": "En automne nous mangeons beaucoup de raisin.",
-      "cat": "it_vers_fr",
-      "variantes": [
-        "En automne on mange beaucoup de raisin"
-      ],
-      "note": "l'uva = le raisin (l'œuf = l'uovo)."
-    },
-    {
-      "depart": "Vorrei un bicchiere d'acqua naturale.",
-      "solution": "Je voudrais un verre d'eau plate.",
-      "cat": "it_vers_fr",
-      "variantes": [
-        "Je voudrais un verre d'eau minérale plate"
-      ],
-      "note": "il bicchiere = le verre."
-    },
-    {
-      "depart": "Traduire : Je monte dans ma chambre.",
-      "solution": "Salgo in camera mia.",
-      "cat": "fr_vers_it",
-      "variantes": [
-        "Salgo nella mia camera."
-      ],
-      "note": "monter = salire ; chambre = camera."
-    },
-    {
-      "depart": "Traduire : Ferme la porte, s'il te plaît.",
-      "solution": "Chiudi la porta, per favore.",
-      "cat": "fr_vers_it",
-      "variantes": [
-        "Chiudi la porta per favore."
-      ],
-      "note": "fermer = chiudere (ne pas utiliser fermare)."
-    },
-    {
-      "depart": "Traduire : Je regarde la télé après le dîner.",
-      "solution": "Guardo la televisione dopo cena.",
-      "cat": "fr_vers_it",
-      "variantes": [
-        "Guardo la TV dopo cena."
-      ],
-      "note": "regarder = guardare ; dîner = cena."
-    },
-    {
-      "depart": "Traduire : Nous sortons de la librairie.",
-      "solution": "Usciamo dalla libreria.",
-      "cat": "fr_vers_it",
-      "variantes": [
-        "Usciamo dalla libreria"
-      ],
-      "note": "sortir = uscire ; librairie = libreria."
-    },
-    {
-      "depart": "Traduire : Mes parents arrivent demain.",
-      "solution": "I miei genitori arrivano domani.",
-      "cat": "fr_vers_it",
-      "variantes": [
-        "I miei genitori arrivano domani"
-      ],
-      "note": "parents (père et mère) = i genitori."
-    },
-    {
-      "depart": "Traduire : Ce pull est trop serré.",
-      "solution": "Questo maglione è troppo stretto.",
-      "cat": "fr_vers_it",
-      "variantes": [
-        "Questo maglione è troppo stretto"
-      ],
-      "note": "serré / étroit = stretto."
-    },
-    {
-      "depart": "Traduire : J'achète du beurre et du pain.",
-      "solution": "Compro del burro e del pane.",
-      "cat": "fr_vers_it",
-      "variantes": [
-        "Compro burro e pane."
-      ],
-      "note": "beurre = il burro."
-    },
-    {
-      "depart": "Traduire : Je rentre à la maison à huit heures.",
-      "solution": "Torno a casa alle otto.",
-      "cat": "fr_vers_it",
-      "variantes": [
-        "Rientro a casa alle otto."
-      ],
-      "note": "rentrer / revenir = tornare."
-    },
-    {
-      "depart": "Traduire : Tourne à gauche au bout de la rue.",
-      "solution": "Gira a sinistra in fondo alla strada.",
-      "cat": "fr_vers_it",
-      "variantes": [
-        "Gira a sinistra in fondo alla via."
-      ],
-      "note": "tourner = girare."
-    },
-    {
-      "depart": "Traduire : Tu as une enveloppe pour cette lettre ?",
-      "solution": "Hai una busta per questa lettera?",
-      "cat": "fr_vers_it",
-      "variantes": [
-        "Hai una busta per questa lettera ?"
-      ],
-      "note": "enveloppe = la busta."
-    },
-    {
-      "depart": "Traduire : Le chauffeur conduit prudemment.",
-      "solution": "L'autista guida con prudenza.",
-      "cat": "fr_vers_it",
-      "variantes": [
-        "L'autista guida prudentemente."
-      ],
-      "note": "chauffeur = l'autista."
-    },
-    {
-      "depart": "Traduire : Ne salis pas ta chemise blanche !",
-      "solution": "Non sporcare la tua camicia bianca!",
-      "cat": "fr_vers_it",
-      "variantes": [
-        "Non sporcare la camicia bianca!"
-      ],
-      "note": "salir = sporcare."
-    },
-    {
-      "depart": "Traduire : Je prends un verre d'eau et une tasse de thé.",
-      "solution": "Prendo un bicchiere d'acqua e una tazza di tè.",
-      "cat": "fr_vers_it",
-      "variantes": [
-        "Prendo un bicchiere d'acqua e una tazza di tè"
-      ],
-      "note": "verre = bicchiere ; tasse = tazza."
-    },
-    {
-      "depart": "Traduire : C'est un professeur très compétent.",
-      "solution": "È un professore molto bravo.",
-      "cat": "fr_vers_it",
-      "variantes": [
-        "È un insegnante molto bravo."
-      ],
-      "note": "compétent / doué = bravo."
-    },
-    {
-      "depart": "Traduire : J'ai oublié mon appareil photo à l'hôtel.",
+      "depart": "J'ai oublié mon appareil photo à l'hôtel.",
       "solution": "Ho dimenticato la macchina fotografica in albergo.",
-      "cat": "fr_vers_it",
+      "cat": "maison_objets",
       "variantes": [
         "Ho dimenticato la mia macchina fotografica in albergo."
       ],
+      "langueDepart": "fr",
       "note": "appareil photo = la macchina fotografica ; hôtel = l'albergo."
+    },
+    {
+      "depart": "Je mets du beurre sur le pain grillé.",
+      "solution": "Metto del burro sul pane tostato.",
+      "cat": "alimentation",
+      "variantes": [
+        "Metto il burro sul pane tostato."
+      ],
+      "langueDepart": "fr",
+      "note": "il burro = le beurre (l'âne = l'asino)."
+    },
+    {
+      "depart": "J'achète du beurre et du pain.",
+      "solution": "Compro del burro e del pane.",
+      "cat": "alimentation",
+      "variantes": [
+        "Compro burro e pane."
+      ],
+      "langueDepart": "fr",
+      "note": "beurre = il burro."
+    },
+    {
+      "depart": "Je prends une tasse de café au petit-déjeuner.",
+      "solution": "Prendo una tazza di caffè a colazione.",
+      "cat": "alimentation",
+      "variantes": [],
+      "langueDepart": "fr",
+      "note": "tazza = tasse ; colazione = petit-déjeuner."
+    },
+    {
+      "depart": "Je prends un verre d'eau et une tasse de thé.",
+      "solution": "Prendo un bicchiere d'acqua e una tazza di tè.",
+      "cat": "alimentation",
+      "variantes": [],
+      "langueDepart": "fr",
+      "note": "verre = bicchiere ; tasse = tazza."
+    },
+    {
+      "depart": "Je voudrais un verre d'eau plate.",
+      "solution": "Vorrei un bicchiere d'acqua naturale.",
+      "cat": "alimentation",
+      "variantes": [
+        "Vorrei un bicchiere d'acqua liscia."
+      ],
+      "langueDepart": "fr",
+      "note": "il bicchiere = le verre."
+    },
+    {
+      "depart": "En automne nous mangeons beaucoup de raisin.",
+      "solution": "In autunno mangiamo molta uva.",
+      "cat": "alimentation",
+      "variantes": [],
+      "langueDepart": "fr",
+      "note": "l'uva = le raisin (l'œuf = l'uovo)."
+    },
+    {
+      "depart": "Nous montons au troisième étage à pied.",
+      "solution": "Saliamo al terzo piano a piedi.",
+      "cat": "verbes_pieges",
+      "variantes": [],
+      "langueDepart": "fr",
+      "note": "salire = monter (salir = sporcare)."
+    },
+    {
+      "depart": "Je monte dans ma chambre.",
+      "solution": "Salgo in camera mia.",
+      "cat": "verbes_pieges",
+      "variantes": [
+        "Salgo nella mia camera."
+      ],
+      "langueDepart": "fr",
+      "note": "monter = salire ; chambre = camera."
+    },
+    {
+      "depart": "Ne salis pas le tapis neuf !",
+      "solution": "Non sporcare il tappeto nuovo!",
+      "cat": "verbes_pieges",
+      "variantes": [
+        "Non sporcare il nuovo tappeto!"
+      ],
+      "langueDepart": "fr",
+      "note": "sporcare = salir."
+    },
+    {
+      "depart": "Ne salis pas ta chemise blanche !",
+      "solution": "Non sporcare la tua camicia bianca!",
+      "cat": "verbes_pieges",
+      "variantes": [
+        "Non sporcare la camicia bianca!"
+      ],
+      "langueDepart": "fr",
+      "note": "salir = sporcare."
+    },
+    {
+      "depart": "Le bus s'arrête devant la gare.",
+      "solution": "L'autobus si ferma davanti alla stazione.",
+      "cat": "verbes_pieges",
+      "variantes": [
+        "Il bus si ferma davanti alla stazione."
+      ],
+      "langueDepart": "fr",
+      "note": "fermarsi = s'arrêter (fermer = chiudere)."
+    },
+    {
+      "depart": "Peux-tu fermer la fenêtre, s'il te plaît ?",
+      "solution": "Puoi chiudere la finestra, per favore?",
+      "cat": "verbes_pieges",
+      "variantes": [],
+      "langueDepart": "fr",
+      "note": "chiudere = fermer."
+    },
+    {
+      "depart": "Ferme la porte, s'il te plaît.",
+      "solution": "Chiudi la porta, per favore.",
+      "cat": "verbes_pieges",
+      "variantes": [],
+      "langueDepart": "fr",
+      "note": "fermer = chiudere (ne pas utiliser fermare)."
+    },
+    {
+      "depart": "Nous regardons un film ensemble ce soir.",
+      "solution": "Guardiamo un film insieme stasera.",
+      "cat": "verbes_pieges",
+      "variantes": [],
+      "langueDepart": "fr",
+      "note": "guardare = regarder (garder = tenere / conservare)."
+    },
+    {
+      "depart": "Je regarde la télé après le dîner.",
+      "solution": "Guardo la televisione dopo cena.",
+      "cat": "verbes_pieges",
+      "variantes": [
+        "Guardo la TV dopo cena."
+      ],
+      "langueDepart": "fr",
+      "note": "regarder = guardare ; dîner = cena."
+    },
+    {
+      "depart": "Garde donc ce livre, je te l'offre.",
+      "solution": "Tieni pure questo libro, te lo regalo.",
+      "cat": "verbes_pieges",
+      "variantes": [],
+      "langueDepart": "fr",
+      "note": "tenere = garder, conserver."
+    },
+    {
+      "depart": "Je sens une bonne odeur de pain frais.",
+      "solution": "Sento un buon profumo di pane fresco.",
+      "cat": "verbes_pieges",
+      "variantes": [],
+      "langueDepart": "fr",
+      "note": "sentire = entendre ou sentir."
+    },
+    {
+      "depart": "Nous sortons avec les amis samedi soir.",
+      "solution": "Usciamo con gli amici sabato sera.",
+      "cat": "verbes_pieges",
+      "variantes": [],
+      "langueDepart": "fr",
+      "note": "uscire = sortir (réussir = riuscire)."
+    },
+    {
+      "depart": "Nous sortons de la librairie.",
+      "solution": "Usciamo dalla libreria.",
+      "cat": "verbes_pieges",
+      "variantes": [],
+      "langueDepart": "fr",
+      "note": "sortir = uscire ; librairie = libreria."
+    },
+    {
+      "depart": "Je n'arrive pas à ouvrir cette bouteille.",
+      "solution": "Non riesco ad aprire questa bottiglia.",
+      "cat": "verbes_pieges",
+      "variantes": [
+        "Non riesco a aprire questa bottiglia."
+      ],
+      "langueDepart": "fr",
+      "note": "riuscire = réussir, parvenir à."
+    },
+    {
+      "depart": "Je rentre à la maison vers sept heures.",
+      "solution": "Torno a casa verso le sette.",
+      "cat": "verbes_pieges",
+      "variantes": [
+        "Rientro a casa verso le sette."
+      ],
+      "langueDepart": "fr",
+      "note": "tornare = revenir, rentrer (tourner = girare)."
+    },
+    {
+      "depart": "Tourne à droite après le feu.",
+      "solution": "Gira a destra dopo il semaforo.",
+      "cat": "verbes_pieges",
+      "variantes": [],
+      "langueDepart": "fr",
+      "note": "girare = tourner."
+    },
+    {
+      "depart": "Tourne à gauche au bout de la rue.",
+      "solution": "Gira a sinistra in fondo alla strada.",
+      "cat": "verbes_pieges",
+      "variantes": [
+        "Gira a sinistra in fondo alla via."
+      ],
+      "langueDepart": "fr",
+      "note": "tourner = girare."
+    },
+    {
+      "depart": "Dimanche nous déjeunons chez toute notre famille.",
+      "solution": "Domenica pranziamo da tutti i nostri parenti.",
+      "cat": "personnes_adjectifs",
+      "variantes": [],
+      "langueDepart": "fr",
+      "note": "i parenti = les proches / la famille (père et mère = i genitori)."
+    },
+    {
+      "depart": "Mes parents habitent à Turin.",
+      "solution": "I miei genitori abitano a Torino.",
+      "cat": "personnes_adjectifs",
+      "variantes": [],
+      "langueDepart": "fr",
+      "note": "i genitori = les parents (père et mère)."
+    },
+    {
+      "depart": "Mes parents arrivent demain.",
+      "solution": "I miei genitori arrivano domani.",
+      "cat": "personnes_adjectifs",
+      "variantes": [],
+      "langueDepart": "fr",
+      "note": "parents (père et mère) = i genitori."
+    },
+    {
+      "depart": "Mon grand-père accompagne mon neveu à l'école.",
+      "solution": "Mio nonno accompagna mio nipote a scuola.",
+      "cat": "personnes_adjectifs",
+      "variantes": [],
+      "langueDepart": "fr",
+      "note": "il nipote = le neveu ou le petit-fils."
+    },
+    {
+      "depart": "Le chauffeur du bus a été très aimable.",
+      "solution": "L'autista dell'autobus è stato gentilissimo.",
+      "cat": "personnes_adjectifs",
+      "variantes": [],
+      "langueDepart": "fr",
+      "note": "l'autista = le chauffeur, le conducteur."
+    },
+    {
+      "depart": "Le chauffeur conduit prudemment.",
+      "solution": "L'autista guida con prudenza.",
+      "cat": "personnes_adjectifs",
+      "variantes": [
+        "L'autista guida prudentemente."
+      ],
+      "langueDepart": "fr",
+      "note": "chauffeur = l'autista."
+    },
+    {
+      "depart": "Ce pull est trop grand pour moi.",
+      "solution": "Questo maglione è troppo largo per me.",
+      "cat": "personnes_adjectifs",
+      "variantes": [],
+      "langueDepart": "fr",
+      "note": "largo = ample, grand (vêtement)."
+    },
+    {
+      "depart": "La ruelle est très étroite.",
+      "solution": "Il vicolo è molto stretto.",
+      "cat": "personnes_adjectifs",
+      "variantes": [],
+      "langueDepart": "fr",
+      "note": "stretto = étroit, serré (strict = severo)."
+    },
+    {
+      "depart": "Ce pull est trop serré.",
+      "solution": "Questo maglione è troppo stretto.",
+      "cat": "personnes_adjectifs",
+      "variantes": [],
+      "langueDepart": "fr",
+      "note": "serré / étroit = stretto."
+    },
+    {
+      "depart": "Ce coussin est vraiment moelleux.",
+      "solution": "Questo cuscino è davvero morbido.",
+      "cat": "personnes_adjectifs",
+      "variantes": [],
+      "langueDepart": "fr",
+      "note": "morbido = doux, moelleux (morbide = morboso)."
+    },
+    {
+      "depart": "C'est une médecin très compétente.",
+      "solution": "È una dottoressa molto brava.",
+      "cat": "personnes_adjectifs",
+      "variantes": [],
+      "langueDepart": "fr",
+      "note": "bravo = doué, compétent (courageux = coraggioso)."
+    },
+    {
+      "depart": "C'est un professeur très compétent.",
+      "solution": "È un professore molto bravo.",
+      "cat": "personnes_adjectifs",
+      "variantes": [
+        "È un insegnante molto bravo."
+      ],
+      "langueDepart": "fr",
+      "note": "compétent / doué = bravo."
     }
   ]
 }
