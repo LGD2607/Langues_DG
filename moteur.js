@@ -570,10 +570,11 @@ function verifier(){
 const CLE_TOKENS_STORAGE = "atelier_langues_tokens_liste";
 const CLE_TOKEN_ACTIF_STORAGE = "atelier_langues_token_actif_id";
 
+const REGEX_MODELE_NON_CHAT = /(toolcall|rerank|embed|lyria|transcribe|voice|s2\.1|s3-pro)/i;
 function obtenirListeModelesFree(){
     const txt = (document.getElementById("apiListeFreeTextarea")?.value || "").trim();
     if(!txt) return LISTE_MODELES_FREE_PAR_DEFAUT.slice();
-    return txt.split(/\r?\n/).map(l => l.trim()).filter(Boolean);
+    return txt.split(/\r?\n/).map(l => l.trim()).filter(l => l && !REGEX_MODELE_NON_CHAT.test(l));
 }
 
 async function actualiserModelesFree(){
@@ -585,7 +586,7 @@ async function actualiserModelesFree(){
         if(!r.ok) throw new Error("HTTP " + r.status);
         const data = (await r.json()).data || [];
         const exclus = /lyria|whisper|tts|embed|speech|audio/i;
-        const libres = data.filter(m => Number(m.pricing?.prompt) === 0 && Number(m.pricing?.completion) === 0 && (m.context_length || 0) >= 8000 && m.id !== "openrouter/free" && !exclus.test(m.id));
+        const libres = data.filter(m => Number(m.pricing?.prompt) === 0 && Number(m.pricing?.completion) === 0 && (m.context_length || 0) >= 8000 && m.id !== "openrouter/free" && !REGEX_MODELE_NON_CHAT.test(m.id) && !exclus.test(m.id));
         const ps = m => m.supported_parameters || [];
         const scoreFournisseur = id => {
             if(id.startsWith("google/gemma")) return 0;
