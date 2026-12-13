@@ -2001,9 +2001,15 @@ function remplirDatesVoiture(){
     if(!sel) return;
     const ancien = sel.value;
     const dico = obtenirOuCreerDictionnairePerso();
+    const ctx = document.getElementById("vContexte")?.value || "TOUS";
+    const cat = document.getElementById("vCat")?.value || "TOUTES";
+    const sousCat = document.getElementById("vSousCat")?.value || "TOUTES";
     const comptes = new Map();
     (dico?.items || []).forEach(x => {
-        if(x.aCompleter) return;
+        if(x.aCompleter || !x.mot || !x.traduction) return;
+        if(ctx !== "TOUS" && (x.contexte || "").trim() !== ctx) return;
+        if(cat !== "TOUTES" && x.cat !== cat) return;
+        if(cat !== "TOUTES" && sousCat !== "TOUTES" && x.sousCat !== sousCat) return;
         const d = (x.dateAjout || "").trim();
         if(d) comptes.set(d, (comptes.get(d) || 0) + 1);
     });
@@ -2014,7 +2020,7 @@ function remplirDatesVoiture(){
         '<option value="7J">7 derniers jours</option>' +
         '<option value="30J">30 derniers jours</option>' +
         dates.map(d => `<option value="${esc(d)}">📅 ${esc(d)} (${comptes.get(d)})</option>`).join("");
-    if(ancien && Array.from(sel.options).some(o => o.value === ancien)) sel.value = ancien;
+    sel.value = (ancien && Array.from(sel.options).some(o => o.value === ancien)) ? ancien : "TOUTES";
 }
 
 function remplirCatsVoiture(){
@@ -2240,7 +2246,8 @@ document.getElementById("vFiche").addEventListener("change", () => { remplirCats
     const el = document.getElementById(id);
     if(!el) return;
     el.addEventListener("change", () => {
-        if(id === "vCat") remplirSousCatsVoiture();
+        if(id === "vCat"){ remplirSousCatsVoiture(); remplirDatesVoiture(); }
+        if(id === "vSousCat" || id === "vContexte") remplirDatesVoiture();
         memoVoiture();
         if(id === "vCat" || id === "vSousCat" || id === "vContexte" || id === "vDate" || id === "vOrdre"){ voiture.file = []; voiture.idx = 0; }
     });
