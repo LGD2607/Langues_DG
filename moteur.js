@@ -84,6 +84,25 @@ function memoriserContexteActif(val){
         } else sel.value = "";
     }
 }
+
+function optionsContextesHtml(valActuelle, dico){
+    const base = [
+        `Cours d'${CFG.nomLangue}`,
+        "Conversation",
+        "Film / Série",
+        "Lecture / Article",
+        "Discussion",
+        "Voyage"
+    ];
+    const connus = new Set(base);
+    (dico?.items || []).forEach(x => { if(x.contexte && x.contexte.trim()) connus.add(x.contexte.trim()); });
+    const v = String(valActuelle || "").trim();
+    if(v) connus.add(v);
+    return `<option value="">(Contexte…)</option>` +
+        Array.from(connus).map(c => `<option value="${esc(c)}"${c === v ? " selected" : ""}>📍 ${esc(c)}</option>`).join("") +
+        `<option value="__NOUVEAU_CTX__">+ Nouveau contexte…</option>`;
+}
+
 function onChangementRapideContexte(){
     const sel = document.getElementById("rapideContexte");
     if(!sel) return;
@@ -1756,14 +1775,15 @@ function rendreDico(){
 <input data-f="phrase" value="${esc(i.phrase)}" placeholder="Phrase d'exemple">
 <input data-f="traductionPhrase" value="${esc(i.traductionPhrase)}" placeholder="Traduction de la phrase">
 <input data-f="irreguliersConjugaison" value="${esc(i.irreguliersConjugaison || "")}" placeholder="Irréguliers / Conjugaison / Auxiliaire">
-<input data-f="contexte" value="${esc(i.contexte || "")}" placeholder="Contexte (ex : Cours, Film, Discussion…)">
+<input type="date" data-f="dateAjout" value="${esc(i.dateAjout || "")}" title="Date d'ajout">
+<select data-f="contexte">${optionsContextesHtml(i.contexte, dico)}</select>
 <input data-f="note" value="${esc(i.note)}" placeholder="Note">
 <button type="button" data-action="save">✔ Enregistrer</button> <button type="button" data-action="cancel">Annuler</button></div>`;
         const actions = `<span class="cd-actions"><button type="button" data-action="regen" title="Régénérer par IA">✨</button> <button type="button" data-action="edit" title="Modifier">✏️</button> <button type="button" data-action="del" title="Supprimer">🗑</button></span>`;
         if(enAttente) return `<div class="carte-dico cd-attente" data-id="${esc(i.id)}"><div class="cd-it">${esc(i.mot)} ${actions}</div><div class="cd-meta">À compléter · noté le ${esc(i.dateAjout || "?")}${i.contexte ? " · 📍 " + esc(i.contexte) : ""}</div></div>`;
         return `<div class="carte-dico" data-id="${esc(i.id)}"><div class="cd-it">${esc(i.mot)} <button type="button" data-parler="mot">🔊</button> ${actions}</div>
 <div class="cd-fr">${esc(i.traduction)}</div>
-<div class="cd-meta"><select data-cat="1">${optsCat(i.cat)}</select> <select data-souscat="1">${optsSousCat(i.cat, i.sousCat)}</select>${i.dateAjout ? " · " + esc(i.dateAjout) : ""}${i.contexte ? " · 📍 " + esc(i.contexte) : ""}${i.accords ? " · " + esc(i.accords) : ""}</div>
+<div class="cd-meta"><select data-cat="1">${optsCat(i.cat)}</select> <select data-souscat="1">${optsSousCat(i.cat, i.sousCat)}</select>${i.dateAjout ? " · " + esc(i.dateAjout) : ""} <select data-contexte="1" title="Contexte d'apprentissage">${optionsContextesHtml(i.contexte, dico)}</select>${i.accords ? " · " + esc(i.accords) : ""}</div>
 ${i.phrase ? `<div class="cd-phrase">${esc(i.phrase)} <button type="button" data-parler="phrase">🔊</button>${i.traductionPhrase ? `<br><span style="font-style:normal;color:#555;">${esc(i.traductionPhrase)}</span>` : ""}</div>` : ""}
 ${i.irreguliersConjugaison ? `<div class="cd-note">Irrégulier : ${esc(i.irreguliersConjugaison)}</div>` : ""}${i.note ? `<div class="cd-note">${esc(i.note)}</div>` : ""}</div>`;
     };
@@ -1866,6 +1886,23 @@ document.getElementById("dicoListe").addEventListener("change", e => {
     if(selCat){
         it.cat = selCat.value; it.sousCat = ""; it.maj = Date.now(); dicoModifie = true;
         sauverLocal(); rendreDico();
+        return;
+    }
+    const selCtxCarte = e.target.closest("select[data-contexte]");
+    if(selCtxCarte){
+        let val = selCtxCarte.value;
+        if(val === "__NOUVEAU_CTX__"){
+            val = (prompt("Nouveau contexte (ex : Film avec Marco, Cours du mardi…) :", it.contexte || "") || "").trim();
+        }
+        it.contexte = val; it.maj = Date.now(); dicoModifie = true;
+        sauverLocal(); rendreDico();
+        return;
+    }
+    const selEditCtx = e.target.closest('select[data-f="contexte"]');
+    if(selEditCtx && selEditCtx.value === "__NOUVEAU_CTX__"){
+        const val = (prompt("Nouveau contexte (ex : Film avec Marco, Cours du mardi…) :", it.contexte || "") || "").trim();
+        selEditCtx.innerHTML = optionsContextesHtml(val, dico);
+        selEditCtx.value = val;
         return;
     }
     const selSous = e.target.closest("select[data-souscat]");
