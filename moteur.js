@@ -1942,7 +1942,7 @@ let verrou = null;
 function lireReglagesVoiture(){ try { return JSON.parse(localStorage.getItem(CLE_VOITURE) || "{}"); } catch(e){ return {}; } }
 function memoVoiture(){
     const r = {};
-    ["vSource", "vFiche", "vCat", "vSousCat", "vOrdre", "vPauseRep", "vPauseRepet", "vVitesse"].forEach(id => { r[id] = document.getElementById(id).value; });
+    ["vSource", "vFiche", "vCat", "vSousCat", "vContexte", "vDate", "vOrdre", "vPauseRep", "vPauseRepet", "vVitesse"].forEach(id => { r[id] = document.getElementById(id).value; });
     ["vMotIt", "vBoucle", "vRappel", "vNote"].forEach(id => { r[id] = document.getElementById(id).checked; });
     try { localStorage.setItem(CLE_VOITURE, JSON.stringify(r)); } catch(e){}
 }
@@ -1976,11 +1976,54 @@ function remplirSousCatsVoiture(){
     sel.innerHTML = '<option value="TOUTES">Toutes</option>' + subs.map(s => `<option value="${esc(s.valeur)}">${esc(s.label)}</option>`).join("");
     lbl.style.display = subs.length ? "" : "none";
 }
+
+function remplirContextesVoiture(){
+    const sel = document.getElementById("vContexte");
+    if(!sel) return;
+    const ancien = sel.value;
+    const dico = obtenirOuCreerDictionnairePerso();
+    const base = [
+        `Cours d'${CFG.nomLangue}`,
+        "Conversation",
+        "Film / Série",
+        "Lecture / Article",
+        "Discussion",
+        "Voyage"
+    ];
+    const connus = new Set(base);
+    (dico?.items || []).forEach(x => { if(x.contexte && x.contexte.trim()) connus.add(x.contexte.trim()); });
+    sel.innerHTML = '<option value="TOUS">Tous les contextes</option>' +
+        Array.from(connus).map(c => `<option value="${esc(c)}">📍 ${esc(c)}</option>`).join("");
+    if(ancien && Array.from(sel.options).some(o => o.value === ancien)) sel.value = ancien;
+}
+function remplirDatesVoiture(){
+    const sel = document.getElementById("vDate");
+    if(!sel) return;
+    const ancien = sel.value;
+    const dico = obtenirOuCreerDictionnairePerso();
+    const comptes = new Map();
+    (dico?.items || []).forEach(x => {
+        if(x.aCompleter) return;
+        const d = (x.dateAjout || "").trim();
+        if(d) comptes.set(d, (comptes.get(d) || 0) + 1);
+    });
+    const dates = Array.from(comptes.keys()).sort((a, b) => b.localeCompare(a));
+    sel.innerHTML =
+        '<option value="TOUTES">Toutes les dates</option>' +
+        '<option value="AUJOURDHUI">Aujourd\'hui</option>' +
+        '<option value="7J">7 derniers jours</option>' +
+        '<option value="30J">30 derniers jours</option>' +
+        dates.map(d => `<option value="${esc(d)}">📅 ${esc(d)} (${comptes.get(d)})</option>`).join("");
+    if(ancien && Array.from(sel.options).some(o => o.value === ancien)) sel.value = ancien;
+}
+
 function remplirCatsVoiture(){
     const gram = document.getElementById("vSource").value === "gram";
     const cats = gram ? ((fiches.find(f => f.id === document.getElementById("vFiche").value) || {}).categories || []) : obtenirOuCreerDictionnairePerso().categories;
     document.getElementById("vCat").innerHTML = '<option value="TOUTES">Toutes</option>' + cats.map(c => `<option value="${esc(c.valeur)}">${esc(c.label)}</option>`).join("");
     remplirSousCatsVoiture();
+    remplirContextesVoiture();
+    remplirDatesVoiture();
 }
 function preparerVoiture(){
     const r = lireReglagesVoiture();
@@ -1997,6 +2040,14 @@ function preparerVoiture(){
     remplirSousCatsVoiture();
     if(r.vSousCat && [...document.getElementById("vSousCat").options].some(o => o.value === r.vSousCat)){
         document.getElementById("vSousCat").value = r.vSousCat;
+    }
+    remplirContextesVoiture();
+    if(r.vContexte && [...document.getElementById("vContexte").options].some(o => o.value === r.vContexte)){
+        document.getElementById("vContexte").value = r.vContexte;
+    }
+    remplirDatesVoiture();
+    if(r.vDate && [...document.getElementById("vDate").options].some(o => o.value === r.vDate)){
+        document.getElementById("vDate").value = r.vDate;
     }
 }
 function langueDepart(it){
@@ -2048,8 +2099,20 @@ function construireFileVoiture(){
     const dico = obtenirOuCreerDictionnairePerso();
     const cat = document.getElementById("vCat").value;
     const sousCat = document.getElementById("vSousCat")?.value || "TOUTES";
+    const ctx = document.getElementById("vContexte")?.value || "TOUS";
+    const dateFiltre = document.getElementById("vDate")?.value || "TOUTES";
+    const auj = new Date().toISOString().slice(0, 10);
+    const limiteJours = j => new Date(Date.now() - j * 86400000).toISOString().slice(0, 10);
+    const okDate = d => {
+        if(dateFiltre === "TOUTES") return true;
+        if(!d) return false;
+        if(dateFiltre === "AUJOURDHUI") return d === auj;
+        if(dateFiltre === "7J") return d >= limiteJours(7);
+        if(dateFiltre === "30J") return d >= limiteJours(30);
+        return d === dateFiltre;
+    };
     const ordre = document.getElementById("vOrdre").value;
-    const l = dico.items.filter(i => !i.aCompleter && i.mot && i.traduction && (cat === "TOUTES" || i.cat === cat) && (cat === "TOUTES" || sousCat === "TOUTES" || i.sousCat === sousCat));
+    const l = dico.items.filter(i => !i.aCompleter && i.mot && i.traduction && (cat === "TOUTES" || i.cat === cat) && (cat === "TOUTES" || sousCat === "TOUTES" || i.sousCat === sousCat) && (ctx === "TOUS" || (i.contexte || "").trim() === ctx) && okDate((i.dateAjout || "").trim()));
     if(ordre === "alea"){
         for(let k = l.length - 1; k > 0; k--){ const j = Math.floor(Math.random() * (k + 1)); [l[k], l[j]] = [l[j], l[k]]; }
     } else if(ordre === "recent"){
@@ -2091,7 +2154,8 @@ function afficherVoiture(it, etat, phase){
         document.getElementById("vSub").textContent = "";
     } else if(phase === "it"){
         document.getElementById("vMain").textContent = it.mot;
-        document.getElementById("vSub").textContent = it.traduction;
+        const repere = [it.dateAjout, it.contexte ? "📍 " + it.contexte : ""].filter(Boolean).join(" · ");
+        document.getElementById("vSub").textContent = repere ? `${it.traduction} (${repere})` : it.traduction;
     } else if(phase === "phrase_fr"){
         document.getElementById("vMain").textContent = it.mot;
         document.getElementById("vSub").textContent = it.traductionPhrase || "";
@@ -2172,13 +2236,13 @@ function suivantVoiture(){ sauterVoiture(1); }
 function precedentVoiture(){ sauterVoiture(-1); }
 document.getElementById("vSource").addEventListener("change", () => { majSourceVoiture(); memoVoiture(); });
 document.getElementById("vFiche").addEventListener("change", () => { remplirCatsVoiture(); voiture.file = []; voiture.idx = 0; memoVoiture(); });
-["vCat", "vSousCat", "vOrdre", "vPauseRep", "vPauseRepet", "vVitesse", "vMotIt", "vBoucle", "vRappel", "vNote"].forEach(id => {
+["vCat", "vSousCat", "vContexte", "vDate", "vOrdre", "vPauseRep", "vPauseRepet", "vVitesse", "vMotIt", "vBoucle", "vRappel", "vNote"].forEach(id => {
     const el = document.getElementById(id);
     if(!el) return;
     el.addEventListener("change", () => {
         if(id === "vCat") remplirSousCatsVoiture();
         memoVoiture();
-        if(id === "vCat" || id === "vSousCat" || id === "vOrdre"){ voiture.file = []; voiture.idx = 0; }
+        if(id === "vCat" || id === "vSousCat" || id === "vContexte" || id === "vDate" || id === "vOrdre"){ voiture.file = []; voiture.idx = 0; }
     });
 });
 
