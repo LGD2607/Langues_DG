@@ -812,21 +812,46 @@ function extraireObjetJsonDepuisTexte(texteBrut){
     }
 }
 
+const URL_BIONIC_LOCAL = "http://localhost:1234/v1/chat/completions";
+const MODELE_BIONIC_LOCAL = "qwen/qwen3.5-9b";
+
+async function verifierBionicLocalActif(){
+    try {
+        const r = await fetch("http://localhost:1234/v1/models", {
+            signal: AbortSignal.timeout(400)
+        });
+        if(!r.ok) return false;
+        const data = await r.json();
+        return Array.isArray(data?.data) && data.data.length > 0;
+    } catch(_){
+        return false;
+    }
+}
+
 async function appelerUnModele(apiUrl, token, modele, promptComplet){
-    apiUrl = String(apiUrl || "").trim().replace(/^http:\/\//i, "https://").replace(/\/+$/, "");
-    token = String(token || "").replace(/\s+/g, "");
+    const estBionicLocal = (modele === MODELE_BIONIC_LOCAL) || /^http:\/\/(localhost|127\.0\.0\.1):1234/i.test(String(apiUrl || ""));
+    if(estBionicLocal){
+        apiUrl = URL_BIONIC_LOCAL;
+        token = "bionic";
+    } else {
+        apiUrl = String(apiUrl || "").trim().replace(/^http:\/\//i, "https://").replace(/\/+$/, "");
+        token = String(token || "").replace(/\s+/g, "");
+    }
+
     const headers = { "Content-Type": "application/json", "Authorization": `Bearer ${token}` };
     if(apiUrl.includes("openrouter.ai")){
         headers["HTTP-Referer"] = window.location.origin && window.location.origin !== "null" ? window.location.origin : "https://localhost";
         headers["X-Title"] = CFG.nomApp;
     }
 
-    const payant = !estModeleGratuit(modele), urlOr = apiUrl.includes("openrouter.ai");
+    const payant = !estBionicLocal && !estModeleGratuit(modele), urlOr = apiUrl.includes("openrouter.ai");
     if(payant && urlOr){
         const c = lireCoutApi(), plafond = lirePlafondApi();
         if(c.total >= plafond) throw new Error(`plafond de dépense atteint (${fmtCout(c.total)} sur ${plafond} $)`);
         if(usageRun.echecsPayants >= 2) throw new Error("2 échecs payants dans cette série : arrêt pour limiter les frais");
     }
+
+    const contenuPrompt = estBionicLocal ? (promptComplet + "\n/no_think") : promptComplet;
     const essais = !urlOr ? [null] : [{ enabled: false }, { effort: "none", exclude: true }, { effort: "none" }, null];
     let resp, corpsTexte;
     for(const r of essais){
@@ -835,9 +860,9 @@ async function appelerUnModele(apiUrl, token, modele, promptComplet){
             headers,
             body: JSON.stringify({
                 model: modele,
-                messages: [{ role: "user", content: promptComplet }],
+                messages: [{ role: "user", content: contenuPrompt }],
                 temperature: 0.2,
-                max_tokens: payant ? 240 : 260,
+                max_tokens: estBionicLocal ? 450 : (payant ? 240 : 260),
                 ...(r ? { reasoning: r } : {})
             })
         });
@@ -852,7 +877,7 @@ async function appelerUnModele(apiUrl, token, modele, promptComplet){
 
     const data = JSON.parse(corpsTexte);
     if(data?.error) throw new Error(data.error.message || "Erreur JSON API");
-    comptabiliser(modele, data.usage);
+    if(!estBionicLocal) comptabiliser(modele, data.usage);
 
     try {
         const msg = data?.choices?.[0]?.message || {};
@@ -1008,7 +1033,12 @@ async function preremplirFicheAuto(){
     const btnAuto = document.querySelector('[onclick*="preremplirFicheAuto"]');
 
     if(!motSaisi){ if(statut){ statut.style.color = "#b00000"; statut.textContent = "Saisis d'abord un mot."; } inpMot?.focus(); return; }
-    if(!token){ if(statut){ statut.style.color = "#b00000"; statut.textContent = "Renseigne une clé API."; } return; }
+
+    const candidats = await construireCandidatsSelonMode(modelePrincipal);
+    if(!token && !candidats.includes(MODELE_BIONIC_LOCAL)){
+        if(statut){ statut.style.color = "#b00000"; statut.textContent = "Renseigne une clé API (ou lance Bionic en local)."; }
+        return;
+    }
 
     const txtBtnOrig = btnAuto ? btnAuto.textContent : "";
     if(btnAuto){ btnAuto.disabled = true; btnAuto.textContent = "⏳ Génération..."; }
@@ -1018,8 +1048,6 @@ async function preremplirFicheAuto(){
     const dico = obtenirOuCreerDictionnairePerso();
     const listeCats = resumerCategoriesPourPrompt(dico);
     const promptComplet = construirePromptDico(motSaisi, sens, listeCats);
-
-    const candidats = construireCandidatsSelonMode(modelePrincipal);
     usageRun = { jetons: 0, cout: 0, appels: 0, echecsPayants: 0 };
 
     try {
@@ -1056,7 +1084,7 @@ async function preremplirFicheAuto(){
             selCat.value = cat;
             actualiserSelectSousCatFormulaire(sousCat || null);
         }
-        if(modeleUtilise !== modelePrincipal){
+        if(modeleUtilise !== modelePrincipal && modeleUtilise !== MODELE_BIONIC_LOCAL){
             document.getElementById("apiModelInput").value = modeleUtilise;
             synchroniserSelectAvecModele(modeleUtilise);
             sauvegarderConfigApi();
@@ -1301,9 +1329,12 @@ async function completerEnAttente(){
     if(!liste.length){ statutRapide("Rien à compléter.", "#555"); return; }
     const token = document.getElementById("apiTokenInput").value.trim();
     const apiUrl = document.getElementById("apiUrlInput").value.trim();
-    if(!token){ statutRapide("Renseigne d'abord une clé API.", "#b00000"); return; }
+    const candidats = await construireCandidatsSelonMode(modeleActuelSaisi());
+    if(!token && !candidats.includes(MODELE_BIONIC_LOCAL)){
+        statutRapide("Renseigne d'abord une clé API (ou lance Bionic en local).", "#b00000");
+        return;
+    }
     const delaiMs = Number(document.getElementById("apiDelaiFallback")?.value || "1000");
-    const candidats = construireCandidatsSelonMode(modeleActuelSaisi());
     usageRun = { jetons: 0, cout: 0, appels: 0, echecsPayants: 0 };
     let ok = 0, ko = 0, derniereErr = "";
 
@@ -1699,10 +1730,13 @@ ${i.irreguliersConjugaison ? `<div class="cd-note">Irrégulier : ${esc(i.irregul
 async function regenererFicheIa(it, btn){
     const token = document.getElementById("apiTokenInput").value.trim();
     const apiUrl = document.getElementById("apiUrlInput").value.trim();
-    if(!token){ statutRapide("Renseigne d'abord une clé API.", "#b00000"); return; }
+    const candidats = await construireCandidatsSelonMode(modeleActuelSaisi());
+    if(!token && !candidats.includes(MODELE_BIONIC_LOCAL)){
+        statutRapide("Renseigne d'abord une clé API (ou lance Bionic en local).", "#b00000");
+        return;
+    }
     const dico = obtenirOuCreerDictionnairePerso();
     const delaiMs = Number(document.getElementById("apiDelaiFallback")?.value || "1000");
-    const candidats = construireCandidatsSelonMode(modeleActuelSaisi());
     const txtOrig = btn ? btn.textContent : "✨";
     if(btn){ btn.disabled = true; btn.textContent = "⏳"; }
     statutRapide(`Régénération IA : ${it.mot}…`, "#003366");
@@ -2282,14 +2316,22 @@ function comptabiliser(modele, u){
     usageRun.jetons += pj + cj; usageRun.cout += cout; usageRun.appels++;
     majAffichageCout();
 }
-function construireCandidatsSelonMode(modelePrincipal){
-    if(!(document.getElementById("apiUrlInput").value || "").includes("openrouter.ai")) return [modelePrincipal];
+async function construireCandidatsSelonMode(modelePrincipal){
+    const localOk = await verifierBionicLocalActif();
+    const prefixeLocal = localOk ? [MODELE_BIONIC_LOCAL] : [];
+
+    if(!(document.getElementById("apiUrlInput").value || "").includes("openrouter.ai")){
+        return [...prefixeLocal, modelePrincipal].filter((v, i, a) => v && a.indexOf(v) === i);
+    }
     const mode = lireModeApi();
     const gratuits = obtenirListeModelesFree().filter(estModeleGratuit);
     if(estModeleGratuit(modelePrincipal) && !gratuits.includes(modelePrincipal)) gratuits.unshift(modelePrincipal);
     const payant = estModeleGratuit(modelePrincipal) ? [] : [modelePrincipal];
-    if(mode === "payant") return payant;
-    return mode === "gratuit" ? gratuits.slice(0, 8) : [...gratuits.slice(0, 8), ...payant];
+    const distants = (mode === "payant")
+        ? payant
+        : (mode === "gratuit" ? gratuits.slice(0, 8) : [...gratuits.slice(0, 8), ...payant]);
+
+    return [...prefixeLocal, ...distants];
 }
 const LIBELLES_MODE = { gratuit: ["🆓", "Gratuit seulement"], mixte: ["🆓→💲", "Gratuit d'abord, payant en dernier recours"], payant: ["💲", "Payant seulement"] };
 function majAffichageCout(){
@@ -2537,9 +2579,12 @@ async function completerMotsSansPhrase(){
     if(!liste.length){ statutRapide("Tous les mots ont déjà une phrase !", "#0b6e29"); return; }
     const token = document.getElementById("apiTokenInput").value.trim();
     const apiUrl = document.getElementById("apiUrlInput").value.trim();
-    if(!token){ statutRapide("Renseigne d'abord une clé API.", "#b00000"); return; }
+    const candidats = await construireCandidatsSelonMode(modeleActuelSaisi());
+    if(!token && !candidats.includes(MODELE_BIONIC_LOCAL)){
+        statutRapide("Renseigne d'abord une clé API (ou lance Bionic en local).", "#b00000");
+        return;
+    }
     const delaiMs = Number(document.getElementById("apiDelaiFallback")?.value || "1000");
-    const candidats = construireCandidatsSelonMode(modeleActuelSaisi());
     usageRun = { jetons: 0, cout: 0, appels: 0, echecsPayants: 0 };
     let ok = 0, ko = 0, derniereErr = "";
 
