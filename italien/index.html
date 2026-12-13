@@ -418,6 +418,16 @@ body:is(.vue-dico,.vue-voiture) :is(#coursBox,.nav-bar,.fiche-meta,#fiche-meta,.
 
 <div class="barre-rapide">
     <input id="rapideMot" placeholder="Mot entendu ou à retenir…" autocomplete="off" autocapitalize="none" autocorrect="off">
+    <select id="rapideContexte" onchange="onChangementRapideContexte()" title="Contexte de rencontre du mot" style="max-width:145px;">
+        <option value="">📍 Contexte…</option>
+        <option value="Cours d'italien">🎓 Cours</option>
+        <option value="Conversation">💬 Conversation</option>
+        <option value="Film / Série">🎬 Film / Série</option>
+        <option value="Lecture / Article">📖 Lecture</option>
+        <option value="Discussion">🗣️ Discussion</option>
+        <option value="Voyage">✈️ Voyage</option>
+        <option value="__AUTRE__">✏️ Autre…</option>
+    </select>
     <button type="button" onclick="ajoutRapide()" title="Noter le mot">＋<span class="lib"> Noter</span></button>
     <button type="button" onclick="completerEnAttente()" title="Compléter les mots en attente">✨<span class="lib"> Compléter</span> (<span id="nbAttente">0</span>)</button>
     <span id="statutRapide" style="font-size:13px;"></span>
@@ -550,6 +560,18 @@ body:is(.vue-dico,.vue-voiture) :is(#coursBox,.nav-bar,.fiche-meta,#fiche-meta,.
         <div class="form-champ">
             <label for="dicoDateAjout"><b>Date d'ajout</b></label>
             <input type="date" id="dicoDateAjout">
+        </div>
+        <div class="form-champ">
+            <label for="dicoContexte"><b>Contexte d'apprentissage</b></label>
+            <input type="text" id="dicoContexte" list="listeContextesDico" placeholder="Ex : Cours d'italien, Film, Discussion…">
+            <datalist id="listeContextesDico">
+                <option value="Cours d'italien">
+                <option value="Conversation">
+                <option value="Film / Série">
+                <option value="Lecture / Article">
+                <option value="Discussion">
+                <option value="Voyage">
+            </datalist>
         </div>
         <div class="form-champ">
             <label for="dicoAccords"><b>Accords</b></label>

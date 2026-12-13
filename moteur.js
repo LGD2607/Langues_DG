@@ -53,6 +53,48 @@ let sensCourant = "FR_IT";
 let bonnes = 0;
 let total = 0;
 
+
+const CLE_CTX_SESSION = CFG.prefixeLangue + "contexte_actif";
+function obtenirContexteActif(){
+    const inp = document.getElementById("dicoContexte");
+    if(inp && inp.value.trim()) return inp.value.trim();
+    const sel = document.getElementById("rapideContexte");
+    if(sel && sel.value && sel.value !== "__AUTRE__") return sel.value.trim();
+    try { return sessionStorage.getItem(CLE_CTX_SESSION) || ""; } catch(e){ return ""; }
+}
+function memoriserContexteActif(val){
+    const v = String(val || "").trim();
+    try { sessionStorage.setItem(CLE_CTX_SESSION, v); } catch(e){}
+    const inp = document.getElementById("dicoContexte");
+    if(inp && inp.value !== v) inp.value = v;
+    const sel = document.getElementById("rapideContexte");
+    if(sel){
+        const opt = Array.from(sel.options).find(o => o.value === v);
+        if(opt) sel.value = v;
+        else if(v){
+            let custom = sel.querySelector('option[data-custom="1"]');
+            if(!custom){
+                custom = document.createElement("option");
+                custom.dataset.custom = "1";
+                sel.insertBefore(custom, sel.querySelector('option[value="__AUTRE__"]'));
+            }
+            custom.value = v;
+            custom.textContent = "📍 " + v;
+            sel.value = v;
+        } else sel.value = "";
+    }
+}
+function onChangementRapideContexte(){
+    const sel = document.getElementById("rapideContexte");
+    if(!sel) return;
+    if(sel.value === "__AUTRE__"){
+        const saisie = prompt("Précise le contexte (ex : Film avec Marco, Cours du mardi, Café…) :", obtenirContexteActif());
+        memoriserContexteActif(saisie || "");
+    } else {
+        memoriserContexteActif(sel.value);
+    }
+}
+
 const elDateAjout = document.getElementById("dicoDateAjout");
 if(elDateAjout) elDateAjout.value = new Date().toISOString().slice(0, 10);
 
@@ -168,6 +210,7 @@ function normaliserFicheJson(raw){
             irreguliersConjugaison: it.irreguliersConjugaison || "",
             note: it.note || "",
             dateAjout: it.dateAjout || "",
+            contexte: it.contexte || "",
             aCompleter: Boolean(it.aCompleter),
             exercice: estEx,
             maj: Number(it.maj) || 0
@@ -555,6 +598,7 @@ function verifier(){
     const extra = [
         courant.phrase ? `Exemple : <i>${courant.phrase}</i>` : "",
         courant.accords ? `Accords : ${courant.accords}` : "",
+        (courant.dateAjout || courant.contexte) ? `Contexte : ${[courant.dateAjout, courant.contexte].filter(Boolean).join(" · ")}` : "",
         courant.note ? `Note : ${courant.note}` : ""
     ].filter(Boolean).join("<br>");
 
@@ -1217,8 +1261,10 @@ function ajouterEntreeDictionnaire(){
         irreguliersConjugaison: document.getElementById("dicoIrregConj").value.trim(),
         note: document.getElementById("dicoNote").value.trim(),
         dateAjout: document.getElementById("dicoDateAjout").value || new Date().toISOString().slice(0, 10),
+        contexte: (document.getElementById("dicoContexte")?.value || obtenirContexteActif()).trim(),
         maj: Date.now()
     });
+    memoriserContexteActif(document.getElementById("dicoContexte")?.value || obtenirContexteActif());
     sauverLocal();
 
     document.getElementById("msgAjoutDico").textContent = `Ajouté : ${mot} ↔ ${traduction}`;
@@ -1257,7 +1303,7 @@ function fusionnerItemsDico(existants, entrants){
             const ancien = res[k], ma = ancien.maj || 0, mb = e.maj || 0;
             const gagnant = (mb > ma || (mb === ma && ancien.aCompleter && !e.aCompleter)) ? e : ancien;
             const perdant = gagnant === e ? ancien : e;
-            ["phrase", "traductionPhrase", "accords", "variantesIt", "variantesFr", "dateAjout", "irreguliersConjugaison"].forEach(f => {
+            ["phrase", "traductionPhrase", "accords", "variantesIt", "variantesFr", "dateAjout", "contexte", "irreguliersConjugaison"].forEach(f => {
                 const v = gagnant[f], w = perdant[f];
                 const vide = x => x == null || x === "" || (Array.isArray(x) && !x.length);
                 if(vide(v) && !vide(w)) gagnant[f] = w;
@@ -1315,7 +1361,7 @@ function ajoutRapide(){
         id: "voc_" + Date.now(), cat: dico.categories[0].valeur, sousCat: "",
         mot: txt, traduction: "", depart: "", solution: "", phrase: "", traductionPhrase: "",
         accords: "", irreguliersConjugaison: "", note: "", variantesFr: [], variantesIt: [],
-        dateAjout: new Date().toISOString().slice(0, 10), aCompleter: true, maj: Date.now()
+        dateAjout: new Date().toISOString().slice(0, 10), contexte: obtenirContexteActif(), aCompleter: true, maj: Date.now()
     });
     inp.value = "";
     sauverLocal();
@@ -1623,7 +1669,7 @@ document.getElementById("panneauDoublons").addEventListener("click", e => {
         const uniq = l => [...new Set(l.filter(Boolean))];
         garde.variantesIt = uniq([...mots, ...mots.map(articleRetire), ...(sg.variantesIt || []), ...(pl.variantesIt || [])]);
         garde.variantesFr = uniq([...trads, ...trads.map(articleRetire), ...(sg.variantesFr || []), ...(pl.variantesFr || [])]);
-        ["phrase", "traductionPhrase", "accords", "dateAjout"].forEach(f => { if(!garde[f] && autre[f]) garde[f] = autre[f]; });
+        ["phrase", "traductionPhrase", "accords", "dateAjout", "contexte"].forEach(f => { if(!garde[f] && autre[f]) garde[f] = autre[f]; });
         if(garde.depart) garde.depart = garde.traduction;
         if(garde.solution) garde.solution = garde.mot;
         dico.items = dico.items.filter(i => i.id !== autre.id); sup[autre.id] = Date.now();
@@ -1634,7 +1680,7 @@ document.getElementById("panneauDoublons").addEventListener("click", e => {
         const garde = dico.items.find(i => i.id === id);
         const sup = lireSupprimes();
         g.items.filter(i => i.id !== id).forEach(o => {
-            ["phrase", "traductionPhrase", "accords", "irreguliersConjugaison", "dateAjout"].forEach(f => { if(!garde[f] && o[f]) garde[f] = o[f]; });
+            ["phrase", "traductionPhrase", "accords", "irreguliersConjugaison", "dateAjout", "contexte"].forEach(f => { if(!garde[f] && o[f]) garde[f] = o[f]; });
             ["variantesIt", "variantesFr"].forEach(f => { garde[f] = [...new Set([...(garde[f] || []), ...(o[f] || [])])]; });
             dico.items = dico.items.filter(i => i.id !== o.id); sup[o.id] = Date.now();
         });
@@ -1682,7 +1728,7 @@ function rendreDico(){
         if(cat !== "TOUTES" && i.cat !== cat) return false;
         if(tri === "sans_phrase" && String(i.phrase || "").trim() && String(i.traductionPhrase || "").trim()) return false;
         if(!q) return true;
-        const h = normaliser([i.mot, i.traduction, i.phrase, i.traductionPhrase, i.accords, i.irreguliersConjugaison, i.note].join(" "));
+        const h = normaliser([i.mot, i.traduction, i.phrase, i.traductionPhrase, i.accords, i.irreguliersConjugaison, i.contexte, i.note].join(" "));
         return h.includes(q) || (q2 && h.includes(q2));
     });
     const attente = items.filter(i => i.aCompleter);
@@ -1710,13 +1756,14 @@ function rendreDico(){
 <input data-f="phrase" value="${esc(i.phrase)}" placeholder="Phrase d'exemple">
 <input data-f="traductionPhrase" value="${esc(i.traductionPhrase)}" placeholder="Traduction de la phrase">
 <input data-f="irreguliersConjugaison" value="${esc(i.irreguliersConjugaison || "")}" placeholder="Irréguliers / Conjugaison / Auxiliaire">
+<input data-f="contexte" value="${esc(i.contexte || "")}" placeholder="Contexte (ex : Cours, Film, Discussion…)">
 <input data-f="note" value="${esc(i.note)}" placeholder="Note">
 <button type="button" data-action="save">✔ Enregistrer</button> <button type="button" data-action="cancel">Annuler</button></div>`;
         const actions = `<span class="cd-actions"><button type="button" data-action="regen" title="Régénérer par IA">✨</button> <button type="button" data-action="edit" title="Modifier">✏️</button> <button type="button" data-action="del" title="Supprimer">🗑</button></span>`;
-        if(enAttente) return `<div class="carte-dico cd-attente" data-id="${esc(i.id)}"><div class="cd-it">${esc(i.mot)} ${actions}</div><div class="cd-meta">À compléter · noté le ${esc(i.dateAjout || "?")}</div></div>`;
+        if(enAttente) return `<div class="carte-dico cd-attente" data-id="${esc(i.id)}"><div class="cd-it">${esc(i.mot)} ${actions}</div><div class="cd-meta">À compléter · noté le ${esc(i.dateAjout || "?")}${i.contexte ? " · 📍 " + esc(i.contexte) : ""}</div></div>`;
         return `<div class="carte-dico" data-id="${esc(i.id)}"><div class="cd-it">${esc(i.mot)} <button type="button" data-parler="mot">🔊</button> ${actions}</div>
 <div class="cd-fr">${esc(i.traduction)}</div>
-<div class="cd-meta"><select data-cat="1">${optsCat(i.cat)}</select> <select data-souscat="1">${optsSousCat(i.cat, i.sousCat)}</select>${i.dateAjout ? " · " + esc(i.dateAjout) : ""}${i.accords ? " · " + esc(i.accords) : ""}</div>
+<div class="cd-meta"><select data-cat="1">${optsCat(i.cat)}</select> <select data-souscat="1">${optsSousCat(i.cat, i.sousCat)}</select>${i.dateAjout ? " · " + esc(i.dateAjout) : ""}${i.contexte ? " · 📍 " + esc(i.contexte) : ""}${i.accords ? " · " + esc(i.accords) : ""}</div>
 ${i.phrase ? `<div class="cd-phrase">${esc(i.phrase)} <button type="button" data-parler="phrase">🔊</button>${i.traductionPhrase ? `<br><span style="font-style:normal;color:#555;">${esc(i.traductionPhrase)}</span>` : ""}</div>` : ""}
 ${i.irreguliersConjugaison ? `<div class="cd-note">Irrégulier : ${esc(i.irreguliersConjugaison)}</div>` : ""}${i.note ? `<div class="cd-note">${esc(i.note)}</div>` : ""}</div>`;
     };
@@ -2440,6 +2487,7 @@ async function chargerCategoriesCommunes(){
 
 chargerConfigApi();
 initialiserApplication();
+memoriserContexteActif(obtenirContexteActif());
 chargerCategoriesCommunes().then(() => { peuplerSelectFiches(); changerFiche(); });
 chargerJsonDepuisGitHub().then(() => { chargerLocal(); return chargerCategoriesCommunes(); }).then(() => { majBadgeRapide(); peuplerSelectFiches(); changerFiche(); syncGist(); }).catch(() => { syncGist(); });
 if("serviceWorker" in navigator && location.protocol.startsWith("http")) navigator.serviceWorker.register(CFG.cheminSW).catch(() => {});
@@ -2633,6 +2681,9 @@ function basculerApercuTraduction(){
     }
     if(courant.phrase && courant.phrase !== attendu){
         html += `<div style="font-size:13px; color:#333; margin-top:4px;"><b>Exemple :</b> <i>${esc(courant.phrase)}</i>${courant.traductionPhrase ? " — " + esc(courant.traductionPhrase) : ""}</div>`;
+    }
+    if(courant.dateAjout || courant.contexte){
+        html += `<div style="font-size:13px; color:#555; margin-top:4px;"><b>Contexte :</b> ${esc([courant.dateAjout, courant.contexte].filter(Boolean).join(" · "))}</div>`;
     }
     if(courant.note){
         html += `<div style="font-size:13px; color:#555; margin-top:4px;"><b>Note :</b> ${esc(courant.note)}</div>`;
