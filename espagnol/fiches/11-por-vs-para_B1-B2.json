@@ -1,0 +1,94 @@
+{
+  "id": "es_por_vs_para_B1_B2",
+  "activite": "grammaire",
+  "niveau": "B1-B2",
+  "theme": "Por vs Para",
+  "themeOrdre": 11,
+  "ordre": 1,
+  "titre": "Maîtriser la différence entre por et para",
+  "description": "Cause, passage, échange, durée (por) contre but, destinataire, destination, échéance (para).",
+  "consigne": "Réponds en espagnol.",
+  "placeholder": "Écris la réponse en espagnol...",
+  "cours": {
+    "titre": "Cours : por vs para",
+    "sections": [
+      {
+        "titre": "Comparaison directe",
+        "tableau": {
+          "entetes": [
+            "por (cause / passage / échange)",
+            "para (but / direction / échéance)"
+          ],
+          "lignes": [
+            [
+              "Cause / raison : *por la lluvia*",
+              "But / objectif : *para aprender*"
+            ],
+            [
+              "À travers / par : *por el parque*",
+              "Destination : *salgo para Madrid*"
+            ],
+            [
+              "Échange / prix : *por 20 euros*",
+              "Destinataire : *es para ti*"
+            ],
+            [
+              "Durée / moment : *por la mañana*",
+              "Échéance / date limite : *para el lunes*"
+            ]
+          ]
+        }
+      }
+    ]
+  },
+  "categories": [
+    {
+      "valeur": "por_para",
+      "label": "Choix por / para",
+      "rappel": "**por** = cause, échange, passage, durée · **para** = but, destinataire, destination, échéance.",
+      "rappelOral": "Por pour la cause, l'échange et le passage. Para pour le but, le destinataire et la date limite."
+    }
+  ],
+  "items": [
+    {
+      "depart": "Este regalo es … ti.",
+      "solution": "Este regalo es para ti.",
+      "cat": "por_para",
+      "cible": "Complète avec por ou para :",
+      "langueDepart": "es",
+      "note": "Destinataire → para."
+    },
+    {
+      "depart": "Gracias … tu ayuda.",
+      "solution": "Gracias por tu ayuda.",
+      "cat": "por_para",
+      "cible": "Complète avec por ou para :",
+      "langueDepart": "es",
+      "note": "Cause / motif de remerciement → por."
+    },
+    {
+      "depart": "Estudio español … trabajar en España.",
+      "solution": "Estudio español para trabajar en España.",
+      "cat": "por_para",
+      "cible": "Complète avec por ou para :",
+      "langueDepart": "es",
+      "note": "But → para."
+    },
+    {
+      "depart": "El informe es … el lunes.",
+      "solution": "El informe es para el lunes.",
+      "cat": "por_para",
+      "cible": "Complète avec por ou para :",
+      "langueDepart": "es",
+      "note": "Date limite / échéance → para."
+    },
+    {
+      "depart": "Paseamos … el centro.",
+      "solution": "Paseamos por el centro.",
+      "cat": "por_para",
+      "cible": "Complète avec por ou para :",
+      "langueDepart": "es",
+      "note": "Lieu de passage → por."
+    }
+  ]
+}

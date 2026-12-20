@@ -1,0 +1,77 @@
+{
+  "id": "es_hypotheses_subj_imp_B2",
+  "activite": "grammaire",
+  "niveau": "B2",
+  "theme": "Hypothèses et subjonctif imparfait",
+  "themeOrdre": 12,
+  "ordre": 1,
+  "titre": "Le subjonctif imparfait et les phrases hypothétiques (si)",
+  "description": "Formation du subjuntivo imperfecto (-ra / -se) à partir de ellos au passé simple et les 3 types d'hypothèses avec si.",
+  "consigne": "Réponds en espagnol.",
+  "placeholder": "Écris la réponse en espagnol...",
+  "cours": {
+    "titre": "Cours : subjonctif imparfait et hypothèses",
+    "sections": [
+      {
+        "titre": "Formation du subjonctif imparfait",
+        "points": [
+          "Prendre la **3e personne du pluriel du pretérito indefinido** (*tuvie-ron, fue-ron, hicie-ron*), enlever **-ron** et ajouter **-ra, -ras, -ra, -ramos, -rais, -ran** (*tuviera, fuera, hiciera*)."
+        ]
+      },
+      {
+        "titre": "Les 3 types d'hypothèses avec si",
+        "points": [
+          "**1er type (réel)** : *Si tengo tiempo, voy / iré.* (jamais de futur après *si* !).",
+          "**2e type (irréel présent)** : *Si **tuviera** tiempo, **iría**.* (subjonctif imparfait + conditionnel présent).",
+          "**3e type (irréel passé)** : *Si **hubiera tenido** tiempo, **habría ido**.* (subjonctif plus-que-parfait + conditionnel passé)."
+        ]
+      }
+    ]
+  },
+  "categories": [
+    {
+      "valeur": "hyp2",
+      "label": "Hypothèse 2e type",
+      "rappel": "Si + **subjuntivo imperfecto (-ra)** → **condicional simple (-ía)**.",
+      "rappelOral": "Si plus subjonctif imparfait en ra, suivi du conditionnel présent."
+    },
+    {
+      "valeur": "hyp3",
+      "label": "Hypothèse 3e type",
+      "rappel": "Si + **hubiera + participe** → **habría + participe**.",
+      "rappelOral": "Irréel du passé : si hubiera plus participe, habría plus participe."
+    }
+  ],
+  "items": [
+    {
+      "depart": "Si yo (tener) más dinero, viajaría mucho.",
+      "solution": "Si yo tuviera más dinero, viajaría mucho.",
+      "cat": "hyp2",
+      "variantes": [
+        "Si tuviera más dinero, viajaría mucho."
+      ],
+      "cible": "Complète l'hypothèse du 2e type :",
+      "langueDepart": "es",
+      "note": "tuvieron → tuviera."
+    },
+    {
+      "depart": "Si (ser - yo) tú, aceptaría.",
+      "solution": "Si yo fuera tú, aceptaría.",
+      "cat": "hyp2",
+      "variantes": [
+        "Si fuera tú, aceptaría."
+      ],
+      "cible": "Complète l'hypothèse du 2e type :",
+      "langueDepart": "es",
+      "note": "fueron → fuera."
+    },
+    {
+      "depart": "Si lo (saber - yo) antes, no (ir - yo).",
+      "solution": "Si lo hubiera sabido antes, no habría ido.",
+      "cat": "hyp3",
+      "cible": "Complète l'hypothèse du 3e type :",
+      "langueDepart": "es",
+      "note": "hubiera sabido → habría ido."
+    }
+  ]
+}

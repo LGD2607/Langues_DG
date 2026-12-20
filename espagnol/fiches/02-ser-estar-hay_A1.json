@@ -1,0 +1,154 @@
+{
+  "id": "es_ser_estar_hay_A1",
+  "activite": "grammaire",
+  "niveau": "A1",
+  "theme": "Verbes essentiels : ser, estar et hay",
+  "themeOrdre": 2,
+  "ordre": 1,
+  "titre": "Distinguer ser, estar et hay",
+  "description": "Conjugaison au présent de ser et estar, emplois essentiels (identité, origine, lieu, état) et présentation avec hay.",
+  "consigne": "Réponds en espagnol.",
+  "placeholder": "Écris la réponse en espagnol...",
+  "cours": {
+    "titre": "Cours : ser, estar et hay",
+    "sections": [
+      {
+        "titre": "Conjugaison au présent",
+        "tableau": {
+          "entetes": [
+            "Personne",
+            "ser",
+            "estar"
+          ],
+          "lignes": [
+            [
+              "yo",
+              "soy",
+              "estoy"
+            ],
+            [
+              "tú",
+              "eres",
+              "estás"
+            ],
+            [
+              "él / ella / usted",
+              "es",
+              "está"
+            ],
+            [
+              "nosotros/as",
+              "somos",
+              "estamos"
+            ],
+            [
+              "vosotros/as",
+              "sois",
+              "estáis"
+            ],
+            [
+              "ellos / ellas / ustedes",
+              "son",
+              "están"
+            ]
+          ]
+        }
+      },
+      {
+        "titre": "Quand utiliser ser, estar ou hay ?",
+        "points": [
+          "**ser** : identité, profession, nationalité, caractéristique durable, heure, date, origine (*Soy francés*, *Es médico*, *Son las cinco*).",
+          "**estar** : localisation précise (*Madrid está en España*), état temporaire ou humeur (*Estoy cansado*), action en cours (*Estoy comiendo*).",
+          "**hay** (« il y a », invariable) : existence de quelque chose de non défini (*Hay un parque aquí*)."
+        ]
+      }
+    ]
+  },
+  "categories": [
+    {
+      "valeur": "ser",
+      "label": "SER (identité, origine, heure)",
+      "rappel": "Identité, nationalité, profession, heure, caractéristique essentielle.",
+      "rappelOral": "Utilise ser pour l'identité, l'origine, la profession et l'heure."
+    },
+    {
+      "valeur": "estar",
+      "label": "ESTAR (lieu, état)",
+      "rappel": "Localisation dans l'espace, état passager, humeur, gérondif.",
+      "rappelOral": "Utilise estar pour situer dans l'espace et décrire un état temporaire."
+    },
+    {
+      "valeur": "hay",
+      "label": "HAY (il y a)",
+      "rappel": "**hay** + article indéfini / nombre / nom sans article.",
+      "rappelOral": "Utilise hay pour dire il y a devant un élément indéfini."
+    }
+  ],
+  "items": [
+    {
+      "depart": "Yo … (ser/estar) de Francia.",
+      "solution": "Yo soy de Francia.",
+      "cat": "ser",
+      "variantes": [
+        "Soy de Francia."
+      ],
+      "cible": "Complète avec ser ou estar :",
+      "langueDepart": "es",
+      "note": "Origine → ser."
+    },
+    {
+      "depart": "Nosotros … (ser/estar) en casa.",
+      "solution": "Nosotros estamos en casa.",
+      "cat": "estar",
+      "variantes": [
+        "Estamos en casa."
+      ],
+      "cible": "Complète avec ser ou estar :",
+      "langueDepart": "es",
+      "note": "Lieu → estar."
+    },
+    {
+      "depart": "¿Dónde … (ser/estar) el baño?",
+      "solution": "¿Dónde está el baño?",
+      "cat": "estar",
+      "cible": "Complète avec ser ou estar :",
+      "langueDepart": "es",
+      "note": "Localisation → está."
+    },
+    {
+      "depart": "Hoy … (ser/estar) muy cansado.",
+      "solution": "Hoy estoy muy cansado.",
+      "cat": "estar",
+      "variantes": [
+        "Hoy estoy muy cansada."
+      ],
+      "cible": "Complète avec ser ou estar :",
+      "langueDepart": "es",
+      "note": "État temporaire → estoy."
+    },
+    {
+      "depart": "Mi madre … (ser/estar) médica.",
+      "solution": "Mi madre es médica.",
+      "cat": "ser",
+      "cible": "Complète avec ser ou estar :",
+      "langueDepart": "es",
+      "note": "Profession → es."
+    },
+    {
+      "depart": "Il y a beaucoup de gens ici. (traduire)",
+      "solution": "Hay mucha gente aquí.",
+      "cat": "hay",
+      "cible": "Traduis en espagnol :",
+      "langueDepart": "fr",
+      "note": "Existence indéfinie → hay (gente est singulier)."
+    },
+    {
+      "depart": "Il est trois heures. (traduire)",
+      "solution": "Son las tres.",
+      "cat": "ser",
+      "cible": "Traduis en espagnol :",
+      "langueDepart": "fr",
+      "note": "Heure → son las..."
+    }
+  ]
+}

@@ -1,0 +1,88 @@
+{
+  "id": "es_prep_poss_dem_A1",
+  "activite": "grammaire",
+  "niveau": "A1",
+  "theme": "Prépositions, possessifs et démonstratifs",
+  "themeOrdre": 4,
+  "ordre": 1,
+  "titre": "Prépositions de base, possessifs et démonstratifs",
+  "description": "Prépositions a (y compris le 'a' personnel), en, de, con ; adjectifs possessifs (mi, tu, su, nuestro) et démonstratifs (este, ese, aquel).",
+  "consigne": "Réponds en espagnol.",
+  "placeholder": "Écris la réponse en espagnol...",
+  "cours": {
+    "titre": "Cours : prépositions, possessifs et démonstratifs",
+    "sections": [
+      {
+        "titre": "Le 'a' personnel et les prépositions de lieu",
+        "points": [
+          "**a personal** : obligatoire devant un COD **personne** (*Veo **a** María*, *Conozco **a** tu padre*).",
+          "**en** = dans / en / sur (*Estoy en casa*, *Vivo en España*).",
+          "**a** = direction / mouvement (*Voy a Sevilla*)."
+        ]
+      },
+      {
+        "titre": "Possessifs et démonstratifs",
+        "points": [
+          "Possessifs antéposés : **mi/mis, tu/tus, su/sus, nuestro/a/os/as, vuestro/a/os/as, su/sus** (jamais d'article devant : *mi casa*).",
+          "Démonstratifs : **este** (proche de moi), **ese** (proche de toi), **aquel** (loin de nous)."
+        ]
+      }
+    ]
+  },
+  "categories": [
+    {
+      "valeur": "prepositions",
+      "label": "Prépositions (a, en, de)",
+      "rappel": "**a** devant un COD personne (*Veo a Juan*), **en** pour lieu sans mouvement.",
+      "rappelOral": "N'oublie pas le a personnel devant un complément d'objet direct humain."
+    },
+    {
+      "valeur": "poss_dem",
+      "label": "Possessifs et démonstratifs",
+      "rappel": "mi/tu/su (sans article) · este (ici), ese (là), aquel (là-bas).",
+      "rappelOral": "Este pour ce qui est proche, ese à distance moyenne, aquel pour ce qui est loin."
+    }
+  ],
+  "items": [
+    {
+      "depart": "Veo … María en la calle.",
+      "solution": "Veo a María en la calle.",
+      "cat": "prepositions",
+      "cible": "Complète avec la préposition :",
+      "langueDepart": "es",
+      "note": "COD personne → a personnel."
+    },
+    {
+      "depart": "Vivo … Madrid desde hace dos años.",
+      "solution": "Vivo en Madrid desde hace dos años.",
+      "cat": "prepositions",
+      "cible": "Complète avec la préposition :",
+      "langueDepart": "es",
+      "note": "Ville sans mouvement → en."
+    },
+    {
+      "depart": "Mañana vamos … Barcelona.",
+      "solution": "Mañana vamos a Barcelona.",
+      "cat": "prepositions",
+      "cible": "Complète avec la préposition :",
+      "langueDepart": "es",
+      "note": "Mouvement / destination → a."
+    },
+    {
+      "depart": "Nos amis sont ici. (traduire)",
+      "solution": "Nuestros amigos están aquí.",
+      "cat": "poss_dem",
+      "cible": "Traduis en espagnol :",
+      "langueDepart": "fr",
+      "note": "nuestro s'accorde en genre et en nombre."
+    },
+    {
+      "depart": "Ce livre-ci est intéressant. (traduire)",
+      "solution": "Este libro es interesante.",
+      "cat": "poss_dem",
+      "cible": "Traduis en espagnol :",
+      "langueDepart": "fr",
+      "note": "Proximité → este."
+    }
+  ]
+}

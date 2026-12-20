@@ -1,0 +1,134 @@
+{
+  "id": "es_articles_noms_accords_A1",
+  "activite": "grammaire",
+  "niveau": "A1",
+  "theme": "Bases : articles, noms et accords",
+  "themeOrdre": 1,
+  "ordre": 1,
+  "titre": "Les articles, le genre, le nombre et les accords",
+  "description": "Articles définis (el, la, los, las), indéfinis (un, una, unos, unas), genre des noms, pluriel et accord des adjectifs.",
+  "consigne": "Réponds en espagnol.",
+  "placeholder": "Écris la réponse en espagnol...",
+  "cours": {
+    "titre": "Cours : articles, noms et accords en espagnol",
+    "sections": [
+      {
+        "titre": "Articles définis et indéfinis",
+        "tableau": {
+          "entetes": [
+            "",
+            "Masculin sg.",
+            "Féminin sg.",
+            "Masculin pl.",
+            "Féminin pl."
+          ],
+          "lignes": [
+            [
+              "Définis",
+              "el",
+              "la",
+              "los",
+              "las"
+            ],
+            [
+              "Indéfinis",
+              "un",
+              "una",
+              "unos",
+              "unas"
+            ]
+          ]
+        },
+        "astuce": "Contractions obligatoires : **a + el = al** et **de + el = del**."
+      },
+      {
+        "titre": "Genre et pluriel",
+        "points": [
+          "Généralement : **-o** = masculin (*el libro*), **-a** = féminin (*la casa*).",
+          "Exceptions fréquentes : *el día, el mapa, el problema, el agua* (féminin mais article **el** au singulier : *las aguas*), *la mano, la foto, la moto*.",
+          "Pluriel : voyelle → **+s** (*casas*) ; consonne → **+es** (*ciudad → ciudades*) ; **-z** → **-ces** (*lápiz → lápices*)."
+        ]
+      }
+    ]
+  },
+  "categories": [
+    {
+      "valeur": "articles",
+      "label": "Articles définis / indéfinis",
+      "rappel": "el / la / los / las · un / una / unos / unas. Contractions : **al, del**.",
+      "rappelOral": "Articles définis : el, la, los, las. Contractions obligatoires : al et del."
+    },
+    {
+      "valeur": "pluriel",
+      "label": "Pluriels et accords",
+      "rappel": "Voyelle + **s**, consonne + **es**, **-z → -ces**.",
+      "rappelOral": "Au pluriel, ajoute s après voyelle, es après consonne, et z devient ces."
+    }
+  ],
+  "items": [
+    {
+      "depart": "… (le) libro y … (la) mesa.",
+      "solution": "El libro y la mesa.",
+      "cat": "articles",
+      "cible": "Complète avec les articles définis :",
+      "langueDepart": "es",
+      "note": "libro (m.) → el ; mesa (f.) → la."
+    },
+    {
+      "depart": "Voy … (à le) cine con un amigo.",
+      "solution": "Voy al cine con un amigo.",
+      "cat": "articles",
+      "cible": "Complète avec la contraction :",
+      "langueDepart": "es",
+      "note": "a + el = al."
+    },
+    {
+      "depart": "El color … (de le) cielo es azul.",
+      "solution": "El color del cielo es azul.",
+      "cat": "articles",
+      "cible": "Complète avec la contraction :",
+      "langueDepart": "es",
+      "note": "de + el = del."
+    },
+    {
+      "depart": "El problema (pluriel)",
+      "solution": "Los problemas",
+      "cat": "pluriel",
+      "cible": "Mets au pluriel :",
+      "langueDepart": "es",
+      "note": "problema est masculin en -a : los problemas."
+    },
+    {
+      "depart": "La ciudad grande (pluriel)",
+      "solution": "Las ciudades grandes",
+      "cat": "pluriel",
+      "cible": "Mets au pluriel :",
+      "langueDepart": "es",
+      "note": "ciudad → ciudades."
+    },
+    {
+      "depart": "El lápiz azul (pluriel)",
+      "solution": "Los lápices azules",
+      "cat": "pluriel",
+      "cible": "Mets au pluriel :",
+      "langueDepart": "es",
+      "note": "lápiz (-z) → lápices."
+    },
+    {
+      "depart": "La mano derecha (pluriel)",
+      "solution": "Las manos derechas",
+      "cat": "pluriel",
+      "cible": "Mets au pluriel :",
+      "langueDepart": "es",
+      "note": "mano est féminin : las manos derechas."
+    },
+    {
+      "depart": "Les maisons blanches (traduire)",
+      "solution": "Las casas blancas",
+      "cat": "pluriel",
+      "cible": "Traduis en espagnol :",
+      "langueDepart": "fr",
+      "note": "Accord au féminin pluriel."
+    }
+  ]
+}

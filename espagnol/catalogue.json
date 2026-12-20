@@ -1,4 +1,77 @@
 {
   "langue": "es",
-  "fiches": []
+  "fiches": [
+    {
+      "id": "es_articles_noms_accords_A1",
+      "niveau": "A1",
+      "titre": "Les articles, le genre, le nombre et les accords",
+      "fichier": "espagnol/fiches/01-articles-noms-accords_A1.json"
+    },
+    {
+      "id": "es_ser_estar_hay_A1",
+      "niveau": "A1",
+      "titre": "Distinguer ser, estar et hay",
+      "fichier": "espagnol/fiches/02-ser-estar-hay_A1.json"
+    },
+    {
+      "id": "es_present_reguliers_irreguliers_A1",
+      "niveau": "A1",
+      "titre": "Le présent : réguliers (-ar, -er, -ir), diphtongues et irréguliers",
+      "fichier": "espagnol/fiches/03-present-reguliers-irreguliers_A1.json"
+    },
+    {
+      "id": "es_prep_poss_dem_A1",
+      "niveau": "A1",
+      "titre": "Prépositions de base, possessifs et démonstratifs",
+      "fichier": "espagnol/fiches/04-prepositions-possessifs-demonstratifs_A1.json"
+    },
+    {
+      "id": "es_preterito_indefinido_A2",
+      "niveau": "A2",
+      "titre": "Le passé simple (pretérito indefinido)",
+      "fichier": "espagnol/fiches/05-preterito-indefinido_A2.json"
+    },
+    {
+      "id": "es_imperfecto_vs_indefinido_A2",
+      "niveau": "A2",
+      "titre": "L'imparfait et l'opposition imperfecto / indefinido",
+      "fichier": "espagnol/fiches/06-imperfecto-vs-indefinido_A2.json"
+    },
+    {
+      "id": "es_gustar_pronoms_A2",
+      "niveau": "A2",
+      "titre": "Gustar et les pronoms compléments (COD / COI / se lo)",
+      "fichier": "espagnol/fiches/07-gustar-pronoms-directs-indirects_A2.json"
+    },
+    {
+      "id": "es_futur_conditionnel_A2",
+      "niveau": "A2",
+      "titre": "Le futur simple et le conditionnel présent",
+      "fichier": "espagnol/fiches/08-futur-conditionnel_A2.json"
+    },
+    {
+      "id": "es_imperatif_complet_A2_B1",
+      "niveau": "A2-B1",
+      "titre": "L'impératif affirmatif, négatif et les pronoms",
+      "fichier": "espagnol/fiches/09-imperatif-complet_A2-B1.json"
+    },
+    {
+      "id": "es_subjonctif_present_B1",
+      "niveau": "B1",
+      "titre": "Le subjonctif présent (presente de subjuntivo)",
+      "fichier": "espagnol/fiches/10-subjonctif-present_B1.json"
+    },
+    {
+      "id": "es_por_vs_para_B1_B2",
+      "niveau": "B1-B2",
+      "titre": "Maîtriser la différence entre por et para",
+      "fichier": "espagnol/fiches/11-por-vs-para_B1-B2.json"
+    },
+    {
+      "id": "es_hypotheses_subj_imp_B2",
+      "niveau": "B2",
+      "titre": "Le subjonctif imparfait et les phrases hypothétiques (si)",
+      "fichier": "espagnol/fiches/12-hypotheses-subjonctif-imparfait_B2.json"
+    }
+  ]
 }

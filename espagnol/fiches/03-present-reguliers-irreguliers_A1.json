@@ -1,0 +1,181 @@
+{
+  "id": "es_present_reguliers_irreguliers_A1",
+  "activite": "grammaire",
+  "niveau": "A1",
+  "theme": "Présent de l'indicatif",
+  "themeOrdre": 3,
+  "ordre": 1,
+  "titre": "Le présent : réguliers (-ar, -er, -ir), diphtongues et irréguliers",
+  "description": "Terminaisons régulières, verbes à diphtongue (querer, poder, dormir), affaiblissement (pedir) et irréguliers fréquents (tener, hacer, ir, venir, decir, saber).",
+  "consigne": "Réponds en espagnol.",
+  "placeholder": "Écris la réponse en espagnol...",
+  "cours": {
+    "titre": "Cours : le présent de l'indicatif",
+    "sections": [
+      {
+        "titre": "Les trois groupes réguliers",
+        "tableau": {
+          "entetes": [
+            "Personne",
+            "-ar (hablar)",
+            "-er (comer)",
+            "-ir (vivir)"
+          ],
+          "lignes": [
+            [
+              "yo",
+              "hablo",
+              "como",
+              "vivo"
+            ],
+            [
+              "tú",
+              "hablas",
+              "comes",
+              "vives"
+            ],
+            [
+              "él/ella/usted",
+              "habla",
+              "come",
+              "vive"
+            ],
+            [
+              "nosotros/as",
+              "hablamos",
+              "comemos",
+              "vivimos"
+            ],
+            [
+              "vosotros/as",
+              "habláis",
+              "coméis",
+              "vivís"
+            ],
+            [
+              "ellos/ellas/ustedes",
+              "hablan",
+              "comen",
+              "viven"
+            ]
+          ]
+        }
+      },
+      {
+        "titre": "Irréguliers indispensables",
+        "points": [
+          "**Diphtongues** (sauf *nosotros / vosotros*) : *querer → quiero*, *poder → puedo*, *empezar → empiezo*, *dormir → duermo*.",
+          "**1re personne en -go** : *tener → tengo*, *venir → vengo*, *hacer → hago*, *salir → salgo*, *poner → pongo*, *decir → digo*.",
+          "**ir** : *voy, vas, va, vamos, vais, van*."
+        ]
+      }
+    ]
+  },
+  "categories": [
+    {
+      "valeur": "reguliers",
+      "label": "Verbes réguliers",
+      "rappel": "-ar : o, as, a, amos, áis, an · -er : o, es, e, emos, éis, en · -ir : o, es, e, imos, ís, en.",
+      "rappelOral": "Présent régulier : hablar hablo, comer como, vivir vivo."
+    },
+    {
+      "valeur": "diphtongues",
+      "label": "Diphtongues et affaiblissement",
+      "rappel": "e → **ie** (*quiero*), o → **ue** (*puedo*), e → **i** (*pido*), sauf *nosotros / vosotros*.",
+      "rappelOral": "Diphtongue aux trois personnes du singulier et à la troisième du pluriel."
+    },
+    {
+      "valeur": "irreguliers",
+      "label": "Irréguliers fréquents",
+      "rappel": "tengo, hago, voy, vengo, digo, salgo, pongo, sé.",
+      "rappelOral": "Retiens tengo, hago, voy, vengo, digo et sé."
+    }
+  ],
+  "items": [
+    {
+      "depart": "Nosotros (hablar) español.",
+      "solution": "Nosotros hablamos español.",
+      "cat": "reguliers",
+      "variantes": [
+        "Hablamos español."
+      ],
+      "cible": "Conjugue au présent :",
+      "langueDepart": "es",
+      "note": "hablar → hablamos."
+    },
+    {
+      "depart": "Ellos (comer) en el restaurante.",
+      "solution": "Ellos comen en el restaurante.",
+      "cat": "reguliers",
+      "variantes": [
+        "Comen en el restaurante."
+      ],
+      "cible": "Conjugue au présent :",
+      "langueDepart": "es",
+      "note": "comer → comen."
+    },
+    {
+      "depart": "Yo (querer) aprender rápido.",
+      "solution": "Yo quiero aprender rápido.",
+      "cat": "diphtongues",
+      "variantes": [
+        "Quiero aprender rápido."
+      ],
+      "cible": "Conjugue au présent :",
+      "langueDepart": "es",
+      "note": "querer (e→ie) → quiero."
+    },
+    {
+      "depart": "¿(Poder - tú) ayudarme?",
+      "solution": "¿Puedes ayudarme?",
+      "cat": "diphtongues",
+      "cible": "Conjugue au présent :",
+      "langueDepart": "es",
+      "note": "poder (o→ue) → puedes."
+    },
+    {
+      "depart": "Nosotros (poder) venir mañana.",
+      "solution": "Nosotros podemos venir mañana.",
+      "cat": "diphtongues",
+      "variantes": [
+        "Podemos venir mañana."
+      ],
+      "cible": "Conjugue au présent :",
+      "langueDepart": "es",
+      "note": "Pas de diphtongue à nosotros : podemos."
+    },
+    {
+      "depart": "Yo (tener) dos hermanos.",
+      "solution": "Yo tengo dos hermanos.",
+      "cat": "irreguliers",
+      "variantes": [
+        "Tengo dos hermanos."
+      ],
+      "cible": "Conjugue au présent :",
+      "langueDepart": "es",
+      "note": "tener → tengo."
+    },
+    {
+      "depart": "Yo (hacer) deporte cada día.",
+      "solution": "Yo hago deporte cada día.",
+      "cat": "irreguliers",
+      "variantes": [
+        "Hago deporte cada día."
+      ],
+      "cible": "Conjugue au présent :",
+      "langueDepart": "es",
+      "note": "hacer → hago."
+    },
+    {
+      "depart": "Ellos (ir) a Madrid.",
+      "solution": "Ellos van a Madrid.",
+      "cat": "irreguliers",
+      "variantes": [
+        "Van a Madrid."
+      ],
+      "cible": "Conjugue au présent :",
+      "langueDepart": "es",
+      "note": "ir → van."
+    }
+  ]
+}

@@ -1,0 +1,85 @@
+{
+  "id": "es_gustar_pronoms_A2",
+  "activite": "grammaire",
+  "niveau": "A2",
+  "theme": "Verbes affectifs et pronoms",
+  "themeOrdre": 7,
+  "ordre": 1,
+  "titre": "Gustar et les pronoms compléments (COD / COI / se lo)",
+  "description": "Construction de gustar/encantar/doler, pronoms directs (me, te, lo, la, nos, os, los, las), indirects (le, les) et double pronom (se lo).",
+  "consigne": "Réponds en espagnol.",
+  "placeholder": "Écris la réponse en espagnol...",
+  "cours": {
+    "titre": "Cours : gustar et les pronoms compléments",
+    "sections": [
+      {
+        "titre": "Le verbe gustar",
+        "points": [
+          "**me / te / le / nos / os / les** + **gusta** (singulier ou infinitif) / **gustan** (pluriel).",
+          "Exemples : *Me gusta el café* ; *Me gusta bailar* ; *Me gustan los libros*."
+        ]
+      },
+      {
+        "titre": "Ordre des pronoms : COI + COD (le/les → se)",
+        "points": [
+          "Toujours **COI + COD** (*Te lo doy* = Je te le donne).",
+          "Devant *lo, la, los, las*, les pronoms **le / les** deviennent **se** (*Se lo digo* = Je le lui / leur dis)."
+        ]
+      }
+    ]
+  },
+  "categories": [
+    {
+      "valeur": "gustar",
+      "label": "Gustar / encantar",
+      "rappel": "gusta + sing./inf. · gustan + pluriel.",
+      "rappelOral": "Gusta devant un singulier ou un infinitif, gustan devant un pluriel."
+    },
+    {
+      "valeur": "pronoms",
+      "label": "Pronoms COD / COI / se lo",
+      "rappel": "COI + COD · **le/les + lo/la** → **se lo/la**.",
+      "rappelOral": "Devant lo, la, los ou las, les pronoms le et les se transforment en se."
+    }
+  ],
+  "items": [
+    {
+      "depart": "A mí me … (gustar) las películas españolas.",
+      "solution": "A mí me gustan las películas españolas.",
+      "cat": "gustar",
+      "variantes": [
+        "Me gustan las películas españolas."
+      ],
+      "cible": "Complète avec gusta ou gustan :",
+      "langueDepart": "es",
+      "note": "las películas (pluriel) → gustan."
+    },
+    {
+      "depart": "A nosotros nos … (gustar) viajar.",
+      "solution": "A nosotros nos gusta viajar.",
+      "cat": "gustar",
+      "variantes": [
+        "Nos gusta viajar."
+      ],
+      "cible": "Complète avec gusta ou gustan :",
+      "langueDepart": "es",
+      "note": "Infinitif (viajar) → gusta."
+    },
+    {
+      "depart": "Je te le donne. (traduire)",
+      "solution": "Te lo doy.",
+      "cat": "pronoms",
+      "cible": "Traduis en espagnol :",
+      "langueDepart": "fr",
+      "note": "COI (te) + COD (lo) = te lo."
+    },
+    {
+      "depart": "Je le lui explique. (traduire)",
+      "solution": "Se lo explico.",
+      "cat": "pronoms",
+      "cible": "Traduis en espagnol :",
+      "langueDepart": "fr",
+      "note": "le + lo → se lo (jamais le lo)."
+    }
+  ]
+}

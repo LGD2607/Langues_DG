@@ -1,0 +1,87 @@
+{
+  "id": "es_subjonctif_present_B1",
+  "activite": "grammaire",
+  "niveau": "B1",
+  "theme": "Subjonctif présent",
+  "themeOrdre": 10,
+  "ordre": 1,
+  "titre": "Le subjonctif présent (presente de subjuntivo)",
+  "description": "Terminaisons inversées (-ar → -e, -er/-ir → -a), irréguliers (sea, vaya, haya, sepa, dé, esté) et déclencheurs (quiero que, espero que, cuando + futur).",
+  "consigne": "Réponds en espagnol.",
+  "placeholder": "Écris la réponse en espagnol...",
+  "cours": {
+    "titre": "Cours : le subjonctif présent",
+    "sections": [
+      {
+        "titre": "Formation régulière",
+        "points": [
+          "On part de la **1re personne du singulier du présent de l'indicatif** (*teng-o → teng-a*), puis on inverse la voyelle : **-ar → -e** (*hable*), **-er/-ir → -a** (*coma, viva*)."
+        ]
+      },
+      {
+        "titre": "Déclencheurs essentiels",
+        "points": [
+          "Souhait / volonté / doute : *quiero que, espero que, dudo que, es necesario que* + subjonctif.",
+          "**Cuando + action future** (piège majeur pour les francophones !) : *Cuando **llegues**, llámame* (Quand tu arriveras, appelle-moi)."
+        ]
+      }
+    ]
+  },
+  "categories": [
+    {
+      "valeur": "forme",
+      "label": "Formation et irréguliers",
+      "rappel": "-ar → -e · -er/-ir → -a · sea, vaya, haya, sepa, dé, esté.",
+      "rappelOral": "Subjonctif présent : inverse les terminaisons à partir de la première personne du présent."
+    },
+    {
+      "valeur": "emploi",
+      "label": "Emplois (quiero que, cuando)",
+      "rappel": "Toujours le subjonctif après **quiero que, espero que** et **cuando + futur**.",
+      "rappelOral": "Après cuando suivi d'une idée future, utilise toujours le subjonctif."
+    }
+  ],
+  "items": [
+    {
+      "depart": "Quiero que tú (hablar) más despacio.",
+      "solution": "Quiero que tú hables más despacio.",
+      "cat": "forme",
+      "variantes": [
+        "Quiero que hables más despacio."
+      ],
+      "cible": "Conjugue au subjonctif présent :",
+      "langueDepart": "es",
+      "note": "hablar → hables."
+    },
+    {
+      "depart": "Espero que él (tener) suerte.",
+      "solution": "Espero que él tenga suerte.",
+      "cat": "forme",
+      "variantes": [
+        "Espero que tenga suerte."
+      ],
+      "cible": "Conjugue au subjonctif présent :",
+      "langueDepart": "es",
+      "note": "tengo → tenga."
+    },
+    {
+      "depart": "Dudo que ellos (ir) a la fiesta.",
+      "solution": "Dudo que ellos vayan a la fiesta.",
+      "cat": "forme",
+      "variantes": [
+        "Dudo que vayan a la fiesta."
+      ],
+      "cible": "Conjugue au subjonctif présent :",
+      "langueDepart": "es",
+      "note": "ir → vayan."
+    },
+    {
+      "depart": "Cuando (llegar - tú) a casa, avísame.",
+      "solution": "Cuando llegues a casa, avísame.",
+      "cat": "emploi",
+      "cible": "Conjugue après cuando (futur) :",
+      "langueDepart": "es",
+      "note": "cuando + idée future → llegues (avec u)."
+    }
+  ]
+}

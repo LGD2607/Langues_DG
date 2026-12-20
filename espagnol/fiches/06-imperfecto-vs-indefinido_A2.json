@@ -1,0 +1,89 @@
+{
+  "id": "es_imperfecto_vs_indefinido_A2",
+  "activite": "grammaire",
+  "niveau": "A2",
+  "theme": "Passés : imperfecto vs indefinido",
+  "themeOrdre": 6,
+  "ordre": 1,
+  "titre": "L'imparfait et l'opposition imperfecto / indefinido",
+  "description": "Formation de l'imparfait (-aba / -ía), les 3 seuls irréguliers (era, iba, veía) et choix entre imparfait et passé simple.",
+  "consigne": "Réponds en espagnol.",
+  "placeholder": "Écris la réponse en espagnol...",
+  "cours": {
+    "titre": "Cours : imperfecto vs indefinido",
+    "sections": [
+      {
+        "titre": "Les 3 seuls irréguliers de l'imparfait",
+        "points": [
+          "**ser** → *era, eras, era, éramos, erais, eran*.",
+          "**ir** → *iba, ibas, iba, íbamos, ibais, iban*.",
+          "**ver** → *veía, veías, veía, veíamos, veíais, veían*."
+        ]
+      },
+      {
+        "titre": "Opposition imperfecto / indefinido",
+        "points": [
+          "**Imperfecto** : décor, description, habitude, action en cours (*Cuando **era** niño...*, *Mientras **estudiaba**...*).",
+          "**Indefinido** : action ponctuelle, finie, rupture (*...**llamó** el teléfono*)."
+        ]
+      }
+    ]
+  },
+  "categories": [
+    {
+      "valeur": "imp",
+      "label": "Imparfait (formation)",
+      "rappel": "-ar → **-aba** · -er/-ir → **-ía**. Irréguliers : **era, iba, veía**.",
+      "rappelOral": "À l'imparfait, seuls trois verbes sont irréguliers : ser era, ir iba et ver veía."
+    },
+    {
+      "valeur": "choix",
+      "label": "Imperfecto vs Indefinido",
+      "rappel": "Habitude/décor → **imperfecto** · Action ponctuelle/finie → **indefinido**.",
+      "rappelOral": "Imparfait pour le décor et l'habitude, indefinido pour l'action ponctuelle."
+    }
+  ],
+  "items": [
+    {
+      "depart": "De niño yo (ir) a la playa cada verano.",
+      "solution": "De niño yo iba a la playa cada verano.",
+      "cat": "imp",
+      "variantes": [
+        "De niño iba a la playa cada verano."
+      ],
+      "cible": "Conjugue à l'imparfait :",
+      "langueDepart": "es",
+      "note": "ir → iba."
+    },
+    {
+      "depart": "Antes ella (ser) muy tímida.",
+      "solution": "Antes ella era muy tímida.",
+      "cat": "imp",
+      "variantes": [
+        "Antes era muy tímida."
+      ],
+      "cible": "Conjugue à l'imparfait :",
+      "langueDepart": "es",
+      "note": "ser → era."
+    },
+    {
+      "depart": "Mientras yo (dormir), (sonar) el teléfono.",
+      "solution": "Mientras yo dormía, sonó el teléfono.",
+      "cat": "choix",
+      "variantes": [
+        "Mientras dormía, sonó el teléfono."
+      ],
+      "cible": "Complète avec imperfecto ou indefinido :",
+      "langueDepart": "es",
+      "note": "Action en cours (dormía) interrompue par action ponctuelle (sonó)."
+    },
+    {
+      "depart": "Cuando (llegar - yo), ellos (cenar).",
+      "solution": "Cuando llegué, ellos cenaban.",
+      "cat": "choix",
+      "cible": "Complète avec imperfecto ou indefinido :",
+      "langueDepart": "es",
+      "note": "Arrivée ponctuelle (llegué) + action en cours (cenaban)."
+    }
+  ]
+}

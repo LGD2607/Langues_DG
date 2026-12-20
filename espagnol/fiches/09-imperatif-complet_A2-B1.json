@@ -1,0 +1,84 @@
+{
+  "id": "es_imperatif_complet_A2_B1",
+  "activite": "grammaire",
+  "niveau": "A2-B1",
+  "theme": "Impératif",
+  "themeOrdre": 9,
+  "ordre": 1,
+  "titre": "L'impératif affirmatif, négatif et les pronoms",
+  "description": "Impératif tú (et les 8 irréguliers : di, haz, ve, pon, sal, sé, ten, ven), usted, vosotros, impératif négatif (= subjonctif) et enclise des pronoms.",
+  "consigne": "Réponds en espagnol.",
+  "placeholder": "Écris la réponse en espagnol...",
+  "cours": {
+    "titre": "Cours : l'impératif en espagnol",
+    "sections": [
+      {
+        "titre": "Les 8 irréguliers à tú (affirmatif)",
+        "points": [
+          "**decir → di**, **hacer → haz**, **ir → ve**, **poner → pon**, **salir → sal**, **ser → sé**, **tener → ten**, **venir → ven**."
+        ]
+      },
+      {
+        "titre": "Impératif négatif et place des pronoms",
+        "points": [
+          "**Impératif négatif** : **no + subjonctif présent** à toutes les personnes (*No hables*, *No comas*, *No salgas*).",
+          "**Affirmatif** : pronoms soudés à la fin (*Dime*, *Hazlo*). **Négatif** : pronoms **avant** le verbe (*No me digas*, *No lo hagas*)."
+        ]
+      }
+    ]
+  },
+  "categories": [
+    {
+      "valeur": "aff",
+      "label": "Impératif affirmatif",
+      "rappel": "8 irréguliers à tú : **di, haz, ve, pon, sal, sé, ten, ven**.",
+      "rappelOral": "Les huit irréguliers à tú : di, haz, ve, pon, sal, sé, ten, ven."
+    },
+    {
+      "valeur": "neg",
+      "label": "Impératif négatif",
+      "rappel": "**no + subjonctif présent**, pronoms **avant** le verbe (*No lo hagas*).",
+      "rappelOral": "Impératif négatif : no plus subjonctif présent, avec les pronoms devant le verbe."
+    }
+  ],
+  "items": [
+    {
+      "depart": "(Venir - tú) aquí!",
+      "solution": "¡Ven aquí!",
+      "cat": "aff",
+      "variantes": [
+        "Ven aquí!"
+      ],
+      "cible": "Conjugue à l'impératif affirmatif :",
+      "langueDepart": "es",
+      "note": "venir (tú) → ven."
+    },
+    {
+      "depart": "(Hacer - tú) el ejercicio → ¡…lo!",
+      "solution": "¡Hazlo!",
+      "cat": "aff",
+      "variantes": [
+        "Hazlo!"
+      ],
+      "cible": "Impératif + pronom lo soudé :",
+      "langueDepart": "es",
+      "note": "haz + lo = hazlo."
+    },
+    {
+      "depart": "No (hablar - tú) tan rápido.",
+      "solution": "No hables tan rápido.",
+      "cat": "neg",
+      "cible": "Conjugue à l'impératif négatif :",
+      "langueDepart": "es",
+      "note": "no + subjonctif présent : hables."
+    },
+    {
+      "depart": "No (decir - tú) eso a mí.",
+      "solution": "No me digas eso.",
+      "cat": "neg",
+      "cible": "Impératif négatif avec pronom :",
+      "langueDepart": "es",
+      "note": "Pronom avant le verbe : no me digas."
+    }
+  ]
+}

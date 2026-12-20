@@ -1,0 +1,145 @@
+{
+  "id": "es_preterito_indefinido_A2",
+  "activite": "grammaire",
+  "niveau": "A2",
+  "theme": "Passés : pretérito indefinido",
+  "themeOrdre": 5,
+  "ordre": 1,
+  "titre": "Le passé simple (pretérito indefinido)",
+  "description": "Terminaisons régulières (-ar, -er/-ir) et principaux radicaux irréguliers (fui, estuve, tuve, hice, vine, dije, pude, puse).",
+  "consigne": "Réponds en espagnol.",
+  "placeholder": "Écris la réponse en espagnol...",
+  "cours": {
+    "titre": "Cours : le pretérito indefinido",
+    "sections": [
+      {
+        "titre": "Terminaisons régulières",
+        "tableau": {
+          "entetes": [
+            "Personne",
+            "-ar (hablar)",
+            "-er / -ir (comer / vivir)"
+          ],
+          "lignes": [
+            [
+              "yo",
+              "hablé",
+              "comí / viví"
+            ],
+            [
+              "tú",
+              "hablaste",
+              "comiste / viviste"
+            ],
+            [
+              "él / ella / usted",
+              "habló",
+              "comió / vivió"
+            ],
+            [
+              "nosotros/as",
+              "hablamos",
+              "comimos / vivimos"
+            ],
+            [
+              "vosotros/as",
+              "hablasteis",
+              "comisteis / vivisteis"
+            ],
+            [
+              "ellos / ellas / ustedes",
+              "hablaron",
+              "comieron / vivieron"
+            ]
+          ]
+        }
+      },
+      {
+        "titre": "Irréguliers essentiels (sans accent à yo ni à él !)",
+        "points": [
+          "**ser / ir** → *fui, fuiste, fue, fuimos, fuisteis, fueron*.",
+          "**tener** (*tuv-*), **estar** (*estuv-*), **hacer** (*hic-/hiz-* : *hice, hizo*), **venir** (*vin-*), **poder** (*pud-*), **poner** (*pus-*), **decir** (*dij-* : *dijeron*)."
+        ]
+      }
+    ]
+  },
+  "categories": [
+    {
+      "valeur": "reg",
+      "label": "Indefinido régulier",
+      "rappel": "Accents obligatoires à **yo** (*hablé, comí*) et **él/ella** (*habló, comió*).",
+      "rappelOral": "Accents obligatoires à la première et à la troisième personne du singulier."
+    },
+    {
+      "valeur": "irreg",
+      "label": "Indefinido irrégulier",
+      "rappel": "fui, estuve, tuve, hice/hizo, vine, pude, dije/dijeron (jamais d'accent).",
+      "rappelOral": "Les verbes irréguliers au passé simple ne prennent jamais d'accent écrit."
+    }
+  ],
+  "items": [
+    {
+      "depart": "Ayer yo (hablar) con mi jefe.",
+      "solution": "Ayer yo hablé con mi jefe.",
+      "cat": "reg",
+      "variantes": [
+        "Ayer hablé con mi jefe."
+      ],
+      "cible": "Conjugue au pretérito indefinido :",
+      "langueDepart": "es",
+      "note": "hablar → hablé."
+    },
+    {
+      "depart": "Anoche nosotros (comer) pizza.",
+      "solution": "Anoche nosotros comimos pizza.",
+      "cat": "reg",
+      "variantes": [
+        "Anoche comimos pizza."
+      ],
+      "cible": "Conjugue au pretérito indefinido :",
+      "langueDepart": "es",
+      "note": "comer → comimos."
+    },
+    {
+      "depart": "El año pasado él (ir) a México.",
+      "solution": "El año pasado él fue a México.",
+      "cat": "irreg",
+      "variantes": [
+        "El año pasado fue a México."
+      ],
+      "cible": "Conjugue au pretérito indefinido :",
+      "langueDepart": "es",
+      "note": "ir/ser → fue."
+    },
+    {
+      "depart": "Yo (tener) mucho trabajo ayer.",
+      "solution": "Yo tuve mucho trabajo ayer.",
+      "cat": "irreg",
+      "variantes": [
+        "Tuve mucho trabajo ayer."
+      ],
+      "cible": "Conjugue au pretérito indefinido :",
+      "langueDepart": "es",
+      "note": "tener → tuve."
+    },
+    {
+      "depart": "¿Qué (hacer - él) ayer?",
+      "solution": "¿Qué hizo ayer?",
+      "cat": "irreg",
+      "cible": "Conjugue au pretérito indefinido :",
+      "langueDepart": "es",
+      "note": "hacer (él) → hizo."
+    },
+    {
+      "depart": "Ellos (decir) la verdad.",
+      "solution": "Ellos dijeron la verdad.",
+      "cat": "irreg",
+      "variantes": [
+        "Dijeron la verdad."
+      ],
+      "cible": "Conjugue au pretérito indefinido :",
+      "langueDepart": "es",
+      "note": "decir (ellos) → dijeron (sans i)."
+    }
+  ]
+}

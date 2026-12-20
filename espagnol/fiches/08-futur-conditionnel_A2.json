@@ -1,0 +1,87 @@
+{
+  "id": "es_futur_conditionnel_A2",
+  "activite": "grammaire",
+  "niveau": "A2",
+  "theme": "Futur et conditionnel",
+  "themeOrdre": 8,
+  "ordre": 1,
+  "titre": "Le futur simple et le conditionnel présent",
+  "description": "Formation régulière sur l'infinitif complet et radicaux irréguliers communs (tendré, pondré, saldré, vendré, podré, querré, sabré, haré, diré).",
+  "consigne": "Réponds en espagnol.",
+  "placeholder": "Écris la réponse en espagnol...",
+  "cours": {
+    "titre": "Cours : futur simple et conditionnel présent",
+    "sections": [
+      {
+        "titre": "Formation régulière (sur l'infinitif entier)",
+        "points": [
+          "**Futur** : infinitif + **-é, -ás, -á, -emos, -éis, -án** (*hablaré, comerás, vivirá*).",
+          "**Conditionnel** : infinitif + **-ía, -ías, -ía, -íamos, -íais, -ían** (*hablaría, comerías, viviría*)."
+        ]
+      },
+      {
+        "titre": "Radicaux irréguliers communs",
+        "points": [
+          "**tener** (*tendr-*), **venir** (*vendr-*), **poner** (*pondr-*), **salir** (*saldr-*), **poder** (*podr-*), **querer** (*querr-*), **saber** (*sabré*), **hacer** (*har-*), **decir** (*dir-*), **haber** (*habr-*)."
+        ]
+      }
+    ]
+  },
+  "categories": [
+    {
+      "valeur": "futur",
+      "label": "Futur simple",
+      "rappel": "Infinitif + -é, -ás, -á, -emos, -éis, -án.",
+      "rappelOral": "Futur : infinitif plus é, ás, á, emos, éis, án."
+    },
+    {
+      "valeur": "cond",
+      "label": "Conditionnel présent",
+      "rappel": "Infinitif + -ía, -ías, -ía, -íamos, -íais, -ían.",
+      "rappelOral": "Conditionnel : infinitif plus ía, ías, ía, íamos, íais, ían."
+    }
+  ],
+  "items": [
+    {
+      "depart": "Mañana yo (hablar) con él.",
+      "solution": "Mañana yo hablaré con él.",
+      "cat": "futur",
+      "variantes": [
+        "Mañana hablaré con él."
+      ],
+      "cible": "Conjugue au futur simple :",
+      "langueDepart": "es",
+      "note": "hablar + -é = hablaré."
+    },
+    {
+      "depart": "Nosotros (tener) tiempo mañana.",
+      "solution": "Nosotros tendremos tiempo mañana.",
+      "cat": "futur",
+      "variantes": [
+        "Tendremos tiempo mañana."
+      ],
+      "cible": "Conjugue au futur simple :",
+      "langueDepart": "es",
+      "note": "tener → tendr- → tendremos."
+    },
+    {
+      "depart": "Yo (querer) visitar Granada.",
+      "solution": "Yo querría visitar Granada.",
+      "cat": "cond",
+      "variantes": [
+        "Querría visitar Granada."
+      ],
+      "cible": "Conjugue au conditionnel présent :",
+      "langueDepart": "es",
+      "note": "querer → querr- → querría."
+    },
+    {
+      "depart": "¿(Poder - tú) abrir la ventana?",
+      "solution": "¿Podrías abrir la ventana?",
+      "cat": "cond",
+      "cible": "Conjugue au conditionnel présent :",
+      "langueDepart": "es",
+      "note": "poder → podr- → podrías."
+    }
+  ]
+}
