@@ -1,0 +1,28 @@
+{
+  "id": "vocabulaire_dictionnaire_A2",
+  "activite": "dictionnaire",
+  "niveau": "A2",
+  "titre": "Vocabulaire & Dictionnaire personnel (FR ↔ ES)",
+  "description": "Répertoire unifié de vocabulaire et dictionnaire personnel.",
+  "categories": [
+    {
+      "valeur": "general",
+      "label": "Général",
+      "sousCategories": []
+    }
+  ],
+  "items": [
+    {
+      "id": "voc_es_001",
+      "cat": "general",
+      "mot": "la cabeza",
+      "traduction": "la tête",
+      "depart": "la tête",
+      "solution": "la cabeza",
+      "phrase": "Me duele la cabeza hoy.",
+      "traductionPhrase": "J'ai mal à la tête aujourd'hui.",
+      "accords": "nom féminin",
+      "note": ""
+    }
+  ]
+}
