@@ -72,6 +72,42 @@
       "niveau": "B2",
       "titre": "Le subjonctif imparfait et les phrases hypothétiques (si)",
       "fichier": "espagnol/fiches/12-hypotheses-subjonctif-imparfait_B2.json"
+    },
+    {
+      "id": "es_gerondif_periphrases_A2_B1",
+      "niveau": "A2-B1",
+      "titre": "Le gérondif et les périphrases verbales essentielles",
+      "fichier": "espagnol/fiches/13-gerondif-periphrases_A2-B1.json"
+    },
+    {
+      "id": "es_comparatifs_superlatifs_A2_B1",
+      "niveau": "A2-B1",
+      "titre": "Les comparatifs et les superlatifs",
+      "fichier": "espagnol/fiches/14-comparatifs-superlatifs_A2-B1.json"
+    },
+    {
+      "id": "es_voix_passive_se_B1_B2",
+      "niveau": "B1-B2",
+      "titre": "La voix passive (ser/estar) et le « se » passif / impersonnel",
+      "fichier": "espagnol/fiches/15-voix-passive-et-se_B1-B2.json"
+    },
+    {
+      "id": "es_discours_indirect_B1_B2",
+      "niveau": "B1-B2",
+      "titre": "Le discours indirect et la concordance des temps",
+      "fichier": "espagnol/fiches/16-discours-indirect-concordance_B1-B2.json"
+    },
+    {
+      "id": "es_connecteurs_subordination_B2_C1",
+      "niveau": "B2-C1",
+      "titre": "Connecteurs logiques et conjonctions avec subjonctif",
+      "fichier": "espagnol/fiches/17-connecteurs-subordination_B2-C1.json"
+    },
+    {
+      "id": "es_faux_amis_ser_estar_C1_C2",
+      "niveau": "C1-C2",
+      "titre": "Adjectifs changeant de sens avec ser/estar et faux amis FR↔ES",
+      "fichier": "espagnol/fiches/18-faux-amis-et-ser-estar-avance_C1-C2.json"
     }
   ]
 }

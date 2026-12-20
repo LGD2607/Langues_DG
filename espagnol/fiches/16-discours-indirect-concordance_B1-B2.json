@@ -1,0 +1,78 @@
+{
+  "id": "es_discours_indirect_B1_B2",
+  "activite": "grammaire",
+  "niveau": "B1-B2",
+  "theme": "Discours indirect",
+  "themeOrdre": 16,
+  "ordre": 1,
+  "titre": "Le discours indirect et la concordance des temps",
+  "description": "Transposition des temps quand le verbe introducteur est au passé (dijo que, preguntó si), et passage de l'impératif au subjonctif imparfait.",
+  "consigne": "Réponds en espagnol.",
+  "placeholder": "Écris la réponse en espagnol...",
+  "cours": {
+    "titre": "Cours : discours indirect",
+    "sections": [
+      {
+        "titre": "Changements de temps (verbe introducteur au passé)",
+        "tableau": {
+          "entetes": [
+            "Discours direct",
+            "Discours indirect (dijo que...)"
+          ],
+          "lignes": [
+            [
+              "Présent (estoy)",
+              "Imparfait (estaba)"
+            ],
+            [
+              "Futur (vendré)",
+              "Conditionnel (vendría)"
+            ],
+            [
+              "Passé composé (he ido)",
+              "Plus-que-parfait (había ido)"
+            ],
+            [
+              "Impératif (¡Ven!)",
+              "Subjonctif imparfait (que viniera)"
+            ]
+          ]
+        }
+      }
+    ]
+  },
+  "categories": [
+    {
+      "valeur": "disc",
+      "label": "Discours indirect au passé",
+      "rappel": "Présent → imparfait · Futur → conditionnel · Impératif → subjonctif imparfait.",
+      "rappelOral": "Après dijo que, le présent devient imparfait, le futur devient conditionnel et l'impératif devient subjonctif imparfait."
+    }
+  ],
+  "items": [
+    {
+      "depart": "«Estoy cansado.» → Dijo que … cansado.",
+      "solution": "Dijo que estaba cansado.",
+      "cat": "disc",
+      "cible": "Passe au discours indirect :",
+      "langueDepart": "es",
+      "note": "Présent (estoy) → imparfait (estaba)."
+    },
+    {
+      "depart": "«Iré mañana.» → Dijo que … al día siguiente.",
+      "solution": "Dijo que iría al día siguiente.",
+      "cat": "disc",
+      "cible": "Passe au discours indirect :",
+      "langueDepart": "es",
+      "note": "Futur (iré) → conditionnel (iría)."
+    },
+    {
+      "depart": "«¡Escúchame!» → Me dijo que lo …",
+      "solution": "Me dijo que lo escuchara.",
+      "cat": "disc",
+      "cible": "Passe l'ordre au discours indirect :",
+      "langueDepart": "es",
+      "note": "Impératif → subjonctif imparfait (escuchara)."
+    }
+  ]
+}

@@ -1,0 +1,129 @@
+{
+  "id": "es_faux_amis_ser_estar_C1_C2",
+  "activite": "grammaire",
+  "niveau": "C1-C2",
+  "theme": "Nuances avancées et faux amis",
+  "themeOrdre": 18,
+  "ordre": 1,
+  "titre": "Adjectifs changeant de sens avec ser/estar et faux amis FR↔ES",
+  "description": "Double sens avec ser et estar (listo, rico, aburrido, verde, malo, atento) et principaux faux amis espagnol-français (embarazada, constipado, largo, salir, carpeta).",
+  "consigne": "Réponds en espagnol.",
+  "placeholder": "Écris la réponse en espagnol...",
+  "cours": {
+    "titre": "Cours : ser/estar avancé et faux amis",
+    "sections": [
+      {
+        "titre": "Adjectifs à double sens selon ser / estar",
+        "tableau": {
+          "entetes": [
+            "Adjectif",
+            "Avec SER (trait permanent)",
+            "Avec ESTAR (état ponctuel)"
+          ],
+          "lignes": [
+            [
+              "listo",
+              "intelligent / malin",
+              "prêt"
+            ],
+            [
+              "rico",
+              "riche",
+              "délicieux"
+            ],
+            [
+              "aburrido",
+              "ennuyeux",
+              "qui s'ennuie"
+            ],
+            [
+              "malo",
+              "méchant",
+              "malade"
+            ],
+            [
+              "verde",
+              "vert (couleur)",
+              "pas mûr"
+            ]
+          ]
+        }
+      },
+      {
+        "titre": "Faux amis fréquents FR ↔ ES",
+        "points": [
+          "*embarazada* = **enceinte** (et non embarrassée → *avergonzada*).",
+          "*constipado* = **enrhumé** (et non constipé → *estreñido*).",
+          "*largo* = **long** (et non large → *ancho*).",
+          "*salir* = **sortir** (et non salir → *ensuciar*).",
+          "*carpeta* = **dossier / pochette** (et non carpette → *alfombra*)."
+        ]
+      }
+    ]
+  },
+  "categories": [
+    {
+      "valeur": "double_sens",
+      "label": "Ser / Estar à double sens",
+      "rappel": "ser listo (intelligent) vs estar listo (prêt) · ser rico (riche) vs estar rico (délicieux).",
+      "rappelOral": "Ser listo veut dire intelligent, estar listo veut dire prêt. Ser rico veut dire riche, estar rico veut dire délicieux."
+    },
+    {
+      "valeur": "faux_amis",
+      "label": "Faux amis FR ↔ ES",
+      "rappel": "embarazada = enceinte · constipado = enrhumé · largo = long · salir = sortir.",
+      "rappelOral": "Attention aux faux amis : largo veut dire long, salir veut dire sortir, et constipado veut dire enrhumé."
+    }
+  ],
+  "items": [
+    {
+      "depart": "Nous sommes prêts ! (traduire)",
+      "solution": "¡Estamos listos!",
+      "cat": "double_sens",
+      "variantes": [
+        "Estamos listos."
+      ],
+      "cible": "Traduis en espagnol :",
+      "langueDepart": "fr",
+      "note": "être prêt → estar listo."
+    },
+    {
+      "depart": "Cette paella est délicieuse. (traduire)",
+      "solution": "Esta paella está muy rica.",
+      "cat": "double_sens",
+      "variantes": [
+        "Esta paella está rica."
+      ],
+      "cible": "Traduis en espagnol :",
+      "langueDepart": "fr",
+      "note": "être délicieux → estar rico."
+    },
+    {
+      "depart": "Ce film est ennuyeux. (traduire)",
+      "solution": "Esta película es aburrida.",
+      "cat": "double_sens",
+      "cible": "Traduis en espagnol :",
+      "langueDepart": "fr",
+      "note": "ennuyeux (caractéristique) → ser aburrido."
+    },
+    {
+      "depart": "Elle est enceinte. (traduire)",
+      "solution": "Está embarazada.",
+      "cat": "faux_amis",
+      "variantes": [
+        "Ella está embarazada."
+      ],
+      "cible": "Traduis en espagnol :",
+      "langueDepart": "fr",
+      "note": "embarazada = enceinte."
+    },
+    {
+      "depart": "Cette rue est très longue. (traduire)",
+      "solution": "Esta calle es muy larga.",
+      "cat": "faux_amis",
+      "cible": "Traduis en espagnol :",
+      "langueDepart": "fr",
+      "note": "largo = long (large se dit ancho)."
+    }
+  ]
+}

@@ -1,0 +1,125 @@
+{
+  "id": "es_gerondif_periphrases_A2_B1",
+  "activite": "grammaire",
+  "niveau": "A2-B1",
+  "theme": "Gérondif et périphrases verbales",
+  "themeOrdre": 13,
+  "ordre": 1,
+  "titre": "Le gérondif et les périphrases verbales essentielles",
+  "description": "Formation du gérondif (-ando / -iendo, irréguliers) et périphrases clés : estar + gerundio, ir a, acabar de, volver a, llevar + gerundio, seguir + gerundio.",
+  "consigne": "Réponds en espagnol.",
+  "placeholder": "Écris la réponse en espagnol...",
+  "cours": {
+    "titre": "Cours : gérondif et périphrases verbales",
+    "sections": [
+      {
+        "titre": "Formation du gérondif",
+        "points": [
+          "**-ar → -ando** (*hablando*), **-er / -ir → -iendo** (*comiendo, viviendo*).",
+          "Irréguliers : *decir → diciendo, pedir → pidiendo, dormir → durmiendo, leer → leyendo, oír → oyendo, ir → yendo*."
+        ]
+      },
+      {
+        "titre": "Périphrases indispensables",
+        "tableau": {
+          "entetes": [
+            "Périphrase",
+            "Sens",
+            "Exemple"
+          ],
+          "lignes": [
+            [
+              "estar + gérondif",
+              "action en cours",
+              "Estoy estudiando español."
+            ],
+            [
+              "ir a + infinitif",
+              "futur proche",
+              "Voy a salir ahora."
+            ],
+            [
+              "acabar de + infinitif",
+              "venir de",
+              "Acabo de llegar."
+            ],
+            [
+              "volver a + infinitif",
+              "refaire / recommencer",
+              "Vuelvo a intentarlo."
+            ],
+            [
+              "llevar + durée + gérondif",
+              "faire depuis",
+              "Llevo dos años viviendo aquí."
+            ],
+            [
+              "seguir + gérondif",
+              "continuer à",
+              "Sigue lloviendo."
+            ]
+          ]
+        }
+      }
+    ]
+  },
+  "categories": [
+    {
+      "valeur": "gerondif",
+      "label": "Gérondif (formation)",
+      "rappel": "-ar → **-ando** · -er/-ir → **-iendo** · leyendo, durmiendo, diciendo, yendo.",
+      "rappelOral": "Gérondif : ando pour les verbes en ar, iendo pour er et ir."
+    },
+    {
+      "valeur": "periphrases",
+      "label": "Périphrases verbales",
+      "rappel": "acabar de (venir de) · volver a (refaire) · llevar + durée + gérondif · seguir + gérondif.",
+      "rappelOral": "Utilise acabar de pour venir de, volver a pour refaire, et seguir plus gérondif pour continuer à."
+    }
+  ],
+  "items": [
+    {
+      "depart": "Estoy (leer) un libro muy interesante.",
+      "solution": "Estoy leyendo un libro muy interesante.",
+      "cat": "gerondif",
+      "cible": "Mets au gérondif :",
+      "langueDepart": "es",
+      "note": "leer → leyendo."
+    },
+    {
+      "depart": "El bebé está (dormir).",
+      "solution": "El bebé está durmiendo.",
+      "cat": "gerondif",
+      "cible": "Mets au gérondif :",
+      "langueDepart": "es",
+      "note": "dormir → durmiendo."
+    },
+    {
+      "depart": "Je viens d'arriver. (traduire avec acabar de)",
+      "solution": "Acabo de llegar.",
+      "cat": "periphrases",
+      "cible": "Traduis en espagnol :",
+      "langueDepart": "fr",
+      "note": "acabar de + infinitif."
+    },
+    {
+      "depart": "Il continue à pleuvoir. (traduire avec seguir)",
+      "solution": "Sigue lloviendo.",
+      "cat": "periphrases",
+      "cible": "Traduis en espagnol :",
+      "langueDepart": "fr",
+      "note": "seguir + gérondif."
+    },
+    {
+      "depart": "Je vais le refaire. (traduire avec volver a)",
+      "solution": "Voy a volver a hacerlo.",
+      "cat": "periphrases",
+      "variantes": [
+        "Vuelvo a hacerlo."
+      ],
+      "cible": "Traduis en espagnol :",
+      "langueDepart": "fr",
+      "note": "volver a + infinitif = refaire."
+    }
+  ]
+}

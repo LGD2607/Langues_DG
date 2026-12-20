@@ -1,0 +1,73 @@
+{
+  "id": "es_connecteurs_subordination_B2_C1",
+  "activite": "grammaire",
+  "niveau": "B2-C1",
+  "theme": "Connecteurs et subordination",
+  "themeOrdre": 17,
+  "ordre": 1,
+  "titre": "Connecteurs logiques et conjonctions avec subjonctif",
+  "description": "Conjonctions exigeant le subjonctif (para que, sin que, antes de que, con tal de que), opposition/concession (aunque + ind. vs subj., a pesar de, sin embargo) et conséquence (por lo tanto).",
+  "consigne": "Réponds en espagnol.",
+  "placeholder": "Écris la réponse en espagnol...",
+  "cours": {
+    "titre": "Cours : connecteurs et subordination",
+    "sections": [
+      {
+        "titre": "Conjonctions suivies obligatoirement du subjonctif",
+        "points": [
+          "**para que** (pour que), **sin que** (sans que), **antes de que** (avant que), **con tal de que / siempre que** (pourvu que).",
+          "**aunque** : **+ indicatif** = fait réel connu (*Aunque **llueve**, salgo*) ; **+ subjonctif** = hypothèse ou fait non constaté (*Aunque **llueva**, saldré*)."
+        ]
+      },
+      {
+        "titre": "Connecteurs argumentatifs",
+        "points": [
+          "Opposition : **sin embargo** (cependant), **no obstante** (néanmoins), **a pesar de** (+ nom / infinitif).",
+          "Conséquence : **por lo tanto / por consiguiente** (par conséquent), **así que** (donc)."
+        ]
+      }
+    ]
+  },
+  "categories": [
+    {
+      "valeur": "conn",
+      "label": "Connecteurs et modes",
+      "rappel": "para que / sin que / antes de que → **toujours subjonctif**. aunque + ind. (réel) vs + subj. (hypothèse).",
+      "rappelOral": "Para que, sin que et antes de que exigent toujours le subjonctif."
+    }
+  ],
+  "items": [
+    {
+      "depart": "Te lo explico para que lo (entender - tú).",
+      "solution": "Te lo explico para que lo entiendas.",
+      "cat": "conn",
+      "cible": "Conjugue après para que :",
+      "langueDepart": "es",
+      "note": "para que + subjonctif → entiendas."
+    },
+    {
+      "depart": "Salió sin que nadie lo (ver).",
+      "solution": "Salió sin que nadie lo viera.",
+      "cat": "conn",
+      "cible": "Conjugue au subjonctif imparfait :",
+      "langueDepart": "es",
+      "note": "sin que + subjonctif imparfait → viera."
+    },
+    {
+      "depart": "Llámame antes de que (salir - tú).",
+      "solution": "Llámame antes de que salgas.",
+      "cat": "conn",
+      "cible": "Conjugue après antes de que :",
+      "langueDepart": "es",
+      "note": "antes de que + subjonctif → salgas."
+    },
+    {
+      "depart": "Aunque (llover - hypothèse), iremos de excursión.",
+      "solution": "Aunque llueva, iremos de excursión.",
+      "cat": "conn",
+      "cible": "Conjugue au subjonctif présent :",
+      "langueDepart": "es",
+      "note": "Hypothèse → aunque + subjonctif (llueva)."
+    }
+  ]
+}

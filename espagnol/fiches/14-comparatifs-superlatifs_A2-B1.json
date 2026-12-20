@@ -1,0 +1,113 @@
+{
+  "id": "es_comparatifs_superlatifs_A2_B1",
+  "activite": "grammaire",
+  "niveau": "A2-B1",
+  "theme": "Comparatifs et superlatifs",
+  "themeOrdre": 14,
+  "ordre": 1,
+  "titre": "Les comparatifs et les superlatifs",
+  "description": "Supériorité/infériorité (más/menos... que), égalité (tan... como / tanto... como), irréguliers (mejor, peor, mayor, menor) et superlatif absolu (-ísimo).",
+  "consigne": "Réponds en espagnol.",
+  "placeholder": "Écris la réponse en espagnol...",
+  "cours": {
+    "titre": "Cours : comparatifs et superlatifs",
+    "sections": [
+      {
+        "titre": "Structures de comparaison",
+        "tableau": {
+          "entetes": [
+            "Type",
+            "Structure",
+            "Exemple"
+          ],
+          "lignes": [
+            [
+              "Supériorité",
+              "más + adj./adv./nom + que",
+              "Es más alto que yo."
+            ],
+            [
+              "Infériorité",
+              "menos + adj./adv./nom + que",
+              "Es menos caro que ayer."
+            ],
+            [
+              "Égalité (adj./adv.)",
+              "tan + adj./adv. + como",
+              "Es tan rápida como tú."
+            ],
+            [
+              "Égalité (nom)",
+              "tanto/a/os/as + nom + como",
+              "Tiene tantos libros como yo."
+            ]
+          ]
+        }
+      },
+      {
+        "titre": "Irréguliers et superlatifs",
+        "points": [
+          "**Irréguliers** : *bueno → **mejor***, *malo → **peor***, *grande → **mayor*** (âge/importance), *pequeño → **menor***.",
+          "**Superlatif relatif** : *el/la/los/las + más/menos + adj. + **de*** (*Es el más grande **de** la ciudad*).",
+          "**Superlatif absolu** : **-ísimo/a/os/as** (*fácil → facilísimo*)."
+        ]
+      }
+    ]
+  },
+  "categories": [
+    {
+      "valeur": "comp",
+      "label": "Comparatifs",
+      "rappel": "más/menos... **que** · tan... **como** (adj.) · tanto/a/os/as... **como** (nom).",
+      "rappelOral": "Tan como avec un adjectif ou adverbe, tanto como accordé avec un nom."
+    },
+    {
+      "valeur": "sup",
+      "label": "Superlatifs et irréguliers",
+      "rappel": "mejor, peor, mayor, menor · superlatif relatif avec **de** · absolu en **-ísimo**.",
+      "rappelOral": "Après un superlatif relatif, utilise de."
+    }
+  ],
+  "items": [
+    {
+      "depart": "Madrid es más grande … Valencia.",
+      "solution": "Madrid es más grande que Valencia.",
+      "cat": "comp",
+      "cible": "Complète avec que ou como :",
+      "langueDepart": "es",
+      "note": "Comparatif de supériorité → que."
+    },
+    {
+      "depart": "Ana es … inteligente … su hermano. (égalité)",
+      "solution": "Ana es tan inteligente como su hermano.",
+      "cat": "comp",
+      "cible": "Complète le comparatif d'égalité :",
+      "langueDepart": "es",
+      "note": "Devant un adjectif → tan ... como."
+    },
+    {
+      "depart": "No tengo … tiempo … tú. (égalité)",
+      "solution": "No tengo tanto tiempo como tú.",
+      "cat": "comp",
+      "cible": "Complète le comparatif d'égalité :",
+      "langueDepart": "es",
+      "note": "Devant un nom masculin singulier → tanto ... como."
+    },
+    {
+      "depart": "Este vino es (bueno - comparatif) que el otro.",
+      "solution": "Este vino es mejor que el otro.",
+      "cat": "sup",
+      "cible": "Complète avec le comparatif irrégulier :",
+      "langueDepart": "es",
+      "note": "bueno → mejor."
+    },
+    {
+      "depart": "Es la ciudad más bonita … España.",
+      "solution": "Es la ciudad más bonita de España.",
+      "cat": "sup",
+      "cible": "Complète le superlatif relatif :",
+      "langueDepart": "es",
+      "note": "Superlatif relatif → de."
+    }
+  ]
+}

@@ -1,0 +1,79 @@
+{
+  "id": "es_voix_passive_se_B1_B2",
+  "activite": "grammaire",
+  "niveau": "B1-B2",
+  "theme": "Voix passive et « se »",
+  "themeOrdre": 15,
+  "ordre": 1,
+  "titre": "La voix passive (ser/estar) et le « se » passif / impersonnel",
+  "description": "Passif d'action (ser + participe + por), passif d'état (estar + participe), pasiva refleja (se vende / se venden) et impersonal (se vive bien).",
+  "consigne": "Réponds en espagnol.",
+  "placeholder": "Écris la réponse en espagnol...",
+  "cours": {
+    "titre": "Cours : voix passive et « se »",
+    "sections": [
+      {
+        "titre": "Ser + participe vs Estar + participe",
+        "points": [
+          "**ser + participe passé + por** : décrit l'**action** passive (*El libro **fue escrito por** Cervantes*).",
+          "**estar + participe passé** : décrit l'**état** résultant (*La puerta **está abierta***)."
+        ]
+      },
+      {
+        "titre": "Pasiva refleja vs Se impersonnel",
+        "points": [
+          "**Pasiva refleja** : **se + verbe (3e sg. ou pl.) + nom** (*Se **vende** casa* / *Se **venden** casas*).",
+          "**Impersonal** : verbe toujours à la **3e personne du singulier** (*Aquí **se vive** bien*)."
+        ]
+      }
+    ]
+  },
+  "categories": [
+    {
+      "valeur": "ser_estar",
+      "label": "Passif (ser vs estar)",
+      "rappel": "Action → **ser** + part. + por · État → **estar** + part.",
+      "rappelOral": "Ser plus participe pour l'action, estar plus participe pour l'état résultant."
+    },
+    {
+      "valeur": "se",
+      "label": "Se passif / impersonnel",
+      "rappel": "Accord avec le sujet : *Se **habla** español* / *Se **hablan** idiomas*.",
+      "rappelOral": "Avec le se passif, accorde le verbe au pluriel si le nom qui suit est pluriel."
+    }
+  ],
+  "items": [
+    {
+      "depart": "La carta … (ser/estar) escrita por Juan ayer.",
+      "solution": "La carta fue escrita por Juan ayer.",
+      "cat": "ser_estar",
+      "cible": "Complète avec ser ou estar au passé simple :",
+      "langueDepart": "es",
+      "note": "Action passive → fue escrita por."
+    },
+    {
+      "depart": "La tienda … (ser/estar) cerrada ahora.",
+      "solution": "La tienda está cerrada ahora.",
+      "cat": "ser_estar",
+      "cible": "Complète avec ser ou estar au présent :",
+      "langueDepart": "es",
+      "note": "État résultant → está cerrada."
+    },
+    {
+      "depart": "Aquí se (vender) pisos nuevos.",
+      "solution": "Aquí se venden pisos nuevos.",
+      "cat": "se",
+      "cible": "Accorde le verbe au présent :",
+      "langueDepart": "es",
+      "note": "pisos nuevos (pluriel) → se venden."
+    },
+    {
+      "depart": "En España se (cenar) tarde.",
+      "solution": "En España se cena tarde.",
+      "cat": "se",
+      "cible": "Conjugue au présent impersonnel :",
+      "langueDepart": "es",
+      "note": "Impersonnel → 3e personne singulier : se cena."
+    }
+  ]
+}
