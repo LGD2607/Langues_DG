@@ -13,16 +13,74 @@
   a.carte{display:block;text-decoration:none;color:inherit;background:#fff;border:1px solid #cfd8e3;border-left:8px solid var(--c);border-radius:12px;padding:18px 16px;margin:14px 0;box-shadow:0 1px 4px rgba(0,0,0,.08)}
   a.carte:active{transform:scale(.99)}
   a.carte b{display:block;font-size:1.35em;color:var(--c)}a.carte span{font-size:.95em;color:#4a5b6c}
+  .barre-outils{text-align:right;margin-bottom:8px}
+  button.btn-gerer{background:#fff;border:1px solid #cfd8e3;border-radius:8px;padding:6px 12px;font-size:.88em;color:#003366;cursor:pointer}
+  #panneau-langues{display:none;background:#fff;border:1px solid #cfd8e3;border-radius:10px;padding:14px 16px;margin-bottom:14px;box-shadow:0 1px 4px rgba(0,0,0,.06)}
+  #panneau-langues label{display:flex;align-items:center;gap:8px;padding:6px 0;cursor:pointer;font-size:.98em}
   small{display:block;text-align:center;color:#6b7b8c;margin-top:22px;line-height:1.5}
 </style>
 </head>
 <body>
 <header><h1>Ateliers de langues</h1><p>Dictionnaire, grammaire, quiz et écoute</p></header>
 <main>
-  <a class="carte" style="--c:#008c45" href="italien/"><b>🇮🇹 Italien</b><span>Dictionnaire, grammaire, quiz, écoute</span></a>
-  <a class="carte" style="--c:#1f4e9c" href="anglais/"><b>🇬🇧 Anglais</b><span>Dictionnaire, grammaire, quiz, écoute</span></a>
-  <a class="carte" style="--c:#c60b1e" href="espagnol/"><b>🇪🇸 Espagnol</b><span>Dictionnaire, grammaire, quiz, écoute</span></a>
+  <div class="barre-outils">
+    <button class="btn-gerer" id="btnGerer" type="button">⚙️ Gérer mes langues</button>
+  </div>
+  <div id="panneau-langues"></div>
+  <div id="liste-langues"></div>
   <small>Astuce : ouvrez une langue, puis ajoutez-la à l'écran d'accueil depuis le menu du navigateur.<br>Chaque langue garde son propre dictionnaire.</small>
 </main>
+<script>
+const CLE_PREF = "langues_dg_actives";
+const listeEl = document.getElementById("liste-langues");
+const panneauEl = document.getElementById("panneau-langues");
+const btnGerer = document.getElementById("btnGerer");
+
+let catalogue = [];
+let actives = null;
+
+function chargerPrefs() {
+  try {
+    const brut = localStorage.getItem(CLE_PREF);
+    return brut ? JSON.parse(brut) : null;
+  } catch { return null; }
+}
+
+function sauverPrefs(ids) {
+  actives = ids;
+  localStorage.setItem(CLE_PREF, JSON.stringify(ids));
+}
+
+function afficher() {
+  const filtre = actives ? catalogue.filter(l => actives.includes(l.id)) : catalogue;
+  listeEl.innerHTML = filtre.length
+    ? filtre.map(l => `<a class="carte" style="--c:${l.couleur}" href="${l.dossier}"><b>${l.drapeau} ${l.nom}</b><span>${l.desc}</span></a>`).join("")
+    : `<p style="text-align:center;color:#6b7b8c">Aucune langue sélectionnée. Cliquez sur « Gérer mes langues ».</p>`;
+
+  panneauEl.innerHTML = `<strong style="display:block;margin-bottom:8px">Langues affichées sur cet appareil :</strong>` +
+    catalogue.map(l => {
+      const coche = !actives || actives.includes(l.id);
+      return `<label><input type="checkbox" value="${l.id}" ${coche ? "checked" : ""}> ${l.drapeau} ${l.nom}</label>`;
+    }).join("");
+
+  panneauEl.querySelectorAll("input[type=checkbox]").forEach(cb => {
+    cb.addEventListener("change", () => {
+      const selection = Array.from(panneauEl.querySelectorAll("input[type=checkbox]:checked")).map(el => el.value);
+      sauverPrefs(selection);
+      afficher();
+    });
+  });
+}
+
+btnGerer.addEventListener("click", () => {
+  panneauEl.style.display = panneauEl.style.display === "block" ? "none" : "block";
+});
+
+actives = chargerPrefs();
+fetch("langues.json")
+  .then(r => r.json())
+  .then(data => { catalogue = data; afficher(); })
+  .catch(() => { listeEl.innerHTML = `<p style="text-align:center;color:#c60b1e">Impossible de charger langues.json</p>`; });
+</script>
 </body>
 </html>

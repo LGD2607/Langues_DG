@@ -1,0 +1,26 @@
+[
+  {
+    "id": "italien",
+    "nom": "Italien",
+    "drapeau": "🇮🇹",
+    "couleur": "#008c45",
+    "dossier": "italien/",
+    "desc": "Dictionnaire, grammaire, quiz, écoute"
+  },
+  {
+    "id": "anglais",
+    "nom": "Anglais",
+    "drapeau": "🇬🇧",
+    "couleur": "#1f4e9c",
+    "dossier": "anglais/",
+    "desc": "Dictionnaire, grammaire, quiz, écoute"
+  },
+  {
+    "id": "espagnol",
+    "nom": "Espagnol",
+    "drapeau": "🇪🇸",
+    "couleur": "#c60b1e",
+    "dossier": "espagnol/",
+    "desc": "Dictionnaire, grammaire, quiz, écoute"
+  }
+]
