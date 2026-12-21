@@ -918,18 +918,26 @@ async function appelerUnModele(apiUrl, token, modele, promptComplet){
     const essais = !urlOr ? [null] : [{ enabled: false }, { effort: "none", exclude: true }, { effort: "none" }, null];
     let resp, corpsTexte;
     for(const r of essais){
-        resp = await fetch(apiUrl, {
-            method: "POST",
-            headers,
-            body: JSON.stringify({
-                model: modele,
-                messages: [{ role: "user", content: contenuPrompt }],
-                temperature: 0.2,
-                max_tokens: estBionicLocal ? 450 : (payant ? 240 : 260),
-                ...(r ? { reasoning: r } : {})
-            })
-        });
-        corpsTexte = await resp.text();
+        try {
+            resp = await fetch(apiUrl, {
+                method: "POST",
+                headers,
+                signal: AbortSignal.timeout(estBionicLocal ? 30000 : 25000),
+                body: JSON.stringify({
+                    model: modele,
+                    messages: [{ role: "user", content: contenuPrompt }],
+                    temperature: 0.2,
+                    max_tokens: estBionicLocal ? 450 : (payant ? 240 : 260),
+                    ...(r ? { reasoning: r } : {})
+                })
+            });
+            corpsTexte = await resp.text();
+        } catch(err){
+            if(err?.name === "TimeoutError" || err?.name === "AbortError"){
+                throw new Error(estBionicLocal ? "délai dépassé sur Bionic local (30 s)" : "délai dépassé sur l'API distante (25 s)");
+            }
+            throw err;
+        }
         if(resp.ok || resp.status !== 400 || !/reason|effort/i.test(corpsTexte)) break;
     }
     if(!resp.ok){
@@ -1072,16 +1080,17 @@ function construirePromptDico(motSaisi, sens, listeCats){
     return `Traduis et crée la fiche dictionnaire UNIQUEMENT pour l'entrée : "${motSaisi}" (${dir}).
 Réponds par un objet JSON strict sans markdown :
 - "mot_cible" : traduction/forme en ${CFG.nomLangue} de "${motSaisi}" (avec article défini si nom commun, ou à l'infinitif si verbe).
-- "traduction_fr" : traduction française de "${motSaisi}" (2 à 3 sens séparés par des virgules).
-- "categorie_suggeree" : choisis UNE SEULE catégorie parmi : ${listeCats}.
+- "traduction_fr" : 2 à 3 synonymes français les plus courants de "${motSaisi}", du plus usuel au moins usuel (séparés par des virgules, sans termes rares).
+- "categorie_suggeree" : choisis UNE SEULE catégorie parmi : ${listeCats}, strictement cohérente avec la nature grammaticale (un nom ou adjectif ne va jamais dans les verbes/expressions).
 - "sous_categorie_suggeree" : 1 thème général en français (1 mot) sans répéter le mot ni la catégorie.
-- "phrase_cible" : courte phrase naturelle en ${CFG.nomLangue} utilisant la traduction de "${motSaisi}".
+- "phrase_cible" : courte phrase naturelle en ${CFG.nomLangue} qui doit OBLIGATOIREMENT contenir exactement le mot "mot_cible" (ou sa forme conjuguée/accordée), jamais un synonyme.
 - "phrase_fr" : traduction française de cette phrase.
-- "accords" : genre/nombre ou type grammatical.
+- "accords" : genre/nombre ou type grammatical (ex. "féminin singulier").
+- "pluriel" : forme plurielle avec son article si c'est un nom commun (ex. "le mani"), sinon "".
 - "irreguliers_conjugaison" : formes irrégulières si verbe irrégulier, sinon "".
-- "est_irregulier" : true ou false.
-- "note" : brève remarque d'usage utile (ou "").
-{"mot_cible":"","traduction_fr":"","categorie_suggeree":"","sous_categorie_suggeree":"","phrase_cible":"","phrase_fr":"","accords":"","irreguliers_conjugaison":"","est_irregulier":false,"note":""}`.trim();
+- "est_irregulier" : true si le genre, le pluriel ou la conjugaison est irrégulier, sinon false.
+- "note" : signaler impérativement toute irrégularité de genre (ex. -a masculin, -o féminin), de pluriel (en donnant la forme exacte avec article, ex. le mani, le uova) ou de conjugaison, ou un piège d'usage ; sinon laisser "".
+{"mot_cible":"","traduction_fr":"","categorie_suggeree":"","sous_categorie_suggeree":"","phrase_cible":"","phrase_fr":"","accords":"","pluriel":"","irreguliers_conjugaison":"","est_irregulier":false,"note":""}`.trim();
 }
 
 async function preremplirFicheAuto(){
@@ -1129,7 +1138,11 @@ async function preremplirFicheAuto(){
         document.getElementById("dicoTradFr").value = fiche.traduction_fr || "";
         document.getElementById("dicoPhraseIt").value = fiche.phrase_cible || fiche.phrase_it || "";
         document.getElementById("dicoPhraseFr").value = fiche.phrase_fr || "";
-        document.getElementById("dicoAccords").value = fiche.accords || "";
+        const accBase = String(fiche.accords || "").trim();
+        const plur = String(fiche.pluriel || "").trim();
+        document.getElementById("dicoAccords").value = (plur && !accBase.toLowerCase().includes(plur.toLowerCase()))
+            ? (accBase ? `${accBase}, plur. ${plur}` : `plur. ${plur}`)
+            : accBase;
         document.getElementById("dicoIrregConj").value = fiche.irreguliers_conjugaison || "";
         const notePropre = /12 mots max/i.test(fiche.note || "") ? "" : (fiche.note || "");
         document.getElementById("dicoNote").value = notePropre;
