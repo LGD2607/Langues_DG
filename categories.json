@@ -5,35 +5,127 @@
     "sousCategories": [
       {
         "valeur": "quotidien",
-        "label": "Vie quotidienne & achats"
+        "label": "Vie quotidienne & achats",
+        "sousSousCategories": [
+          {
+            "valeur": "vie_courante",
+            "label": "Vie courante"
+          },
+          {
+            "valeur": "achats_commerces",
+            "label": "Achats & commerces"
+          },
+          {
+            "valeur": "accessoires",
+            "label": "Accessoires"
+          }
+        ]
       },
       {
         "valeur": "corps_sante",
-        "label": "Corps humain & santé"
+        "label": "Corps humain & santé",
+        "sousSousCategories": [
+          {
+            "valeur": "corps",
+            "label": "Corps humain"
+          },
+          {
+            "valeur": "sante_soins",
+            "label": "Santé & soins"
+          }
+        ]
       },
       {
         "valeur": "cuisine",
-        "label": "Cuisine & aliments"
+        "label": "Cuisine & aliments",
+        "sousSousCategories": [
+          {
+            "valeur": "aliments",
+            "label": "Aliments & ingrédients"
+          },
+          {
+            "valeur": "restauration",
+            "label": "Restauration & boissons"
+          },
+          {
+            "valeur": "ustensiles",
+            "label": "Ustensiles & préparation"
+          }
+        ]
       },
       {
         "valeur": "voyages",
-        "label": "Voyages & déplacements"
+        "label": "Voyages & déplacements",
+        "sousSousCategories": [
+          {
+            "valeur": "transports",
+            "label": "Transports"
+          },
+          {
+            "valeur": "lieux_itineraires",
+            "label": "Lieux & itinéraires"
+          }
+        ]
       },
       {
         "valeur": "administration",
-        "label": "Administration & démarches"
+        "label": "Administration & démarches",
+        "sousSousCategories": [
+          {
+            "valeur": "immobilier_notaire",
+            "label": "Immobilier & notaire"
+          },
+          {
+            "valeur": "papiers_banque",
+            "label": "Papiers & banque"
+          }
+        ]
       },
       {
         "valeur": "maison",
-        "label": "Maison & logement"
+        "label": "Maison & logement",
+        "sousSousCategories": [
+          {
+            "valeur": "pieces_meubles",
+            "label": "Pièces & meubles"
+          },
+          {
+            "valeur": "bricolage_entretien",
+            "label": "Bricolage & entretien"
+          }
+        ]
       },
       {
         "valeur": "moto_mecanique",
-        "label": "Atelier, moto & mécanique"
+        "label": "Atelier, moto & mécanique",
+        "sousSousCategories": [
+          {
+            "valeur": "partie_cycle",
+            "label": "Partie cycle"
+          },
+          {
+            "valeur": "moteur",
+            "label": "Moteur & entretien"
+          },
+          {
+            "valeur": "equipement",
+            "label": "Équipement"
+          }
+        ]
       },
       {
         "valeur": "conversation",
-        "label": "Conversation & idiomes"
+        "label": "Conversation & idiomes",
+        "sousSousCategories": [
+          {
+            "valeur": "idiomes",
+            "label": "Expressions idiomatiques"
+          },
+          {
+            "valeur": "maniere",
+            "label": "Manière & réactions"
+          }
+        ]
       }
     ]
   },
@@ -43,35 +135,127 @@
     "sousCategories": [
       {
         "valeur": "quotidien",
-        "label": "Vie quotidienne & achats"
+        "label": "Vie quotidienne & achats",
+        "sousSousCategories": [
+          {
+            "valeur": "vie_courante",
+            "label": "Vie courante"
+          },
+          {
+            "valeur": "achats_commerces",
+            "label": "Achats & commerces"
+          },
+          {
+            "valeur": "accessoires",
+            "label": "Accessoires"
+          }
+        ]
       },
       {
         "valeur": "corps_sante",
-        "label": "Corps humain & santé"
+        "label": "Corps humain & santé",
+        "sousSousCategories": [
+          {
+            "valeur": "corps",
+            "label": "Corps humain"
+          },
+          {
+            "valeur": "sante_soins",
+            "label": "Santé & soins"
+          }
+        ]
       },
       {
         "valeur": "cuisine",
-        "label": "Cuisine & aliments"
+        "label": "Cuisine & aliments",
+        "sousSousCategories": [
+          {
+            "valeur": "aliments",
+            "label": "Aliments & ingrédients"
+          },
+          {
+            "valeur": "restauration",
+            "label": "Restauration & boissons"
+          },
+          {
+            "valeur": "ustensiles",
+            "label": "Ustensiles & préparation"
+          }
+        ]
       },
       {
         "valeur": "voyages",
-        "label": "Voyages & déplacements"
+        "label": "Voyages & déplacements",
+        "sousSousCategories": [
+          {
+            "valeur": "transports",
+            "label": "Transports"
+          },
+          {
+            "valeur": "lieux_itineraires",
+            "label": "Lieux & itinéraires"
+          }
+        ]
       },
       {
         "valeur": "administration",
-        "label": "Administration & démarches"
+        "label": "Administration & démarches",
+        "sousSousCategories": [
+          {
+            "valeur": "immobilier_notaire",
+            "label": "Immobilier & notaire"
+          },
+          {
+            "valeur": "papiers_banque",
+            "label": "Papiers & banque"
+          }
+        ]
       },
       {
         "valeur": "maison",
-        "label": "Maison & logement"
+        "label": "Maison & logement",
+        "sousSousCategories": [
+          {
+            "valeur": "pieces_meubles",
+            "label": "Pièces & meubles"
+          },
+          {
+            "valeur": "bricolage_entretien",
+            "label": "Bricolage & entretien"
+          }
+        ]
       },
       {
         "valeur": "moto_mecanique",
-        "label": "Atelier, moto & mécanique"
+        "label": "Atelier, moto & mécanique",
+        "sousSousCategories": [
+          {
+            "valeur": "partie_cycle",
+            "label": "Partie cycle"
+          },
+          {
+            "valeur": "moteur",
+            "label": "Moteur & entretien"
+          },
+          {
+            "valeur": "equipement",
+            "label": "Équipement"
+          }
+        ]
       },
       {
         "valeur": "conversation",
-        "label": "Conversation & idiomes"
+        "label": "Conversation & idiomes",
+        "sousSousCategories": [
+          {
+            "valeur": "idiomes",
+            "label": "Expressions idiomatiques"
+          },
+          {
+            "valeur": "maniere",
+            "label": "Manière & réactions"
+          }
+        ]
       }
     ]
   },
@@ -81,35 +265,127 @@
     "sousCategories": [
       {
         "valeur": "quotidien",
-        "label": "Vie quotidienne & achats"
+        "label": "Vie quotidienne & achats",
+        "sousSousCategories": [
+          {
+            "valeur": "vie_courante",
+            "label": "Vie courante"
+          },
+          {
+            "valeur": "achats_commerces",
+            "label": "Achats & commerces"
+          },
+          {
+            "valeur": "accessoires",
+            "label": "Accessoires"
+          }
+        ]
       },
       {
         "valeur": "corps_sante",
-        "label": "Corps humain & santé"
+        "label": "Corps humain & santé",
+        "sousSousCategories": [
+          {
+            "valeur": "corps",
+            "label": "Corps humain"
+          },
+          {
+            "valeur": "sante_soins",
+            "label": "Santé & soins"
+          }
+        ]
       },
       {
         "valeur": "cuisine",
-        "label": "Cuisine & aliments"
+        "label": "Cuisine & aliments",
+        "sousSousCategories": [
+          {
+            "valeur": "aliments",
+            "label": "Aliments & ingrédients"
+          },
+          {
+            "valeur": "restauration",
+            "label": "Restauration & boissons"
+          },
+          {
+            "valeur": "ustensiles",
+            "label": "Ustensiles & préparation"
+          }
+        ]
       },
       {
         "valeur": "voyages",
-        "label": "Voyages & déplacements"
+        "label": "Voyages & déplacements",
+        "sousSousCategories": [
+          {
+            "valeur": "transports",
+            "label": "Transports"
+          },
+          {
+            "valeur": "lieux_itineraires",
+            "label": "Lieux & itinéraires"
+          }
+        ]
       },
       {
         "valeur": "administration",
-        "label": "Administration & démarches"
+        "label": "Administration & démarches",
+        "sousSousCategories": [
+          {
+            "valeur": "immobilier_notaire",
+            "label": "Immobilier & notaire"
+          },
+          {
+            "valeur": "papiers_banque",
+            "label": "Papiers & banque"
+          }
+        ]
       },
       {
         "valeur": "maison",
-        "label": "Maison & logement"
+        "label": "Maison & logement",
+        "sousSousCategories": [
+          {
+            "valeur": "pieces_meubles",
+            "label": "Pièces & meubles"
+          },
+          {
+            "valeur": "bricolage_entretien",
+            "label": "Bricolage & entretien"
+          }
+        ]
       },
       {
         "valeur": "moto_mecanique",
-        "label": "Atelier, moto & mécanique"
+        "label": "Atelier, moto & mécanique",
+        "sousSousCategories": [
+          {
+            "valeur": "partie_cycle",
+            "label": "Partie cycle"
+          },
+          {
+            "valeur": "moteur",
+            "label": "Moteur & entretien"
+          },
+          {
+            "valeur": "equipement",
+            "label": "Équipement"
+          }
+        ]
       },
       {
         "valeur": "conversation",
-        "label": "Conversation & idiomes"
+        "label": "Conversation & idiomes",
+        "sousSousCategories": [
+          {
+            "valeur": "idiomes",
+            "label": "Expressions idiomatiques"
+          },
+          {
+            "valeur": "maniere",
+            "label": "Manière & réactions"
+          }
+        ]
       }
     ]
   },
@@ -119,35 +395,127 @@
     "sousCategories": [
       {
         "valeur": "quotidien",
-        "label": "Vie quotidienne & achats"
+        "label": "Vie quotidienne & achats",
+        "sousSousCategories": [
+          {
+            "valeur": "vie_courante",
+            "label": "Vie courante"
+          },
+          {
+            "valeur": "achats_commerces",
+            "label": "Achats & commerces"
+          },
+          {
+            "valeur": "accessoires",
+            "label": "Accessoires"
+          }
+        ]
       },
       {
         "valeur": "corps_sante",
-        "label": "Corps humain & santé"
+        "label": "Corps humain & santé",
+        "sousSousCategories": [
+          {
+            "valeur": "corps",
+            "label": "Corps humain"
+          },
+          {
+            "valeur": "sante_soins",
+            "label": "Santé & soins"
+          }
+        ]
       },
       {
         "valeur": "cuisine",
-        "label": "Cuisine & aliments"
+        "label": "Cuisine & aliments",
+        "sousSousCategories": [
+          {
+            "valeur": "aliments",
+            "label": "Aliments & ingrédients"
+          },
+          {
+            "valeur": "restauration",
+            "label": "Restauration & boissons"
+          },
+          {
+            "valeur": "ustensiles",
+            "label": "Ustensiles & préparation"
+          }
+        ]
       },
       {
         "valeur": "voyages",
-        "label": "Voyages & déplacements"
+        "label": "Voyages & déplacements",
+        "sousSousCategories": [
+          {
+            "valeur": "transports",
+            "label": "Transports"
+          },
+          {
+            "valeur": "lieux_itineraires",
+            "label": "Lieux & itinéraires"
+          }
+        ]
       },
       {
         "valeur": "administration",
-        "label": "Administration & démarches"
+        "label": "Administration & démarches",
+        "sousSousCategories": [
+          {
+            "valeur": "immobilier_notaire",
+            "label": "Immobilier & notaire"
+          },
+          {
+            "valeur": "papiers_banque",
+            "label": "Papiers & banque"
+          }
+        ]
       },
       {
         "valeur": "maison",
-        "label": "Maison & logement"
+        "label": "Maison & logement",
+        "sousSousCategories": [
+          {
+            "valeur": "pieces_meubles",
+            "label": "Pièces & meubles"
+          },
+          {
+            "valeur": "bricolage_entretien",
+            "label": "Bricolage & entretien"
+          }
+        ]
       },
       {
         "valeur": "moto_mecanique",
-        "label": "Atelier, moto & mécanique"
+        "label": "Atelier, moto & mécanique",
+        "sousSousCategories": [
+          {
+            "valeur": "partie_cycle",
+            "label": "Partie cycle"
+          },
+          {
+            "valeur": "moteur",
+            "label": "Moteur & entretien"
+          },
+          {
+            "valeur": "equipement",
+            "label": "Équipement"
+          }
+        ]
       },
       {
         "valeur": "conversation",
-        "label": "Conversation & idiomes"
+        "label": "Conversation & idiomes",
+        "sousSousCategories": [
+          {
+            "valeur": "idiomes",
+            "label": "Expressions idiomatiques"
+          },
+          {
+            "valeur": "maniere",
+            "label": "Manière & réactions"
+          }
+        ]
       }
     ]
   },
@@ -157,35 +525,127 @@
     "sousCategories": [
       {
         "valeur": "quotidien",
-        "label": "Vie quotidienne & achats"
+        "label": "Vie quotidienne & achats",
+        "sousSousCategories": [
+          {
+            "valeur": "vie_courante",
+            "label": "Vie courante"
+          },
+          {
+            "valeur": "achats_commerces",
+            "label": "Achats & commerces"
+          },
+          {
+            "valeur": "accessoires",
+            "label": "Accessoires"
+          }
+        ]
       },
       {
         "valeur": "corps_sante",
-        "label": "Corps humain & santé"
+        "label": "Corps humain & santé",
+        "sousSousCategories": [
+          {
+            "valeur": "corps",
+            "label": "Corps humain"
+          },
+          {
+            "valeur": "sante_soins",
+            "label": "Santé & soins"
+          }
+        ]
       },
       {
         "valeur": "cuisine",
-        "label": "Cuisine & aliments"
+        "label": "Cuisine & aliments",
+        "sousSousCategories": [
+          {
+            "valeur": "aliments",
+            "label": "Aliments & ingrédients"
+          },
+          {
+            "valeur": "restauration",
+            "label": "Restauration & boissons"
+          },
+          {
+            "valeur": "ustensiles",
+            "label": "Ustensiles & préparation"
+          }
+        ]
       },
       {
         "valeur": "voyages",
-        "label": "Voyages & déplacements"
+        "label": "Voyages & déplacements",
+        "sousSousCategories": [
+          {
+            "valeur": "transports",
+            "label": "Transports"
+          },
+          {
+            "valeur": "lieux_itineraires",
+            "label": "Lieux & itinéraires"
+          }
+        ]
       },
       {
         "valeur": "administration",
-        "label": "Administration & démarches"
+        "label": "Administration & démarches",
+        "sousSousCategories": [
+          {
+            "valeur": "immobilier_notaire",
+            "label": "Immobilier & notaire"
+          },
+          {
+            "valeur": "papiers_banque",
+            "label": "Papiers & banque"
+          }
+        ]
       },
       {
         "valeur": "maison",
-        "label": "Maison & logement"
+        "label": "Maison & logement",
+        "sousSousCategories": [
+          {
+            "valeur": "pieces_meubles",
+            "label": "Pièces & meubles"
+          },
+          {
+            "valeur": "bricolage_entretien",
+            "label": "Bricolage & entretien"
+          }
+        ]
       },
       {
         "valeur": "moto_mecanique",
-        "label": "Atelier, moto & mécanique"
+        "label": "Atelier, moto & mécanique",
+        "sousSousCategories": [
+          {
+            "valeur": "partie_cycle",
+            "label": "Partie cycle"
+          },
+          {
+            "valeur": "moteur",
+            "label": "Moteur & entretien"
+          },
+          {
+            "valeur": "equipement",
+            "label": "Équipement"
+          }
+        ]
       },
       {
         "valeur": "conversation",
-        "label": "Conversation & idiomes"
+        "label": "Conversation & idiomes",
+        "sousSousCategories": [
+          {
+            "valeur": "idiomes",
+            "label": "Expressions idiomatiques"
+          },
+          {
+            "valeur": "maniere",
+            "label": "Manière & réactions"
+          }
+        ]
       }
     ]
   },
@@ -195,11 +655,13 @@
     "sousCategories": [
       {
         "valeur": "preposition",
-        "label": "Prépositions"
+        "label": "Prépositions",
+        "sousSousCategories": []
       },
       {
         "valeur": "faux_ami",
-        "label": "Faux amis"
+        "label": "Faux amis",
+        "sousSousCategories": []
       }
     ]
   },
@@ -209,35 +671,127 @@
     "sousCategories": [
       {
         "valeur": "quotidien",
-        "label": "Vie quotidienne & achats"
+        "label": "Vie quotidienne & achats",
+        "sousSousCategories": [
+          {
+            "valeur": "vie_courante",
+            "label": "Vie courante"
+          },
+          {
+            "valeur": "achats_commerces",
+            "label": "Achats & commerces"
+          },
+          {
+            "valeur": "accessoires",
+            "label": "Accessoires"
+          }
+        ]
       },
       {
         "valeur": "corps_sante",
-        "label": "Corps humain & santé"
+        "label": "Corps humain & santé",
+        "sousSousCategories": [
+          {
+            "valeur": "corps",
+            "label": "Corps humain"
+          },
+          {
+            "valeur": "sante_soins",
+            "label": "Santé & soins"
+          }
+        ]
       },
       {
         "valeur": "cuisine",
-        "label": "Cuisine & aliments"
+        "label": "Cuisine & aliments",
+        "sousSousCategories": [
+          {
+            "valeur": "aliments",
+            "label": "Aliments & ingrédients"
+          },
+          {
+            "valeur": "restauration",
+            "label": "Restauration & boissons"
+          },
+          {
+            "valeur": "ustensiles",
+            "label": "Ustensiles & préparation"
+          }
+        ]
       },
       {
         "valeur": "voyages",
-        "label": "Voyages & déplacements"
+        "label": "Voyages & déplacements",
+        "sousSousCategories": [
+          {
+            "valeur": "transports",
+            "label": "Transports"
+          },
+          {
+            "valeur": "lieux_itineraires",
+            "label": "Lieux & itinéraires"
+          }
+        ]
       },
       {
         "valeur": "administration",
-        "label": "Administration & démarches"
+        "label": "Administration & démarches",
+        "sousSousCategories": [
+          {
+            "valeur": "immobilier_notaire",
+            "label": "Immobilier & notaire"
+          },
+          {
+            "valeur": "papiers_banque",
+            "label": "Papiers & banque"
+          }
+        ]
       },
       {
         "valeur": "maison",
-        "label": "Maison & logement"
+        "label": "Maison & logement",
+        "sousSousCategories": [
+          {
+            "valeur": "pieces_meubles",
+            "label": "Pièces & meubles"
+          },
+          {
+            "valeur": "bricolage_entretien",
+            "label": "Bricolage & entretien"
+          }
+        ]
       },
       {
         "valeur": "moto_mecanique",
-        "label": "Atelier, moto & mécanique"
+        "label": "Atelier, moto & mécanique",
+        "sousSousCategories": [
+          {
+            "valeur": "partie_cycle",
+            "label": "Partie cycle"
+          },
+          {
+            "valeur": "moteur",
+            "label": "Moteur & entretien"
+          },
+          {
+            "valeur": "equipement",
+            "label": "Équipement"
+          }
+        ]
       },
       {
         "valeur": "conversation",
-        "label": "Conversation & idiomes"
+        "label": "Conversation & idiomes",
+        "sousSousCategories": [
+          {
+            "valeur": "idiomes",
+            "label": "Expressions idiomatiques"
+          },
+          {
+            "valeur": "maniere",
+            "label": "Manière & réactions"
+          }
+        ]
       }
     ]
   }

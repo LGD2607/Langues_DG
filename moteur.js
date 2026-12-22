@@ -183,6 +183,7 @@ function normaliserCategories(rawCats){
         rappelOral: c.rappelOral || "",
         sousCategories: Array.isArray(c.sousCategories)
             ? c.sousCategories.map(sc => ({
+                sousSousCategories: Array.isArray(sc.sousSousCategories) ? sc.sousSousCategories.map(ssc => ({ valeur: ssc.valeur, label: ssc.label })) : [],
                 valeur: sc.valeur || slugifier(sc.label),
                 label: sc.label || sc.valeur
             }))
@@ -216,6 +217,7 @@ function normaliserFicheJson(raw){
             id: it.id || `${id}_${idx + 1}`,
             cat: it.cat || categories[0].valeur,
             sousCat: it.sousCat || "",
+            sousSousCat: it.sousSousCat || "",
             mot: motIt,
             traduction: tradFr,
             depart: it.depart || tradFr,
@@ -1784,6 +1786,7 @@ function rendreDico(){
 <input data-f="traduction" value="${esc(i.traduction)}" placeholder="Traduction (français)">
 <select data-f="cat">${optsCat(i.cat)}</select>
 <select data-f="sousCat">${optsSousCat(i.cat, i.sousCat)}</select>
+<input data-f="sousSousCat" value="${esc(i.sousSousCat || "")}" placeholder="Sous-secteur (optionnel : aliments, partie_cycle...)">
 <input data-f="accords" value="${esc(i.accords || "")}" placeholder="Accords / Genre / Pluriel">
 <input data-f="phrase" value="${esc(i.phrase)}" placeholder="Phrase d'exemple">
 <input data-f="traductionPhrase" value="${esc(i.traductionPhrase)}" placeholder="Traduction de la phrase">
@@ -1796,7 +1799,7 @@ function rendreDico(){
         if(enAttente) return `<div class="carte-dico cd-attente" data-id="${esc(i.id)}"><div class="cd-it">${esc(i.mot)} ${actions}</div><div class="cd-meta">À compléter · noté le ${esc(i.dateAjout || "?")}${i.contexte ? " · 📍 " + esc(i.contexte) : ""}</div></div>`;
         return `<div class="carte-dico" data-id="${esc(i.id)}"><div class="cd-it">${esc(i.mot)} <button type="button" data-parler="mot">🔊</button> ${actions}</div>
 <div class="cd-fr">${esc(i.traduction)}</div>
-<div class="cd-meta"><select data-cat="1">${optsCat(i.cat)}</select> <select data-souscat="1">${optsSousCat(i.cat, i.sousCat)}</select>${i.dateAjout ? " · " + esc(i.dateAjout) : ""} <select data-contexte="1" title="Contexte d'apprentissage">${optionsContextesHtml(i.contexte, dico)}</select>${i.accords ? " · " + esc(i.accords) : ""}</div>
+<div class="cd-meta"><select data-cat="1">${optsCat(i.cat)}</select> <select data-souscat="1">${optsSousCat(i.cat, i.sousCat)}</select>${i.sousSousCat ? ` <span class="cd-ssc" style="opacity:.8;font-size:.9em;">› ${esc(i.sousSousCat)}</span>` : ""}${i.dateAjout ? " · " + esc(i.dateAjout) : ""} <select data-contexte="1" title="Contexte d'apprentissage">${optionsContextesHtml(i.contexte, dico)}</select>${i.accords ? " · " + esc(i.accords) : ""}</div>
 ${i.phrase ? `<div class="cd-phrase">${esc(i.phrase)} <button type="button" data-parler="phrase">🔊</button>${i.traductionPhrase ? `<br><span style="font-style:normal;color:#555;">${esc(i.traductionPhrase)}</span>` : ""}</div>` : ""}
 ${i.irreguliersConjugaison ? `<div class="cd-note">Irrégulier : ${esc(i.irreguliersConjugaison)}</div>` : ""}${i.note ? `<div class="cd-note">${esc(i.note)}</div>` : ""}</div>`;
     };
@@ -1897,7 +1900,7 @@ document.getElementById("dicoListe").addEventListener("change", e => {
 
     const selCat = e.target.closest("select[data-cat]");
     if(selCat){
-        it.cat = selCat.value; it.sousCat = ""; it.maj = Date.now(); dicoModifie = true;
+        it.cat = selCat.value; it.sousCat = ""; it.sousSousCat = ""; it.maj = Date.now(); dicoModifie = true;
         sauverLocal(); rendreDico();
         return;
     }
