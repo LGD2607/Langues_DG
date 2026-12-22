@@ -883,7 +883,7 @@ const MODELE_BIONIC_LOCAL = "qwen/qwen3.5-9b";
 async function verifierBionicLocalActif(){
     try {
         const r = await fetch("http://localhost:1234/v1/models", {
-            signal: AbortSignal.timeout(400)
+            signal: AbortSignal.timeout(3000)
         });
         if(!r.ok) return false;
         const data = await r.json();
