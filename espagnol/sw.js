@@ -1,4 +1,4 @@
-const C="atelier-es-v2";
+const C="atelier-es-v3";
 const A=["./","index.html","config.js","../moteur.js","../categories.json","catalogue.json"];
 self.addEventListener("install",e=>{e.waitUntil(caches.open(C).then(c=>c.addAll(A)).then(()=>self.skipWaiting()))});
 self.addEventListener("activate",e=>{e.waitUntil(caches.keys().then(ks=>Promise.all(ks.filter(k=>k!==C&&k.startsWith("atelier-es-")).map(k=>caches.delete(k)))).then(()=>self.clients.claim()))});

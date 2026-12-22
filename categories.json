@@ -4,20 +4,36 @@
     "label": "Verbes",
     "sousCategories": [
       {
-        "valeur": "action",
-        "label": "Action / courant"
+        "valeur": "quotidien",
+        "label": "Vie quotidienne & maison"
       },
       {
-        "valeur": "irregulier",
-        "label": "Irrégulier"
+        "valeur": "conversation",
+        "label": "Conversation, salutations & politesse"
       },
       {
-        "valeur": "pronominal",
-        "label": "Pronominal / réfléchi"
+        "valeur": "emotions",
+        "label": "Émotions, caractère & relations"
       },
       {
-        "valeur": "preposition",
-        "label": "À préposition"
+        "valeur": "nourriture",
+        "label": "Nourriture, boissons & restaurant"
+      },
+      {
+        "valeur": "voyage",
+        "label": "Voyage, ville & déplacements"
+      },
+      {
+        "valeur": "temps",
+        "label": "Temps, dates & météo"
+      },
+      {
+        "valeur": "travail",
+        "label": "Travail, études & culture"
+      },
+      {
+        "valeur": "corps",
+        "label": "Corps, santé & sport"
       }
     ]
   },
@@ -27,19 +43,35 @@
     "sousCategories": [
       {
         "valeur": "quotidien",
-        "label": "Vie quotidienne"
-      },
-      {
-        "valeur": "idiome",
-        "label": "Idiomatique"
+        "label": "Vie quotidienne & maison"
       },
       {
         "valeur": "conversation",
-        "label": "Conversation / réaction"
+        "label": "Conversation, salutations & politesse"
       },
       {
-        "valeur": "politesse",
-        "label": "Politesse / salutations"
+        "valeur": "emotions",
+        "label": "Émotions, caractère & relations"
+      },
+      {
+        "valeur": "nourriture",
+        "label": "Nourriture, boissons & restaurant"
+      },
+      {
+        "valeur": "voyage",
+        "label": "Voyage, ville & déplacements"
+      },
+      {
+        "valeur": "temps",
+        "label": "Temps, dates & météo"
+      },
+      {
+        "valeur": "travail",
+        "label": "Travail, études & culture"
+      },
+      {
+        "valeur": "corps",
+        "label": "Corps, santé & sport"
       }
     ]
   },
@@ -49,27 +81,35 @@
     "sousCategories": [
       {
         "valeur": "quotidien",
-        "label": "Vie quotidienne"
+        "label": "Vie quotidienne & maison"
+      },
+      {
+        "valeur": "conversation",
+        "label": "Conversation, salutations & politesse"
+      },
+      {
+        "valeur": "emotions",
+        "label": "Émotions, caractère & relations"
       },
       {
         "valeur": "nourriture",
-        "label": "Nourriture & boissons"
+        "label": "Nourriture, boissons & restaurant"
       },
       {
         "valeur": "voyage",
-        "label": "Voyage & lieux"
+        "label": "Voyage, ville & déplacements"
       },
       {
         "valeur": "temps",
-        "label": "Temps & calendrier"
-      },
-      {
-        "valeur": "personnes",
-        "label": "Personnes & relations"
+        "label": "Temps, dates & météo"
       },
       {
         "valeur": "travail",
-        "label": "Travail & études"
+        "label": "Travail, études & culture"
+      },
+      {
+        "valeur": "corps",
+        "label": "Corps, santé & sport"
       }
     ]
   },
@@ -78,12 +118,36 @@
     "label": "Adjectifs",
     "sousCategories": [
       {
-        "valeur": "description",
-        "label": "Description"
+        "valeur": "quotidien",
+        "label": "Vie quotidienne & maison"
       },
       {
-        "valeur": "emotion",
-        "label": "Émotions & caractère"
+        "valeur": "conversation",
+        "label": "Conversation, salutations & politesse"
+      },
+      {
+        "valeur": "emotions",
+        "label": "Émotions, caractère & relations"
+      },
+      {
+        "valeur": "nourriture",
+        "label": "Nourriture, boissons & restaurant"
+      },
+      {
+        "valeur": "voyage",
+        "label": "Voyage, ville & déplacements"
+      },
+      {
+        "valeur": "temps",
+        "label": "Temps, dates & météo"
+      },
+      {
+        "valeur": "travail",
+        "label": "Travail, études & culture"
+      },
+      {
+        "valeur": "corps",
+        "label": "Corps, santé & sport"
       }
     ]
   },
@@ -92,12 +156,36 @@
     "label": "Adverbes & connecteurs",
     "sousCategories": [
       {
-        "valeur": "frequence",
-        "label": "Temps & fréquence"
+        "valeur": "quotidien",
+        "label": "Vie quotidienne & maison"
       },
       {
-        "valeur": "connecteur",
-        "label": "Connecteurs logiques"
+        "valeur": "conversation",
+        "label": "Conversation, salutations & politesse"
+      },
+      {
+        "valeur": "emotions",
+        "label": "Émotions, caractère & relations"
+      },
+      {
+        "valeur": "nourriture",
+        "label": "Nourriture, boissons & restaurant"
+      },
+      {
+        "valeur": "voyage",
+        "label": "Voyage, ville & déplacements"
+      },
+      {
+        "valeur": "temps",
+        "label": "Temps, dates & météo"
+      },
+      {
+        "valeur": "travail",
+        "label": "Travail, études & culture"
+      },
+      {
+        "valeur": "corps",
+        "label": "Corps, santé & sport"
       }
     ]
   },
@@ -118,6 +206,39 @@
   {
     "valeur": "general",
     "label": "Général / À classer",
-    "sousCategories": []
+    "sousCategories": [
+      {
+        "valeur": "quotidien",
+        "label": "Vie quotidienne & maison"
+      },
+      {
+        "valeur": "conversation",
+        "label": "Conversation, salutations & politesse"
+      },
+      {
+        "valeur": "emotions",
+        "label": "Émotions, caractère & relations"
+      },
+      {
+        "valeur": "nourriture",
+        "label": "Nourriture, boissons & restaurant"
+      },
+      {
+        "valeur": "voyage",
+        "label": "Voyage, ville & déplacements"
+      },
+      {
+        "valeur": "temps",
+        "label": "Temps, dates & météo"
+      },
+      {
+        "valeur": "travail",
+        "label": "Travail, études & culture"
+      },
+      {
+        "valeur": "corps",
+        "label": "Corps, santé & sport"
+      }
+    ]
   }
 ]
