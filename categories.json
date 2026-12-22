@@ -1,140 +1,123 @@
 [
   {
-    "valeur": "corps_sante",
-    "label": "Corps humain & santé",
+    "valeur": "verbe",
+    "label": "Verbes",
     "sousCategories": [
       {
-        "valeur": "tete_visage",
-        "label": "Tête & visage"
+        "valeur": "action",
+        "label": "Action / courant"
       },
       {
-        "valeur": "membres",
-        "label": "Bras, mains & jambes"
+        "valeur": "irregulier",
+        "label": "Irrégulier"
       },
       {
-        "valeur": "tronc_organes",
-        "label": "Tronc & général"
+        "valeur": "pronominal",
+        "label": "Pronominal / réfléchi"
+      },
+      {
+        "valeur": "preposition",
+        "label": "À préposition"
       }
     ]
   },
   {
-    "valeur": "atelier_mecanique",
-    "label": "Atelier & mécanique",
+    "valeur": "expression",
+    "label": "Expressions & locutions",
     "sousCategories": [
       {
-        "valeur": "outils",
-        "label": "Outils & équipement"
+        "valeur": "quotidien",
+        "label": "Vie quotidienne"
       },
       {
-        "valeur": "moteur_entretien",
-        "label": "Moteur & entretien"
+        "valeur": "idiome",
+        "label": "Idiomatique"
+      },
+      {
+        "valeur": "conversation",
+        "label": "Conversation / réaction"
+      },
+      {
+        "valeur": "politesse",
+        "label": "Politesse / salutations"
       }
     ]
   },
   {
-    "valeur": "maison_logement",
-    "label": "Maison & logement",
+    "valeur": "nom",
+    "label": "Noms",
     "sousCategories": [
       {
-        "valeur": "pieces_meubles",
-        "label": "Pièces & mobilier"
+        "valeur": "quotidien",
+        "label": "Vie quotidienne"
       },
       {
-        "valeur": "travaux_bricolage",
-        "label": "Travaux & bricolage"
+        "valeur": "nourriture",
+        "label": "Nourriture & boissons"
+      },
+      {
+        "valeur": "voyage",
+        "label": "Voyage & lieux"
+      },
+      {
+        "valeur": "temps",
+        "label": "Temps & calendrier"
+      },
+      {
+        "valeur": "personnes",
+        "label": "Personnes & relations"
+      },
+      {
+        "valeur": "travail",
+        "label": "Travail & études"
       }
     ]
   },
   {
-    "valeur": "quotidien",
-    "label": "Quotidien",
+    "valeur": "adjectif",
+    "label": "Adjectifs",
     "sousCategories": [
       {
-        "valeur": "vie_courante",
-        "label": "Vie courante & habitudes"
+        "valeur": "description",
+        "label": "Description"
       },
       {
-        "valeur": "achats_commerces",
-        "label": "Achats & commerces"
+        "valeur": "emotion",
+        "label": "Émotions & caractère"
       }
     ]
   },
   {
-    "valeur": "cuisine",
-    "label": "Cuisine",
+    "valeur": "adverbe",
+    "label": "Adverbes & connecteurs",
     "sousCategories": [
       {
-        "valeur": "aliments",
-        "label": "Aliments & boissons"
-      },
-      {
-        "valeur": "ustensiles_preparation",
-        "label": "Ustensiles & préparation"
-      }
-    ]
-  },
-  {
-    "valeur": "administration_demarches",
-    "label": "Administration & démarches",
-    "sousCategories": [
-      {
-        "valeur": "immobilier_notaire",
-        "label": "Immobilier & succession"
-      },
-      {
-        "valeur": "factures_devis",
-        "label": "Factures & devis"
-      }
-    ]
-  },
-  {
-    "valeur": "voyages_deplacements",
-    "label": "Voyages & déplacements",
-    "sousCategories": [
-      {
-        "valeur": "transports_route",
-        "label": "Transports & route"
-      },
-      {
-        "valeur": "hebergement_orientation",
-        "label": "Hébergement & orientation"
-      }
-    ]
-  },
-  {
-    "valeur": "expressions_verbes",
-    "label": "Verbes & expressions",
-    "sousCategories": [
-      {
-        "valeur": "verbes_courants",
-        "label": "Verbes courants"
-      },
-      {
-        "valeur": "expressions_idiomatiques",
-        "label": "Expressions idiomatiques"
-      }
-    ]
-  },
-  {
-    "valeur": "adverbes",
-    "label": "Adverbes & locutions",
-    "sousCategories": [
-      {
-        "valeur": "temps_frequence",
+        "valeur": "frequence",
         "label": "Temps & fréquence"
       },
       {
-        "valeur": "lieu_direction",
-        "label": "Lieu & direction"
-      },
-      {
-        "valeur": "maniere_intensite",
-        "label": "Manière & intensité"
-      },
-      {
-        "valeur": "doute_liaison",
-        "label": "Doute, affirmation & liaison"
+        "valeur": "connecteur",
+        "label": "Connecteurs logiques"
       }
     ]
+  },
+  {
+    "valeur": "grammaire",
+    "label": "Grammaire & faux amis",
+    "sousCategories": [
+      {
+        "valeur": "preposition",
+        "label": "Prépositions"
+      },
+      {
+        "valeur": "faux_ami",
+        "label": "Faux amis"
+      }
+    ]
+  },
+  {
+    "valeur": "general",
+    "label": "Général / À classer",
+    "sousCategories": []
   }
 ]
