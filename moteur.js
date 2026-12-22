@@ -1757,7 +1757,7 @@ function rendreDico(){
     const tri = document.getElementById("dicoTri").value;
     const horodatage = i => parseInt(String(i.id || "").replace(/\D/g, ""), 10) || 0;
     const nbSp = document.getElementById("nbSansPhrase");
-    if(nbSp) nbSp.textContent = String(dico.items.filter(i => !i.aCompleter && (!String(i.phrase || "").trim() || !String(i.traductionPhrase || "").trim())).length);
+    if(nbSp) nbSp.textContent = String(dico.items.filter(i => !i.aCompleter && (!String(i.phrase || "").trim() || !String(i.traductionPhrase || "").trim() || !String(i.sousCat || "").trim() || !String(i.sousSousCat || "").trim())).length);
     let items = dico.items.filter(i => {
         if(cat !== "TOUTES" && i.cat !== cat) return false;
         if(tri === "sans_phrase" && String(i.phrase || "").trim() && String(i.traductionPhrase || "").trim()) return false;
@@ -2766,7 +2766,7 @@ function exporterFicheExActuelle(){
 
 async function completerMotsSansPhrase(){
     const dico = obtenirOuCreerDictionnairePerso();
-    const liste = dico.items.filter(i => !i.aCompleter && (!String(i.phrase || "").trim() || !String(i.traductionPhrase || "").trim()));
+    const liste = dico.items.filter(i => !i.aCompleter && (!String(i.phrase || "").trim() || !String(i.traductionPhrase || "").trim() || !String(i.sousCat || "").trim() || !String(i.sousSousCat || "").trim()));
     if(!liste.length){ statutRapide("Tous les mots ont déjà une phrase !", "#0b6e29"); return; }
     const token = document.getElementById("apiTokenInput").value.trim();
     const apiUrl = document.getElementById("apiUrlInput").value.trim();
@@ -2790,7 +2790,7 @@ async function completerMotsSansPhrase(){
             if(!phCible || !phFr) throw new Error("Phrase manquante");
             it.phrase = phCible;
             it.traductionPhrase = phFr;
-            if(!String(it.note || "").trim() && f.note) it.note = f.note;
+            if(!String(it.sousCat || "").trim() && (f.categorie || f.sous_categorie || f.sousCat)){ const resCat = assurerCategorieEtSousCat(dico, f.categorie || it.cat, f.sous_categorie || f.sousCat); if(resCat.cat) it.cat = resCat.cat; if(resCat.sousCat) it.sousCat = resCat.sousCat; } if(!String(it.sousSousCat || "").trim() && (f.sous_sous_categorie || f.sousSousCat)) it.sousSousCat = slugifierCategorie(f.sous_sous_categorie || f.sousSousCat); if(!String(it.note || "").trim() && f.note) it.note = f.note;
             if(!String(it.accords || "").trim() && f.accords) it.accords = f.accords;
             if(!String(it.irreguliersConjugaison || "").trim() && f.irreguliers_conjugaison) it.irreguliersConjugaison = f.irreguliers_conjugaison;
             it.maj = Date.now();
