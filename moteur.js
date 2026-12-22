@@ -1773,6 +1773,19 @@ function rendreDico(){
     document.getElementById("nbDoublons").textContent = String(groupesDoublons().length);
     const MAX = 200;
     const optsCat = sel => dico.categories.map(c => `<option value="${esc(c.valeur)}"${c.valeur === sel ? " selected" : ""}>${esc(c.label)}</option>`).join("");
+    const optsSousSousCat = (catVal, scVal, sel) => {
+        const catObj = (dico.categories || []).find(c => c.valeur === catVal);
+        const scObj = (catObj && Array.isArray(catObj.sousCategories)) ? catObj.sousCategories.find(s => s.valeur === scVal) : null;
+        const listeSsc = (scObj && Array.isArray(scObj.sousSousCategories)) ? scObj.sousSousCategories : [];
+        let html = `<option value="">(Sous-secteur…)</option>`;
+        listeSsc.forEach(ssc => {
+            html += `<option value="${esc(ssc.valeur)}"${ssc.valeur === sel ? " selected" : ""}>${esc(ssc.label)}</option>`;
+        });
+        if(sel && !listeSsc.some(ssc => ssc.valeur === sel)){
+            html += `<option value="${esc(sel)}" selected>${esc(sel)}</option>`;
+        }
+        return html;
+    };
     const optsSousCat = (catVal, subSel) => {
         const catObj = dico.categories.find(c => c.valeur === catVal);
         const subs = catObj?.sousCategories || [];
@@ -1799,7 +1812,7 @@ function rendreDico(){
         if(enAttente) return `<div class="carte-dico cd-attente" data-id="${esc(i.id)}"><div class="cd-it">${esc(i.mot)} ${actions}</div><div class="cd-meta">À compléter · noté le ${esc(i.dateAjout || "?")}${i.contexte ? " · 📍 " + esc(i.contexte) : ""}</div></div>`;
         return `<div class="carte-dico" data-id="${esc(i.id)}"><div class="cd-it">${esc(i.mot)} <button type="button" data-parler="mot">🔊</button> ${actions}</div>
 <div class="cd-fr">${esc(i.traduction)}</div>
-<div class="cd-meta"><select data-cat="1">${optsCat(i.cat)}</select> <select data-souscat="1">${optsSousCat(i.cat, i.sousCat)}</select>${i.sousSousCat ? ` <span class="cd-ssc" style="opacity:.8;font-size:.9em;">› ${esc(i.sousSousCat)}</span>` : ""}${i.dateAjout ? " · " + esc(i.dateAjout) : ""} <select data-contexte="1" title="Contexte d'apprentissage">${optionsContextesHtml(i.contexte, dico)}</select>${i.accords ? " · " + esc(i.accords) : ""}</div>
+<div class="cd-meta"><select data-cat="1">${optsCat(i.cat)}</select> <select data-souscat="1">${optsSousCat(i.cat, i.sousCat)}</select> <select data-sousouscat="1" title="Sous-secteur">${optsSousSousCat(i.cat, i.sousCat, i.sousSousCat)}</select>${i.dateAjout ? " · " + esc(i.dateAjout) : ""} <select data-contexte="1" title="Contexte d'apprentissage">${optionsContextesHtml(i.contexte, dico)}</select>${i.accords ? " · " + esc(i.accords) : ""}</div>
 ${i.phrase ? `<div class="cd-phrase">${esc(i.phrase)} <button type="button" data-parler="phrase">🔊</button>${i.traductionPhrase ? `<br><span style="font-style:normal;color:#555;">${esc(i.traductionPhrase)}</span>` : ""}</div>` : ""}
 ${i.irreguliersConjugaison ? `<div class="cd-note">Irrégulier : ${esc(i.irreguliersConjugaison)}</div>` : ""}${i.note ? `<div class="cd-note">${esc(i.note)}</div>` : ""}</div>`;
     };
@@ -1901,6 +1914,12 @@ document.getElementById("dicoListe").addEventListener("change", e => {
     const selCat = e.target.closest("select[data-cat]");
     if(selCat){
         it.cat = selCat.value; it.sousCat = ""; it.sousSousCat = ""; it.maj = Date.now(); dicoModifie = true;
+        sauverLocal(); rendreDico();
+        return;
+    }
+    const selSousSousCat = e.target.closest("select[data-sousouscat]");
+    if(selSousSousCat){
+        it.sousSousCat = selSousSousCat.value; it.maj = Date.now(); dicoModifie = true;
         sauverLocal(); rendreDico();
         return;
     }

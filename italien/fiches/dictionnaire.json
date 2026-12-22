@@ -28,8 +28,12 @@
               "label": "Achats & commerces"
             },
             {
-              "valeur": "accessoires",
-              "label": "Accessoires"
+              "valeur": "temps_frequence",
+              "label": "Temps & fréquence"
+            },
+            {
+              "valeur": "actions_generales",
+              "label": "Actions générales"
             }
           ]
         },
@@ -38,12 +42,20 @@
           "label": "Corps humain & santé",
           "sousSousCategories": [
             {
-              "valeur": "corps",
-              "label": "Corps humain"
+              "valeur": "anatomie",
+              "label": "Anatomie & corps"
             },
             {
-              "valeur": "sante_soins",
-              "label": "Santé & soins"
+              "valeur": "symptomes_maladies",
+              "label": "Symptômes & maladies"
+            },
+            {
+              "valeur": "soins_medicaments",
+              "label": "Soins & médicaments"
+            },
+            {
+              "valeur": "etat_physique",
+              "label": "État physique"
             }
           ]
         },
@@ -56,12 +68,16 @@
               "label": "Aliments & ingrédients"
             },
             {
-              "valeur": "restauration",
-              "label": "Restauration & boissons"
+              "valeur": "boissons",
+              "label": "Boissons"
             },
             {
               "valeur": "ustensiles",
-              "label": "Ustensiles & préparation"
+              "label": "Ustensiles & vaisselle"
+            },
+            {
+              "valeur": "preparation_repas",
+              "label": "Préparation & repas"
             }
           ]
         },
@@ -71,11 +87,15 @@
           "sousSousCategories": [
             {
               "valeur": "transports",
-              "label": "Transports"
+              "label": "Transports & trajets"
             },
             {
-              "valeur": "lieux_itineraires",
-              "label": "Lieux & itinéraires"
+              "valeur": "orientation_lieux",
+              "label": "Orientation & lieux"
+            },
+            {
+              "valeur": "hebergement_sorties",
+              "label": "Hébergement & sorties"
             }
           ]
         },
@@ -88,8 +108,12 @@
               "label": "Immobilier & notaire"
             },
             {
-              "valeur": "papiers_banque",
-              "label": "Papiers & banque"
+              "valeur": "documents_demarches",
+              "label": "Documents & démarches"
+            },
+            {
+              "valeur": "argent_banque",
+              "label": "Argent & banque"
             }
           ]
         },
@@ -104,6 +128,10 @@
             {
               "valeur": "bricolage_entretien",
               "label": "Bricolage & entretien"
+            },
+            {
+              "valeur": "accessoires",
+              "label": "Accessoires & objets"
             }
           ]
         },
@@ -113,15 +141,15 @@
           "sousSousCategories": [
             {
               "valeur": "partie_cycle",
-              "label": "Partie cycle"
+              "label": "Partie cycle & freins"
             },
             {
-              "valeur": "moteur",
-              "label": "Moteur & entretien"
+              "valeur": "moteur_conduite",
+              "label": "Moteur & conduite"
             },
             {
-              "valeur": "equipement",
-              "label": "Équipement"
+              "valeur": "equipement_moto",
+              "label": "Équipement moto"
             }
           ]
         },
@@ -131,11 +159,23 @@
           "sousSousCategories": [
             {
               "valeur": "idiomes",
-              "label": "Expressions idiomatiques"
+              "label": "Idiomes & expressions figées"
             },
             {
-              "valeur": "maniere",
-              "label": "Manière & réactions"
+              "valeur": "formules_politesse",
+              "label": "Formules & politesse"
+            },
+            {
+              "valeur": "echanges_opinions",
+              "label": "Échanges & opinions"
+            },
+            {
+              "valeur": "emotions_attitudes",
+              "label": "Émotions & attitudes"
+            },
+            {
+              "valeur": "connecteurs",
+              "label": "Connecteurs & nuances"
             }
           ]
         }
@@ -158,8 +198,12 @@
               "label": "Achats & commerces"
             },
             {
-              "valeur": "accessoires",
-              "label": "Accessoires"
+              "valeur": "temps_frequence",
+              "label": "Temps & fréquence"
+            },
+            {
+              "valeur": "actions_generales",
+              "label": "Actions générales"
             }
           ]
         },
@@ -168,12 +212,20 @@
           "label": "Corps humain & santé",
           "sousSousCategories": [
             {
-              "valeur": "corps",
-              "label": "Corps humain"
+              "valeur": "anatomie",
+              "label": "Anatomie & corps"
             },
             {
-              "valeur": "sante_soins",
-              "label": "Santé & soins"
+              "valeur": "symptomes_maladies",
+              "label": "Symptômes & maladies"
+            },
+            {
+              "valeur": "soins_medicaments",
+              "label": "Soins & médicaments"
+            },
+            {
+              "valeur": "etat_physique",
+              "label": "État physique"
             }
           ]
         },
@@ -186,12 +238,16 @@
               "label": "Aliments & ingrédients"
             },
             {
-              "valeur": "restauration",
-              "label": "Restauration & boissons"
+              "valeur": "boissons",
+              "label": "Boissons"
             },
             {
               "valeur": "ustensiles",
-              "label": "Ustensiles & préparation"
+              "label": "Ustensiles & vaisselle"
+            },
+            {
+              "valeur": "preparation_repas",
+              "label": "Préparation & repas"
             }
           ]
         },
@@ -201,11 +257,15 @@
           "sousSousCategories": [
             {
               "valeur": "transports",
-              "label": "Transports"
+              "label": "Transports & trajets"
             },
             {
-              "valeur": "lieux_itineraires",
-              "label": "Lieux & itinéraires"
+              "valeur": "orientation_lieux",
+              "label": "Orientation & lieux"
+            },
+            {
+              "valeur": "hebergement_sorties",
+              "label": "Hébergement & sorties"
             }
           ]
         },
@@ -218,8 +278,12 @@
               "label": "Immobilier & notaire"
             },
             {
-              "valeur": "papiers_banque",
-              "label": "Papiers & banque"
+              "valeur": "documents_demarches",
+              "label": "Documents & démarches"
+            },
+            {
+              "valeur": "argent_banque",
+              "label": "Argent & banque"
             }
           ]
         },
@@ -234,6 +298,10 @@
             {
               "valeur": "bricolage_entretien",
               "label": "Bricolage & entretien"
+            },
+            {
+              "valeur": "accessoires",
+              "label": "Accessoires & objets"
             }
           ]
         },
@@ -243,15 +311,15 @@
           "sousSousCategories": [
             {
               "valeur": "partie_cycle",
-              "label": "Partie cycle"
+              "label": "Partie cycle & freins"
             },
             {
-              "valeur": "moteur",
-              "label": "Moteur & entretien"
+              "valeur": "moteur_conduite",
+              "label": "Moteur & conduite"
             },
             {
-              "valeur": "equipement",
-              "label": "Équipement"
+              "valeur": "equipement_moto",
+              "label": "Équipement moto"
             }
           ]
         },
@@ -261,11 +329,23 @@
           "sousSousCategories": [
             {
               "valeur": "idiomes",
-              "label": "Expressions idiomatiques"
+              "label": "Idiomes & expressions figées"
             },
             {
-              "valeur": "maniere",
-              "label": "Manière & réactions"
+              "valeur": "formules_politesse",
+              "label": "Formules & politesse"
+            },
+            {
+              "valeur": "echanges_opinions",
+              "label": "Échanges & opinions"
+            },
+            {
+              "valeur": "emotions_attitudes",
+              "label": "Émotions & attitudes"
+            },
+            {
+              "valeur": "connecteurs",
+              "label": "Connecteurs & nuances"
             }
           ]
         }
@@ -288,8 +368,12 @@
               "label": "Achats & commerces"
             },
             {
-              "valeur": "accessoires",
-              "label": "Accessoires"
+              "valeur": "temps_frequence",
+              "label": "Temps & fréquence"
+            },
+            {
+              "valeur": "actions_generales",
+              "label": "Actions générales"
             }
           ]
         },
@@ -298,12 +382,20 @@
           "label": "Corps humain & santé",
           "sousSousCategories": [
             {
-              "valeur": "corps",
-              "label": "Corps humain"
+              "valeur": "anatomie",
+              "label": "Anatomie & corps"
             },
             {
-              "valeur": "sante_soins",
-              "label": "Santé & soins"
+              "valeur": "symptomes_maladies",
+              "label": "Symptômes & maladies"
+            },
+            {
+              "valeur": "soins_medicaments",
+              "label": "Soins & médicaments"
+            },
+            {
+              "valeur": "etat_physique",
+              "label": "État physique"
             }
           ]
         },
@@ -316,12 +408,16 @@
               "label": "Aliments & ingrédients"
             },
             {
-              "valeur": "restauration",
-              "label": "Restauration & boissons"
+              "valeur": "boissons",
+              "label": "Boissons"
             },
             {
               "valeur": "ustensiles",
-              "label": "Ustensiles & préparation"
+              "label": "Ustensiles & vaisselle"
+            },
+            {
+              "valeur": "preparation_repas",
+              "label": "Préparation & repas"
             }
           ]
         },
@@ -331,11 +427,15 @@
           "sousSousCategories": [
             {
               "valeur": "transports",
-              "label": "Transports"
+              "label": "Transports & trajets"
             },
             {
-              "valeur": "lieux_itineraires",
-              "label": "Lieux & itinéraires"
+              "valeur": "orientation_lieux",
+              "label": "Orientation & lieux"
+            },
+            {
+              "valeur": "hebergement_sorties",
+              "label": "Hébergement & sorties"
             }
           ]
         },
@@ -348,8 +448,12 @@
               "label": "Immobilier & notaire"
             },
             {
-              "valeur": "papiers_banque",
-              "label": "Papiers & banque"
+              "valeur": "documents_demarches",
+              "label": "Documents & démarches"
+            },
+            {
+              "valeur": "argent_banque",
+              "label": "Argent & banque"
             }
           ]
         },
@@ -364,6 +468,10 @@
             {
               "valeur": "bricolage_entretien",
               "label": "Bricolage & entretien"
+            },
+            {
+              "valeur": "accessoires",
+              "label": "Accessoires & objets"
             }
           ]
         },
@@ -373,15 +481,15 @@
           "sousSousCategories": [
             {
               "valeur": "partie_cycle",
-              "label": "Partie cycle"
+              "label": "Partie cycle & freins"
             },
             {
-              "valeur": "moteur",
-              "label": "Moteur & entretien"
+              "valeur": "moteur_conduite",
+              "label": "Moteur & conduite"
             },
             {
-              "valeur": "equipement",
-              "label": "Équipement"
+              "valeur": "equipement_moto",
+              "label": "Équipement moto"
             }
           ]
         },
@@ -391,11 +499,23 @@
           "sousSousCategories": [
             {
               "valeur": "idiomes",
-              "label": "Expressions idiomatiques"
+              "label": "Idiomes & expressions figées"
             },
             {
-              "valeur": "maniere",
-              "label": "Manière & réactions"
+              "valeur": "formules_politesse",
+              "label": "Formules & politesse"
+            },
+            {
+              "valeur": "echanges_opinions",
+              "label": "Échanges & opinions"
+            },
+            {
+              "valeur": "emotions_attitudes",
+              "label": "Émotions & attitudes"
+            },
+            {
+              "valeur": "connecteurs",
+              "label": "Connecteurs & nuances"
             }
           ]
         }
@@ -418,8 +538,12 @@
               "label": "Achats & commerces"
             },
             {
-              "valeur": "accessoires",
-              "label": "Accessoires"
+              "valeur": "temps_frequence",
+              "label": "Temps & fréquence"
+            },
+            {
+              "valeur": "actions_generales",
+              "label": "Actions générales"
             }
           ]
         },
@@ -428,12 +552,20 @@
           "label": "Corps humain & santé",
           "sousSousCategories": [
             {
-              "valeur": "corps",
-              "label": "Corps humain"
+              "valeur": "anatomie",
+              "label": "Anatomie & corps"
             },
             {
-              "valeur": "sante_soins",
-              "label": "Santé & soins"
+              "valeur": "symptomes_maladies",
+              "label": "Symptômes & maladies"
+            },
+            {
+              "valeur": "soins_medicaments",
+              "label": "Soins & médicaments"
+            },
+            {
+              "valeur": "etat_physique",
+              "label": "État physique"
             }
           ]
         },
@@ -446,12 +578,16 @@
               "label": "Aliments & ingrédients"
             },
             {
-              "valeur": "restauration",
-              "label": "Restauration & boissons"
+              "valeur": "boissons",
+              "label": "Boissons"
             },
             {
               "valeur": "ustensiles",
-              "label": "Ustensiles & préparation"
+              "label": "Ustensiles & vaisselle"
+            },
+            {
+              "valeur": "preparation_repas",
+              "label": "Préparation & repas"
             }
           ]
         },
@@ -461,11 +597,15 @@
           "sousSousCategories": [
             {
               "valeur": "transports",
-              "label": "Transports"
+              "label": "Transports & trajets"
             },
             {
-              "valeur": "lieux_itineraires",
-              "label": "Lieux & itinéraires"
+              "valeur": "orientation_lieux",
+              "label": "Orientation & lieux"
+            },
+            {
+              "valeur": "hebergement_sorties",
+              "label": "Hébergement & sorties"
             }
           ]
         },
@@ -478,8 +618,12 @@
               "label": "Immobilier & notaire"
             },
             {
-              "valeur": "papiers_banque",
-              "label": "Papiers & banque"
+              "valeur": "documents_demarches",
+              "label": "Documents & démarches"
+            },
+            {
+              "valeur": "argent_banque",
+              "label": "Argent & banque"
             }
           ]
         },
@@ -494,6 +638,10 @@
             {
               "valeur": "bricolage_entretien",
               "label": "Bricolage & entretien"
+            },
+            {
+              "valeur": "accessoires",
+              "label": "Accessoires & objets"
             }
           ]
         },
@@ -503,15 +651,15 @@
           "sousSousCategories": [
             {
               "valeur": "partie_cycle",
-              "label": "Partie cycle"
+              "label": "Partie cycle & freins"
             },
             {
-              "valeur": "moteur",
-              "label": "Moteur & entretien"
+              "valeur": "moteur_conduite",
+              "label": "Moteur & conduite"
             },
             {
-              "valeur": "equipement",
-              "label": "Équipement"
+              "valeur": "equipement_moto",
+              "label": "Équipement moto"
             }
           ]
         },
@@ -521,11 +669,23 @@
           "sousSousCategories": [
             {
               "valeur": "idiomes",
-              "label": "Expressions idiomatiques"
+              "label": "Idiomes & expressions figées"
             },
             {
-              "valeur": "maniere",
-              "label": "Manière & réactions"
+              "valeur": "formules_politesse",
+              "label": "Formules & politesse"
+            },
+            {
+              "valeur": "echanges_opinions",
+              "label": "Échanges & opinions"
+            },
+            {
+              "valeur": "emotions_attitudes",
+              "label": "Émotions & attitudes"
+            },
+            {
+              "valeur": "connecteurs",
+              "label": "Connecteurs & nuances"
             }
           ]
         }
@@ -548,8 +708,12 @@
               "label": "Achats & commerces"
             },
             {
-              "valeur": "accessoires",
-              "label": "Accessoires"
+              "valeur": "temps_frequence",
+              "label": "Temps & fréquence"
+            },
+            {
+              "valeur": "actions_generales",
+              "label": "Actions générales"
             }
           ]
         },
@@ -558,12 +722,20 @@
           "label": "Corps humain & santé",
           "sousSousCategories": [
             {
-              "valeur": "corps",
-              "label": "Corps humain"
+              "valeur": "anatomie",
+              "label": "Anatomie & corps"
             },
             {
-              "valeur": "sante_soins",
-              "label": "Santé & soins"
+              "valeur": "symptomes_maladies",
+              "label": "Symptômes & maladies"
+            },
+            {
+              "valeur": "soins_medicaments",
+              "label": "Soins & médicaments"
+            },
+            {
+              "valeur": "etat_physique",
+              "label": "État physique"
             }
           ]
         },
@@ -576,12 +748,16 @@
               "label": "Aliments & ingrédients"
             },
             {
-              "valeur": "restauration",
-              "label": "Restauration & boissons"
+              "valeur": "boissons",
+              "label": "Boissons"
             },
             {
               "valeur": "ustensiles",
-              "label": "Ustensiles & préparation"
+              "label": "Ustensiles & vaisselle"
+            },
+            {
+              "valeur": "preparation_repas",
+              "label": "Préparation & repas"
             }
           ]
         },
@@ -591,11 +767,15 @@
           "sousSousCategories": [
             {
               "valeur": "transports",
-              "label": "Transports"
+              "label": "Transports & trajets"
             },
             {
-              "valeur": "lieux_itineraires",
-              "label": "Lieux & itinéraires"
+              "valeur": "orientation_lieux",
+              "label": "Orientation & lieux"
+            },
+            {
+              "valeur": "hebergement_sorties",
+              "label": "Hébergement & sorties"
             }
           ]
         },
@@ -608,8 +788,12 @@
               "label": "Immobilier & notaire"
             },
             {
-              "valeur": "papiers_banque",
-              "label": "Papiers & banque"
+              "valeur": "documents_demarches",
+              "label": "Documents & démarches"
+            },
+            {
+              "valeur": "argent_banque",
+              "label": "Argent & banque"
             }
           ]
         },
@@ -624,6 +808,10 @@
             {
               "valeur": "bricolage_entretien",
               "label": "Bricolage & entretien"
+            },
+            {
+              "valeur": "accessoires",
+              "label": "Accessoires & objets"
             }
           ]
         },
@@ -633,15 +821,15 @@
           "sousSousCategories": [
             {
               "valeur": "partie_cycle",
-              "label": "Partie cycle"
+              "label": "Partie cycle & freins"
             },
             {
-              "valeur": "moteur",
-              "label": "Moteur & entretien"
+              "valeur": "moteur_conduite",
+              "label": "Moteur & conduite"
             },
             {
-              "valeur": "equipement",
-              "label": "Équipement"
+              "valeur": "equipement_moto",
+              "label": "Équipement moto"
             }
           ]
         },
@@ -651,11 +839,23 @@
           "sousSousCategories": [
             {
               "valeur": "idiomes",
-              "label": "Expressions idiomatiques"
+              "label": "Idiomes & expressions figées"
             },
             {
-              "valeur": "maniere",
-              "label": "Manière & réactions"
+              "valeur": "formules_politesse",
+              "label": "Formules & politesse"
+            },
+            {
+              "valeur": "echanges_opinions",
+              "label": "Échanges & opinions"
+            },
+            {
+              "valeur": "emotions_attitudes",
+              "label": "Émotions & attitudes"
+            },
+            {
+              "valeur": "connecteurs",
+              "label": "Connecteurs & nuances"
             }
           ]
         }
@@ -694,8 +894,12 @@
               "label": "Achats & commerces"
             },
             {
-              "valeur": "accessoires",
-              "label": "Accessoires"
+              "valeur": "temps_frequence",
+              "label": "Temps & fréquence"
+            },
+            {
+              "valeur": "actions_generales",
+              "label": "Actions générales"
             }
           ]
         },
@@ -704,12 +908,20 @@
           "label": "Corps humain & santé",
           "sousSousCategories": [
             {
-              "valeur": "corps",
-              "label": "Corps humain"
+              "valeur": "anatomie",
+              "label": "Anatomie & corps"
             },
             {
-              "valeur": "sante_soins",
-              "label": "Santé & soins"
+              "valeur": "symptomes_maladies",
+              "label": "Symptômes & maladies"
+            },
+            {
+              "valeur": "soins_medicaments",
+              "label": "Soins & médicaments"
+            },
+            {
+              "valeur": "etat_physique",
+              "label": "État physique"
             }
           ]
         },
@@ -722,12 +934,16 @@
               "label": "Aliments & ingrédients"
             },
             {
-              "valeur": "restauration",
-              "label": "Restauration & boissons"
+              "valeur": "boissons",
+              "label": "Boissons"
             },
             {
               "valeur": "ustensiles",
-              "label": "Ustensiles & préparation"
+              "label": "Ustensiles & vaisselle"
+            },
+            {
+              "valeur": "preparation_repas",
+              "label": "Préparation & repas"
             }
           ]
         },
@@ -737,11 +953,15 @@
           "sousSousCategories": [
             {
               "valeur": "transports",
-              "label": "Transports"
+              "label": "Transports & trajets"
             },
             {
-              "valeur": "lieux_itineraires",
-              "label": "Lieux & itinéraires"
+              "valeur": "orientation_lieux",
+              "label": "Orientation & lieux"
+            },
+            {
+              "valeur": "hebergement_sorties",
+              "label": "Hébergement & sorties"
             }
           ]
         },
@@ -754,8 +974,12 @@
               "label": "Immobilier & notaire"
             },
             {
-              "valeur": "papiers_banque",
-              "label": "Papiers & banque"
+              "valeur": "documents_demarches",
+              "label": "Documents & démarches"
+            },
+            {
+              "valeur": "argent_banque",
+              "label": "Argent & banque"
             }
           ]
         },
@@ -770,6 +994,10 @@
             {
               "valeur": "bricolage_entretien",
               "label": "Bricolage & entretien"
+            },
+            {
+              "valeur": "accessoires",
+              "label": "Accessoires & objets"
             }
           ]
         },
@@ -779,15 +1007,15 @@
           "sousSousCategories": [
             {
               "valeur": "partie_cycle",
-              "label": "Partie cycle"
+              "label": "Partie cycle & freins"
             },
             {
-              "valeur": "moteur",
-              "label": "Moteur & entretien"
+              "valeur": "moteur_conduite",
+              "label": "Moteur & conduite"
             },
             {
-              "valeur": "equipement",
-              "label": "Équipement"
+              "valeur": "equipement_moto",
+              "label": "Équipement moto"
             }
           ]
         },
@@ -797,11 +1025,23 @@
           "sousSousCategories": [
             {
               "valeur": "idiomes",
-              "label": "Expressions idiomatiques"
+              "label": "Idiomes & expressions figées"
             },
             {
-              "valeur": "maniere",
-              "label": "Manière & réactions"
+              "valeur": "formules_politesse",
+              "label": "Formules & politesse"
+            },
+            {
+              "valeur": "echanges_opinions",
+              "label": "Échanges & opinions"
+            },
+            {
+              "valeur": "emotions_attitudes",
+              "label": "Émotions & attitudes"
+            },
+            {
+              "valeur": "connecteurs",
+              "label": "Connecteurs & nuances"
             }
           ]
         }
@@ -834,7 +1074,7 @@
       "aCompleter": false,
       "exercice": false,
       "maj": 1796027715240,
-      "sousSousCat": ""
+      "sousSousCat": "anatomie"
     },
     {
       "id": "voc_1797878635668",
@@ -857,7 +1097,7 @@
       "aCompleter": false,
       "exercice": false,
       "maj": 1797878755490,
-      "sousSousCat": ""
+      "sousSousCat": "connecteurs"
     },
     {
       "id": "voc_1797878597573",
@@ -880,7 +1120,7 @@
       "aCompleter": false,
       "exercice": false,
       "maj": 1797878628499,
-      "sousSousCat": ""
+      "sousSousCat": "connecteurs"
     },
     {
       "id": "voc_1797878571112",
@@ -903,7 +1143,7 @@
       "aCompleter": false,
       "exercice": false,
       "maj": 1797878656105,
-      "sousSousCat": ""
+      "sousSousCat": "idiomes"
     },
     {
       "id": "voc_1797878550404",
@@ -926,7 +1166,7 @@
       "aCompleter": false,
       "exercice": false,
       "maj": 1797878582399,
-      "sousSousCat": ""
+      "sousSousCat": "idiomes"
     },
     {
       "id": "voc_1797878537663",
@@ -949,7 +1189,7 @@
       "aCompleter": false,
       "exercice": false,
       "maj": 1797878627261,
-      "sousSousCat": ""
+      "sousSousCat": "idiomes"
     },
     {
       "id": "voc_1797878516343",
@@ -972,7 +1212,7 @@
       "aCompleter": false,
       "exercice": false,
       "maj": 1797878681188,
-      "sousSousCat": ""
+      "sousSousCat": "idiomes"
     },
     {
       "id": "voc_1797878500016",
@@ -995,7 +1235,7 @@
       "aCompleter": false,
       "exercice": false,
       "maj": 1797878527888,
-      "sousSousCat": ""
+      "sousSousCat": "idiomes"
     },
     {
       "id": "voc_1797878473108",
@@ -1018,7 +1258,7 @@
       "aCompleter": false,
       "exercice": false,
       "maj": 1797878556088,
-      "sousSousCat": ""
+      "sousSousCat": "idiomes"
     },
     {
       "id": "voc_1797878411499",
@@ -1041,7 +1281,7 @@
       "aCompleter": false,
       "exercice": false,
       "maj": 1797878437937,
-      "sousSousCat": ""
+      "sousSousCat": "idiomes"
     },
     {
       "id": "voc_1797878392517",
@@ -1064,7 +1304,7 @@
       "aCompleter": false,
       "exercice": false,
       "maj": 1797878470087,
-      "sousSousCat": ""
+      "sousSousCat": "idiomes"
     },
     {
       "id": "voc_1797878365699",
@@ -1087,7 +1327,7 @@
       "aCompleter": false,
       "exercice": false,
       "maj": 1797878589059,
-      "sousSousCat": ""
+      "sousSousCat": "connecteurs"
     },
     {
       "id": "voc_1797878340448",
@@ -1110,7 +1350,7 @@
       "aCompleter": false,
       "exercice": false,
       "maj": 1797878376668,
-      "sousSousCat": ""
+      "sousSousCat": "idiomes"
     },
     {
       "id": "voc_1797878314940",
@@ -1133,7 +1373,7 @@
       "aCompleter": false,
       "exercice": false,
       "maj": 1797878401495,
-      "sousSousCat": ""
+      "sousSousCat": "idiomes"
     },
     {
       "id": "voc_1797878300040",
@@ -1156,7 +1396,7 @@
       "aCompleter": false,
       "exercice": false,
       "maj": 1797878435335,
-      "sousSousCat": ""
+      "sousSousCat": "idiomes"
     },
     {
       "id": "voc_1797878282224",
@@ -1179,7 +1419,7 @@
       "aCompleter": false,
       "exercice": false,
       "maj": 1797878308202,
-      "sousSousCat": ""
+      "sousSousCat": "idiomes"
     },
     {
       "id": "voc_1797878267081",
@@ -1202,7 +1442,7 @@
       "aCompleter": false,
       "exercice": false,
       "maj": 1797878367692,
-      "sousSousCat": ""
+      "sousSousCat": "idiomes"
     },
     {
       "id": "voc_1797878235443",
@@ -1225,7 +1465,7 @@
       "aCompleter": false,
       "exercice": false,
       "maj": 1797878263349,
-      "sousSousCat": ""
+      "sousSousCat": "idiomes"
     },
     {
       "id": "voc_1797878214465",
@@ -1248,7 +1488,7 @@
       "aCompleter": false,
       "exercice": false,
       "maj": 1797878238092,
-      "sousSousCat": ""
+      "sousSousCat": "idiomes"
     },
     {
       "id": "voc_1797878171871",
@@ -1271,7 +1511,7 @@
       "aCompleter": false,
       "exercice": false,
       "maj": 1797878196914,
-      "sousSousCat": ""
+      "sousSousCat": "idiomes"
     },
     {
       "id": "voc_1797878150329",
@@ -1294,7 +1534,7 @@
       "aCompleter": false,
       "exercice": false,
       "maj": 1797878221781,
-      "sousSousCat": ""
+      "sousSousCat": "idiomes"
     },
     {
       "id": "voc_1797878048465",
@@ -1317,7 +1557,7 @@
       "aCompleter": false,
       "exercice": false,
       "maj": 1797878105035,
-      "sousSousCat": ""
+      "sousSousCat": "idiomes"
     },
     {
       "id": "voc_1797878025310",
@@ -1340,7 +1580,7 @@
       "aCompleter": false,
       "exercice": false,
       "maj": 1797878132035,
-      "sousSousCat": ""
+      "sousSousCat": "echanges_opinions"
     },
     {
       "id": "voc_1797878006478",
@@ -1363,7 +1603,7 @@
       "aCompleter": false,
       "exercice": false,
       "maj": 1797878124405,
-      "sousSousCat": ""
+      "sousSousCat": "idiomes"
     },
     {
       "id": "voc_1797877981904",
@@ -1386,7 +1626,7 @@
       "aCompleter": false,
       "exercice": false,
       "maj": 1797878080342,
-      "sousSousCat": ""
+      "sousSousCat": "idiomes"
     },
     {
       "id": "voc_1797877953899",
@@ -1409,7 +1649,7 @@
       "aCompleter": false,
       "exercice": false,
       "maj": 1797878092913,
-      "sousSousCat": ""
+      "sousSousCat": "echanges_opinions"
     },
     {
       "id": "voc_1797877941128",
@@ -1432,7 +1672,7 @@
       "aCompleter": false,
       "exercice": false,
       "maj": 1797878029226,
-      "sousSousCat": ""
+      "sousSousCat": "echanges_opinions"
     },
     {
       "id": "voc_1797877908838",
@@ -1455,7 +1695,7 @@
       "aCompleter": false,
       "exercice": false,
       "maj": 1797878065823,
-      "sousSousCat": ""
+      "sousSousCat": "connecteurs"
     },
     {
       "id": "voc_1797877886539",
@@ -1478,7 +1718,7 @@
       "aCompleter": false,
       "exercice": false,
       "maj": 1797878000534,
-      "sousSousCat": ""
+      "sousSousCat": "idiomes"
     },
     {
       "id": "voc_1797877862770",
@@ -1501,7 +1741,7 @@
       "aCompleter": false,
       "exercice": false,
       "maj": 1797878068233,
-      "sousSousCat": ""
+      "sousSousCat": "idiomes"
     },
     {
       "id": "voc_1797877797539",
@@ -1524,7 +1764,7 @@
       "aCompleter": false,
       "exercice": false,
       "maj": 1797877830295,
-      "sousSousCat": ""
+      "sousSousCat": "connecteurs"
     },
     {
       "id": "voc_1797877752812",
@@ -1547,7 +1787,7 @@
       "aCompleter": false,
       "exercice": false,
       "maj": 1797877777616,
-      "sousSousCat": ""
+      "sousSousCat": "idiomes"
     },
     {
       "id": "voc_1797877514250",
@@ -1570,7 +1810,7 @@
       "aCompleter": false,
       "exercice": false,
       "maj": 1797877539136,
-      "sousSousCat": ""
+      "sousSousCat": "idiomes"
     },
     {
       "id": "voc_1797877461852",
@@ -1593,7 +1833,7 @@
       "aCompleter": false,
       "exercice": false,
       "maj": 1797877499463,
-      "sousSousCat": ""
+      "sousSousCat": "idiomes"
     },
     {
       "id": "voc_1797877406272",
@@ -1616,7 +1856,7 @@
       "aCompleter": false,
       "exercice": false,
       "maj": 1797877434965,
-      "sousSousCat": ""
+      "sousSousCat": "idiomes"
     },
     {
       "id": "voc_1797877355266",
@@ -1639,7 +1879,7 @@
       "aCompleter": false,
       "exercice": false,
       "maj": 1797877382434,
-      "sousSousCat": ""
+      "sousSousCat": "idiomes"
     },
     {
       "id": "voc_1797877286153",
@@ -1662,7 +1902,7 @@
       "aCompleter": false,
       "exercice": false,
       "maj": 1797877316224,
-      "sousSousCat": ""
+      "sousSousCat": "idiomes"
     },
     {
       "id": "voc_1797877211913",
@@ -1685,7 +1925,7 @@
       "aCompleter": false,
       "exercice": false,
       "maj": 1797877236211,
-      "sousSousCat": ""
+      "sousSousCat": "idiomes"
     },
     {
       "id": "voc_1797877131215",
@@ -1708,7 +1948,7 @@
       "aCompleter": false,
       "exercice": false,
       "maj": 1797877155879,
-      "sousSousCat": ""
+      "sousSousCat": "ustensiles"
     },
     {
       "id": "voc_1797877083861",
@@ -1731,7 +1971,7 @@
       "aCompleter": false,
       "exercice": false,
       "maj": 1797877114408,
-      "sousSousCat": ""
+      "sousSousCat": "echanges_opinions"
     },
     {
       "id": "voc_1797834310329",
@@ -1754,7 +1994,7 @@
       "aCompleter": false,
       "exercice": false,
       "maj": 1797834339576,
-      "sousSousCat": ""
+      "sousSousCat": "anatomie"
     },
     {
       "id": "voc_1797833116826",
@@ -1777,7 +2017,7 @@
       "aCompleter": false,
       "exercice": false,
       "maj": 1797833153310,
-      "sousSousCat": ""
+      "sousSousCat": "aliments"
     },
     {
       "id": "voc_1797833101972",
@@ -1800,7 +2040,7 @@
       "aCompleter": false,
       "exercice": false,
       "maj": 1797833218191,
-      "sousSousCat": ""
+      "sousSousCat": "pieces_meubles"
     },
     {
       "id": "voc_1797832886353",
@@ -1823,7 +2063,7 @@
       "aCompleter": false,
       "exercice": false,
       "maj": 1797832919150,
-      "sousSousCat": ""
+      "sousSousCat": "echanges_opinions"
     },
     {
       "id": "voc_1797153847708",
@@ -1846,7 +2086,7 @@
       "aCompleter": false,
       "exercice": false,
       "maj": 1797153872790,
-      "sousSousCat": ""
+      "sousSousCat": "echanges_opinions"
     },
     {
       "id": "voc_1797153187646",
@@ -1869,7 +2109,7 @@
       "aCompleter": false,
       "exercice": false,
       "maj": 1797153187646,
-      "sousSousCat": ""
+      "sousSousCat": "echanges_opinions"
     },
     {
       "id": "voc_1797069926824",
@@ -1892,7 +2132,7 @@
       "aCompleter": false,
       "exercice": false,
       "maj": 1797153743326,
-      "sousSousCat": ""
+      "sousSousCat": "echanges_opinions"
     },
     {
       "id": "voc_1797069913178",
@@ -1915,7 +2155,7 @@
       "aCompleter": false,
       "exercice": false,
       "maj": 1797153760052,
-      "sousSousCat": ""
+      "sousSousCat": "echanges_opinions"
     },
     {
       "id": "voc_1797069903815",
@@ -1938,7 +2178,7 @@
       "aCompleter": false,
       "exercice": false,
       "maj": 1797153765413,
-      "sousSousCat": ""
+      "sousSousCat": "echanges_opinions"
     },
     {
       "id": "voc_1797069867373",
@@ -1961,7 +2201,7 @@
       "aCompleter": false,
       "exercice": false,
       "maj": 1797153772922,
-      "sousSousCat": ""
+      "sousSousCat": "anatomie"
     },
     {
       "id": "voc_1797069845782",
@@ -1984,7 +2224,7 @@
       "aCompleter": false,
       "exercice": false,
       "maj": 1797153781884,
-      "sousSousCat": ""
+      "sousSousCat": "idiomes"
     },
     {
       "id": "voc_1797069774461",
@@ -2007,7 +2247,7 @@
       "aCompleter": false,
       "exercice": false,
       "maj": 1797153788095,
-      "sousSousCat": ""
+      "sousSousCat": "accessoires"
     },
     {
       "id": "voc_1797067519786",
@@ -2030,7 +2270,7 @@
       "aCompleter": false,
       "exercice": false,
       "maj": 1797067591339,
-      "sousSousCat": ""
+      "sousSousCat": "connecteurs"
     },
     {
       "id": "voc_1797005953360",
@@ -2053,7 +2293,7 @@
       "aCompleter": false,
       "exercice": false,
       "maj": 1797154623806,
-      "sousSousCat": ""
+      "sousSousCat": "boissons"
     },
     {
       "id": "voc_1797005311833",
@@ -2076,7 +2316,7 @@
       "aCompleter": false,
       "exercice": false,
       "maj": 1797005377782,
-      "sousSousCat": ""
+      "sousSousCat": "echanges_opinions"
     },
     {
       "id": "voc_1797001496236",
@@ -2099,7 +2339,7 @@
       "aCompleter": false,
       "exercice": false,
       "maj": 1797001925481,
-      "sousSousCat": ""
+      "sousSousCat": "anatomie"
     },
     {
       "id": "voc_1797001480704",
@@ -2122,7 +2362,7 @@
       "aCompleter": false,
       "exercice": false,
       "maj": 1797003201836,
-      "sousSousCat": ""
+      "sousSousCat": "anatomie"
     },
     {
       "id": "voc_1797001464307",
@@ -2145,7 +2385,7 @@
       "aCompleter": false,
       "exercice": false,
       "maj": 1797002025065,
-      "sousSousCat": ""
+      "sousSousCat": "vie_courante"
     },
     {
       "id": "voc_1797001452462",
@@ -2168,7 +2408,7 @@
       "aCompleter": false,
       "exercice": false,
       "maj": 1797002071436,
-      "sousSousCat": ""
+      "sousSousCat": "vie_courante"
     },
     {
       "id": "voc_1797001404622",
@@ -2191,7 +2431,7 @@
       "aCompleter": false,
       "exercice": false,
       "maj": 1797002139144,
-      "sousSousCat": ""
+      "sousSousCat": "aliments"
     },
     {
       "id": "voc_1797001383305",
@@ -2214,7 +2454,7 @@
       "aCompleter": false,
       "exercice": false,
       "maj": 1797002229132,
-      "sousSousCat": ""
+      "sousSousCat": "aliments"
     },
     {
       "id": "voc_1797001350065",
@@ -2260,7 +2500,7 @@
       "aCompleter": false,
       "exercice": false,
       "maj": 1797001498098,
-      "sousSousCat": ""
+      "sousSousCat": "vie_courante"
     },
     {
       "id": "voc_1797001311125",
@@ -2283,7 +2523,7 @@
       "aCompleter": false,
       "exercice": false,
       "maj": 1797001547857,
-      "sousSousCat": ""
+      "sousSousCat": "achats_commerces"
     },
     {
       "id": "voc_1797001296611",
@@ -2306,7 +2546,7 @@
       "aCompleter": false,
       "exercice": false,
       "maj": 1797001593298,
-      "sousSousCat": ""
+      "sousSousCat": "aliments"
     },
     {
       "id": "voc_1797001237386",
@@ -2329,7 +2569,7 @@
       "aCompleter": false,
       "exercice": false,
       "maj": 1797001281121,
-      "sousSousCat": ""
+      "sousSousCat": "aliments"
     },
     {
       "id": "voc_1797001223966",
@@ -2352,7 +2592,7 @@
       "aCompleter": false,
       "exercice": false,
       "maj": 1797001351961,
-      "sousSousCat": ""
+      "sousSousCat": "bricolage_entretien"
     },
     {
       "id": "voc_1797001203460",
@@ -2375,7 +2615,7 @@
       "aCompleter": false,
       "exercice": false,
       "maj": 1797001398712,
-      "sousSousCat": ""
+      "sousSousCat": "anatomie"
     },
     {
       "id": "voc_1797001147934",
@@ -2398,7 +2638,7 @@
       "aCompleter": false,
       "exercice": false,
       "maj": 1797001167619,
-      "sousSousCat": ""
+      "sousSousCat": "anatomie"
     },
     {
       "id": "voc_1797001119625",
@@ -2421,7 +2661,7 @@
       "aCompleter": false,
       "exercice": false,
       "maj": 1797001229213,
-      "sousSousCat": ""
+      "sousSousCat": "aliments"
     },
     {
       "id": "voc_1797000968594",
@@ -2444,7 +2684,7 @@
       "aCompleter": false,
       "exercice": false,
       "maj": 1797001089155,
-      "sousSousCat": ""
+      "sousSousCat": "vie_courante"
     },
     {
       "id": "voc_1797000932374",
@@ -2467,7 +2707,7 @@
       "aCompleter": false,
       "exercice": false,
       "maj": 1797001131663,
-      "sousSousCat": ""
+      "sousSousCat": "preparation_repas"
     },
     {
       "id": "voc_1797000907423",
@@ -2490,7 +2730,7 @@
       "aCompleter": false,
       "exercice": false,
       "maj": 1797001148380,
-      "sousSousCat": ""
+      "sousSousCat": "echanges_opinions"
     },
     {
       "id": "voc_1797000814593",
@@ -2513,7 +2753,7 @@
       "aCompleter": false,
       "exercice": false,
       "maj": 1797000814593,
-      "sousSousCat": ""
+      "sousSousCat": "aliments"
     },
     {
       "id": "voc_1796928253978",
@@ -2536,7 +2776,7 @@
       "aCompleter": false,
       "exercice": false,
       "maj": 1796928253978,
-      "sousSousCat": ""
+      "sousSousCat": "echanges_opinions"
     },
     {
       "id": "voc_1796927608065",
@@ -2559,7 +2799,7 @@
       "aCompleter": false,
       "exercice": false,
       "maj": 1796927646606,
-      "sousSousCat": ""
+      "sousSousCat": "vie_courante"
     },
     {
       "id": "voc_1796831579921",
@@ -2605,7 +2845,7 @@
       "aCompleter": false,
       "exercice": false,
       "maj": 1796829647827,
-      "sousSousCat": ""
+      "sousSousCat": "vie_courante"
     },
     {
       "id": "voc_1796829223504",
@@ -2628,7 +2868,7 @@
       "aCompleter": false,
       "exercice": false,
       "maj": 1796894512013,
-      "sousSousCat": ""
+      "sousSousCat": "orientation_lieux"
     },
     {
       "id": "voc_1796829148426",
@@ -2651,7 +2891,7 @@
       "aCompleter": false,
       "exercice": false,
       "maj": 1796894524035,
-      "sousSousCat": ""
+      "sousSousCat": "etat_physique"
     },
     {
       "id": "voc_1796827219137",
@@ -2674,7 +2914,7 @@
       "aCompleter": false,
       "exercice": false,
       "maj": 1796827227626,
-      "sousSousCat": ""
+      "sousSousCat": "aliments"
     },
     {
       "id": "voc_1796813202113",
@@ -2697,7 +2937,7 @@
       "aCompleter": false,
       "exercice": false,
       "maj": 1796813211019,
-      "sousSousCat": ""
+      "sousSousCat": "echanges_opinions"
     },
     {
       "id": "voc_1796813157545",
@@ -2720,7 +2960,7 @@
       "aCompleter": false,
       "exercice": false,
       "maj": 1796813167913,
-      "sousSousCat": ""
+      "sousSousCat": "anatomie"
     },
     {
       "id": "voc_1796813079145",
@@ -2743,7 +2983,7 @@
       "aCompleter": false,
       "exercice": false,
       "maj": 1796813088479,
-      "sousSousCat": ""
+      "sousSousCat": "orientation_lieux"
     },
     {
       "id": "voc_1796813005678",
@@ -2766,7 +3006,7 @@
       "aCompleter": false,
       "exercice": false,
       "maj": 1796813011965,
-      "sousSousCat": ""
+      "sousSousCat": "transports"
     },
     {
       "id": "voc_1796748142613",
@@ -2789,7 +3029,7 @@
       "aCompleter": false,
       "exercice": false,
       "maj": 1796748149562,
-      "sousSousCat": ""
+      "sousSousCat": "echanges_opinions"
     },
     {
       "id": "voc_1796635576658",
@@ -2812,7 +3052,7 @@
       "aCompleter": false,
       "exercice": false,
       "maj": 1796635785818,
-      "sousSousCat": ""
+      "sousSousCat": "pieces_meubles"
     },
     {
       "id": "voc_1796634865957",
@@ -2839,7 +3079,7 @@
       "aCompleter": false,
       "exercice": false,
       "maj": 1797069944497,
-      "sousSousCat": ""
+      "sousSousCat": "echanges_opinions"
     },
     {
       "id": "voc_1796634690495",
@@ -2862,7 +3102,7 @@
       "aCompleter": false,
       "exercice": false,
       "maj": 1796635222282,
-      "sousSousCat": ""
+      "sousSousCat": "documents_demarches"
     },
     {
       "id": "voc_1796634636284",
@@ -2885,7 +3125,7 @@
       "aCompleter": false,
       "exercice": false,
       "maj": 1796635224859,
-      "sousSousCat": ""
+      "sousSousCat": "vie_courante"
     },
     {
       "id": "voc_1796571640223",
@@ -2908,7 +3148,7 @@
       "aCompleter": false,
       "exercice": false,
       "maj": 1796894618272,
-      "sousSousCat": ""
+      "sousSousCat": "vie_courante"
     },
     {
       "id": "voc_1796571254068",
@@ -2931,7 +3171,7 @@
       "aCompleter": false,
       "exercice": false,
       "maj": 1796571265857,
-      "sousSousCat": ""
+      "sousSousCat": "echanges_opinions"
     },
     {
       "id": "voc_1796569924339",
@@ -2954,7 +3194,7 @@
       "aCompleter": false,
       "exercice": false,
       "maj": 1796569937398,
-      "sousSousCat": ""
+      "sousSousCat": "echanges_opinions"
     },
     {
       "id": "voc_1796569892231",
@@ -2977,7 +3217,7 @@
       "aCompleter": false,
       "exercice": false,
       "maj": 1796569905005,
-      "sousSousCat": ""
+      "sousSousCat": "temps_frequence"
     },
     {
       "id": "voc_1796569630679",
@@ -3000,7 +3240,7 @@
       "aCompleter": false,
       "exercice": false,
       "maj": 1796569857332,
-      "sousSousCat": ""
+      "sousSousCat": "echanges_opinions"
     },
     {
       "id": "voc_1796569591578",
@@ -3023,7 +3263,7 @@
       "aCompleter": false,
       "exercice": false,
       "maj": 1796894544752,
-      "sousSousCat": ""
+      "sousSousCat": "echanges_opinions"
     },
     {
       "id": "voc_1796569358687",
@@ -3046,7 +3286,7 @@
       "aCompleter": false,
       "exercice": false,
       "maj": 1796569382440,
-      "sousSousCat": ""
+      "sousSousCat": "moteur_conduite"
     },
     {
       "id": "voc_1796569306527",
@@ -3069,7 +3309,7 @@
       "aCompleter": false,
       "exercice": false,
       "maj": 1796569323298,
-      "sousSousCat": ""
+      "sousSousCat": "aliments"
     },
     {
       "id": "voc_1796553249635",
@@ -3092,7 +3332,7 @@
       "aCompleter": false,
       "exercice": false,
       "maj": 1796558882441,
-      "sousSousCat": ""
+      "sousSousCat": "boissons"
     },
     {
       "id": "voc_1796554250131",
@@ -3115,7 +3355,7 @@
       "aCompleter": false,
       "exercice": false,
       "maj": 1796558871046,
-      "sousSousCat": ""
+      "sousSousCat": "ustensiles"
     },
     {
       "id": "voc_1796375945694",
@@ -3138,7 +3378,7 @@
       "aCompleter": false,
       "exercice": false,
       "maj": 0,
-      "sousSousCat": ""
+      "sousSousCat": "echanges_opinions"
     },
     {
       "id": "voc_1796375858578",
@@ -3161,7 +3401,7 @@
       "aCompleter": false,
       "exercice": false,
       "maj": 0,
-      "sousSousCat": ""
+      "sousSousCat": "vie_courante"
     },
     {
       "id": "voc_1796375358132",
@@ -3184,7 +3424,7 @@
       "aCompleter": false,
       "exercice": false,
       "maj": 0,
-      "sousSousCat": ""
+      "sousSousCat": "echanges_opinions"
     },
     {
       "id": "voc_1796375323645",
@@ -3207,7 +3447,7 @@
       "aCompleter": false,
       "exercice": false,
       "maj": 0,
-      "sousSousCat": ""
+      "sousSousCat": "idiomes"
     },
     {
       "id": "voc_1796375293186",
@@ -3230,7 +3470,7 @@
       "aCompleter": false,
       "exercice": false,
       "maj": 0,
-      "sousSousCat": ""
+      "sousSousCat": "idiomes"
     },
     {
       "id": "voc_1796375242078",
@@ -3253,7 +3493,7 @@
       "aCompleter": false,
       "exercice": false,
       "maj": 0,
-      "sousSousCat": ""
+      "sousSousCat": "documents_demarches"
     },
     {
       "id": "voc_1796375230551",
@@ -3276,7 +3516,7 @@
       "aCompleter": false,
       "exercice": false,
       "maj": 1796375254215,
-      "sousSousCat": ""
+      "sousSousCat": "documents_demarches"
     },
     {
       "id": "voc_1796375144619",
@@ -3299,7 +3539,7 @@
       "aCompleter": false,
       "exercice": false,
       "maj": 0,
-      "sousSousCat": ""
+      "sousSousCat": "documents_demarches"
     },
     {
       "id": "voc_1796375120926",
@@ -3322,7 +3562,7 @@
       "aCompleter": false,
       "exercice": false,
       "maj": 0,
-      "sousSousCat": ""
+      "sousSousCat": "vie_courante"
     },
     {
       "id": "voc_1796375065678",
@@ -3345,7 +3585,7 @@
       "aCompleter": false,
       "exercice": false,
       "maj": 0,
-      "sousSousCat": ""
+      "sousSousCat": "vie_courante"
     },
     {
       "id": "voc_1796375037897",
@@ -3368,7 +3608,7 @@
       "aCompleter": false,
       "exercice": false,
       "maj": 0,
-      "sousSousCat": ""
+      "sousSousCat": "vie_courante"
     },
     {
       "id": "voc_1796375017826",
@@ -3391,7 +3631,7 @@
       "aCompleter": false,
       "exercice": false,
       "maj": 0,
-      "sousSousCat": ""
+      "sousSousCat": "vie_courante"
     },
     {
       "id": "voc_1796374987171",
@@ -3414,7 +3654,7 @@
       "aCompleter": false,
       "exercice": false,
       "maj": 0,
-      "sousSousCat": ""
+      "sousSousCat": "vie_courante"
     },
     {
       "id": "voc_1796374958594",
@@ -3437,7 +3677,7 @@
       "aCompleter": false,
       "exercice": false,
       "maj": 0,
-      "sousSousCat": ""
+      "sousSousCat": "vie_courante"
     },
     {
       "id": "voc_1796374930597",
@@ -3460,7 +3700,7 @@
       "aCompleter": false,
       "exercice": false,
       "maj": 0,
-      "sousSousCat": ""
+      "sousSousCat": "vie_courante"
     },
     {
       "id": "voc_1796374895030",
@@ -3483,7 +3723,7 @@
       "aCompleter": false,
       "exercice": false,
       "maj": 0,
-      "sousSousCat": ""
+      "sousSousCat": "vie_courante"
     },
     {
       "id": "voc_1796374852083",
@@ -3506,7 +3746,7 @@
       "aCompleter": false,
       "exercice": false,
       "maj": 0,
-      "sousSousCat": ""
+      "sousSousCat": "orientation_lieux"
     },
     {
       "id": "voc_1796374823807",
@@ -3529,7 +3769,7 @@
       "aCompleter": false,
       "exercice": false,
       "maj": 0,
-      "sousSousCat": ""
+      "sousSousCat": "vie_courante"
     },
     {
       "id": "voc_1796374798793",
@@ -3552,7 +3792,7 @@
       "aCompleter": false,
       "exercice": false,
       "maj": 0,
-      "sousSousCat": ""
+      "sousSousCat": "orientation_lieux"
     },
     {
       "id": "voc_1796374780275",
@@ -3575,7 +3815,7 @@
       "aCompleter": false,
       "exercice": false,
       "maj": 0,
-      "sousSousCat": ""
+      "sousSousCat": "vie_courante"
     },
     {
       "id": "voc_1796374764224",
@@ -3598,7 +3838,7 @@
       "aCompleter": false,
       "exercice": false,
       "maj": 0,
-      "sousSousCat": ""
+      "sousSousCat": "orientation_lieux"
     },
     {
       "id": "voc_1796374740216",
@@ -3621,7 +3861,7 @@
       "aCompleter": false,
       "exercice": false,
       "maj": 0,
-      "sousSousCat": ""
+      "sousSousCat": "orientation_lieux"
     },
     {
       "id": "voc_1796374718899",
@@ -3644,7 +3884,7 @@
       "aCompleter": false,
       "exercice": false,
       "maj": 0,
-      "sousSousCat": ""
+      "sousSousCat": "vie_courante"
     },
     {
       "id": "voc_1796374704687",
@@ -3667,7 +3907,7 @@
       "aCompleter": false,
       "exercice": false,
       "maj": 0,
-      "sousSousCat": ""
+      "sousSousCat": "temps_frequence"
     },
     {
       "id": "voc_1796374685433",
@@ -3690,7 +3930,7 @@
       "aCompleter": false,
       "exercice": false,
       "maj": 0,
-      "sousSousCat": ""
+      "sousSousCat": "orientation_lieux"
     },
     {
       "id": "voc_1796374654553",
@@ -3713,7 +3953,7 @@
       "aCompleter": false,
       "exercice": false,
       "maj": 0,
-      "sousSousCat": ""
+      "sousSousCat": "orientation_lieux"
     },
     {
       "id": "voc_1796374648606",
@@ -3736,7 +3976,7 @@
       "aCompleter": false,
       "exercice": false,
       "maj": 1796374663846,
-      "sousSousCat": ""
+      "sousSousCat": "vie_courante"
     },
     {
       "id": "voc_1796374596807",
@@ -3759,7 +3999,7 @@
       "aCompleter": false,
       "exercice": false,
       "maj": 0,
-      "sousSousCat": ""
+      "sousSousCat": "orientation_lieux"
     },
     {
       "id": "voc_1796374569021",
@@ -3782,7 +4022,7 @@
       "aCompleter": false,
       "exercice": false,
       "maj": 0,
-      "sousSousCat": ""
+      "sousSousCat": "vie_courante"
     },
     {
       "id": "voc_1796374463055",
@@ -3805,7 +4045,7 @@
       "aCompleter": false,
       "exercice": false,
       "maj": 0,
-      "sousSousCat": ""
+      "sousSousCat": "vie_courante"
     },
     {
       "id": "voc_1796374424930",
@@ -3828,7 +4068,7 @@
       "aCompleter": false,
       "exercice": false,
       "maj": 0,
-      "sousSousCat": ""
+      "sousSousCat": "vie_courante"
     },
     {
       "id": "voc_1796374413080",
@@ -3851,7 +4091,7 @@
       "aCompleter": false,
       "exercice": false,
       "maj": 0,
-      "sousSousCat": ""
+      "sousSousCat": "vie_courante"
     },
     {
       "id": "voc_1796374359438",
@@ -3874,7 +4114,7 @@
       "aCompleter": false,
       "exercice": false,
       "maj": 0,
-      "sousSousCat": ""
+      "sousSousCat": "orientation_lieux"
     },
     {
       "id": "voc_1796374301632",
@@ -3897,7 +4137,7 @@
       "aCompleter": false,
       "exercice": false,
       "maj": 0,
-      "sousSousCat": ""
+      "sousSousCat": "vie_courante"
     },
     {
       "id": "voc_1796374279798",
@@ -3920,7 +4160,7 @@
       "aCompleter": false,
       "exercice": false,
       "maj": 0,
-      "sousSousCat": ""
+      "sousSousCat": "vie_courante"
     },
     {
       "id": "voc_1796374259503",
@@ -3943,7 +4183,7 @@
       "aCompleter": false,
       "exercice": false,
       "maj": 1796550871567,
-      "sousSousCat": ""
+      "sousSousCat": "idiomes"
     },
     {
       "id": "voc_1796374201914",
@@ -3966,7 +4206,7 @@
       "aCompleter": false,
       "exercice": false,
       "maj": 0,
-      "sousSousCat": ""
+      "sousSousCat": "idiomes"
     },
     {
       "id": "voc_1796374167406",
@@ -3989,7 +4229,7 @@
       "aCompleter": false,
       "exercice": false,
       "maj": 0,
-      "sousSousCat": ""
+      "sousSousCat": "idiomes"
     },
     {
       "id": "voc_1796374128029",
@@ -4012,7 +4252,7 @@
       "aCompleter": false,
       "exercice": false,
       "maj": 0,
-      "sousSousCat": ""
+      "sousSousCat": "idiomes"
     },
     {
       "id": "voc_1796374083890",
@@ -4035,7 +4275,7 @@
       "aCompleter": false,
       "exercice": false,
       "maj": 0,
-      "sousSousCat": ""
+      "sousSousCat": "vie_courante"
     },
     {
       "id": "voc_1796373992850",
@@ -4058,7 +4298,7 @@
       "aCompleter": false,
       "exercice": false,
       "maj": 0,
-      "sousSousCat": ""
+      "sousSousCat": "idiomes"
     },
     {
       "id": "voc_1796294880041",
@@ -4081,7 +4321,7 @@
       "aCompleter": false,
       "exercice": false,
       "maj": 0,
-      "sousSousCat": ""
+      "sousSousCat": "echanges_opinions"
     },
     {
       "id": "voc_1796294574898",
@@ -4104,7 +4344,7 @@
       "aCompleter": false,
       "exercice": false,
       "maj": 0,
-      "sousSousCat": ""
+      "sousSousCat": "vie_courante"
     },
     {
       "id": "voc_1796294376086",
@@ -4127,7 +4367,7 @@
       "aCompleter": false,
       "exercice": false,
       "maj": 0,
-      "sousSousCat": ""
+      "sousSousCat": "echanges_opinions"
     },
     {
       "id": "voc_1796294286952",
@@ -4150,7 +4390,7 @@
       "aCompleter": false,
       "exercice": false,
       "maj": 0,
-      "sousSousCat": ""
+      "sousSousCat": "actions_generales"
     },
     {
       "id": "voc_1796293854994",
@@ -4173,7 +4413,7 @@
       "aCompleter": false,
       "exercice": false,
       "maj": 0,
-      "sousSousCat": ""
+      "sousSousCat": "echanges_opinions"
     },
     {
       "id": "voc_1796287573120",
@@ -4196,7 +4436,7 @@
       "aCompleter": false,
       "exercice": false,
       "maj": 0,
-      "sousSousCat": ""
+      "sousSousCat": "echanges_opinions"
     },
     {
       "id": "voc_1796285539882",
@@ -4219,7 +4459,7 @@
       "aCompleter": false,
       "exercice": false,
       "maj": 0,
-      "sousSousCat": ""
+      "sousSousCat": "anatomie"
     },
     {
       "id": "voc_1796235673736",
@@ -4242,7 +4482,7 @@
       "aCompleter": false,
       "exercice": false,
       "maj": 0,
-      "sousSousCat": ""
+      "sousSousCat": "orientation_lieux"
     },
     {
       "id": "voc_1796235621207",
@@ -4265,7 +4505,7 @@
       "aCompleter": false,
       "exercice": false,
       "maj": 0,
-      "sousSousCat": ""
+      "sousSousCat": "echanges_opinions"
     },
     {
       "id": "voc_1796235503166",
@@ -4288,7 +4528,7 @@
       "aCompleter": false,
       "exercice": false,
       "maj": 0,
-      "sousSousCat": ""
+      "sousSousCat": "orientation_lieux"
     },
     {
       "id": "voc_1796235494314",
@@ -4311,7 +4551,7 @@
       "aCompleter": false,
       "exercice": false,
       "maj": 0,
-      "sousSousCat": ""
+      "sousSousCat": "orientation_lieux"
     },
     {
       "id": "voc_1796235485862",
@@ -4334,7 +4574,7 @@
       "aCompleter": false,
       "exercice": false,
       "maj": 0,
-      "sousSousCat": ""
+      "sousSousCat": "vie_courante"
     },
     {
       "id": "voc_1796235475994",
@@ -4357,7 +4597,7 @@
       "aCompleter": false,
       "exercice": false,
       "maj": 0,
-      "sousSousCat": ""
+      "sousSousCat": "vie_courante"
     },
     {
       "id": "voc_1796235459523",
@@ -4380,7 +4620,7 @@
       "aCompleter": false,
       "exercice": false,
       "maj": 0,
-      "sousSousCat": ""
+      "sousSousCat": "vie_courante"
     },
     {
       "id": "voc_1796133125089",
@@ -4403,7 +4643,7 @@
       "aCompleter": false,
       "exercice": false,
       "maj": 0,
-      "sousSousCat": ""
+      "sousSousCat": "vie_courante"
     },
     {
       "id": "voc_1796027703714",
@@ -4426,7 +4666,7 @@
       "aCompleter": false,
       "exercice": false,
       "maj": 0,
-      "sousSousCat": ""
+      "sousSousCat": "vie_courante"
     },
     {
       "id": "voc_1796027564986",
@@ -4449,7 +4689,7 @@
       "aCompleter": false,
       "exercice": false,
       "maj": 0,
-      "sousSousCat": ""
+      "sousSousCat": "soins_medicaments"
     },
     {
       "id": "voc_1796027510050",
@@ -4472,7 +4712,7 @@
       "aCompleter": false,
       "exercice": false,
       "maj": 1796027640053,
-      "sousSousCat": ""
+      "sousSousCat": "soins_medicaments"
     },
     {
       "id": "voc_1796024393596",
@@ -4499,7 +4739,7 @@
       "aCompleter": false,
       "exercice": false,
       "maj": 0,
-      "sousSousCat": ""
+      "sousSousCat": "echanges_opinions"
     },
     {
       "id": "voc_1796024362306",
@@ -4526,7 +4766,7 @@
       "aCompleter": false,
       "exercice": false,
       "maj": 0,
-      "sousSousCat": ""
+      "sousSousCat": "echanges_opinions"
     },
     {
       "id": "voc_1795889708379",
@@ -4549,7 +4789,7 @@
       "aCompleter": false,
       "exercice": false,
       "maj": 1796024511786,
-      "sousSousCat": ""
+      "sousSousCat": "soins_medicaments"
     },
     {
       "id": "voc_1795889694281",
@@ -4572,7 +4812,7 @@
       "aCompleter": false,
       "exercice": false,
       "maj": 0,
-      "sousSousCat": ""
+      "sousSousCat": "anatomie"
     },
     {
       "id": "voc_1795889603956",
@@ -4595,7 +4835,7 @@
       "aCompleter": false,
       "exercice": false,
       "maj": 0,
-      "sousSousCat": ""
+      "sousSousCat": "anatomie"
     },
     {
       "id": "voc_1795889590078",
@@ -4618,7 +4858,7 @@
       "aCompleter": false,
       "exercice": false,
       "maj": 0,
-      "sousSousCat": ""
+      "sousSousCat": "anatomie"
     },
     {
       "id": "voc_1795889444724",
@@ -4641,7 +4881,7 @@
       "aCompleter": false,
       "exercice": false,
       "maj": 0,
-      "sousSousCat": ""
+      "sousSousCat": "anatomie"
     },
     {
       "id": "voc_1795889434011",
@@ -4664,7 +4904,7 @@
       "aCompleter": false,
       "exercice": false,
       "maj": 1795889569752,
-      "sousSousCat": ""
+      "sousSousCat": "anatomie"
     },
     {
       "id": "voc_1795889424398",
@@ -4687,7 +4927,7 @@
       "aCompleter": false,
       "exercice": false,
       "maj": 0,
-      "sousSousCat": ""
+      "sousSousCat": "anatomie"
     },
     {
       "id": "voc_1795889408478",
@@ -4710,7 +4950,7 @@
       "aCompleter": false,
       "exercice": false,
       "maj": 0,
-      "sousSousCat": ""
+      "sousSousCat": "anatomie"
     },
     {
       "id": "voc_1795889372663",
@@ -4733,7 +4973,7 @@
       "aCompleter": false,
       "exercice": false,
       "maj": 0,
-      "sousSousCat": ""
+      "sousSousCat": "anatomie"
     },
     {
       "id": "voc_1795889353545",
@@ -4756,7 +4996,7 @@
       "aCompleter": false,
       "exercice": false,
       "maj": 0,
-      "sousSousCat": ""
+      "sousSousCat": "anatomie"
     },
     {
       "id": "voc_1795888889281",
@@ -4779,7 +5019,7 @@
       "aCompleter": false,
       "exercice": false,
       "maj": 0,
-      "sousSousCat": ""
+      "sousSousCat": "echanges_opinions"
     },
     {
       "id": "voc_1795888774365",
@@ -4802,7 +5042,7 @@
       "aCompleter": false,
       "exercice": false,
       "maj": 0,
-      "sousSousCat": ""
+      "sousSousCat": "anatomie"
     },
     {
       "id": "voc_1795888667708",
@@ -4825,7 +5065,7 @@
       "aCompleter": false,
       "exercice": false,
       "maj": 0,
-      "sousSousCat": ""
+      "sousSousCat": "anatomie"
     },
     {
       "id": "voc_1795888561630",
@@ -4848,7 +5088,7 @@
       "aCompleter": false,
       "exercice": false,
       "maj": 0,
-      "sousSousCat": ""
+      "sousSousCat": "anatomie"
     },
     {
       "id": "voc_002",
@@ -4875,7 +5115,7 @@
       "aCompleter": false,
       "exercice": false,
       "maj": 1796027685921,
-      "sousSousCat": ""
+      "sousSousCat": "anatomie"
     },
     {
       "id": "voc_003",
@@ -4908,7 +5148,7 @@
       "aCompleter": false,
       "exercice": false,
       "maj": 1796024525219,
-      "sousSousCat": ""
+      "sousSousCat": "anatomie"
     },
     {
       "id": "voc_004",
@@ -4942,7 +5182,7 @@
       "aCompleter": false,
       "exercice": false,
       "maj": 1796024515380,
-      "sousSousCat": ""
+      "sousSousCat": "anatomie"
     },
     {
       "id": "voc_005",
@@ -4974,7 +5214,7 @@
       "aCompleter": false,
       "exercice": false,
       "maj": 1796024523884,
-      "sousSousCat": ""
+      "sousSousCat": "anatomie"
     },
     {
       "id": "voc_006",
@@ -5005,7 +5245,7 @@
       "aCompleter": false,
       "exercice": false,
       "maj": 1796024519513,
-      "sousSousCat": ""
+      "sousSousCat": "anatomie"
     },
     {
       "id": "voc_008",
@@ -5037,7 +5277,7 @@
       "aCompleter": false,
       "exercice": false,
       "maj": 1796024518348,
-      "sousSousCat": ""
+      "sousSousCat": "anatomie"
     },
     {
       "id": "voc_009",
@@ -5069,7 +5309,7 @@
       "aCompleter": false,
       "exercice": false,
       "maj": 1796024516857,
-      "sousSousCat": ""
+      "sousSousCat": "anatomie"
     },
     {
       "id": "voc_010",
@@ -5096,7 +5336,7 @@
       "aCompleter": false,
       "exercice": false,
       "maj": 1796024545133,
-      "sousSousCat": ""
+      "sousSousCat": "documents_demarches"
     },
     {
       "id": "voc_011",
@@ -5122,7 +5362,7 @@
       "aCompleter": false,
       "exercice": false,
       "maj": 0,
-      "sousSousCat": ""
+      "sousSousCat": "echanges_opinions"
     },
     {
       "id": "voc_1795863241375",
@@ -5149,7 +5389,7 @@
       "aCompleter": false,
       "exercice": false,
       "maj": 0,
-      "sousSousCat": ""
+      "sousSousCat": "echanges_opinions"
     },
     {
       "id": "voc_1795864852798",
@@ -5172,7 +5412,7 @@
       "aCompleter": false,
       "exercice": false,
       "maj": 1795885589576,
-      "sousSousCat": ""
+      "sousSousCat": "echanges_opinions"
     },
     {
       "id": "voc_1795918160000",
@@ -5195,7 +5435,7 @@
       "aCompleter": false,
       "exercice": false,
       "maj": 1796024513354,
-      "sousSousCat": ""
+      "sousSousCat": "vie_courante"
     },
     {
       "id": "voc_1796002466052",
@@ -5218,7 +5458,7 @@
       "aCompleter": false,
       "exercice": false,
       "maj": 1796066010555,
-      "sousSousCat": ""
+      "sousSousCat": "accessoires"
     },
     {
       "id": "voc_1796090978595",
@@ -5241,7 +5481,7 @@
       "aCompleter": false,
       "exercice": false,
       "maj": 0,
-      "sousSousCat": ""
+      "sousSousCat": "vie_courante"
     },
     {
       "id": "voc_1796137104375",
@@ -5264,7 +5504,7 @@
       "aCompleter": false,
       "exercice": false,
       "maj": 0,
-      "sousSousCat": ""
+      "sousSousCat": "anatomie"
     },
     {
       "id": "voc_1796377472564",
@@ -5287,7 +5527,7 @@
       "aCompleter": false,
       "exercice": false,
       "maj": 1796558894422,
-      "sousSousCat": ""
+      "sousSousCat": "orientation_lieux"
     },
     {
       "id": "voc_1796377456294",
@@ -5310,7 +5550,7 @@
       "aCompleter": false,
       "exercice": false,
       "maj": 1796558938389,
-      "sousSousCat": ""
+      "sousSousCat": "orientation_lieux"
     },
     {
       "id": "voc_1796554167030",
@@ -5333,7 +5573,7 @@
       "aCompleter": false,
       "exercice": false,
       "maj": 1796635245674,
-      "sousSousCat": ""
+      "sousSousCat": "ustensiles"
     },
     {
       "id": "voc_1796562480555",
@@ -5379,7 +5619,7 @@
       "aCompleter": false,
       "exercice": false,
       "maj": 1796562452612,
-      "sousSousCat": ""
+      "sousSousCat": "moteur_conduite"
     },
     {
       "id": "voc_1796579154208",
@@ -5425,7 +5665,7 @@
       "aCompleter": false,
       "exercice": false,
       "maj": 1796577499086,
-      "sousSousCat": ""
+      "sousSousCat": "echanges_opinions"
     },
     {
       "id": "voc_1796577461658",
@@ -5448,7 +5688,7 @@
       "aCompleter": false,
       "exercice": false,
       "maj": 1796577467319,
-      "sousSousCat": ""
+      "sousSousCat": "documents_demarches"
     },
     {
       "id": "voc_1796577402106",
@@ -5471,7 +5711,7 @@
       "aCompleter": false,
       "exercice": false,
       "maj": 1796577409539,
-      "sousSousCat": ""
+      "sousSousCat": "echanges_opinions"
     },
     {
       "id": "voc_1796577239172",
@@ -5540,7 +5780,7 @@
       "aCompleter": false,
       "exercice": false,
       "maj": 1797069952544,
-      "sousSousCat": ""
+      "sousSousCat": "anatomie"
     },
     {
       "id": "voc_1796576998564",
@@ -5563,7 +5803,7 @@
       "aCompleter": false,
       "exercice": false,
       "maj": 1796577002399,
-      "sousSousCat": ""
+      "sousSousCat": "anatomie"
     },
     {
       "id": "voc_1796576965296",
@@ -5678,7 +5918,7 @@
       "aCompleter": false,
       "exercice": false,
       "maj": 1796576656531,
-      "sousSousCat": ""
+      "sousSousCat": "echanges_opinions"
     },
     {
       "id": "voc_1796576472571",
@@ -5701,7 +5941,7 @@
       "aCompleter": false,
       "exercice": false,
       "maj": 1796576476725,
-      "sousSousCat": ""
+      "sousSousCat": "anatomie"
     },
     {
       "id": "voc_1796576367307",
@@ -5770,7 +6010,7 @@
       "aCompleter": false,
       "exercice": false,
       "maj": 1796576301964,
-      "sousSousCat": ""
+      "sousSousCat": "echanges_opinions"
     },
     {
       "id": "voc_1796576117698",
@@ -5839,7 +6079,7 @@
       "aCompleter": false,
       "exercice": false,
       "maj": 1796576040231,
-      "sousSousCat": ""
+      "sousSousCat": "documents_demarches"
     },
     {
       "id": "voc_1796575824845",
@@ -5862,7 +6102,7 @@
       "aCompleter": false,
       "exercice": false,
       "maj": 1796575829490,
-      "sousSousCat": ""
+      "sousSousCat": "echanges_opinions"
     },
     {
       "id": "voc_1796575730736",
@@ -5885,7 +6125,7 @@
       "aCompleter": false,
       "exercice": false,
       "maj": 1796575741011,
-      "sousSousCat": ""
+      "sousSousCat": "echanges_opinions"
     },
     {
       "id": "voc_1796575696079",
@@ -5931,7 +6171,7 @@
       "aCompleter": false,
       "exercice": false,
       "maj": 1796575704576,
-      "sousSousCat": ""
+      "sousSousCat": "documents_demarches"
     },
     {
       "id": "voc_1796575612183",
@@ -6000,7 +6240,7 @@
       "aCompleter": false,
       "exercice": false,
       "maj": 1796575594581,
-      "sousSousCat": ""
+      "sousSousCat": "echanges_opinions"
     },
     {
       "id": "voc_1796575485178",
@@ -6023,7 +6263,7 @@
       "aCompleter": false,
       "exercice": false,
       "maj": 1796575529981,
-      "sousSousCat": ""
+      "sousSousCat": "echanges_opinions"
     },
     {
       "id": "voc_1796575471149",
@@ -6046,7 +6286,7 @@
       "aCompleter": false,
       "exercice": false,
       "maj": 1796575497812,
-      "sousSousCat": ""
+      "sousSousCat": "echanges_opinions"
     },
     {
       "id": "voc_1796575290782",
@@ -6069,7 +6309,7 @@
       "aCompleter": false,
       "exercice": false,
       "maj": 1796575367765,
-      "sousSousCat": ""
+      "sousSousCat": "anatomie"
     },
     {
       "id": "voc_1796575246065",
@@ -6161,12 +6401,12 @@
       "aCompleter": false,
       "exercice": false,
       "maj": 1796920492525,
-      "sousSousCat": ""
+      "sousSousCat": "echanges_opinions"
     },
     {
       "id": "irr_003",
       "cat": "verbe",
-      "sousCat": "",
+      "sousCat": "quotidien",
       "mot": "dovere",
       "traduction": "devoir",
       "depart": "devoir",
@@ -6188,12 +6428,12 @@
       "aCompleter": false,
       "exercice": false,
       "maj": 0,
-      "sousSousCat": ""
+      "sousSousCat": "actions_generales"
     },
     {
       "id": "irr_004",
       "cat": "verbe",
-      "sousCat": "",
+      "sousCat": "quotidien",
       "mot": "potere",
       "traduction": "pouvoir",
       "depart": "pouvoir",
@@ -6215,12 +6455,12 @@
       "aCompleter": false,
       "exercice": false,
       "maj": 0,
-      "sousSousCat": ""
+      "sousSousCat": "actions_generales"
     },
     {
       "id": "irr_005",
       "cat": "verbe",
-      "sousCat": "",
+      "sousCat": "quotidien",
       "mot": "volere",
       "traduction": "vouloir",
       "depart": "vouloir",
@@ -6242,12 +6482,12 @@
       "aCompleter": false,
       "exercice": false,
       "maj": 0,
-      "sousSousCat": ""
+      "sousSousCat": "actions_generales"
     },
     {
       "id": "irr_006",
       "cat": "verbe",
-      "sousCat": "",
+      "sousCat": "quotidien",
       "mot": "sapere",
       "traduction": "savoir",
       "depart": "savoir",
@@ -6269,12 +6509,12 @@
       "aCompleter": false,
       "exercice": false,
       "maj": 0,
-      "sousSousCat": ""
+      "sousSousCat": "actions_generales"
     },
     {
       "id": "irr_007",
       "cat": "verbe",
-      "sousCat": "",
+      "sousCat": "quotidien",
       "mot": "andare",
       "traduction": "aller",
       "depart": "aller",
@@ -6296,12 +6536,12 @@
       "aCompleter": false,
       "exercice": false,
       "maj": 0,
-      "sousSousCat": ""
+      "sousSousCat": "actions_generales"
     },
     {
       "id": "irr_008",
       "cat": "verbe",
-      "sousCat": "",
+      "sousCat": "quotidien",
       "mot": "fare",
       "traduction": "faire",
       "depart": "faire",
@@ -6323,12 +6563,12 @@
       "aCompleter": false,
       "exercice": false,
       "maj": 0,
-      "sousSousCat": ""
+      "sousSousCat": "actions_generales"
     },
     {
       "id": "irr_009",
       "cat": "verbe",
-      "sousCat": "",
+      "sousCat": "quotidien",
       "mot": "dire",
       "traduction": "dire",
       "depart": "dire",
@@ -6350,12 +6590,12 @@
       "aCompleter": false,
       "exercice": false,
       "maj": 0,
-      "sousSousCat": ""
+      "sousSousCat": "actions_generales"
     },
     {
       "id": "irr_010",
       "cat": "verbe",
-      "sousCat": "",
+      "sousCat": "quotidien",
       "mot": "venire",
       "traduction": "venir",
       "depart": "venir",
@@ -6377,12 +6617,12 @@
       "aCompleter": false,
       "exercice": false,
       "maj": 0,
-      "sousSousCat": ""
+      "sousSousCat": "actions_generales"
     },
     {
       "id": "irr_011",
       "cat": "verbe",
-      "sousCat": "",
+      "sousCat": "quotidien",
       "mot": "stare",
       "traduction": "rester, être (état)",
       "depart": "rester, être (état)",
@@ -6405,12 +6645,12 @@
       "aCompleter": false,
       "exercice": false,
       "maj": 0,
-      "sousSousCat": ""
+      "sousSousCat": "actions_generales"
     },
     {
       "id": "irr_012",
       "cat": "verbe",
-      "sousCat": "",
+      "sousCat": "quotidien",
       "mot": "dare",
       "traduction": "donner",
       "depart": "donner",
@@ -6432,12 +6672,12 @@
       "aCompleter": false,
       "exercice": false,
       "maj": 0,
-      "sousSousCat": ""
+      "sousSousCat": "actions_generales"
     },
     {
       "id": "irr_013",
       "cat": "verbe",
-      "sousCat": "",
+      "sousCat": "quotidien",
       "mot": "uscire",
       "traduction": "sortir",
       "depart": "sortir",
@@ -6459,12 +6699,12 @@
       "aCompleter": false,
       "exercice": false,
       "maj": 0,
-      "sousSousCat": ""
+      "sousSousCat": "actions_generales"
     },
     {
       "id": "irr_014",
       "cat": "verbe",
-      "sousCat": "",
+      "sousCat": "quotidien",
       "mot": "piacere",
       "traduction": "plaire, aimer",
       "depart": "plaire, aimer",
@@ -6487,12 +6727,12 @@
       "aCompleter": false,
       "exercice": false,
       "maj": 0,
-      "sousSousCat": ""
+      "sousSousCat": "actions_generales"
     },
     {
       "id": "irr_015",
       "cat": "verbe",
-      "sousCat": "",
+      "sousCat": "quotidien",
       "mot": "parere",
       "traduction": "paraître, sembler",
       "depart": "paraître, sembler",
@@ -6515,12 +6755,12 @@
       "aCompleter": false,
       "exercice": false,
       "maj": 0,
-      "sousSousCat": ""
+      "sousSousCat": "actions_generales"
     },
     {
       "id": "irr_016",
       "cat": "verbe",
-      "sousCat": "",
+      "sousCat": "cuisine",
       "mot": "bere",
       "traduction": "boire",
       "depart": "boire",
@@ -6542,12 +6782,12 @@
       "aCompleter": false,
       "exercice": false,
       "maj": 0,
-      "sousSousCat": ""
+      "sousSousCat": "boissons"
     },
     {
       "id": "irr_017",
       "cat": "verbe",
-      "sousCat": "",
+      "sousCat": "quotidien",
       "mot": "cadere",
       "traduction": "tomber",
       "depart": "tomber",
@@ -6569,12 +6809,12 @@
       "aCompleter": false,
       "exercice": false,
       "maj": 0,
-      "sousSousCat": ""
+      "sousSousCat": "actions_generales"
     },
     {
       "id": "irr_018",
       "cat": "verbe",
-      "sousCat": "",
+      "sousCat": "quotidien",
       "mot": "vivere",
       "traduction": "vivre",
       "depart": "vivre",
@@ -6596,12 +6836,12 @@
       "aCompleter": false,
       "exercice": false,
       "maj": 0,
-      "sousSousCat": ""
+      "sousSousCat": "actions_generales"
     },
     {
       "id": "irr_019",
       "cat": "verbe",
-      "sousCat": "",
+      "sousCat": "quotidien",
       "mot": "finire",
       "traduction": "finir, terminer",
       "depart": "finir, terminer",
@@ -6624,12 +6864,12 @@
       "aCompleter": false,
       "exercice": false,
       "maj": 0,
-      "sousSousCat": ""
+      "sousSousCat": "actions_generales"
     },
     {
       "id": "irr_020",
       "cat": "verbe",
-      "sousCat": "",
+      "sousCat": "quotidien",
       "mot": "capire",
       "traduction": "comprendre",
       "depart": "comprendre",
@@ -6651,12 +6891,12 @@
       "aCompleter": false,
       "exercice": false,
       "maj": 0,
-      "sousSousCat": ""
+      "sousSousCat": "actions_generales"
     },
     {
       "id": "irr_021",
       "cat": "verbe",
-      "sousCat": "",
+      "sousCat": "quotidien",
       "mot": "preferire",
       "traduction": "préférer",
       "depart": "préférer",
@@ -6678,12 +6918,12 @@
       "aCompleter": false,
       "exercice": false,
       "maj": 0,
-      "sousSousCat": ""
+      "sousSousCat": "actions_generales"
     },
     {
       "id": "irr_022",
       "cat": "verbe",
-      "sousCat": "",
+      "sousCat": "quotidien",
       "mot": "pulire",
       "traduction": "nettoyer",
       "depart": "nettoyer",
@@ -6705,12 +6945,12 @@
       "aCompleter": false,
       "exercice": false,
       "maj": 0,
-      "sousSousCat": ""
+      "sousSousCat": "actions_generales"
     },
     {
       "id": "irr_023",
       "cat": "verbe",
-      "sousCat": "",
+      "sousCat": "quotidien",
       "mot": "spedire",
       "traduction": "envoyer, expédier",
       "depart": "envoyer, expédier",
@@ -6733,12 +6973,12 @@
       "aCompleter": false,
       "exercice": false,
       "maj": 0,
-      "sousSousCat": ""
+      "sousSousCat": "actions_generales"
     },
     {
       "id": "irr_025",
       "cat": "verbe",
-      "sousCat": "",
+      "sousCat": "quotidien",
       "mot": "suggerire",
       "traduction": "suggérer",
       "depart": "suggérer",
@@ -6760,12 +7000,12 @@
       "aCompleter": false,
       "exercice": false,
       "maj": 0,
-      "sousSousCat": ""
+      "sousSousCat": "actions_generales"
     },
     {
       "id": "irr_026",
       "cat": "verbe",
-      "sousCat": "",
+      "sousCat": "quotidien",
       "mot": "guarire",
       "traduction": "guérir",
       "depart": "guérir",
@@ -6787,12 +7027,12 @@
       "aCompleter": false,
       "exercice": false,
       "maj": 0,
-      "sousSousCat": ""
+      "sousSousCat": "actions_generales"
     },
     {
       "id": "irr_027",
       "cat": "general",
-      "sousCat": "",
+      "sousCat": "quotidien",
       "mot": "tradurre",
       "traduction": "traduire",
       "depart": "traduire",
@@ -6814,12 +7054,12 @@
       "aCompleter": false,
       "exercice": false,
       "maj": 0,
-      "sousSousCat": ""
+      "sousSousCat": "vie_courante"
     },
     {
       "id": "irr_028",
       "cat": "general",
-      "sousCat": "",
+      "sousCat": "quotidien",
       "mot": "produrre",
       "traduction": "produire",
       "depart": "produire",
@@ -6841,12 +7081,12 @@
       "aCompleter": false,
       "exercice": false,
       "maj": 0,
-      "sousSousCat": ""
+      "sousSousCat": "vie_courante"
     },
     {
       "id": "irr_029",
       "cat": "general",
-      "sousCat": "",
+      "sousCat": "quotidien",
       "mot": "condurre",
       "traduction": "conduire, mener",
       "depart": "conduire, mener",
@@ -6869,12 +7109,12 @@
       "aCompleter": false,
       "exercice": false,
       "maj": 0,
-      "sousSousCat": ""
+      "sousSousCat": "vie_courante"
     },
     {
       "id": "irr_030",
       "cat": "general",
-      "sousCat": "",
+      "sousCat": "quotidien",
       "mot": "ridurre",
       "traduction": "réduire",
       "depart": "réduire",
@@ -6896,12 +7136,12 @@
       "aCompleter": false,
       "exercice": false,
       "maj": 0,
-      "sousSousCat": ""
+      "sousSousCat": "vie_courante"
     },
     {
       "id": "irr_031",
       "cat": "general",
-      "sousCat": "",
+      "sousCat": "quotidien",
       "mot": "proporre",
       "traduction": "proposer",
       "depart": "proposer",
@@ -6923,12 +7163,12 @@
       "aCompleter": false,
       "exercice": false,
       "maj": 0,
-      "sousSousCat": ""
+      "sousSousCat": "vie_courante"
     },
     {
       "id": "irr_032",
       "cat": "general",
-      "sousCat": "",
+      "sousCat": "quotidien",
       "mot": "comporre",
       "traduction": "composer",
       "depart": "composer",
@@ -6950,12 +7190,12 @@
       "aCompleter": false,
       "exercice": false,
       "maj": 0,
-      "sousSousCat": ""
+      "sousSousCat": "vie_courante"
     },
     {
       "id": "irr_033",
       "cat": "general",
-      "sousCat": "",
+      "sousCat": "quotidien",
       "mot": "disporre",
       "traduction": "disposer, arranger",
       "depart": "disposer, arranger",
@@ -6978,12 +7218,12 @@
       "aCompleter": false,
       "exercice": false,
       "maj": 0,
-      "sousSousCat": ""
+      "sousSousCat": "vie_courante"
     },
     {
       "id": "irr_034",
       "cat": "general",
-      "sousCat": "",
+      "sousCat": "quotidien",
       "mot": "attrarre",
       "traduction": "attirer",
       "depart": "attirer",
@@ -7005,12 +7245,12 @@
       "aCompleter": false,
       "exercice": false,
       "maj": 0,
-      "sousSousCat": ""
+      "sousSousCat": "vie_courante"
     },
     {
       "id": "irr_035",
       "cat": "general",
-      "sousCat": "",
+      "sousCat": "quotidien",
       "mot": "estrarre",
       "traduction": "extraire, sortir",
       "depart": "extraire, sortir",
@@ -7033,12 +7273,12 @@
       "aCompleter": false,
       "exercice": false,
       "maj": 0,
-      "sousSousCat": ""
+      "sousSousCat": "vie_courante"
     },
     {
       "id": "irr_036",
       "cat": "general",
-      "sousCat": "",
+      "sousCat": "quotidien",
       "mot": "distrarre",
       "traduction": "distraire",
       "depart": "distraire",
@@ -7060,12 +7300,12 @@
       "aCompleter": false,
       "exercice": false,
       "maj": 0,
-      "sousSousCat": ""
+      "sousSousCat": "vie_courante"
     },
     {
       "id": "irr_037",
       "cat": "verbe",
-      "sousCat": "",
+      "sousCat": "quotidien",
       "mot": "scegliere",
       "traduction": "choisir",
       "depart": "choisir",
@@ -7087,12 +7327,12 @@
       "aCompleter": false,
       "exercice": false,
       "maj": 0,
-      "sousSousCat": ""
+      "sousSousCat": "actions_generales"
     },
     {
       "id": "irr_038",
       "cat": "verbe",
-      "sousCat": "",
+      "sousCat": "quotidien",
       "mot": "raccogliere",
       "traduction": "ramasser, recueillir",
       "depart": "ramasser, recueillir",
@@ -7115,12 +7355,12 @@
       "aCompleter": false,
       "exercice": false,
       "maj": 0,
-      "sousSousCat": ""
+      "sousSousCat": "actions_generales"
     },
     {
       "id": "irr_039",
       "cat": "verbe",
-      "sousCat": "",
+      "sousCat": "quotidien",
       "mot": "accogliere",
       "traduction": "accueillir",
       "depart": "accueillir",
@@ -7142,12 +7382,12 @@
       "aCompleter": false,
       "exercice": false,
       "maj": 0,
-      "sousSousCat": ""
+      "sousSousCat": "actions_generales"
     },
     {
       "id": "irr_040",
       "cat": "verbe",
-      "sousCat": "",
+      "sousCat": "quotidien",
       "mot": "togliere",
       "traduction": "ôter, enlever",
       "depart": "ôter, enlever",
@@ -7170,12 +7410,12 @@
       "aCompleter": false,
       "exercice": false,
       "maj": 0,
-      "sousSousCat": ""
+      "sousSousCat": "actions_generales"
     },
     {
       "id": "irr_041",
       "cat": "verbe",
-      "sousCat": "",
+      "sousCat": "quotidien",
       "mot": "tenere",
       "traduction": "tenir, garder",
       "depart": "tenir, garder",
@@ -7198,12 +7438,12 @@
       "aCompleter": false,
       "exercice": false,
       "maj": 0,
-      "sousSousCat": ""
+      "sousSousCat": "actions_generales"
     },
     {
       "id": "irr_042",
       "cat": "verbe",
-      "sousCat": "",
+      "sousCat": "corps_sante",
       "mot": "mantenere",
       "traduction": "maintenir, tenir (promesse)",
       "depart": "maintenir, tenir (promesse)",
@@ -7226,12 +7466,12 @@
       "aCompleter": false,
       "exercice": false,
       "maj": 0,
-      "sousSousCat": ""
+      "sousSousCat": "anatomie"
     },
     {
       "id": "irr_043",
       "cat": "verbe",
-      "sousCat": "",
+      "sousCat": "quotidien",
       "mot": "rimanere",
       "traduction": "rester",
       "depart": "rester",
@@ -7253,12 +7493,12 @@
       "aCompleter": false,
       "exercice": false,
       "maj": 0,
-      "sousSousCat": ""
+      "sousSousCat": "actions_generales"
     },
     {
       "id": "irr_044",
       "cat": "verbe",
-      "sousCat": "",
+      "sousCat": "quotidien",
       "mot": "salire",
       "traduction": "monter",
       "depart": "monter",
@@ -7280,12 +7520,12 @@
       "aCompleter": false,
       "exercice": false,
       "maj": 0,
-      "sousSousCat": ""
+      "sousSousCat": "actions_generales"
     },
     {
       "id": "irr_045",
       "cat": "verbe",
-      "sousCat": "",
+      "sousCat": "quotidien",
       "mot": "sedere",
       "traduction": "s'asseoir",
       "depart": "s'asseoir",
@@ -7307,12 +7547,12 @@
       "aCompleter": false,
       "exercice": false,
       "maj": 0,
-      "sousSousCat": ""
+      "sousSousCat": "actions_generales"
     },
     {
       "id": "irr_046",
       "cat": "verbe",
-      "sousCat": "",
+      "sousCat": "quotidien",
       "mot": "scuotere",
       "traduction": "secouer",
       "depart": "secouer",
@@ -7334,12 +7574,12 @@
       "aCompleter": false,
       "exercice": false,
       "maj": 0,
-      "sousSousCat": ""
+      "sousSousCat": "actions_generales"
     },
     {
       "id": "irr_047",
       "cat": "verbe",
-      "sousCat": "",
+      "sousCat": "quotidien",
       "mot": "chiudere",
       "traduction": "fermer",
       "depart": "fermer",
@@ -7361,12 +7601,12 @@
       "aCompleter": false,
       "exercice": false,
       "maj": 0,
-      "sousSousCat": ""
+      "sousSousCat": "actions_generales"
     },
     {
       "id": "irr_048",
       "cat": "verbe",
-      "sousCat": "",
+      "sousCat": "quotidien",
       "mot": "correre",
       "traduction": "courir",
       "depart": "courir",
@@ -7388,12 +7628,12 @@
       "aCompleter": false,
       "exercice": false,
       "maj": 0,
-      "sousSousCat": ""
+      "sousSousCat": "actions_generales"
     },
     {
       "id": "irr_049",
       "cat": "verbe",
-      "sousCat": "",
+      "sousCat": "quotidien",
       "mot": "muovere",
       "traduction": "mouvoir, déplacer",
       "depart": "mouvoir, déplacer",
@@ -7416,12 +7656,12 @@
       "aCompleter": false,
       "exercice": false,
       "maj": 0,
-      "sousSousCat": ""
+      "sousSousCat": "actions_generales"
     },
     {
       "id": "irr_050",
       "cat": "verbe",
-      "sousCat": "",
+      "sousCat": "quotidien",
       "mot": "rompere",
       "traduction": "rompre, casser",
       "depart": "rompre, casser",
@@ -7444,12 +7684,12 @@
       "aCompleter": false,
       "exercice": false,
       "maj": 0,
-      "sousSousCat": ""
+      "sousSousCat": "actions_generales"
     },
     {
       "id": "irr_051",
       "cat": "nom",
-      "sousCat": "",
+      "sousCat": "quotidien",
       "mot": "leggere",
       "traduction": "lire",
       "depart": "lire",
@@ -7471,12 +7711,12 @@
       "aCompleter": false,
       "exercice": false,
       "maj": 0,
-      "sousSousCat": ""
+      "sousSousCat": "vie_courante"
     },
     {
       "id": "irr_052",
       "cat": "verbe",
-      "sousCat": "",
+      "sousCat": "quotidien",
       "mot": "mettere",
       "traduction": "mettre",
       "depart": "mettre",
@@ -7498,12 +7738,12 @@
       "aCompleter": false,
       "exercice": false,
       "maj": 0,
-      "sousSousCat": ""
+      "sousSousCat": "actions_generales"
     },
     {
       "id": "irr_053",
       "cat": "verbe",
-      "sousCat": "",
+      "sousCat": "quotidien",
       "mot": "prendere",
       "traduction": "prendre",
       "depart": "prendre",
@@ -7525,12 +7765,12 @@
       "aCompleter": false,
       "exercice": false,
       "maj": 0,
-      "sousSousCat": ""
+      "sousSousCat": "actions_generales"
     },
     {
       "id": "irr_055",
       "cat": "verbe",
-      "sousCat": "",
+      "sousCat": "quotidien",
       "mot": "chiedere",
       "traduction": "demander",
       "depart": "demander",
@@ -7552,12 +7792,12 @@
       "aCompleter": false,
       "exercice": false,
       "maj": 0,
-      "sousSousCat": ""
+      "sousSousCat": "actions_generales"
     },
     {
       "id": "irr_056",
       "cat": "verbe",
-      "sousCat": "",
+      "sousCat": "voyages",
       "mot": "pagare",
       "traduction": "payer",
       "depart": "payer",
@@ -7579,12 +7819,12 @@
       "aCompleter": false,
       "exercice": false,
       "maj": 0,
-      "sousSousCat": ""
+      "sousSousCat": "transports"
     },
     {
       "id": "irr_057",
       "cat": "verbe",
-      "sousCat": "",
+      "sousCat": "quotidien",
       "mot": "giocare",
       "traduction": "jouer",
       "depart": "jouer",
@@ -7606,12 +7846,12 @@
       "aCompleter": false,
       "exercice": false,
       "maj": 0,
-      "sousSousCat": ""
+      "sousSousCat": "actions_generales"
     },
     {
       "id": "irr_058",
       "cat": "verbe",
-      "sousCat": "",
+      "sousCat": "quotidien",
       "mot": "cercare",
       "traduction": "chercher",
       "depart": "chercher",
@@ -7633,7 +7873,7 @@
       "aCompleter": false,
       "exercice": false,
       "maj": 0,
-      "sousSousCat": ""
+      "sousSousCat": "actions_generales"
     },
     {
       "id": "voc_1797003403843",
@@ -7656,7 +7896,7 @@
       "aCompleter": false,
       "exercice": false,
       "maj": 1797004304039,
-      "sousSousCat": ""
+      "sousSousCat": "achats_commerces"
     },
     {
       "id": "voc_1797003395442",
@@ -7679,7 +7919,7 @@
       "aCompleter": false,
       "exercice": false,
       "maj": 1797005616342,
-      "sousSousCat": ""
+      "sousSousCat": "orientation_lieux"
     },
     {
       "id": "voc_1797002611713",
@@ -7702,7 +7942,7 @@
       "aCompleter": false,
       "exercice": false,
       "maj": 1797002975431,
-      "sousSousCat": ""
+      "sousSousCat": "echanges_opinions"
     },
     {
       "id": "voc_1797002204684",
@@ -7725,7 +7965,7 @@
       "aCompleter": false,
       "exercice": false,
       "maj": 1797002379515,
-      "sousSousCat": ""
+      "sousSousCat": "aliments"
     },
     {
       "id": "voc_1797002165631",
@@ -7748,7 +7988,7 @@
       "aCompleter": false,
       "exercice": false,
       "maj": 1797002431183,
-      "sousSousCat": ""
+      "sousSousCat": "boissons"
     },
     {
       "id": "voc_1797002143640",
@@ -7771,7 +8011,7 @@
       "aCompleter": false,
       "exercice": false,
       "maj": 1797002490011,
-      "sousSousCat": ""
+      "sousSousCat": "aliments"
     },
     {
       "id": "voc_1797002121468",
@@ -7794,7 +8034,7 @@
       "aCompleter": false,
       "exercice": false,
       "maj": 1797002533557,
-      "sousSousCat": ""
+      "sousSousCat": "echanges_opinions"
     },
     {
       "id": "voc_1797002105508",
@@ -7817,7 +8057,7 @@
       "aCompleter": false,
       "exercice": false,
       "maj": 1797002582803,
-      "sousSousCat": ""
+      "sousSousCat": "pieces_meubles"
     },
     {
       "id": "voc_1797002086533",
@@ -7840,7 +8080,7 @@
       "aCompleter": false,
       "exercice": false,
       "maj": 1797002664183,
-      "sousSousCat": ""
+      "sousSousCat": "vie_courante"
     },
     {
       "id": "voc_1797002071089",
@@ -7863,7 +8103,7 @@
       "aCompleter": false,
       "exercice": false,
       "maj": 1797002713736,
-      "sousSousCat": ""
+      "sousSousCat": "echanges_opinions"
     },
     {
       "id": "voc_1797002059322",
@@ -7886,7 +8126,7 @@
       "aCompleter": false,
       "exercice": false,
       "maj": 1797002795202,
-      "sousSousCat": ""
+      "sousSousCat": "vie_courante"
     },
     {
       "id": "voc_1797001940054",
@@ -7909,7 +8149,7 @@
       "aCompleter": false,
       "exercice": false,
       "maj": 1797002858762,
-      "sousSousCat": ""
+      "sousSousCat": "echanges_opinions"
     },
     {
       "id": "voc_1797137163192",
@@ -7932,7 +8172,7 @@
       "aCompleter": false,
       "exercice": false,
       "maj": 1797137163192,
-      "sousSousCat": ""
+      "sousSousCat": "echanges_opinions"
     },
     {
       "id": "voc_1797120592620",
@@ -7955,7 +8195,7 @@
       "aCompleter": false,
       "exercice": false,
       "maj": 1797120650215,
-      "sousSousCat": ""
+      "sousSousCat": "echanges_opinions"
     },
     {
       "id": "voc_1797120173841",
@@ -7978,7 +8218,7 @@
       "aCompleter": false,
       "exercice": false,
       "maj": 1797120452889,
-      "sousSousCat": ""
+      "sousSousCat": "documents_demarches"
     },
     {
       "id": "voc_1797085286867",
@@ -8001,7 +8241,7 @@
       "aCompleter": false,
       "exercice": false,
       "maj": 1797085290413,
-      "sousSousCat": ""
+      "sousSousCat": "vie_courante"
     },
     {
       "id": "voc_1797518426072",
@@ -8024,7 +8264,7 @@
       "aCompleter": false,
       "exercice": false,
       "maj": 1797692086744,
-      "sousSousCat": ""
+      "sousSousCat": "echanges_opinions"
     },
     {
       "id": "voc_1797352383472",
@@ -8047,7 +8287,7 @@
       "aCompleter": false,
       "exercice": false,
       "maj": 1797352391843,
-      "sousSousCat": ""
+      "sousSousCat": "vie_courante"
     },
     {
       "id": "voc_1797350865352",
@@ -8070,7 +8310,7 @@
       "aCompleter": false,
       "exercice": false,
       "maj": 1797350894327,
-      "sousSousCat": ""
+      "sousSousCat": "echanges_opinions"
     },
     {
       "id": "voc_1797868478918",
@@ -8093,7 +8333,7 @@
       "aCompleter": false,
       "exercice": false,
       "maj": 1797868570306,
-      "sousSousCat": ""
+      "sousSousCat": "documents_demarches"
     },
     {
       "id": "voc_1797840882892",
@@ -8116,12 +8356,12 @@
       "aCompleter": false,
       "exercice": false,
       "maj": 1797868586480,
-      "sousSousCat": ""
+      "sousSousCat": "vie_courante"
     },
     {
       "id": "voc_1797899241547",
       "cat": "nom",
-      "sousCat": "",
+      "sousCat": "corps_sante",
       "mot": "il farmaco",
       "traduction": "médicament, remède, médicament",
       "depart": "médicament, remède, médicament",
@@ -8139,7 +8379,7 @@
       "aCompleter": false,
       "exercice": false,
       "maj": 1797922352133,
-      "sousSousCat": ""
+      "sousSousCat": "soins_medicaments"
     },
     {
       "id": "voc_1797899144853",
@@ -8162,7 +8402,7 @@
       "aCompleter": false,
       "exercice": false,
       "maj": 1797899181680,
-      "sousSousCat": ""
+      "sousSousCat": "echanges_opinions"
     }
   ]
 }
