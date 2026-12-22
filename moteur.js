@@ -1085,6 +1085,7 @@ Réponds par un objet JSON strict sans markdown :
 - "traduction_fr" : 2 à 3 synonymes français les plus courants de "${motSaisi}", du plus usuel au moins usuel (séparés par des virgules, sans termes rares).
 - "categorie_suggeree" : choisis UNE SEULE catégorie parmi : ${listeCats}, strictement cohérente avec la nature grammaticale (un nom ou adjectif ne va jamais dans les verbes/expressions).
 - "sous_categorie_suggeree" : 1 thème général en français (1 mot) sans répéter le mot ni la catégorie.
+- "sous_sous_categorie_suggeree" : 1 sous-secteur précis en français (1 à 2 mots) dans ce thème (ex. "Véhicules", "Santé & soins", "Émotions").
 - "phrase_cible" : courte phrase naturelle en ${CFG.nomLangue} qui doit OBLIGATOIREMENT contenir exactement le mot "mot_cible" (ou sa forme conjuguée/accordée), jamais un synonyme.
 - "phrase_fr" : traduction française de cette phrase.
 - "accords" : genre/nombre ou type grammatical (ex. "féminin singulier").
@@ -1092,7 +1093,7 @@ Réponds par un objet JSON strict sans markdown :
 - "irreguliers_conjugaison" : formes irrégulières si verbe irrégulier, sinon "".
 - "est_irregulier" : true si le genre, le pluriel ou la conjugaison est irrégulier, sinon false.
 - "note" : signaler impérativement toute irrégularité de genre (ex. -a masculin, -o féminin), de pluriel (en donnant la forme exacte avec article, ex. le mani, le uova) ou de conjugaison, ou un piège d'usage ; sinon laisser "".
-{"mot_cible":"","traduction_fr":"","categorie_suggeree":"","sous_categorie_suggeree":"","phrase_cible":"","phrase_fr":"","accords":"","pluriel":"","irreguliers_conjugaison":"","est_irregulier":false,"note":""}`.trim();
+{"mot_cible":"","traduction_fr":"","categorie_suggeree":"","sous_categorie_suggeree":"","sous_sous_categorie_suggeree":"","phrase_cible":"","phrase_fr":"","accords":"","pluriel":"","irreguliers_conjugaison":"","est_irregulier":false,"note":""}`.trim();
 }
 
 async function preremplirFicheAuto(){
@@ -2790,7 +2791,7 @@ async function completerMotsSansPhrase(){
             if(!phCible || !phFr) throw new Error("Phrase manquante");
             it.phrase = phCible;
             it.traductionPhrase = phFr;
-            if(!String(it.sousCat || "").trim() && (f.categorie || f.sous_categorie || f.sousCat)){ const resCat = assurerCategorieEtSousCat(dico, f.categorie || it.cat, f.sous_categorie || f.sousCat); if(resCat.cat) it.cat = resCat.cat; if(resCat.sousCat) it.sousCat = resCat.sousCat; } if(!String(it.sousSousCat || "").trim() && (f.sous_sous_categorie || f.sousSousCat)) it.sousSousCat = slugifierCategorie(f.sous_sous_categorie || f.sousSousCat); if(!String(it.note || "").trim() && f.note) it.note = f.note;
+            if(!String(it.sousCat || "").trim() && (f.categorie_suggeree || f.categorie || f.sous_categorie_suggeree || f.sous_categorie || f.sousCat)){ const resCat = assurerCategorieEtSousCat(dico, f.categorie_suggeree || f.categorie || it.cat, f.sous_categorie_suggeree || f.sous_categorie || f.sousCat); if(resCat.cat) it.cat = resCat.cat; if(resCat.sousCat) it.sousCat = resCat.sousCat; } if(!String(it.sousSousCat || "").trim() && (f.sous_sous_categorie_suggeree || f.sous_sous_categorie || f.sousSousCat)) it.sousSousCat = slugifierCategorie(f.sous_sous_categorie_suggeree || f.sous_sous_categorie || f.sousSousCat); if(!String(it.note || "").trim() && f.note) it.note = f.note;
             if(!String(it.accords || "").trim() && f.accords) it.accords = f.accords;
             if(!String(it.irreguliersConjugaison || "").trim() && f.irreguliers_conjugaison) it.irreguliersConjugaison = f.irreguliers_conjugaison;
             it.maj = Date.now();
