@@ -929,8 +929,8 @@ async function appelerUnModele(apiUrl, token, modele, promptComplet){
                     model: modele,
                     messages: [{ role: "user", content: contenuPrompt }],
                     temperature: 0.2,
-                    max_tokens: estBionicLocal ? 2048 : (payant ? 240 : 260),
-                    ...(r ? { reasoning: r } : {})
+                    max_tokens: estBionicLocal ? 4096 : (payant ? 240 : 260),
+                    ...(r ? { reasoning: r } : {}), ...(estBionicLocal ? { reasoning_effort: "none", chat_template_kwargs: { enable_thinking: false } } : {})
                 })
             });
             corpsTexte = await resp.text();
