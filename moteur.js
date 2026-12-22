@@ -950,7 +950,7 @@ async function appelerUnModele(apiUrl, token, modele, promptComplet){
 
     const data = JSON.parse(corpsTexte);
     if(data?.error) throw new Error(data.error.message || "Erreur JSON API");
-    if(!estBionicLocal) comptabiliser(modele, data.usage);
+    comptabiliser(estBionicLocal ? (data.model || "bionic-local") : modele, data.usage);
 
     try {
         const msg = data?.choices?.[0]?.message || {};
