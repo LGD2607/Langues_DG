@@ -924,7 +924,7 @@ async function appelerUnModele(apiUrl, token, modele, promptComplet){
             resp = await fetch(apiUrl, {
                 method: "POST",
                 headers,
-                signal: AbortSignal.timeout(estBionicLocal ? 90000 : 25000),
+                signal: AbortSignal.timeout(estBionicLocal ? 180000 : 25000),
                 body: JSON.stringify({
                     model: modele,
                     messages: [{ role: "user", content: contenuPrompt }],
@@ -965,7 +965,7 @@ async function executerAvecSequenceFree(apiUrl, token, candidats, promptComplet,
     candidats = (candidats || []).filter(c => !REGEX_MODELE_NON_CHAT.test(typeof c === "string" ? c : (c?.id || "")));
     candidats = candidats.filter(c => {
         const id = typeof c === "string" ? c : (c?.id || "");
-        return (echecsModeleSession.get(id) || 0) < 2;
+        return id === MODELE_BIONIC_LOCAL || (echecsModeleSession.get(id) || 0) < 2;
     });
     if(!candidats.length) throw new Error("aucun modèle utilisable dans ce mode");
     let derniereErreur = null;
@@ -2522,7 +2522,7 @@ async function construireCandidatsSelonMode(modelePrincipal){
         ? payant
         : (mode === "gratuit" ? gratuits.slice(0, 8) : [...gratuits.slice(0, 8), ...payant]);
 
-    return [...prefixeLocal, ...distants];
+    return localOk ? prefixeLocal : distants;
 }
 const LIBELLES_MODE = { gratuit: ["🆓", "Gratuit seulement"], mixte: ["🆓→💲", "Gratuit d'abord, payant en dernier recours"], payant: ["💲", "Payant seulement"] };
 function majAffichageCout(){
