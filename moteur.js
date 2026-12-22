@@ -1213,7 +1213,7 @@ function fusionnerDictionnaireBase(baseRawData){
     const connus = new Set((dico.items || []).map(i => normaliser(i.mot)));
     let ajoutes = 0;
     (base.items || []).forEach(i => {
-        if(i.cat === "irreguliers" && !sup[i.id] && !connus.has(normaliser(i.mot))){
+        if(!sup[i.id] && !connus.has(normaliser(i.mot))){
             dico.items.push(JSON.parse(JSON.stringify(i)));
             connus.add(normaliser(i.mot));
             ajoutes++;
