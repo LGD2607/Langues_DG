@@ -924,12 +924,12 @@ async function appelerUnModele(apiUrl, token, modele, promptComplet){
             resp = await fetch(apiUrl, {
                 method: "POST",
                 headers,
-                signal: AbortSignal.timeout(estBionicLocal ? 30000 : 25000),
+                signal: AbortSignal.timeout(estBionicLocal ? 90000 : 25000),
                 body: JSON.stringify({
                     model: modele,
                     messages: [{ role: "user", content: contenuPrompt }],
                     temperature: 0.2,
-                    max_tokens: estBionicLocal ? 450 : (payant ? 240 : 260),
+                    max_tokens: estBionicLocal ? 2048 : (payant ? 240 : 260),
                     ...(r ? { reasoning: r } : {})
                 })
             });
