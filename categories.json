@@ -4,8 +4,20 @@
     "label": "Verbes",
     "sousCategories": [
       {
+        "valeur": "maison",
+        "label": "Maison & intérieur"
+      },
+      {
+        "valeur": "cuisine",
+        "label": "Cuisine, nourriture & restaurant"
+      },
+      {
+        "valeur": "moto",
+        "label": "Moto, voiture & mécanique"
+      },
+      {
         "valeur": "quotidien",
-        "label": "Vie quotidienne & maison"
+        "label": "Vie quotidienne & achats"
       },
       {
         "valeur": "conversation",
@@ -14,10 +26,6 @@
       {
         "valeur": "emotions",
         "label": "Émotions, caractère & relations"
-      },
-      {
-        "valeur": "nourriture",
-        "label": "Nourriture, boissons & restaurant"
       },
       {
         "valeur": "voyage",
@@ -42,8 +50,20 @@
     "label": "Expressions & locutions",
     "sousCategories": [
       {
+        "valeur": "maison",
+        "label": "Maison & intérieur"
+      },
+      {
+        "valeur": "cuisine",
+        "label": "Cuisine, nourriture & restaurant"
+      },
+      {
+        "valeur": "moto",
+        "label": "Moto, voiture & mécanique"
+      },
+      {
         "valeur": "quotidien",
-        "label": "Vie quotidienne & maison"
+        "label": "Vie quotidienne & achats"
       },
       {
         "valeur": "conversation",
@@ -52,10 +72,6 @@
       {
         "valeur": "emotions",
         "label": "Émotions, caractère & relations"
-      },
-      {
-        "valeur": "nourriture",
-        "label": "Nourriture, boissons & restaurant"
       },
       {
         "valeur": "voyage",
@@ -80,8 +96,20 @@
     "label": "Noms",
     "sousCategories": [
       {
+        "valeur": "maison",
+        "label": "Maison & intérieur"
+      },
+      {
+        "valeur": "cuisine",
+        "label": "Cuisine, nourriture & restaurant"
+      },
+      {
+        "valeur": "moto",
+        "label": "Moto, voiture & mécanique"
+      },
+      {
         "valeur": "quotidien",
-        "label": "Vie quotidienne & maison"
+        "label": "Vie quotidienne & achats"
       },
       {
         "valeur": "conversation",
@@ -90,10 +118,6 @@
       {
         "valeur": "emotions",
         "label": "Émotions, caractère & relations"
-      },
-      {
-        "valeur": "nourriture",
-        "label": "Nourriture, boissons & restaurant"
       },
       {
         "valeur": "voyage",
@@ -118,8 +142,20 @@
     "label": "Adjectifs",
     "sousCategories": [
       {
+        "valeur": "maison",
+        "label": "Maison & intérieur"
+      },
+      {
+        "valeur": "cuisine",
+        "label": "Cuisine, nourriture & restaurant"
+      },
+      {
+        "valeur": "moto",
+        "label": "Moto, voiture & mécanique"
+      },
+      {
         "valeur": "quotidien",
-        "label": "Vie quotidienne & maison"
+        "label": "Vie quotidienne & achats"
       },
       {
         "valeur": "conversation",
@@ -128,10 +164,6 @@
       {
         "valeur": "emotions",
         "label": "Émotions, caractère & relations"
-      },
-      {
-        "valeur": "nourriture",
-        "label": "Nourriture, boissons & restaurant"
       },
       {
         "valeur": "voyage",
@@ -156,8 +188,20 @@
     "label": "Adverbes & connecteurs",
     "sousCategories": [
       {
+        "valeur": "maison",
+        "label": "Maison & intérieur"
+      },
+      {
+        "valeur": "cuisine",
+        "label": "Cuisine, nourriture & restaurant"
+      },
+      {
+        "valeur": "moto",
+        "label": "Moto, voiture & mécanique"
+      },
+      {
         "valeur": "quotidien",
-        "label": "Vie quotidienne & maison"
+        "label": "Vie quotidienne & achats"
       },
       {
         "valeur": "conversation",
@@ -166,10 +210,6 @@
       {
         "valeur": "emotions",
         "label": "Émotions, caractère & relations"
-      },
-      {
-        "valeur": "nourriture",
-        "label": "Nourriture, boissons & restaurant"
       },
       {
         "valeur": "voyage",
@@ -208,8 +248,20 @@
     "label": "Général / À classer",
     "sousCategories": [
       {
+        "valeur": "maison",
+        "label": "Maison & intérieur"
+      },
+      {
+        "valeur": "cuisine",
+        "label": "Cuisine, nourriture & restaurant"
+      },
+      {
+        "valeur": "moto",
+        "label": "Moto, voiture & mécanique"
+      },
+      {
         "valeur": "quotidien",
-        "label": "Vie quotidienne & maison"
+        "label": "Vie quotidienne & achats"
       },
       {
         "valeur": "conversation",
@@ -218,10 +270,6 @@
       {
         "valeur": "emotions",
         "label": "Émotions, caractère & relations"
-      },
-      {
-        "valeur": "nourriture",
-        "label": "Nourriture, boissons & restaurant"
       },
       {
         "valeur": "voyage",
