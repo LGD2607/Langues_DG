@@ -15,46 +15,124 @@
   "placeholder": "Écris la traduction...",
   "categories": [
     {
-      "valeur": "irreguliers",
-      "label": "Irréguliers",
-      "rappel": "Verbes irréguliers anglais classés par schéma morphologique (A-A-A, A-B-B, i-a-u, participe en -en/-n, modaux).",
-      "rappelOral": "Vérifie le prétérit et le participe passé irréguliers.",
+      "valeur": "verbe",
+      "label": "Verbes",
       "sousCategories": [
         {
-          "valeur": "invariables_aaa",
-          "label": "Invariables (A-A-A)"
+          "valeur": "action",
+          "label": "Action / courant"
         },
         {
-          "valeur": "identiques_abb",
-          "label": "Prétérit = Participe (A-B-B)"
+          "valeur": "irregulier",
+          "label": "Irrégulier"
         },
         {
-          "valeur": "alternance_in_an_un",
-          "label": "Alternance i – a – u / A-B-A"
+          "valeur": "pronominal",
+          "label": "Pronominal / réfléchi"
         },
         {
-          "valeur": "participe_en_n",
-          "label": "Participe en -en / -n (A-B-C)"
-        },
-        {
-          "valeur": "modaux_defectifs",
-          "label": "Modaux & Défectifs"
+          "valeur": "preposition",
+          "label": "À préposition"
         }
       ]
     },
     {
-      "valeur": "expressions_verbes",
-      "label": "Expressions & Verbes",
-      "sousCategories": []
+      "valeur": "expression",
+      "label": "Expressions & locutions",
+      "sousCategories": [
+        {
+          "valeur": "quotidien",
+          "label": "Vie quotidienne"
+        },
+        {
+          "valeur": "idiome",
+          "label": "Idiomatique"
+        },
+        {
+          "valeur": "conversation",
+          "label": "Conversation / réaction"
+        },
+        {
+          "valeur": "politesse",
+          "label": "Politesse / salutations"
+        }
+      ]
     },
     {
-      "valeur": "corps_sante",
-      "label": "Corps & Santé",
-      "sousCategories": []
+      "valeur": "nom",
+      "label": "Noms",
+      "sousCategories": [
+        {
+          "valeur": "quotidien",
+          "label": "Vie quotidienne"
+        },
+        {
+          "valeur": "nourriture",
+          "label": "Nourriture & boissons"
+        },
+        {
+          "valeur": "voyage",
+          "label": "Voyage & lieux"
+        },
+        {
+          "valeur": "temps",
+          "label": "Temps & calendrier"
+        },
+        {
+          "valeur": "personnes",
+          "label": "Personnes & relations"
+        },
+        {
+          "valeur": "travail",
+          "label": "Travail & études"
+        }
+      ]
     },
     {
-      "valeur": "administration_demarches",
-      "label": "Administration & Démarches",
+      "valeur": "adjectif",
+      "label": "Adjectifs",
+      "sousCategories": [
+        {
+          "valeur": "description",
+          "label": "Description"
+        },
+        {
+          "valeur": "emotion",
+          "label": "Émotions & caractère"
+        }
+      ]
+    },
+    {
+      "valeur": "adverbe",
+      "label": "Adverbes & connecteurs",
+      "sousCategories": [
+        {
+          "valeur": "frequence",
+          "label": "Temps & fréquence"
+        },
+        {
+          "valeur": "connecteur",
+          "label": "Connecteurs logiques"
+        }
+      ]
+    },
+    {
+      "valeur": "grammaire",
+      "label": "Grammaire & faux amis",
+      "sousCategories": [
+        {
+          "valeur": "preposition",
+          "label": "Prépositions"
+        },
+        {
+          "valeur": "faux_ami",
+          "label": "Faux amis"
+        }
+      ]
+    },
+    {
+      "valeur": "general",
+      "label": "Général / À classer",
       "sousCategories": []
     }
   ],
@@ -62,8 +140,8 @@
     {
       "id": "irr_en_001",
       "dateAjout": "2026-12-10",
-      "cat": "irreguliers",
-      "sousCat": "invariables_aaa",
+      "cat": "verbe",
+      "sousCat": "",
       "mot": "to cut",
       "traduction": "couper",
       "variantesFr": [
@@ -83,8 +161,8 @@
     {
       "id": "irr_en_002",
       "dateAjout": "2026-12-10",
-      "cat": "irreguliers",
-      "sousCat": "invariables_aaa",
+      "cat": "verbe",
+      "sousCat": "",
       "mot": "to put",
       "traduction": "mettre, poser",
       "variantesFr": [
@@ -105,8 +183,8 @@
     {
       "id": "irr_en_003",
       "dateAjout": "2026-12-10",
-      "cat": "irreguliers",
-      "sousCat": "invariables_aaa",
+      "cat": "verbe",
+      "sousCat": "",
       "mot": "to set",
       "traduction": "régler, fixer, poser",
       "variantesFr": [
@@ -128,8 +206,8 @@
     {
       "id": "irr_en_004",
       "dateAjout": "2026-12-10",
-      "cat": "irreguliers",
-      "sousCat": "invariables_aaa",
+      "cat": "verbe",
+      "sousCat": "",
       "mot": "to shut",
       "traduction": "fermer",
       "variantesFr": [
@@ -149,8 +227,8 @@
     {
       "id": "irr_en_005",
       "dateAjout": "2026-12-10",
-      "cat": "irreguliers",
-      "sousCat": "invariables_aaa",
+      "cat": "verbe",
+      "sousCat": "",
       "mot": "to let",
       "traduction": "laisser, permettre",
       "variantesFr": [
@@ -171,8 +249,8 @@
     {
       "id": "irr_en_006",
       "dateAjout": "2026-12-10",
-      "cat": "irreguliers",
-      "sousCat": "invariables_aaa",
+      "cat": "verbe",
+      "sousCat": "",
       "mot": "to cost",
       "traduction": "coûter",
       "variantesFr": [
@@ -192,8 +270,8 @@
     {
       "id": "irr_en_007",
       "dateAjout": "2026-12-10",
-      "cat": "irreguliers",
-      "sousCat": "invariables_aaa",
+      "cat": "verbe",
+      "sousCat": "",
       "mot": "to hit",
       "traduction": "frapper, heurter",
       "variantesFr": [
@@ -214,8 +292,8 @@
     {
       "id": "irr_en_008",
       "dateAjout": "2026-12-10",
-      "cat": "irreguliers",
-      "sousCat": "invariables_aaa",
+      "cat": "verbe",
+      "sousCat": "",
       "mot": "to hurt",
       "traduction": "blesser, faire mal",
       "variantesFr": [
@@ -236,8 +314,8 @@
     {
       "id": "irr_en_009",
       "dateAjout": "2026-12-10",
-      "cat": "irreguliers",
-      "sousCat": "invariables_aaa",
+      "cat": "verbe",
+      "sousCat": "",
       "mot": "to read",
       "traduction": "lire",
       "variantesFr": [
@@ -257,8 +335,8 @@
     {
       "id": "irr_en_010",
       "dateAjout": "2026-12-10",
-      "cat": "irreguliers",
-      "sousCat": "identiques_abb",
+      "cat": "verbe",
+      "sousCat": "",
       "mot": "to buy",
       "traduction": "acheter",
       "variantesFr": [
@@ -278,8 +356,8 @@
     {
       "id": "irr_en_011",
       "dateAjout": "2026-12-10",
-      "cat": "irreguliers",
-      "sousCat": "identiques_abb",
+      "cat": "verbe",
+      "sousCat": "",
       "mot": "to bring",
       "traduction": "apporter, amener",
       "variantesFr": [
@@ -300,8 +378,8 @@
     {
       "id": "irr_en_012",
       "dateAjout": "2026-12-10",
-      "cat": "irreguliers",
-      "sousCat": "identiques_abb",
+      "cat": "verbe",
+      "sousCat": "",
       "mot": "to think",
       "traduction": "penser",
       "variantesFr": [
@@ -321,8 +399,8 @@
     {
       "id": "irr_en_013",
       "dateAjout": "2026-12-10",
-      "cat": "irreguliers",
-      "sousCat": "identiques_abb",
+      "cat": "verbe",
+      "sousCat": "",
       "mot": "to teach",
       "traduction": "enseigner, apprendre (à qqn)",
       "variantesFr": [
@@ -343,8 +421,8 @@
     {
       "id": "irr_en_014",
       "dateAjout": "2026-12-10",
-      "cat": "irreguliers",
-      "sousCat": "identiques_abb",
+      "cat": "verbe",
+      "sousCat": "",
       "mot": "to catch",
       "traduction": "attraper",
       "variantesFr": [
@@ -364,8 +442,8 @@
     {
       "id": "irr_en_015",
       "dateAjout": "2026-12-10",
-      "cat": "irreguliers",
-      "sousCat": "identiques_abb",
+      "cat": "verbe",
+      "sousCat": "",
       "mot": "to keep",
       "traduction": "garder, continuer",
       "variantesFr": [
@@ -386,8 +464,8 @@
     {
       "id": "irr_en_016",
       "dateAjout": "2026-12-10",
-      "cat": "irreguliers",
-      "sousCat": "identiques_abb",
+      "cat": "verbe",
+      "sousCat": "",
       "mot": "to sleep",
       "traduction": "dormir",
       "variantesFr": [
@@ -407,8 +485,8 @@
     {
       "id": "irr_en_017",
       "dateAjout": "2026-12-10",
-      "cat": "irreguliers",
-      "sousCat": "identiques_abb",
+      "cat": "verbe",
+      "sousCat": "",
       "mot": "to feel",
       "traduction": "sentir, ressentir",
       "variantesFr": [
@@ -429,8 +507,8 @@
     {
       "id": "irr_en_018",
       "dateAjout": "2026-12-10",
-      "cat": "irreguliers",
-      "sousCat": "identiques_abb",
+      "cat": "verbe",
+      "sousCat": "",
       "mot": "to leave",
       "traduction": "partir, quitter, laisser",
       "variantesFr": [
@@ -452,8 +530,8 @@
     {
       "id": "irr_en_019",
       "dateAjout": "2026-12-10",
-      "cat": "irreguliers",
-      "sousCat": "identiques_abb",
+      "cat": "verbe",
+      "sousCat": "",
       "mot": "to find",
       "traduction": "trouver",
       "variantesFr": [
@@ -473,8 +551,8 @@
     {
       "id": "irr_en_020",
       "dateAjout": "2026-12-10",
-      "cat": "irreguliers",
-      "sousCat": "identiques_abb",
+      "cat": "verbe",
+      "sousCat": "",
       "mot": "to have",
       "traduction": "avoir",
       "variantesFr": [
@@ -494,8 +572,8 @@
     {
       "id": "irr_en_021",
       "dateAjout": "2026-12-10",
-      "cat": "irreguliers",
-      "sousCat": "identiques_abb",
+      "cat": "verbe",
+      "sousCat": "",
       "mot": "to make",
       "traduction": "faire, fabriquer",
       "variantesFr": [
@@ -516,8 +594,8 @@
     {
       "id": "irr_en_022",
       "dateAjout": "2026-12-10",
-      "cat": "irreguliers",
-      "sousCat": "identiques_abb",
+      "cat": "verbe",
+      "sousCat": "",
       "mot": "to say",
       "traduction": "dire",
       "variantesFr": [
@@ -537,8 +615,8 @@
     {
       "id": "irr_en_023",
       "dateAjout": "2026-12-10",
-      "cat": "irreguliers",
-      "sousCat": "identiques_abb",
+      "cat": "verbe",
+      "sousCat": "",
       "mot": "to tell",
       "traduction": "dire, raconter",
       "variantesFr": [
@@ -559,8 +637,8 @@
     {
       "id": "irr_en_024",
       "dateAjout": "2026-12-10",
-      "cat": "irreguliers",
-      "sousCat": "identiques_abb",
+      "cat": "verbe",
+      "sousCat": "",
       "mot": "to send",
       "traduction": "envoyer",
       "variantesFr": [
@@ -580,8 +658,8 @@
     {
       "id": "irr_en_025",
       "dateAjout": "2026-12-10",
-      "cat": "irreguliers",
-      "sousCat": "identiques_abb",
+      "cat": "verbe",
+      "sousCat": "",
       "mot": "to spend",
       "traduction": "dépenser, passer (du temps)",
       "variantesFr": [
@@ -602,8 +680,8 @@
     {
       "id": "irr_en_026",
       "dateAjout": "2026-12-10",
-      "cat": "irreguliers",
-      "sousCat": "identiques_abb",
+      "cat": "verbe",
+      "sousCat": "",
       "mot": "to build",
       "traduction": "construire",
       "variantesFr": [
@@ -623,8 +701,8 @@
     {
       "id": "irr_en_027",
       "dateAjout": "2026-12-10",
-      "cat": "irreguliers",
-      "sousCat": "identiques_abb",
+      "cat": "verbe",
+      "sousCat": "",
       "mot": "to lose",
       "traduction": "perdre",
       "variantesFr": [
@@ -644,8 +722,8 @@
     {
       "id": "irr_en_028",
       "dateAjout": "2026-12-10",
-      "cat": "irreguliers",
-      "sousCat": "identiques_abb",
+      "cat": "verbe",
+      "sousCat": "",
       "mot": "to get",
       "traduction": "obtenir, devenir, recevoir",
       "variantesFr": [
@@ -667,8 +745,8 @@
     {
       "id": "irr_en_029",
       "dateAjout": "2026-12-10",
-      "cat": "irreguliers",
-      "sousCat": "identiques_abb",
+      "cat": "verbe",
+      "sousCat": "",
       "mot": "to sit",
       "traduction": "s'asseoir, être assis",
       "variantesFr": [
@@ -689,8 +767,8 @@
     {
       "id": "irr_en_030",
       "dateAjout": "2026-12-10",
-      "cat": "irreguliers",
-      "sousCat": "identiques_abb",
+      "cat": "verbe",
+      "sousCat": "",
       "mot": "to stand",
       "traduction": "être debout, se tenir",
       "variantesFr": [
@@ -711,8 +789,8 @@
     {
       "id": "irr_en_031",
       "dateAjout": "2026-12-10",
-      "cat": "irreguliers",
-      "sousCat": "identiques_abb",
+      "cat": "verbe",
+      "sousCat": "",
       "mot": "to understand",
       "traduction": "comprendre",
       "variantesFr": [
@@ -732,8 +810,8 @@
     {
       "id": "irr_en_032",
       "dateAjout": "2026-12-10",
-      "cat": "irreguliers",
-      "sousCat": "identiques_abb",
+      "cat": "verbe",
+      "sousCat": "",
       "mot": "to pay",
       "traduction": "payer",
       "variantesFr": [
@@ -753,8 +831,8 @@
     {
       "id": "irr_en_033",
       "dateAjout": "2026-12-10",
-      "cat": "irreguliers",
-      "sousCat": "identiques_abb",
+      "cat": "verbe",
+      "sousCat": "",
       "mot": "to hear",
       "traduction": "entendre",
       "variantesFr": [
@@ -774,8 +852,8 @@
     {
       "id": "irr_en_034",
       "dateAjout": "2026-12-10",
-      "cat": "irreguliers",
-      "sousCat": "identiques_abb",
+      "cat": "verbe",
+      "sousCat": "",
       "mot": "to hold",
       "traduction": "tenir",
       "variantesFr": [
@@ -795,8 +873,8 @@
     {
       "id": "irr_en_035",
       "dateAjout": "2026-12-10",
-      "cat": "irreguliers",
-      "sousCat": "alternance_in_an_un",
+      "cat": "verbe",
+      "sousCat": "",
       "mot": "to begin",
       "traduction": "commencer",
       "variantesFr": [
@@ -816,8 +894,8 @@
     {
       "id": "irr_en_036",
       "dateAjout": "2026-12-10",
-      "cat": "irreguliers",
-      "sousCat": "alternance_in_an_un",
+      "cat": "verbe",
+      "sousCat": "",
       "mot": "to drink",
       "traduction": "boire",
       "variantesFr": [
@@ -837,8 +915,8 @@
     {
       "id": "irr_en_037",
       "dateAjout": "2026-12-10",
-      "cat": "irreguliers",
-      "sousCat": "alternance_in_an_un",
+      "cat": "verbe",
+      "sousCat": "",
       "mot": "to sing",
       "traduction": "chanter",
       "variantesFr": [
@@ -858,8 +936,8 @@
     {
       "id": "irr_en_038",
       "dateAjout": "2026-12-10",
-      "cat": "irreguliers",
-      "sousCat": "alternance_in_an_un",
+      "cat": "verbe",
+      "sousCat": "",
       "mot": "to swim",
       "traduction": "nager",
       "variantesFr": [
@@ -879,8 +957,8 @@
     {
       "id": "irr_en_039",
       "dateAjout": "2026-12-10",
-      "cat": "irreguliers",
-      "sousCat": "alternance_in_an_un",
+      "cat": "verbe",
+      "sousCat": "",
       "mot": "to ring",
       "traduction": "sonner, téléphoner",
       "variantesFr": [
@@ -901,8 +979,8 @@
     {
       "id": "irr_en_040",
       "dateAjout": "2026-12-10",
-      "cat": "irreguliers",
-      "sousCat": "alternance_in_an_un",
+      "cat": "verbe",
+      "sousCat": "",
       "mot": "to run",
       "traduction": "courir, gérer",
       "variantesFr": [
@@ -923,8 +1001,8 @@
     {
       "id": "irr_en_041",
       "dateAjout": "2026-12-10",
-      "cat": "irreguliers",
-      "sousCat": "alternance_in_an_un",
+      "cat": "verbe",
+      "sousCat": "",
       "mot": "to come",
       "traduction": "venir",
       "variantesFr": [
@@ -944,8 +1022,8 @@
     {
       "id": "irr_en_042",
       "dateAjout": "2026-12-10",
-      "cat": "irreguliers",
-      "sousCat": "participe_en_n",
+      "cat": "verbe",
+      "sousCat": "",
       "mot": "to be",
       "traduction": "être",
       "variantesFr": [
@@ -965,8 +1043,8 @@
     {
       "id": "irr_en_043",
       "dateAjout": "2026-12-10",
-      "cat": "irreguliers",
-      "sousCat": "participe_en_n",
+      "cat": "verbe",
+      "sousCat": "",
       "mot": "to do",
       "traduction": "faire",
       "variantesFr": [
@@ -986,8 +1064,8 @@
     {
       "id": "irr_en_044",
       "dateAjout": "2026-12-10",
-      "cat": "irreguliers",
-      "sousCat": "participe_en_n",
+      "cat": "verbe",
+      "sousCat": "",
       "mot": "to go",
       "traduction": "aller",
       "variantesFr": [
@@ -1007,8 +1085,8 @@
     {
       "id": "irr_en_045",
       "dateAjout": "2026-12-10",
-      "cat": "irreguliers",
-      "sousCat": "participe_en_n",
+      "cat": "verbe",
+      "sousCat": "",
       "mot": "to see",
       "traduction": "voir",
       "variantesFr": [
@@ -1028,8 +1106,8 @@
     {
       "id": "irr_en_046",
       "dateAjout": "2026-12-10",
-      "cat": "irreguliers",
-      "sousCat": "participe_en_n",
+      "cat": "verbe",
+      "sousCat": "",
       "mot": "to eat",
       "traduction": "manger",
       "variantesFr": [
@@ -1049,8 +1127,8 @@
     {
       "id": "irr_en_047",
       "dateAjout": "2026-12-10",
-      "cat": "irreguliers",
-      "sousCat": "participe_en_n",
+      "cat": "verbe",
+      "sousCat": "",
       "mot": "to give",
       "traduction": "donner",
       "variantesFr": [
@@ -1070,8 +1148,8 @@
     {
       "id": "irr_en_048",
       "dateAjout": "2026-12-10",
-      "cat": "irreguliers",
-      "sousCat": "participe_en_n",
+      "cat": "verbe",
+      "sousCat": "",
       "mot": "to take",
       "traduction": "prendre, emmener",
       "variantesFr": [
@@ -1092,8 +1170,8 @@
     {
       "id": "irr_en_049",
       "dateAjout": "2026-12-10",
-      "cat": "irreguliers",
-      "sousCat": "participe_en_n",
+      "cat": "verbe",
+      "sousCat": "",
       "mot": "to write",
       "traduction": "écrire",
       "variantesFr": [
@@ -1113,8 +1191,8 @@
     {
       "id": "irr_en_050",
       "dateAjout": "2026-12-10",
-      "cat": "irreguliers",
-      "sousCat": "participe_en_n",
+      "cat": "verbe",
+      "sousCat": "",
       "mot": "to drive",
       "traduction": "conduire",
       "variantesFr": [
@@ -1134,8 +1212,8 @@
     {
       "id": "irr_en_051",
       "dateAjout": "2026-12-10",
-      "cat": "irreguliers",
-      "sousCat": "participe_en_n",
+      "cat": "verbe",
+      "sousCat": "",
       "mot": "to speak",
       "traduction": "parler",
       "variantesFr": [
@@ -1155,8 +1233,8 @@
     {
       "id": "irr_en_052",
       "dateAjout": "2026-12-10",
-      "cat": "irreguliers",
-      "sousCat": "participe_en_n",
+      "cat": "verbe",
+      "sousCat": "",
       "mot": "to break",
       "traduction": "casser, rompre",
       "variantesFr": [
@@ -1177,8 +1255,8 @@
     {
       "id": "irr_en_053",
       "dateAjout": "2026-12-10",
-      "cat": "irreguliers",
-      "sousCat": "participe_en_n",
+      "cat": "verbe",
+      "sousCat": "",
       "mot": "to choose",
       "traduction": "choisir",
       "variantesFr": [
@@ -1198,8 +1276,8 @@
     {
       "id": "irr_en_054",
       "dateAjout": "2026-12-10",
-      "cat": "irreguliers",
-      "sousCat": "participe_en_n",
+      "cat": "verbe",
+      "sousCat": "",
       "mot": "to know",
       "traduction": "savoir, connaître",
       "variantesFr": [
@@ -1220,8 +1298,8 @@
     {
       "id": "irr_en_055",
       "dateAjout": "2026-12-10",
-      "cat": "irreguliers",
-      "sousCat": "participe_en_n",
+      "cat": "verbe",
+      "sousCat": "",
       "mot": "to grow",
       "traduction": "grandir, pousser, cultiver",
       "variantesFr": [
@@ -1243,8 +1321,8 @@
     {
       "id": "irr_en_056",
       "dateAjout": "2026-12-10",
-      "cat": "irreguliers",
-      "sousCat": "participe_en_n",
+      "cat": "verbe",
+      "sousCat": "",
       "mot": "to fly",
       "traduction": "voler (dans les airs)",
       "variantesFr": [
@@ -1264,8 +1342,8 @@
     {
       "id": "irr_en_057",
       "dateAjout": "2026-12-10",
-      "cat": "irreguliers",
-      "sousCat": "participe_en_n",
+      "cat": "verbe",
+      "sousCat": "",
       "mot": "to wear",
       "traduction": "porter (un vêtement)",
       "variantesFr": [
@@ -1285,8 +1363,8 @@
     {
       "id": "irr_en_058",
       "dateAjout": "2026-12-10",
-      "cat": "irreguliers",
-      "sousCat": "participe_en_n",
+      "cat": "verbe",
+      "sousCat": "",
       "mot": "to forget",
       "traduction": "oublier",
       "variantesFr": [
@@ -1306,8 +1384,8 @@
     {
       "id": "irr_en_059",
       "dateAjout": "2026-12-10",
-      "cat": "irreguliers",
-      "sousCat": "modaux_defectifs",
+      "cat": "verbe",
+      "sousCat": "",
       "mot": "can",
       "traduction": "pouvoir, savoir faire",
       "variantesFr": [
@@ -1327,8 +1405,8 @@
     {
       "id": "irr_en_060",
       "dateAjout": "2026-12-10",
-      "cat": "irreguliers",
-      "sousCat": "modaux_defectifs",
+      "cat": "verbe",
+      "sousCat": "",
       "mot": "must",
       "traduction": "devoir (obligation)",
       "variantesFr": [
@@ -1347,8 +1425,8 @@
     {
       "id": "irr_en_061",
       "dateAjout": "2026-12-10",
-      "cat": "irreguliers",
-      "sousCat": "modaux_defectifs",
+      "cat": "verbe",
+      "sousCat": "",
       "mot": "may",
       "traduction": "pouvoir (permission / probabilité)",
       "variantesFr": [
@@ -1367,8 +1445,8 @@
     {
       "id": "irr_en_062",
       "dateAjout": "2026-12-10",
-      "cat": "irreguliers",
-      "sousCat": "modaux_defectifs",
+      "cat": "verbe",
+      "sousCat": "",
       "mot": "should",
       "traduction": "devoir (conseil)",
       "variantesFr": [

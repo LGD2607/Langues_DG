@@ -6,15 +6,131 @@
   "description": "Répertoire unifié de vocabulaire et dictionnaire personnel.",
   "categories": [
     {
+      "valeur": "verbe",
+      "label": "Verbes",
+      "sousCategories": [
+        {
+          "valeur": "action",
+          "label": "Action / courant"
+        },
+        {
+          "valeur": "irregulier",
+          "label": "Irrégulier"
+        },
+        {
+          "valeur": "pronominal",
+          "label": "Pronominal / réfléchi"
+        },
+        {
+          "valeur": "preposition",
+          "label": "À préposition"
+        }
+      ]
+    },
+    {
+      "valeur": "expression",
+      "label": "Expressions & locutions",
+      "sousCategories": [
+        {
+          "valeur": "quotidien",
+          "label": "Vie quotidienne"
+        },
+        {
+          "valeur": "idiome",
+          "label": "Idiomatique"
+        },
+        {
+          "valeur": "conversation",
+          "label": "Conversation / réaction"
+        },
+        {
+          "valeur": "politesse",
+          "label": "Politesse / salutations"
+        }
+      ]
+    },
+    {
+      "valeur": "nom",
+      "label": "Noms",
+      "sousCategories": [
+        {
+          "valeur": "quotidien",
+          "label": "Vie quotidienne"
+        },
+        {
+          "valeur": "nourriture",
+          "label": "Nourriture & boissons"
+        },
+        {
+          "valeur": "voyage",
+          "label": "Voyage & lieux"
+        },
+        {
+          "valeur": "temps",
+          "label": "Temps & calendrier"
+        },
+        {
+          "valeur": "personnes",
+          "label": "Personnes & relations"
+        },
+        {
+          "valeur": "travail",
+          "label": "Travail & études"
+        }
+      ]
+    },
+    {
+      "valeur": "adjectif",
+      "label": "Adjectifs",
+      "sousCategories": [
+        {
+          "valeur": "description",
+          "label": "Description"
+        },
+        {
+          "valeur": "emotion",
+          "label": "Émotions & caractère"
+        }
+      ]
+    },
+    {
+      "valeur": "adverbe",
+      "label": "Adverbes & connecteurs",
+      "sousCategories": [
+        {
+          "valeur": "frequence",
+          "label": "Temps & fréquence"
+        },
+        {
+          "valeur": "connecteur",
+          "label": "Connecteurs logiques"
+        }
+      ]
+    },
+    {
+      "valeur": "grammaire",
+      "label": "Grammaire & faux amis",
+      "sousCategories": [
+        {
+          "valeur": "preposition",
+          "label": "Prépositions"
+        },
+        {
+          "valeur": "faux_ami",
+          "label": "Faux amis"
+        }
+      ]
+    },
+    {
       "valeur": "general",
-      "label": "Général",
+      "label": "Général / À classer",
       "sousCategories": []
     }
   ],
   "items": [
     {
       "id": "voc_es_001",
-      "cat": "general",
+      "cat": "nom",
       "mot": "la cabeza",
       "traduction": "la tête",
       "depart": "la tête",
@@ -22,7 +138,8 @@
       "phrase": "Me duele la cabeza hoy.",
       "traductionPhrase": "J'ai mal à la tête aujourd'hui.",
       "accords": "nom féminin",
-      "note": ""
+      "note": "",
+      "sousCat": ""
     }
   ]
 }
