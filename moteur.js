@@ -2536,6 +2536,10 @@ function majAffichageCout(){
 }
 function changerModeApi(m){ try { localStorage.setItem(CLE_MODE_API, m); } catch(e){} majAffichageCout(); }
 (function installerModeApi(){
+    if(/Android/i.test(navigator.userAgent)){
+        const btnPc = document.querySelector('button[onclick="completerMotsSansPhrase()"]');
+        if(btnPc) btnPc.style.display = "none";
+    }
     const completer = document.querySelector('.barre-rapide button[onclick="completerEnAttente()"]');
     if(completer){
         const b = document.createElement("button");
