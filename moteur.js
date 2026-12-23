@@ -1338,7 +1338,7 @@ function fusionnerItemsDico(existants, entrants){
             const ancien = res[k], ma = ancien.maj || 0, mb = e.maj || 0;
             const gagnant = (mb > ma || (mb === ma && ancien.aCompleter && !e.aCompleter)) ? e : ancien;
             const perdant = gagnant === e ? ancien : e;
-            ["phrase", "traductionPhrase", "accords", "variantesIt", "variantesFr", "dateAjout", "contexte", "irreguliersConjugaison"].forEach(f => {
+            ["cat", "sousCat", "sousSousCat", "phrase", "traductionPhrase", "accords", "variantesIt", "variantesFr", "dateAjout", "contexte", "irreguliersConjugaison"].forEach(f => {
                 const v = gagnant[f], w = perdant[f];
                 const vide = x => x == null || x === "" || (Array.isArray(x) && !x.length);
                 if(vide(v) && !vide(w)) gagnant[f] = w;
