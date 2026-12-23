@@ -446,12 +446,12 @@ body:is(.vue-dico,.vue-voiture) :is(#coursBox,.nav-bar,.fiche-meta,#fiche-meta,.
 </details>
 
 <div class="seance-bar">
-    <button type="button" class="btn-ouverture" onclick="syncGist()">☁ Synchroniser appareils</button>
-    <button type="button" class="btn-ajout-dico" onclick="chargerJsonDepuisGitHub()">↻ Fiches de cours (GitHub)</button>
-    <button type="button" class="btn-ajout-dico" onclick="ouvertureSeanceFichiers()">Charger local (.json)</button>
-    <button type="button" class="btn-save" onclick="enregistrerSauvegarde()">Enregistrer sauvegarde (.json)</button>
-    <button type="button" class="btn-ajout-dico" onclick="ouvrirFormulaireAjoutDico()">+ Ajouter un mot</button>
-    <button type="button" class="btn-ajout-dico" onclick="ouvrirFormulaireAjoutExercices()">+ Ajouter des exercices</button>
+    <button type="button" class="btn-ouverture" onclick="syncGist()" title="Synchronise ton dictionnaire personnel (mots, phrases, catégories) entre le PC, le téléphone et la tablette via ton Gist GitHub secret.">☁ Synchroniser appareils</button>
+    <button type="button" class="btn-ajout-dico" onclick="chargerJsonDepuisGitHub()" title="Recharge uniquement les fiches de cours et exercices statiques depuis le dépôt GitHub. Ne modifie pas la synchronisation entre appareils.">↻ Fiches de cours (GitHub)</button>
+    <button type="button" class="btn-ajout-dico" onclick="ouvertureSeanceFichiers()" title="Importe un fichier .json depuis ton ordinateur (par exemple pour restaurer une ancienne sauvegarde).">Charger local (.json)</button>
+    <button type="button" class="btn-save" onclick="enregistrerSauvegarde()" title="Télécharge une copie de sécurité complète au format .json sur ton appareil.">Enregistrer sauvegarde (.json)</button>
+    <button type="button" class="btn-ajout-dico" onclick="ouvrirFormulaireAjoutDico()" title="Ajoute une nouvelle fiche de vocabulaire dans ton dictionnaire personnel.">+ Ajouter un mot</button>
+    <button type="button" class="btn-ajout-dico" onclick="ouvrirFormulaireAjoutExercices()" title="Ajoute de nouveaux exercices dans une fiche.">+ Ajouter des exercices</button>
     
     <input type="file" id="inputOuvertureJson" accept=".json,application/json" multiple style="display:none" onchange="traiterOuvertureJson(event)">
     <span id="statutSeance" class="statut-seance">Initialisation...</span>
