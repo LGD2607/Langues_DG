@@ -1598,7 +1598,19 @@ async function syncGist(){
         const cleS = o => JSON.stringify(Object.keys(o).sort());
         if(n){
             dico.items = fusionnerItemsDico(dico.items, n.items);
-            n.categories.forEach(c => { if(!dico.categories.some(x => x.valeur === c.valeur)) dico.categories.push(c); });
+            n.categories.forEach(c => {
+                let loc = dico.categories.find(x => x.valeur === c.valeur);
+                if(!loc){ dico.categories.push(c); return; }
+                if(!Array.isArray(loc.sousCategories)) loc.sousCategories = [];
+                (c.sousCategories || []).forEach(sc => {
+                    let locSc = loc.sousCategories.find(x => x.valeur === sc.valeur);
+                    if(!locSc){ loc.sousCategories.push(sc); return; }
+                    if(!Array.isArray(locSc.sousSousCategories)) locSc.sousSousCategories = [];
+                    (sc.sousSousCategories || []).forEach(ssc => {
+                        if(!locSc.sousSousCategories.some(x => x.valeur === ssc.valeur)) locSc.sousSousCategories.push(ssc);
+                    });
+                });
+            });
         }
         dico.items = dico.items.filter(i => !sm[i.id]);
         if(cle(dico.items) !== cle(distant.items || []) || cleS(sm) !== cleS(sd)){
