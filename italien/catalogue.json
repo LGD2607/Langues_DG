@@ -311,6 +311,16 @@
       "theme": "Faux amis italiens et pièges lexicaux",
       "themeOrdre": 32,
       "ordre": 32
+    },
+    {
+      "fichier": "italien/fiches/",
+      "id": "verbes_irreguliers_intensif_A1_B2",
+      "niveau": "A1-B2",
+      "theme": "Verbes irréguliers de haute fréquence (présent, passé, futur, subjonctif)",
+      "themeOrdre": 28,
+      "ordre": 33.0,
+      "titre": "Verbes irréguliers (entraînement intensif)",
+      "nbItems": 0
     }
   ]
 }
