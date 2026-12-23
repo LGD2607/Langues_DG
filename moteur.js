@@ -2868,3 +2868,100 @@ document.addEventListener("visibilitychange", () => {
         syncGist();
     }
 });
+
+// --- Génération automatique d'exercices via Bionic local ---
+async function genererExercicesBionic(){
+    const ficheId = document.getElementById("exFicheSelect")?.value;
+    const cat = document.getElementById("exCatSelect")?.value || "general";
+    const langueDepart = document.getElementById("exLangueDepart")?.value || "fr";
+    const msg = document.getElementById("msgAjoutEx");
+    const tbody = document.getElementById("grilleExBody");
+    const f = fiches.find(x => x.id === ficheId);
+
+    if(!f || !tbody){
+        if(msg){ msg.style.color = "#b00000"; msg.textContent = "Fiche introuvable."; }
+        return;
+    }
+
+    if(msg){ msg.style.color = "#555"; msg.textContent = "Vérification de Bionic local…"; }
+    const actif = await verifierBionicLocalActif();
+    if(!actif){
+        if(msg){ msg.style.color = "#b00000"; msg.textContent = "Bionic local (localhost:1234) ne répond pas."; }
+        return;
+    }
+
+    if(msg){ msg.style.color = "#555"; msg.textContent = "Génération des exercices avec Bionic en cours…"; }
+
+    const nomCat = (f.categories || []).find(c => c.valeur === cat)?.label || cat;
+    const regle = (f.regle || f.description || f.resume || "").toString().slice(0, 1500);
+    const exemplesExistants = (f.items || []).slice(0, 6).map(it => it.phrase || it.mot || it.dep || "").filter(Boolean).join(" | ");
+    const sens = langueDepart === "fr"
+        ? `français -> ${CFG.nomLangue}`
+        : `${CFG.nomLangue} -> français`;
+
+    const prompt = `Tu es un professeur de ${CFG.nomLangue}.
+Génère des exercices variés pour la fiche suivante :
+- Titre : ${f.titre}
+- Niveau : ${f.niveau || "A1-B1"}
+- Catégorie ciblée : ${nomCat}
+- Sens de traduction : ${sens}
+${regle ? "- Règle / contenu : " + regle : ""}
+${exemplesExistants ? "- Exemples déjà présents (ne pas répéter) : " + exemplesExistants : ""}
+
+Couvre TOUS les cas grammaticaux ou usages que cette fiche suggère (entre 6 et 12 exercices pertinents).
+Réponds UNIQUEMENT par un tableau JSON valide, sans texte autour, sans balises markdown, au format exact :
+[
+  {"dep": "phrase à traduire", "sol": "traduction exacte", "cible": "mot ou point ciblé", "note": "courte explication de la règle"}
+]
+/no_think`;
+
+    try {
+        const resp = await fetch(URL_BIONIC_LOCAL, {
+            method: "POST",
+            headers: { "Content-Type": "application/json", "Authorization": "Bearer bionic" },
+            signal: AbortSignal.timeout(180000),
+            body: JSON.stringify({
+                model: MODELE_BIONIC_LOCAL,
+                messages: [{ role: "user", content: prompt }],
+                temperature: 0.4,
+                max_tokens: 4096,
+                reasoning_effort: "none",
+                chat_template_kwargs: { enable_thinking: false }
+            })
+        });
+        if(!resp.ok) throw new Error("Erreur HTTP " + resp.status);
+        const data = await resp.json();
+        let texte = (data?.choices?.[0]?.message?.content || "").trim();
+        texte = texte.replace(/<think>[\s\S]*?<\/think>/gi, "").trim();
+        const m = texte.match(/\[[\s\S]*\]/);
+        if(!m) throw new Error("Réponse JSON introuvable.");
+        const exercices = JSON.parse(m[0]);
+        if(!Array.isArray(exercices) || !exercices.length) throw new Error("Liste d'exercices vide.");
+
+        tbody.innerHTML = "";
+        exercices.forEach(ex => {
+            const tr = document.createElement("tr");
+            tr.innerHTML = `
+                <td><input type="text" class="ex-dep" style="width:100%;box-sizing:border-box;"></td>
+                <td><input type="text" class="ex-sol" style="width:100%;box-sizing:border-box;"></td>
+                <td><input type="text" class="ex-cible" style="width:100%;box-sizing:border-box;"></td>
+                <td><input type="text" class="ex-note" style="width:100%;box-sizing:border-box;"></td>
+            `;
+            tr.querySelector(".ex-dep").value = ex.dep || "";
+            tr.querySelector(".ex-sol").value = ex.sol || "";
+            tr.querySelector(".ex-cible").value = ex.cible || "";
+            tr.querySelector(".ex-note").value = ex.note || "";
+            tbody.appendChild(tr);
+        });
+
+        if(msg){
+            msg.style.color = "#0b6e29";
+            msg.textContent = `${exercices.length} exercice(s) généré(s) par Bionic. Relis puis clique sur « Enregistrer dans la fiche ».`;
+        }
+    } catch(err){
+        if(msg){
+            msg.style.color = "#b00000";
+            msg.textContent = "Erreur Bionic : " + (err?.message || err);
+        }
+    }
+}
