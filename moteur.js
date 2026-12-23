@@ -2988,12 +2988,14 @@ Réponds UNIQUEMENT par un tableau JSON valide, sans texte autour, sans balises 
     }
 }
 
-// --- Masquer le bouton Bionic hors Windows (ex. Android) ---
+
+
+// --- Masquer les boutons Bionic et Ajout d'exercices hors Windows (ex. Android) ---
 function ajusterVisibiliteBoutonBionic(){
     const estWindows = /Windows/i.test(navigator.userAgent || "") || /Win/i.test(navigator.platform || "");
     const estAndroid = /Android/i.test(navigator.userAgent || "");
     const afficher = estWindows && !estAndroid;
-    document.querySelectorAll('button[onclick="genererExercicesBionic()"]').forEach(btn => {
+    document.querySelectorAll('button[onclick="genererExercicesBionic()"], button[onclick="ouvrirFormulaireAjoutExercices()"]').forEach(btn => {
         btn.style.display = afficher ? "" : "none";
     });
 }
