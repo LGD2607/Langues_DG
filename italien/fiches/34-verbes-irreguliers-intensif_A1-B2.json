@@ -392,5 +392,17 @@
       "rappelOral": "Relie le participe passé irrégulier au passato remoto."
     }
   ],
-  "items": []
+  "items": [
+    {
+      "depart": "Loro (andare) al mare ogni estate.",
+      "solution": "Loro vanno al mare ogni estate.",
+      "variantes": [
+        "Vanno al mare ogni estate."
+      ],
+      "cat": "present",
+      "cible": "Présent (irrégulier) :",
+      "langueDepart": "it",
+      "note": "andare → loro vanno."
+    }
+  ]
 }
