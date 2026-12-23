@@ -2536,7 +2536,7 @@ function majAffichageCout(){
 }
 function changerModeApi(m){ try { localStorage.setItem(CLE_MODE_API, m); } catch(e){} majAffichageCout(); }
 (function installerModeApi(){
-    if(/Android/i.test(navigator.userAgent)){
+    if(/Android|iPad|iPhone|Mobile|Tablet/i.test(navigator.userAgent) || (navigator.maxTouchPoints > 1 && window.innerWidth <= 1280)){
         const btnPc = document.querySelector('button[onclick="completerMotsSansPhrase()"]');
         if(btnPc) btnPc.style.display = "none";
     }
