@@ -394,15 +394,332 @@
   ],
   "items": [
     {
+      "note": "andare → loro vanno.",
       "depart": "Loro (andare) al mare ogni estate.",
       "solution": "Loro vanno al mare ogni estate.",
+      "cat": "present",
+      "langueDepart": "it",
+      "cible": "Présent (irrégulier) :",
       "variantes": [
         "Vanno al mare ogni estate."
-      ],
+      ]
+    },
+    {
+      "note": "dare → io do (sans accent, à ne pas confondre avec do musical).",
+      "depart": "Io (dare) una mano a Marco.",
+      "solution": "Io do una mano a Marco.",
       "cat": "present",
-      "cible": "Présent (irrégulier) :",
       "langueDepart": "it",
-      "note": "andare → loro vanno."
+      "cible": "Présent (irrégulier) :",
+      "variantes": [
+        "Do una mano a Marco."
+      ]
+    },
+    {
+      "note": "fare → noi facciamo (du latin facere).",
+      "depart": "Noi (fare) sempre la spesa insieme.",
+      "solution": "Noi facciamo sempre la spesa insieme.",
+      "cat": "present",
+      "langueDepart": "it",
+      "cible": "Présent (irrégulier) :",
+      "variantes": [
+        "Facciamo sempre la spesa insieme."
+      ]
+    },
+    {
+      "note": "dire → voi dite (radical dic-).",
+      "depart": "Voi (dire) sempre la verità.",
+      "solution": "Voi dite sempre la verità.",
+      "cat": "present",
+      "langueDepart": "it",
+      "cible": "Présent (irrégulier) :",
+      "variantes": [
+        "Dite sempre la verità."
+      ]
+    },
+    {
+      "note": "bere → io bevo (du latin bibere).",
+      "depart": "Io (bere) un caffè ogni mattina.",
+      "solution": "Io bevo un caffè ogni mattina.",
+      "cat": "present",
+      "langueDepart": "it",
+      "cible": "Présent (irrégulier) :",
+      "variantes": [
+        "Bevo un caffè ogni mattina."
+      ]
+    },
+    {
+      "note": "trarre → tu trai (verbe contracté du latin trahere).",
+      "depart": "Tu non (trarre) l'arco.",
+      "solution": "Tu non trai l'arco.",
+      "cat": "present",
+      "langueDepart": "it",
+      "cible": "Présent (irrégulier) :",
+      "variantes": [
+        "Non trai l'arco."
+      ]
+    },
+    {
+      "note": "uscire → loro escono (u- devient e- aux personnes accentuées).",
+      "depart": "Loro (uscire) di casa presto.",
+      "solution": "Loro escono di casa presto.",
+      "cat": "present",
+      "langueDepart": "it",
+      "cible": "Présent (irrégulier) :",
+      "variantes": [
+        "Escono di casa presto."
+      ]
+    },
+    {
+      "note": "salire → io salgo (ajout du -g-).",
+      "depart": "Io (salire) le scale a piedi.",
+      "solution": "Io salgo le scale a piedi.",
+      "cat": "present",
+      "langueDepart": "it",
+      "cible": "Présent (irrégulier) :",
+      "variantes": [
+        "Salgo le scale a piedi."
+      ]
+    },
+    {
+      "note": "venire → io vengo.",
+      "depart": "Io (venire) alla festa stasera.",
+      "solution": "Io vengo alla festa stasera.",
+      "cat": "present",
+      "langueDepart": "it",
+      "cible": "Présent (irrégulier) :",
+      "variantes": [
+        "Vengo alla festa stasera."
+      ]
+    },
+    {
+      "note": "rimanere → io rimango, noi rimaniamo.",
+      "depart": "Noi (rimanere) a casa oggi.",
+      "solution": "Noi rimaniamo a casa oggi.",
+      "cat": "present",
+      "langueDepart": "it",
+      "cible": "Présent (irrégulier) :",
+      "variantes": [
+        "Rimaniamo a casa oggi."
+      ]
+    },
+    {
+      "note": "finire → io finisco.",
+      "depart": "Io (finire) di lavorare alle sei.",
+      "solution": "Io finisco di lavorare alle sei.",
+      "cat": "isc",
+      "langueDepart": "it",
+      "cible": "Présent (-isc-) :",
+      "variantes": [
+        "Finisco di lavorare alle sei."
+      ]
+    },
+    {
+      "note": "preferire → tu preferisci.",
+      "depart": "Tu (preferire) il tè o il caffè?",
+      "solution": "Tu preferisci il tè o il caffè?",
+      "cat": "isc",
+      "langueDepart": "it",
+      "cible": "Présent (-isc-) :",
+      "variantes": [
+        "Preferisci il tè o il caffè?"
+      ]
+    },
+    {
+      "note": "pulire → loro puliscono.",
+      "depart": "Loro (pulire) tutta la cucina.",
+      "solution": "Loro puliscono tutta la cucina.",
+      "cat": "isc",
+      "langueDepart": "it",
+      "cible": "Présent (-isc-) :",
+      "variantes": [
+        "Puliscono tutta la cucina."
+      ]
+    },
+    {
+      "note": "spedire → lui spedisce.",
+      "depart": "Lui (spedire) la lettera domani.",
+      "solution": "Lui spedisce la lettera domani.",
+      "cat": "isc",
+      "langueDepart": "it",
+      "cible": "Présent (-isc-) :",
+      "variantes": [
+        "Spedisce la lettera domani."
+      ]
+    },
+    {
+      "note": "vedere → ho visto (ou veduto, plus rare).",
+      "depart": "Ieri non (vedere) il film.",
+      "solution": "Ieri non ho visto il film.",
+      "cat": "passe",
+      "langueDepart": "it",
+      "cible": "Passé composé (irrégulier) :",
+      "variantes": [
+        "Non ho visto il film ieri."
+      ]
+    },
+    {
+      "note": "fare → ho fatto.",
+      "depart": "Tu (fare) un ottimo lavoro.",
+      "solution": "Tu hai fatto un ottimo lavoro.",
+      "cat": "passe",
+      "langueDepart": "it",
+      "cible": "Passé composé (irrégulier) :",
+      "variantes": [
+        "Hai fatto un ottimo lavoro."
+      ]
+    },
+    {
+      "note": "prendere → ho preso.",
+      "depart": "Noi (prendere) il treno delle otto.",
+      "solution": "Noi abbiamo preso il treno delle otto.",
+      "cat": "passe",
+      "langueDepart": "it",
+      "cible": "Passé composé (irrégulier) :",
+      "variantes": [
+        "Abbiamo preso il treno delle otto."
+      ]
+    },
+    {
+      "note": "aprire → ho aperto.",
+      "depart": "Loro (aprire) tutte le finestre.",
+      "solution": "Loro hanno aperto tutte le finestre.",
+      "cat": "passe",
+      "langueDepart": "it",
+      "cible": "Passé composé (irrégulier) :",
+      "variantes": [
+        "Hanno aperto tutte le finestre."
+      ]
+    },
+    {
+      "note": "scrivere → ho scritto.",
+      "depart": "Io (scrivere) una mail al capo.",
+      "solution": "Io ho scritto una mail al capo.",
+      "cat": "passe",
+      "langueDepart": "it",
+      "cible": "Passé composé (irrégulier) :",
+      "variantes": [
+        "Ho scritto una mail al capo."
+      ]
+    },
+    {
+      "note": "leggere → ho letto.",
+      "depart": "Voi (leggere) questo libro?",
+      "solution": "Voi avete letto questo libro?",
+      "cat": "passe",
+      "langueDepart": "it",
+      "cible": "Passé composé (irrégulier) :",
+      "variantes": [
+        "Avete letto questo libro?"
+      ]
+    },
+    {
+      "note": "mettere → ha messo.",
+      "depart": "Elena (mettere) le chiavi sul tavolo.",
+      "solution": "Elena ha messo le chiavi sul tavolo.",
+      "cat": "passe",
+      "langueDepart": "it",
+      "cible": "Passé composé (irrégulier) :",
+      "variantes": []
+    },
+    {
+      "note": "andare → andrò (chute du -e-).",
+      "depart": "Domani io (andare) a Roma.",
+      "solution": "Domani io andrò a Roma.",
+      "cat": "futur",
+      "langueDepart": "it",
+      "cible": "Futur simple (irrégulier) :",
+      "variantes": [
+        "Domani andrò a Roma."
+      ]
+    },
+    {
+      "note": "avere → avrò (futur antérieur : avrò finito).",
+      "depart": "Non (avere) finito il mio lavoro.",
+      "solution": "Non avrò finito il mio lavoro.",
+      "cat": "futur",
+      "langueDepart": "it",
+      "cible": "Futur antérieur (irrégulier) :",
+      "variantes": [
+        "Io non avrò finito il mio lavoro."
+      ]
+    },
+    {
+      "note": "venire → verremo (double -r-).",
+      "depart": "Noi (venire) a trovarti presto.",
+      "solution": "Noi verremo a trovarti presto.",
+      "cat": "futur",
+      "langueDepart": "it",
+      "cible": "Futur simple (irrégulier) :",
+      "variantes": [
+        "Verremo a trovarti presto."
+      ]
+    },
+    {
+      "note": "essere → saranno.",
+      "depart": "Loro (essere) molto contenti.",
+      "solution": "Loro saranno molto contenti.",
+      "cat": "futur",
+      "langueDepart": "it",
+      "cible": "Futur simple (irrégulier) :",
+      "variantes": [
+        "Saranno molto contenti."
+      ]
+    },
+    {
+      "note": "potere → potrai (chute du -e-).",
+      "depart": "Tu (potere) partire lunedì.",
+      "solution": "Tu potrai partire lunedì.",
+      "cat": "futur",
+      "langueDepart": "it",
+      "cible": "Futur simple (irrégulier) :",
+      "variantes": [
+        "Potrai partire lunedì."
+      ]
+    },
+    {
+      "note": "volere → vorrei (radical vorr-).",
+      "depart": "Io (volere) viaggiare domani.",
+      "solution": "Vorrei viaggiare domani.",
+      "cat": "conditionnel",
+      "langueDepart": "it",
+      "cible": "Conditionnel présent (irrégulier) :",
+      "variantes": [
+        "Io vorrei viaggiare domani."
+      ]
+    },
+    {
+      "note": "dovere → dovremmo.",
+      "depart": "Noi (dovere) studiare di più.",
+      "solution": "Noi dovremmo studiare di più.",
+      "cat": "conditionnel",
+      "langueDepart": "it",
+      "cible": "Conditionnel présent (irrégulier) :",
+      "variantes": [
+        "Dovremmo studiare di più."
+      ]
+    },
+    {
+      "note": "essere → che lui sia.",
+      "depart": "Penso che lui (essere) stanco.",
+      "solution": "Penso che lui sia stanco.",
+      "cat": "subjonctif",
+      "langueDepart": "it",
+      "cible": "Subjonctif présent (irrégulier) :",
+      "variantes": [
+        "Penso che sia stanco."
+      ]
+    },
+    {
+      "note": "avere → che voi abbiate.",
+      "depart": "Spero che voi (avere) tempo.",
+      "solution": "Spero che voi abbiate tempo.",
+      "cat": "subjonctif",
+      "langueDepart": "it",
+      "cible": "Subjonctif présent (irrégulier) :",
+      "variantes": [
+        "Spero che abbiate tempo."
+      ]
     }
   ]
 }
