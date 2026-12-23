@@ -2853,3 +2853,18 @@ function basculerApercuTraduction(){
 }
 
 document.getElementById("dicoMotAuto")?.addEventListener("keydown", e => { if(e.key === "Enter"){ e.preventDefault(); preremplirFicheAuto(); } });
+
+// --- Synchronisation automatique à l'ouverture et au retour au premier plan ---
+window.addEventListener("DOMContentLoaded", () => {
+    setTimeout(() => {
+        if (typeof syncGist === "function" && typeof lireGhToken === "function" && lireGhToken()) {
+            syncGist();
+        }
+    }, 800);
+});
+
+document.addEventListener("visibilitychange", () => {
+    if (document.visibilityState === "visible" && typeof syncGist === "function" && typeof lireGhToken === "function" && lireGhToken()) {
+        syncGist();
+    }
+});
