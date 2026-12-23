@@ -1589,7 +1589,7 @@ async function syncGist(){
                 try { distant = JSON.parse(txt); } catch(e){}
             }
         }
-        const cle = a => JSON.stringify(a.map(i => [i.id, !!i.aCompleter, i.mot, i.traduction]).sort());
+        const cle = a => JSON.stringify(a.map(i => [i.id, !!i.aCompleter, i.mot, i.traduction, i.cat || "", i.sousCat || "", i.sousSousCat || "", i.phrase || "", i.traductionPhrase || ""]).sort());
         const avantLocal = cle(dico.items);
         const n = normaliserFicheJson({ id: dico.id, activite: "dictionnaire", categories: distant.categories, items: distant.items });
         const sd = distant.supprimes || {};
