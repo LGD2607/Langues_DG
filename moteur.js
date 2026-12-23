@@ -2894,7 +2894,7 @@ async function genererExercicesBionic(){
 
     const nomCat = (f.categories || []).find(c => c.valeur === cat)?.label || cat;
     const regle = (f.regle || f.description || f.resume || "").toString().slice(0, 1500);
-    const exemplesExistants = (f.items || []).slice(0, 6).map(it => it.phrase || it.mot || it.dep || "").filter(Boolean).join(" | ");
+    const exemplesExistants = (f.items || []).slice(0, 20).map(it => it.phrase || it.mot || it.dep || "").filter(Boolean).join(" | ");
     const sens = langueDepart === "fr"
         ? `français -> ${CFG.nomLangue}`
         : `${CFG.nomLangue} -> français`;
@@ -2938,8 +2938,30 @@ Réponds UNIQUEMENT par un tableau JSON valide, sans texte autour, sans balises 
         const exercices = JSON.parse(m[0]);
         if(!Array.isArray(exercices) || !exercices.length) throw new Error("Liste d'exercices vide.");
 
+        const norm = s => String(s || "").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/[.,;:!?¿¡"'()«»]/g, "").replace(/\s+/g, " ").trim();
+        const dejaVus = new Set();
+        (f.items || []).forEach(it => {
+            [it.phrase, it.mot, it.dep, it.sol, it.fr, it.cible].forEach(v => {
+                const n = norm(v);
+                if(n) dejaVus.add(n);
+            });
+        });
+
+        let nbDoublons = 0;
+        const filtres = exercices.filter(ex => {
+            const nDep = norm(ex.dep);
+            const nSol = norm(ex.sol);
+            if((nDep && dejaVus.has(nDep)) || (nSol && dejaVus.has(nSol))){
+                nbDoublons++;
+                return false;
+            }
+            if(nDep) dejaVus.add(nDep);
+            if(nSol) dejaVus.add(nSol);
+            return true;
+        });
+
         tbody.innerHTML = "";
-        exercices.forEach(ex => {
+        filtres.forEach(ex => {
             const tr = document.createElement("tr");
             tr.innerHTML = `
                 <td><input type="text" class="ex-dep" style="width:100%;box-sizing:border-box;"></td>
@@ -2956,7 +2978,7 @@ Réponds UNIQUEMENT par un tableau JSON valide, sans texte autour, sans balises 
 
         if(msg){
             msg.style.color = "#0b6e29";
-            msg.textContent = `${exercices.length} exercice(s) généré(s) par Bionic. Relis puis clique sur « Enregistrer dans la fiche ».`;
+            msg.textContent = `${filtres.length} exercice(s) inédit(s) ajouté(s)${nbDoublons ? ` (${nbDoublons} doublon(s) ignoré(s))` : ""}. Relis puis clique sur « Enregistrer dans la fiche ».`;
         }
     } catch(err){
         if(msg){
