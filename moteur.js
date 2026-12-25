@@ -1085,7 +1085,7 @@ Réponds par un objet JSON strict sans markdown :
 - "traduction_fr" : 2 à 3 synonymes français les plus courants de "${motSaisi}", du plus usuel au moins usuel (séparés par des virgules, sans termes rares).
 - "categorie_suggeree" : choisis UNE SEULE catégorie parmi : ${listeCats}, strictement cohérente avec la nature grammaticale (un nom ou adjectif ne va jamais dans les verbes/expressions).
 - "sous_categorie_suggeree" : 1 thème général en français (1 mot) sans répéter le mot ni la catégorie.
-- "sous_sous_categorie_suggeree" : 1 sous-secteur précis en français (1 à 2 mots) dans ce thème (ex. "Véhicules", "Santé & soins", "Émotions").
+- "sous_sous_categorie_suggeree" : OBLIGATOIRE, jamais vide : 1 sous-secteur précis en français (1 à 2 mots) rattaché à sous_categorie_suggeree (ex. "Véhicules", "Santé & soins", "Émotions", "Infractions", "Actions courantes").
 - "phrase_cible" : courte phrase naturelle en ${CFG.nomLangue} qui doit OBLIGATOIREMENT contenir exactement le mot "mot_cible" (ou sa forme conjuguée/accordée), jamais un synonyme.
 - "phrase_fr" : traduction française de cette phrase.
 - "accords" : genre/nombre ou type grammatical (ex. "féminin singulier").
@@ -1867,10 +1867,21 @@ async function regenererFicheIa(it, btn){
         it.accords = f.accords || "";
         it.irreguliersConjugaison = f.irreguliers_conjugaison || "";
         it.note = f.note || "";
-        if((!it.cat || it.cat === "general") && f.categorie_suggeree){
-            const { cat, sousCat } = assurerCategorieEtSousCat(dico, f.categorie_suggeree, f.sous_categorie_suggeree);
-            it.cat = cat;
-            if(sousCat) it.sousCat = sousCat;
+        if((!it.cat || it.cat === "general" || !String(it.sousCat || "").trim()) && (f.categorie_suggeree || f.sous_categorie_suggeree)){
+            const { cat, sousCat } = assurerCategorieEtSousCat(dico, f.categorie_suggeree || it.cat, f.sous_categorie_suggeree);
+            if(cat && (!it.cat || it.cat === "general")) it.cat = cat;
+            if(sousCat && !String(it.sousCat || "").trim()) it.sousCat = sousCat;
+        }
+        const rawSsc = String(f.sous_sous_categorie_suggeree || f.sous_sous_categorie || f.sousSousCat || "").trim();
+        if(rawSsc){
+            const valSsc = slugifierCategorie(rawSsc);
+            it.sousSousCat = valSsc;
+            const catObj = (dico.categories || []).find(c => c.valeur === it.cat);
+            const scObj = (catObj && Array.isArray(catObj.sousCategories)) ? catObj.sousCategories.find(s => s.valeur === it.sousCat) : null;
+            if(scObj){
+                if(!Array.isArray(scObj.sousSousCategories)) scObj.sousSousCategories = [];
+                if(!scObj.sousSousCategories.some(x => x.valeur === valSsc)) scObj.sousSousCategories.push({ valeur: valSsc, label: rawSsc });
+            }
         }
         it.aCompleter = false;
         it.maj = Date.now();
@@ -2807,7 +2818,17 @@ async function completerMotsSansPhrase(){
             if(!phCible || !phFr) throw new Error("Phrase manquante");
             it.phrase = phCible;
             it.traductionPhrase = phFr;
-            if(!String(it.sousCat || "").trim() && (f.categorie_suggeree || f.categorie || f.sous_categorie_suggeree || f.sous_categorie || f.sousCat)){ const resCat = assurerCategorieEtSousCat(dico, f.categorie_suggeree || f.categorie || it.cat, f.sous_categorie_suggeree || f.sous_categorie || f.sousCat); if(resCat.cat) it.cat = resCat.cat; if(resCat.sousCat) it.sousCat = resCat.sousCat; } if(!String(it.sousSousCat || "").trim() && (f.sous_sous_categorie_suggeree || f.sous_sous_categorie || f.sousSousCat)) it.sousSousCat = slugifierCategorie(f.sous_sous_categorie_suggeree || f.sous_sous_categorie || f.sousSousCat); if(!String(it.note || "").trim() && f.note) it.note = f.note;
+            if(!String(it.sousCat || "").trim() && (f.categorie_suggeree || f.categorie || f.sous_categorie_suggeree || f.sous_categorie || f.sousCat)){ const resCat = assurerCategorieEtSousCat(dico, f.categorie_suggeree || f.categorie || it.cat, f.sous_categorie_suggeree || f.sous_categorie || f.sousCat); if(resCat.cat) it.cat = resCat.cat; if(resCat.sousCat) it.sousCat = resCat.sousCat; } if(!String(it.sousSousCat || "").trim() && (f.sous_sous_categorie_suggeree || f.sous_sous_categorie || f.sousSousCat)){
+                const rawSsc = String(f.sous_sous_categorie_suggeree || f.sous_sous_categorie || f.sousSousCat).trim();
+                const valSsc = slugifierCategorie(rawSsc);
+                it.sousSousCat = valSsc;
+                const catObj = (dico.categories || []).find(c => c.valeur === it.cat);
+                const scObj = (catObj && Array.isArray(catObj.sousCategories)) ? catObj.sousCategories.find(s => s.valeur === it.sousCat) : null;
+                if(scObj){
+                    if(!Array.isArray(scObj.sousSousCategories)) scObj.sousSousCategories = [];
+                    if(!scObj.sousSousCategories.some(x => x.valeur === valSsc)) scObj.sousSousCategories.push({ valeur: valSsc, label: rawSsc });
+                }
+            } if(!String(it.note || "").trim() && f.note) it.note = f.note;
             if(!String(it.accords || "").trim() && f.accords) it.accords = f.accords;
             if(!String(it.irreguliersConjugaison || "").trim() && f.irreguliers_conjugaison) it.irreguliersConjugaison = f.irreguliers_conjugaison;
             it.maj = Date.now();
