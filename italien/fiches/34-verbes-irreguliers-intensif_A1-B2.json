@@ -493,50 +493,6 @@
       ]
     },
     {
-      "note": "finire → io finisco.",
-      "depart": "Io (finire) di lavorare alle sei.",
-      "solution": "Io finisco di lavorare alle sei.",
-      "cat": "isc",
-      "langueDepart": "it",
-      "cible": "Présent (-isc-) :",
-      "variantes": [
-        "Finisco di lavorare alle sei."
-      ]
-    },
-    {
-      "note": "preferire → tu preferisci.",
-      "depart": "Tu (preferire) il tè o il caffè?",
-      "solution": "Tu preferisci il tè o il caffè?",
-      "cat": "isc",
-      "langueDepart": "it",
-      "cible": "Présent (-isc-) :",
-      "variantes": [
-        "Preferisci il tè o il caffè?"
-      ]
-    },
-    {
-      "note": "pulire → loro puliscono.",
-      "depart": "Loro (pulire) tutta la cucina.",
-      "solution": "Loro puliscono tutta la cucina.",
-      "cat": "isc",
-      "langueDepart": "it",
-      "cible": "Présent (-isc-) :",
-      "variantes": [
-        "Puliscono tutta la cucina."
-      ]
-    },
-    {
-      "note": "spedire → lui spedisce.",
-      "depart": "Lui (spedire) la lettera domani.",
-      "solution": "Lui spedisce la lettera domani.",
-      "cat": "isc",
-      "langueDepart": "it",
-      "cible": "Présent (-isc-) :",
-      "variantes": [
-        "Spedisce la lettera domani."
-      ]
-    },
-    {
       "note": "vedere → ho visto (ou veduto, plus rare).",
       "depart": "Ieri non (vedere) il film.",
       "solution": "Ieri non ho visto il film.",
@@ -973,6 +929,268 @@
       "depart": "Loro (scegliere) la data.",
       "note": "scegliere → loro scelgono (inversion -lg-).",
       "solution": "Loro scelgono la data."
+    },
+    {
+      "variantes": [
+        "Finisco di lavorare alle sei."
+      ],
+      "cible": "Présent (-isc-, io) :",
+      "langueDepart": "it",
+      "cat": "isc",
+      "depart": "Io (finire) di lavorare alle sei.",
+      "note": "finire → io finisco (avec -isc-).",
+      "solution": "Io finisco di lavorare alle sei."
+    },
+    {
+      "variantes": [
+        "Finisci il tuo caffè?"
+      ],
+      "cible": "Présent (-isc-, tu) :",
+      "langueDepart": "it",
+      "cat": "isc",
+      "depart": "Tu (finire) il tuo caffè?",
+      "note": "finire → tu finisci (avec -isc-).",
+      "solution": "Tu finisci il tuo caffè?"
+    },
+    {
+      "variantes": [],
+      "cible": "Présent (-isc-, lui/lei) :",
+      "langueDepart": "it",
+      "cat": "isc",
+      "depart": "Il film (finire) a mezzanotte.",
+      "note": "finire → lui/lei finisce (avec -isc-).",
+      "solution": "Il film finisce a mezzanotte."
+    },
+    {
+      "variantes": [
+        "Finiamo questo progetto oggi."
+      ],
+      "cible": "Présent (-isc-, noi) :",
+      "langueDepart": "it",
+      "cat": "isc",
+      "depart": "Noi (finire) questo progetto oggi.",
+      "note": "finire → noi finiamo (SANS -isc- !).",
+      "solution": "Noi finiamo questo progetto oggi."
+    },
+    {
+      "variantes": [
+        "Finite sempre in ritardo."
+      ],
+      "cible": "Présent (-isc-, voi) :",
+      "langueDepart": "it",
+      "cat": "isc",
+      "depart": "Voi (finire) sempre in ritardo.",
+      "note": "finire → voi finite (SANS -isc- !).",
+      "solution": "Voi finite sempre in ritardo."
+    },
+    {
+      "variantes": [
+        "Finiscono gli esami domani."
+      ],
+      "cible": "Présent (-isc-, loro) :",
+      "langueDepart": "it",
+      "cat": "isc",
+      "depart": "Loro (finire) gli esami domani.",
+      "note": "finire → loro finiscono (avec -isc-).",
+      "solution": "Loro finiscono gli esami domani."
+    },
+    {
+      "variantes": [
+        "Non capisco questa regola."
+      ],
+      "cible": "Présent (-isc-, io) :",
+      "langueDepart": "it",
+      "cat": "isc",
+      "depart": "Io non (capire) questa regola.",
+      "note": "capire → io capisco (avec -isc-).",
+      "solution": "Io non capisco questa regola."
+    },
+    {
+      "variantes": [
+        "Capisci l'italiano?"
+      ],
+      "cible": "Présent (-isc-, tu) :",
+      "langueDepart": "it",
+      "cat": "isc",
+      "depart": "Tu (capire) l'italiano?",
+      "note": "capire → tu capisci (avec -isc-).",
+      "solution": "Tu capisci l'italiano?"
+    },
+    {
+      "variantes": [
+        "Capisce tutto subito."
+      ],
+      "cible": "Présent (-isc-, lui/lei) :",
+      "langueDepart": "it",
+      "cat": "isc",
+      "depart": "Lei (capire) tutto subito.",
+      "note": "capire → lui/lei capisce (avec -isc-).",
+      "solution": "Lei capisce tutto subito."
+    },
+    {
+      "variantes": [
+        "Capiamo la tua scelta."
+      ],
+      "cible": "Présent (-isc-, noi) :",
+      "langueDepart": "it",
+      "cat": "isc",
+      "depart": "Noi (capire) la tua scelta.",
+      "note": "capire → noi capiamo (SANS -isc- !).",
+      "solution": "Noi capiamo la tua scelta."
+    },
+    {
+      "variantes": [
+        "Capite cosa voglio dire?"
+      ],
+      "cible": "Présent (-isc-, voi) :",
+      "langueDepart": "it",
+      "cat": "isc",
+      "depart": "Voi (capire) cosa voglio dire?",
+      "note": "capire → voi capite (SANS -isc- !).",
+      "solution": "Voi capite cosa voglio dire?"
+    },
+    {
+      "variantes": [
+        "Non capiscono il francese."
+      ],
+      "cible": "Présent (-isc-, loro) :",
+      "langueDepart": "it",
+      "cat": "isc",
+      "depart": "Loro non (capire) il francese.",
+      "note": "capire → loro capiscono (avec -isc-).",
+      "solution": "Loro non capiscono il francese."
+    },
+    {
+      "variantes": [
+        "Preferisco restare a casa."
+      ],
+      "cible": "Présent (-isc-, io) :",
+      "langueDepart": "it",
+      "cat": "isc",
+      "depart": "Io (preferire) restare a casa.",
+      "note": "preferire → io preferisco (avec -isc-).",
+      "solution": "Io preferisco restare a casa."
+    },
+    {
+      "variantes": [
+        "Preferisci il tè o il caffè?"
+      ],
+      "cible": "Présent (-isc-, tu) :",
+      "langueDepart": "it",
+      "cat": "isc",
+      "depart": "Tu (preferire) il tè o il caffè?",
+      "note": "preferire → tu preferisci (avec -isc-).",
+      "solution": "Tu preferisci il tè o il caffè?"
+    },
+    {
+      "variantes": [
+        "Preferisce la montagna."
+      ],
+      "cible": "Présent (-isc-, lui/lei) :",
+      "langueDepart": "it",
+      "cat": "isc",
+      "depart": "Lui (preferire) la montagna.",
+      "note": "preferire → lui/lei preferisce (avec -isc-).",
+      "solution": "Lui preferisce la montagna."
+    },
+    {
+      "variantes": [
+        "Preferiamo andare al mare."
+      ],
+      "cible": "Présent (-isc-, noi) :",
+      "langueDepart": "it",
+      "cat": "isc",
+      "depart": "Noi (preferire) andare al mare.",
+      "note": "preferire → noi preferiamo (SANS -isc- !).",
+      "solution": "Noi preferiamo andare al mare."
+    },
+    {
+      "variantes": [
+        "Preferite la pizza."
+      ],
+      "cible": "Présent (-isc-, voi) :",
+      "langueDepart": "it",
+      "cat": "isc",
+      "depart": "Voi (preferire) la pizza.",
+      "note": "preferire → voi preferite (SANS -isc- !).",
+      "solution": "Voi preferite la pizza."
+    },
+    {
+      "variantes": [
+        "Preferiscono il treno."
+      ],
+      "cible": "Présent (-isc-, loro) :",
+      "langueDepart": "it",
+      "cat": "isc",
+      "depart": "Loro (preferire) il treno.",
+      "note": "preferire → loro preferiscono (avec -isc-).",
+      "solution": "Loro preferiscono il treno."
+    },
+    {
+      "variantes": [
+        "Pulisco la mia camera."
+      ],
+      "cible": "Présent (-isc-, io) :",
+      "langueDepart": "it",
+      "cat": "isc",
+      "depart": "Io (pulire) la mia camera.",
+      "note": "pulire → io pulisco (avec -isc-).",
+      "solution": "Io pulisco la mia camera."
+    },
+    {
+      "variantes": [
+        "Pulisci il tavolo?"
+      ],
+      "cible": "Présent (-isc-, tu) :",
+      "langueDepart": "it",
+      "cat": "isc",
+      "depart": "Tu (pulire) il tavolo?",
+      "note": "pulire → tu pulisci (avec -isc-).",
+      "solution": "Tu pulisci il tavolo?"
+    },
+    {
+      "variantes": [
+        "Pulisce la moto."
+      ],
+      "cible": "Présent (-isc-, lui/lei) :",
+      "langueDepart": "it",
+      "cat": "isc",
+      "depart": "Lui (pulire) la moto.",
+      "note": "pulire → lui/lei pulisce (avec -isc-).",
+      "solution": "Lui pulisce la moto."
+    },
+    {
+      "variantes": [
+        "Puliamo il garage."
+      ],
+      "cible": "Présent (-isc-, noi) :",
+      "langueDepart": "it",
+      "cat": "isc",
+      "depart": "Noi (pulire) il garage.",
+      "note": "pulire → noi puliamo (SANS -isc- !).",
+      "solution": "Noi puliamo il garage."
+    },
+    {
+      "variantes": [
+        "Pulite tutto bene."
+      ],
+      "cible": "Présent (-isc-, voi) :",
+      "langueDepart": "it",
+      "cat": "isc",
+      "depart": "Voi (pulire) tutto bene.",
+      "note": "pulire → voi pulite (SANS -isc- !).",
+      "solution": "Voi pulite tutto bene."
+    },
+    {
+      "variantes": [
+        "Puliscono tutta la cucina."
+      ],
+      "cible": "Présent (-isc-, loro) :",
+      "langueDepart": "it",
+      "cat": "isc",
+      "depart": "Loro (pulire) tutta la cucina.",
+      "note": "pulire → loro puliscono (avec -isc-).",
+      "solution": "Loro puliscono tutta la cucina."
     }
   ]
 }
