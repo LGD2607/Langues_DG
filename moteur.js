@@ -537,7 +537,19 @@ function nouvelleQuestion(focus){
         return;
     }
 
-    courant = itemsFiltres[Math.floor(Math.random() * itemsFiltres.length)];
+    // Pioche sans remise (mélange Fisher-Yates) pour éviter les répétitions
+    if(!window._fileQuiz || window._fileQuiz.length === 0 || window._fileQuizRef !== itemsFiltres){
+        window._fileQuizRef = itemsFiltres;
+        window._fileQuiz = itemsFiltres.slice();
+        for(let k = window._fileQuiz.length - 1; k > 0; k--){
+            const j = Math.floor(Math.random() * (k + 1));
+            [window._fileQuiz[k], window._fileQuiz[j]] = [window._fileQuiz[j], window._fileQuiz[k]];
+        }
+        if(courant && window._fileQuiz.length > 1 && window._fileQuiz[0] === courant){
+            [window._fileQuiz[0], window._fileQuiz[1]] = [window._fileQuiz[1], window._fileQuiz[0]];
+        }
+    }
+    courant = window._fileQuiz.shift();
     const sensConfig = document.getElementById("filtreSens").value;
     sensCourant = sensConfig === "MIXTE"
         ? (Math.random() < 0.5 ? "FR_IT" : "IT_FR")
