@@ -929,7 +929,7 @@ async function appelerUnModele(apiUrl, token, modele, promptComplet){
                     model: modele,
                     messages: [{ role: "user", content: contenuPrompt }],
                     temperature: 0.2,
-                    max_tokens: estBionicLocal ? 4096 : (payant ? 240 : 260),
+                    max_tokens: estBionicLocal ? 4096 : (urlOr ? (payant ? 240 : 260) : 600),
                     ...(r ? { reasoning: r } : {}), ...(estBionicLocal ? { reasoning_effort: "none", chat_template_kwargs: { enable_thinking: false } } : {})
                 })
             });
@@ -2899,19 +2899,24 @@ async function genererExercicesBionic(){
         ? `français -> ${CFG.nomLangue}`
         : `${CFG.nomLangue} -> français`;
 
-    const prompt = `Tu es un professeur de ${CFG.nomLangue}.
-Génère des exercices variés pour la fiche suivante :
+    const prompt = `Tu es un professeur expert de ${CFG.nomLangue}. Sois 100 % rigoureux et factuel.
+Génère entre 6 et 8 exercices UNIQUEMENT pour la catégorie ciblée ci-dessous :
 - Titre : ${f.titre}
 - Niveau : ${f.niveau || "A1-B1"}
-- Catégorie ciblée : ${nomCat}
+- Catégorie ciblée (OBLIGATOIRE) : ${nomCat}
 - Sens de traduction : ${sens}
 ${regle ? "- Règle / contenu : " + regle : ""}
-${exemplesExistants ? "- Exemples déjà présents (ne pas répéter) : " + exemplesExistants : ""}
+${exemplesExistants ? "- Exemples déjà présents (NE PAS RÉPÉTER) : " + exemplesExistants : ""}
 
-Couvre TOUS les cas grammaticaux ou usages que cette fiche suggère (entre 6 et 12 exercices pertinents).
+RÈGLES STRICTES :
+1. Chaque exercice doit illustrer EXACTEMENT la catégorie « ${nomCat} » (ne mélange jamais futur simple, futur antérieur et conditionnel ; ne mélange jamais verbes en -isc- et autres irréguliers).
+2. N'utilise JAMAIS de verbe régulier si la fiche porte sur des verbes irréguliers.
+3. N'invente JAMAIS de règles étymologiques ou de « familles » imaginaires dans "note". Donne uniquement la forme exacte (ex: "andare → io vado" ou "vedere → ho visto").
+4. Si le sens est ${CFG.nomLangue} -> français, ou si la fiche demande de conjuguer, reste court, naturel et sans faute d'accord.
+
 Réponds UNIQUEMENT par un tableau JSON valide, sans texte autour, sans balises markdown, au format exact :
 [
-  {"dep": "phrase à traduire", "sol": "traduction exacte", "cible": "mot ou point ciblé", "note": "courte explication de la règle"}
+  {"dep": "phrase à traduire ou à compléter", "sol": "solution exacte", "cible": "verbe / temps / point exact", "note": "règle courte et vérifiée"}
 ]
 /no_think`;
 
@@ -2923,7 +2928,7 @@ Réponds UNIQUEMENT par un tableau JSON valide, sans texte autour, sans balises 
             body: JSON.stringify({
                 model: MODELE_BIONIC_LOCAL,
                 messages: [{ role: "user", content: prompt }],
-                temperature: 0.4,
+                temperature: 0.1,
                 max_tokens: 4096,
                 reasoning_effort: "none",
                 chat_template_kwargs: { enable_thinking: false }
