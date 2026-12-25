@@ -1613,7 +1613,22 @@ async function syncGist(){
             });
         }
         dico.items = dico.items.filter(i => !sm[i.id]);
-        if(cle(dico.items) !== cle(distant.items || []) || cleS(sm) !== cleS(sd)){
+        // Nettoyage automatique des catégories et sous-catégories vides (0 mot)
+        const catModifiees = (() => {
+            const avantCats = JSON.stringify(dico.categories || []);
+            (dico.categories || []).forEach(c => {
+                if(Array.isArray(c.sousCategories)){
+                    c.sousCategories = c.sousCategories.filter(sc =>
+                        dico.items.some(i => i.cat === c.valeur && i.sousCat === sc.valeur)
+                    );
+                }
+            });
+            dico.categories = (dico.categories || []).filter(c =>
+                dico.items.some(i => i.cat === c.valeur) || (c.sousCategories && c.sousCategories.length > 0)
+            );
+            return JSON.stringify(dico.categories) !== avantCats;
+        })();
+        if(cle(dico.items) !== cle(distant.items || []) || cleS(sm) !== cleS(sd) || catModifiees || JSON.stringify(dico.categories) !== JSON.stringify(distant.categories || [])){
             const contenu = JSON.stringify({ version: 1, maj: new Date().toISOString(), categories: dico.categories, items: dico.items, supprimes: sm }, null, 1);
             const corps = JSON.stringify({ description: DESC_GIST, public: false, files: { [FICHIER_GIST]: { content: contenu } } });
             if(id) await ghFetch("https://api.github.com/gists/" + id, { method: "PATCH", body: corps });
