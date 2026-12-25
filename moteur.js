@@ -1429,7 +1429,6 @@ async function completerEnAttente(){
                     throw new Error("Réponse sans phrase");
             };
             const { resultat: f } = await executerAvecSequenceFree(apiUrl, token, candidats, prompt, delaiMs, null, validerDico);
-        console.log("RÉPONSE IA BRUTE (regenererFicheIa) :", f);
             const motCible = f.mot_cible || f.mot_it;
             it.mot = motCible; it.traduction = f.traduction_fr;
             it.depart = it.traduction; it.solution = it.mot;
@@ -1858,7 +1857,6 @@ async function regenererFicheIa(it, btn){
         };
         const prompt = construirePromptDico(it.mot, "CIBLE_VERS_FR", resumerCategoriesPourPrompt(dico));
         const { resultat: f } = await executerAvecSequenceFree(apiUrl, token, candidats, prompt, delaiMs, null, validerDico);
-        console.log("RÉPONSE IA BRUTE (regenererFicheIa) :", f);
         const motCible = f.mot_cible || f.mot_it;
         it.mot = motCible;
         it.traduction = f.traduction_fr;
