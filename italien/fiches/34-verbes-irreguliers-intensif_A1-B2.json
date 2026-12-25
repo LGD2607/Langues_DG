@@ -449,17 +449,6 @@
       ]
     },
     {
-      "note": "trarre → tu trai (verbe contracté du latin trahere).",
-      "depart": "Tu non (trarre) l'arco.",
-      "solution": "Tu non trai l'arco.",
-      "cat": "familles",
-      "langueDepart": "it",
-      "cible": "Présent (irrégulier) :",
-      "variantes": [
-        "Non trai l'arco."
-      ]
-    },
-    {
       "note": "uscire → loro escono (u- devient e- aux personnes accentuées).",
       "depart": "Loro (uscire) di casa presto.",
       "solution": "Loro escono di casa presto.",
@@ -720,6 +709,270 @@
       "variantes": [
         "Spero che abbiate tempo."
       ]
+    },
+    {
+      "variantes": [
+        "Traduco questo testo."
+      ],
+      "cible": "Présent (-urre, io) :",
+      "langueDepart": "it",
+      "cat": "familles",
+      "depart": "Io (tradurre) questo testo.",
+      "note": "tradurre → io traduco (radical traduc-).",
+      "solution": "Io traduco questo testo."
+    },
+    {
+      "variantes": [
+        "Traduci molto bene."
+      ],
+      "cible": "Présent (-urre, tu) :",
+      "langueDepart": "it",
+      "cat": "familles",
+      "depart": "Tu (tradurre) molto bene.",
+      "note": "tradurre → tu traduci (radical traduc-).",
+      "solution": "Tu traduci molto bene."
+    },
+    {
+      "variantes": [
+        "Traduce un libro."
+      ],
+      "cible": "Présent (-urre, lui/lei) :",
+      "langueDepart": "it",
+      "cat": "familles",
+      "depart": "Lui (tradurre) un libro.",
+      "note": "tradurre → lui/lei traduce (radical traduc-).",
+      "solution": "Lui traduce un libro."
+    },
+    {
+      "variantes": [
+        "Traduciamo insieme."
+      ],
+      "cible": "Présent (-urre, noi) :",
+      "langueDepart": "it",
+      "cat": "familles",
+      "depart": "Noi (tradurre) insieme.",
+      "note": "tradurre → noi traduciamo (radical traduc-).",
+      "solution": "Noi traduciamo insieme."
+    },
+    {
+      "variantes": [
+        "Traducete troppo in fretta."
+      ],
+      "cible": "Présent (-urre, voi) :",
+      "langueDepart": "it",
+      "cat": "familles",
+      "depart": "Voi (tradurre) troppo in fretta.",
+      "note": "tradurre → voi traducete (radical traduc-).",
+      "solution": "Voi traducete troppo in fretta."
+    },
+    {
+      "variantes": [
+        "Traducono gli articoli."
+      ],
+      "cible": "Présent (-urre, loro) :",
+      "langueDepart": "it",
+      "cat": "familles",
+      "depart": "Loro (tradurre) gli articoli.",
+      "note": "tradurre → loro traducono (radical traduc-).",
+      "solution": "Loro traducono gli articoli."
+    },
+    {
+      "variantes": [
+        "Propongo un'altra idea."
+      ],
+      "cible": "Présent (-porre, io) :",
+      "langueDepart": "it",
+      "cat": "familles",
+      "depart": "Io (proporre) un'altra idea.",
+      "note": "proporre → io propongo (radical pong-).",
+      "solution": "Io propongo un'altra idea."
+    },
+    {
+      "variantes": [
+        "Proponi di partire?"
+      ],
+      "cible": "Présent (-porre, tu) :",
+      "langueDepart": "it",
+      "cat": "familles",
+      "depart": "Tu (proporre) di partire?",
+      "note": "proporre → tu proponi (radical pon-).",
+      "solution": "Tu proponi di partire?"
+    },
+    {
+      "variantes": [
+        "Propone una pausa."
+      ],
+      "cible": "Présent (-porre, lui/lei) :",
+      "langueDepart": "it",
+      "cat": "familles",
+      "depart": "Lei (proporre) una pausa.",
+      "note": "proporre → lui/lei propone (radical pon-).",
+      "solution": "Lei propone una pausa."
+    },
+    {
+      "variantes": [
+        "Proponiamo un film."
+      ],
+      "cible": "Présent (-porre, noi) :",
+      "langueDepart": "it",
+      "cat": "familles",
+      "depart": "Noi (proporre) un film.",
+      "note": "proporre → noi proponiamo (radical pon-).",
+      "solution": "Noi proponiamo un film."
+    },
+    {
+      "variantes": [
+        "Proponete la cena."
+      ],
+      "cible": "Présent (-porre, voi) :",
+      "langueDepart": "it",
+      "cat": "familles",
+      "depart": "Voi (proporre) la cena.",
+      "note": "proporre → voi proponete (radical pon-).",
+      "solution": "Voi proponete la cena."
+    },
+    {
+      "variantes": [
+        "Propongono un accordo."
+      ],
+      "cible": "Présent (-porre, loro) :",
+      "langueDepart": "it",
+      "cat": "familles",
+      "depart": "Loro (proporre) un accordo.",
+      "note": "proporre → loro propongono (radical pong-).",
+      "solution": "Loro propongono un accordo."
+    },
+    {
+      "variantes": [
+        "Traggo una conclusione."
+      ],
+      "cible": "Présent (-trarre, io) :",
+      "langueDepart": "it",
+      "cat": "familles",
+      "depart": "Io (trarre) una conclusione.",
+      "note": "trarre → io traggo (radical tragg-).",
+      "solution": "Io traggo una conclusione."
+    },
+    {
+      "variantes": [
+        "Non trai beneficio."
+      ],
+      "cible": "Présent (-trarre, tu) :",
+      "langueDepart": "it",
+      "cat": "familles",
+      "depart": "Tu non (trarre) beneficio.",
+      "note": "trarre → tu trai (radical tra-).",
+      "solution": "Tu non trai beneficio."
+    },
+    {
+      "variantes": [
+        "Trae ispirazione dai libri."
+      ],
+      "cible": "Présent (-trarre, lui/lei) :",
+      "langueDepart": "it",
+      "cat": "familles",
+      "depart": "Lui (trarre) ispirazione dai libri.",
+      "note": "trarre → lui/lei trae (radical tra-).",
+      "solution": "Lui trae ispirazione dai libri."
+    },
+    {
+      "variantes": [
+        "Traiamo vantaggio."
+      ],
+      "cible": "Présent (-trarre, noi) :",
+      "langueDepart": "it",
+      "cat": "familles",
+      "depart": "Noi (trarre) vantaggio.",
+      "note": "trarre → noi traiamo (radical tra-).",
+      "solution": "Noi traiamo vantaggio."
+    },
+    {
+      "variantes": [
+        "Traete profitto."
+      ],
+      "cible": "Présent (-trarre, voi) :",
+      "langueDepart": "it",
+      "cat": "familles",
+      "depart": "Voi (trarre) profitto.",
+      "note": "trarre → voi traete (radical tra-).",
+      "solution": "Voi traete profitto."
+    },
+    {
+      "variantes": [
+        "Traggono le conseguenze."
+      ],
+      "cible": "Présent (-trarre, loro) :",
+      "langueDepart": "it",
+      "cat": "familles",
+      "depart": "Loro (trarre) le conseguenze.",
+      "note": "trarre → loro traggono (radical tragg-).",
+      "solution": "Loro traggono le conseguenze."
+    },
+    {
+      "variantes": [
+        "Scelgo il vino rosso."
+      ],
+      "cible": "Présent (-gliere, io) :",
+      "langueDepart": "it",
+      "cat": "familles",
+      "depart": "Io (scegliere) il vino rosso.",
+      "note": "scegliere → io scelgo (inversion -lg-).",
+      "solution": "Io scelgo il vino rosso."
+    },
+    {
+      "variantes": [
+        "Scegli sempre bene."
+      ],
+      "cible": "Présent (-gliere, tu) :",
+      "langueDepart": "it",
+      "cat": "familles",
+      "depart": "Tu (scegliere) sempre bene.",
+      "note": "scegliere → tu scegli (forme -gli-).",
+      "solution": "Tu scegli sempre bene."
+    },
+    {
+      "variantes": [
+        "Sceglie un abito."
+      ],
+      "cible": "Présent (-gliere, lui/lei) :",
+      "langueDepart": "it",
+      "cat": "familles",
+      "depart": "Lei (scegliere) un abito.",
+      "note": "scegliere → lui/lei sceglie (forme -gli-).",
+      "solution": "Lei sceglie un abito."
+    },
+    {
+      "variantes": [
+        "Scegliamo il ristorante."
+      ],
+      "cible": "Présent (-gliere, noi) :",
+      "langueDepart": "it",
+      "cat": "familles",
+      "depart": "Noi (scegliere) il ristorante.",
+      "note": "scegliere → noi scegliamo (forme -gli-).",
+      "solution": "Noi scegliamo il ristorante."
+    },
+    {
+      "variantes": [
+        "Scegliete il film."
+      ],
+      "cible": "Présent (-gliere, voi) :",
+      "langueDepart": "it",
+      "cat": "familles",
+      "depart": "Voi (scegliere) il film.",
+      "note": "scegliere → voi scegliete (forme -gli-).",
+      "solution": "Voi scegliete il film."
+    },
+    {
+      "variantes": [
+        "Scelgono la data."
+      ],
+      "cible": "Présent (-gliere, loro) :",
+      "langueDepart": "it",
+      "cat": "familles",
+      "depart": "Loro (scegliere) la data.",
+      "note": "scegliere → loro scelgono (inversion -lg-).",
+      "solution": "Loro scelgono la data."
     }
   ]
 }
