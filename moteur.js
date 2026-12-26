@@ -1,3 +1,22 @@
+// --- Accepte uniquement le mot/groupe manquant dans une phrase à trou ---
+function extraireReponseCourte(item){
+    if(!item || !item.depart || !item.solution) return null;
+    const dep = item.depart.trim();
+    const sol = item.solution.trim();
+    const idxOuv = dep.indexOf("(");
+    const idxFer = dep.indexOf(")", idxOuv + 1);
+    if(idxOuv === -1 || idxFer === -1) return null;
+
+    const avant = dep.slice(0, idxOuv);
+    const apres = dep.slice(idxFer + 1);
+
+    const depNorm = sol.toLowerCase().startsWith(avant.toLowerCase());
+    const finNorm = sol.toLowerCase().endsWith(apres.toLowerCase());
+    if(!depNorm || !finNorm) return null;
+
+    const extrait = sol.slice(avant.length, sol.length - apres.length).trim();
+    return extrait || null;
+}
 const echecsModeleSession = new Map();
 // ============================================================================
 // MOTEUR ATELIER LANGUES (Version optimisée 2026-12)
@@ -603,6 +622,10 @@ function verifier(){
     const brute = document.getElementById("reponse").value;
     const saisie = normaliser(brute);
     const attendues = obtenirReponsesAcceptees(courant);
+    const courte = (typeof extraireReponseCourte === "function") ? extraireReponseCourte(courant) : null;
+    if(courte && !attendues.some(a => normaliser(a) === normaliser(courte))){
+        attendues.push(courte);
+    }
 
     const ok = attendues.some(a => {
         if(normaliser(a) === saisie) return true;
