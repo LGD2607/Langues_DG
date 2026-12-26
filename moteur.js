@@ -1549,7 +1549,7 @@ function parlerTexte(txt, l2, slotForce){
 }
 function parler(quoi){
     if(!courant) return;
-    if(quoi === "mot"){ const depNonFr = (courant.langueDepart && courant.langueDepart !== "fr") || /[^\u0000-\u024F\s.,!?\x27"-]/.test(courant.depart || ""); parlerTexte(courant.mot || (depNonFr ? courant.depart : courant.solution), "it"); }
+    if(quoi === "mot"){ const depNonFr = (courant.langueDepart && courant.langueDepart !== "fr") || /[^\u0000-\u024F\s.,!?\x27"-]/.test(courant.depart || ""); parlerTexte((depNonFr && courant.depart) ? courant.depart : (courant.mot || courant.solution), "it"); }
     else if(quoi === "phrase") parlerTexte(courant.phrase, "it");
     else if(estVocabulaire(courant)) parlerTexte(courant.traduction, "fr");
 }
