@@ -486,15 +486,15 @@ body:is(.vue-dico,.vue-voiture) :is(#coursBox,.nav-bar,.fiche-meta,#fiche-meta,.
                 </div>
 
                 <div style="display:flex; gap:6px; flex-wrap:wrap; align-items:center;">
-                    <input type="text" id="apiTokenNom" placeholder="Libellé (ex: OpenRouter principal)" style="flex:1; min-width:150px;">
+                    <input type="text" id="apiTokenNom" placeholder="Libellé (ex: Gemini principal)" style="flex:1; min-width:150px;">
                     <input type="password" id="apiTokenInput" placeholder="Clé API (sk-or-v1-...)" style="flex:2; min-width:200px;" onchange="sauvegarderConfigApi()">
                     <button type="button" class="btn-mini" onclick="enregistrerNouveauToken()">+ Mémoriser token</button>
                 </div>
 
                 <div style="display:flex; gap:6px; flex-wrap:wrap; align-items:center;">
-                    <input type="text" id="apiUrlInput" value="https://openrouter.ai/api/v1/chat/completions" style="flex:1; min-width:230px;" onchange="sauvegarderConfigApi()">
+                    <input type="text" id="apiUrlInput" value="https://generativelanguage.googleapis.com/v1beta/openai/chat/completions" style="flex:1; min-width:230px;" onchange="sauvegarderConfigApi()">
                     <select id="apiModelSelect" onchange="onChangementSelectModele()" style="min-width:220px;">
-                        <option value="openrouter/free">openrouter/free (routeur auto gratuit)</option>
+                        <option value="gemini-2.5-flash-lite">gemini-2.5-flash-lite (rapide et gratuit)</option>
                         <option value="meta-llama/llama-3.3-70b-instruct:free">meta-llama/llama-3.3-70b-instruct:free</option>
                         <option value="mistralai/mistral-small-3.1-24b-instruct:free">mistralai/mistral-small-3.1-24b-instruct:free</option>
                         <option value="google/gemma-3-27b-it:free">google/gemma-3-27b-it:free</option>
@@ -503,7 +503,7 @@ body:is(.vue-dico,.vue-voiture) :is(#coursBox,.nav-bar,.fiche-meta,#fiche-meta,.
                         <option value="google/gemma-4-26b-a4b-it:free">google/gemma-4-26b-a4b-it:free</option>
                         <option value="__CUSTOM__">Autre modèle (saisie manuelle)</option>
                     </select>
-                    <input type="text" id="apiModelInput" value="openrouter/free" placeholder="Identifiant du modèle" style="min-width:200px;" onchange="onChangementChampModeleManuel()">
+                    <input type="text" id="apiModelInput" value="gemini-2.5-flash-lite" placeholder="Identifiant du modèle" style="min-width:200px;" onchange="onChangementChampModeleManuel()">
                     <button type="button" class="btn-mini" onclick="testerConnexionApi()">Tester API</button>
                     <button type="button" class="btn-mini" onclick="actualiserModelesFree()">Actualiser les modèles gratuits</button>
                 </div>
@@ -634,7 +634,7 @@ body:is(.vue-dico,.vue-voiture) :is(#coursBox,.nav-bar,.fiche-meta,#fiche-meta,.
     </div>
     <div style="display:flex; gap:10px; align-items:center; flex-wrap:wrap; margin-top:10px;">
         <button type="button" class="action-btn primary-btn" style="margin:0;" onclick="validerGrilleExercices()">Enregistrer dans la fiche</button>
-        <button type="button" class="btn-mini" onclick="genererExercicesBionic()" title="Demande à Bionic local de générer automatiquement des exercices couvrant tous les cas de la fiche sélectionnée.">🤖 Générer avec Bionic</button>
+        <button type="button" class="btn-mini" onclick="genererExercicesBionic()" title="Demande à Bionic local de générer automatiquement des exercices couvrant tous les cas de la fiche sélectionnée.">✨ Générer avec Gemini</button>
         <button type="button" class="btn-mini" onclick="reinitialiserGrilleEx()">Vider la grille</button>
         <span id="msgAjoutEx" style="font-size:13px; color:#0b6e29; font-weight:bold;"></span>
     </div>
@@ -673,7 +673,7 @@ body:is(.vue-dico,.vue-voiture) :is(#coursBox,.nav-bar,.fiche-meta,#fiche-meta,.
     </div>
     <div style="display:flex; gap:10px; align-items:center; flex-wrap:wrap; margin-top:10px;">
         <button type="button" class="action-btn primary-btn" style="margin:0;" onclick="validerGrilleExercices()">Enregistrer dans la fiche</button>
-        <button type="button" class="btn-mini" onclick="genererExercicesBionic()" title="Demande à Bionic local de générer automatiquement des exercices couvrant tous les cas de la fiche sélectionnée.">🤖 Générer avec Bionic</button>
+        <button type="button" class="btn-mini" onclick="genererExercicesBionic()" title="Demande à Bionic local de générer automatiquement des exercices couvrant tous les cas de la fiche sélectionnée.">✨ Générer avec Gemini</button>
         <button type="button" class="btn-mini" onclick="reinitialiserGrilleEx()">Vider la grille</button>
         <span id="msgAjoutEx" style="font-size:13px; color:#0b6e29; font-weight:bold;"></span>
     </div>

@@ -25,7 +25,7 @@ const LISTE_MODELES_FREE_PAR_DEFAUT = [
     "meta-llama/llama-3.3-70b-instruct:free",
     "google/gemma-4-26b-a4b-it:free",
     "qwen/qwen3-coder:free",
-    "openrouter/free"
+    "gemini-2.5-flash-lite"
 ];
 
 const SOCLE_ITALIEN = [
@@ -664,7 +664,7 @@ async function actualiserModelesFree(){
         if(!r.ok) throw new Error("HTTP " + r.status);
         const data = (await r.json()).data || [];
         const exclus = /lyria|whisper|tts|embed|speech|audio/i;
-        const libres = data.filter(m => Number(m.pricing?.prompt) === 0 && Number(m.pricing?.completion) === 0 && (m.context_length || 0) >= 8000 && m.id !== "openrouter/free" && !REGEX_MODELE_NON_CHAT.test(m.id) && !REGEX_MODELE_NON_CHAT.test(m.id) && !exclus.test(m.id));
+        const libres = data.filter(m => Number(m.pricing?.prompt) === 0 && Number(m.pricing?.completion) === 0 && (m.context_length || 0) >= 8000 && m.id !== "gemini-2.5-flash-lite" && !REGEX_MODELE_NON_CHAT.test(m.id) && !REGEX_MODELE_NON_CHAT.test(m.id) && !exclus.test(m.id));
         const ps = m => m.supported_parameters || [];
         const scoreFournisseur = id => {
             if(id.startsWith("google/gemma")) return 0;
@@ -680,7 +680,7 @@ async function actualiserModelesFree(){
             || (b.context_length || 0) - (a.context_length || 0));
         const liste = libres.slice(0, 12).map(m => m.id);
         if(!liste.length) throw new Error("aucun modèle gratuit trouvé");
-        liste.push("openrouter/free");
+        liste.push("gemini-2.5-flash-lite");
         try { localStorage.setItem(CLE_IDS_GRATUITS, JSON.stringify(liste)); } catch(e){}
         document.getElementById("apiListeFreeTextarea").value = liste.join("\n");
         sauvegarderConfigApi();
@@ -694,7 +694,7 @@ function reinitialiserListeFree(){
     sauvegarderConfigApi();
 }
 
-const URL_OPENROUTER = "https://openrouter.ai/api/v1/chat/completions";
+const URL_OPENROUTER = "https://generativelanguage.googleapis.com/v1beta/openai/chat/completions";
 const URL_HUGGINGFACE = "https://router.huggingface.co/v1/chat/completions";
 const MODELE_HF_PAR_DEFAUT = "meta-llama/Llama-3.3-70B-Instruct";
 
@@ -704,7 +704,7 @@ function deduireUrlDepuisToken(token){
 function nomFournisseur(url){
     const u = (url || "").toLowerCase();
     if(u.includes("huggingface")) return "Hugging Face";
-    if(u.includes("openrouter")) return "OpenRouter";
+    if(u.includes("openrouter")) return "Gemini";
     return "Autre";
 }
 function modeleActuelSaisi(){
@@ -764,8 +764,8 @@ function changerTokenSelectionne(){
             const urlT = trouve.url || deduireUrlDepuisToken(trouve.token);
             document.getElementById("apiUrlInput").value = urlT;
             let modT = trouve.modele;
-            if(!modT || (urlT === URL_HUGGINGFACE && modT.includes(":free")) || (urlT === URL_HUGGINGFACE && modT === "openrouter/free")){
-                modT = (urlT === URL_HUGGINGFACE) ? MODELE_HF_PAR_DEFAUT : "openrouter/free";
+            if(!modT || (urlT === URL_HUGGINGFACE && modT.includes(":free")) || (urlT === URL_HUGGINGFACE && modT === "gemini-2.5-flash-lite")){
+                modT = (urlT === URL_HUGGINGFACE) ? MODELE_HF_PAR_DEFAUT : "gemini-2.5-flash-lite";
             }
             document.getElementById("apiModelInput").value = modT;
             synchroniserSelectAvecModele(modT);
@@ -813,7 +813,7 @@ function chargerConfigApi(){
 
         if(savedToken) document.getElementById("apiTokenInput").value = savedToken;
         if(savedUrl) document.getElementById("apiUrlInput").value = savedUrl.trim();
-        const modeleInitial = (savedModel && savedModel.trim()) ? savedModel.trim() : "openrouter/free";
+        const modeleInitial = (savedModel && savedModel.trim()) ? savedModel.trim() : "gemini-2.5-flash-lite";
         document.getElementById("apiModelInput").value = modeleInitial;
         synchroniserSelectAvecModele(modeleInitial);
         if(savedFallback !== null) document.getElementById("apiFallbackAuto").checked = (savedFallback === "true");
@@ -2543,7 +2543,7 @@ function lireModeApi(){ try { const m = localStorage.getItem(CLE_MODE_API) || lo
 function lireJson(cle, defaut){ try { return JSON.parse(localStorage.getItem(cle) || "") || defaut; } catch(e){ return defaut; } }
 function lireCoutApi(){ const c = lireJson(CLE_COUT_API, lireJson("atelier_it_cout_api", {})); return Object.assign({ total: 0, jetons: 0, appels: 0, raisonnement: 0, parModele: {} }, c); }
 function lirePlafondApi(){ const p = parseFloat(localStorage.getItem(CLE_PLAFOND_API) || localStorage.getItem("atelier_it_plafond_api")); return isFinite(p) && p > 0 ? p : 2; }
-function estModeleGratuit(m){ return /:free$/.test(m) || m === "openrouter/free" || lireJson(CLE_IDS_GRATUITS, []).includes(m); }
+function estModeleGratuit(m){ return /:free$/.test(m) || m === "gemini-2.5-flash-lite" || lireJson(CLE_IDS_GRATUITS, []).includes(m); }
 function fmtCout(x){ return Number(x || 0).toLocaleString("fr-FR", { minimumFractionDigits: 4, maximumFractionDigits: 4 }) + " $"; }
 function resumeUsage(){ return usageRun.appels ? ` · ${usageRun.appels} appel(s), ${usageRun.jetons.toLocaleString("fr-FR")} jetons, ${fmtCout(usageRun.cout)}` : ""; }
 function comptabiliser(modele, u){
@@ -2617,7 +2617,7 @@ async function verifierModele(){
     const dire = (t, c) => { if(st){ st.textContent = t; st.style.color = c || "#333"; } };
     const id = modeleActuelSaisi().trim();
     if(!id){ dire("Saisissez d'abord un identifiant de modèle.", "#b00000"); return; }
-    dire("Vérification auprès d'OpenRouter…", "#003366");
+    dire("Vérification auprès de Gemini…", "#003366");
     try {
         const r = await fetch("https://openrouter.ai/api/v1/models");
         if(!r.ok) throw new Error("HTTP " + r.status);
@@ -2931,14 +2931,13 @@ async function genererExercicesBionic(){
         return;
     }
 
-    if(msg){ msg.style.color = "#555"; msg.textContent = "Vérification de Bionic local…"; }
-    const actif = await verifierBionicLocalActif();
-    if(!actif){
-        if(msg){ msg.style.color = "#b00000"; msg.textContent = "Bionic local (localhost:1234) ne répond pas."; }
+    const cleGemini = (document.getElementById("geminiApiKey")?.value || localStorage.getItem("gemini_api_key") || localStorage.getItem("atelier_api_key") || "").trim();
+    if(!cleGemini){
+        if(msg){ msg.style.color = "#b00000"; msg.textContent = "Renseigne d'abord ta clé API Gemini dans les paramètres."; }
         return;
     }
-
-    if(msg){ msg.style.color = "#555"; msg.textContent = "Génération des exercices avec Bionic en cours…"; }
+    const modeleGemini = (typeof MODELE_GEMINI !== "undefined" ? MODELE_GEMINI : "gemini-2.5-flash-lite");
+    if(msg){ msg.style.color = "#555"; msg.textContent = "Génération des exercices avec Gemini en cours…"; }
 
     const nomCat = (f.categories || []).find(c => c.valeur === cat)?.label || cat;
     const regle = (f.regle || f.description || f.resume || "").toString().slice(0, 1500);
@@ -2969,22 +2968,19 @@ Réponds UNIQUEMENT par un tableau JSON valide, sans texte autour, sans balises 
 /no_think`;
 
     try {
-        const resp = await fetch(URL_BIONIC_LOCAL, {
+        const urlGemini = `https://generativelanguage.googleapis.com/v1beta/models/${modeleGemini}:generateContent?key=${encodeURIComponent(cleGemini)}`;
+        const resp = await fetch(urlGemini, {
             method: "POST",
-            headers: { "Content-Type": "application/json", "Authorization": "Bearer bionic" },
-            signal: AbortSignal.timeout(180000),
+            headers: { "Content-Type": "application/json" },
+            signal: AbortSignal.timeout(60000),
             body: JSON.stringify({
-                model: MODELE_BIONIC_LOCAL,
-                messages: [{ role: "user", content: prompt }],
-                temperature: 0.1,
-                max_tokens: 4096,
-                reasoning_effort: "none",
-                chat_template_kwargs: { enable_thinking: false }
+                contents: [{ parts: [{ text: prompt.replace("/no_think", "").trim() }] }],
+                generationConfig: { temperature: 0.2, maxOutputTokens: 4096 }
             })
         });
-        if(!resp.ok) throw new Error("Erreur HTTP " + resp.status);
+        if(!resp.ok) throw new Error("Erreur HTTP Gemini " + resp.status);
         const data = await resp.json();
-        let texte = (data?.choices?.[0]?.message?.content || "").trim();
+        let texte = (data?.candidates?.[0]?.content?.parts?.[0]?.text || "").trim();
         texte = texte.replace(/<think>[\s\S]*?<\/think>/gi, "").trim();
         const m = texte.match(/\[[\s\S]*\]/);
         if(!m) throw new Error("Réponse JSON introuvable.");
@@ -3036,7 +3032,7 @@ Réponds UNIQUEMENT par un tableau JSON valide, sans texte autour, sans balises 
     } catch(err){
         if(msg){
             msg.style.color = "#b00000";
-            msg.textContent = "Erreur Bionic : " + (err?.message || err);
+            msg.textContent = "Erreur Gemini : " + (err?.message || err);
         }
     }
 }
