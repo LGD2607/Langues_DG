@@ -1191,6 +1191,523 @@
       "depart": "Loro (pulire) tutta la cucina.",
       "note": "pulire → loro puliscono (avec -isc-).",
       "solution": "Loro puliscono tutta la cucina."
+    },
+    {
+      "note": "andare → io vado.",
+      "depart": "Io (andare) in ufficio in treno.",
+      "solution": "Io vado in ufficio in treno.",
+      "cat": "essentiels",
+      "langueDepart": "it",
+      "cible": "Présent (irrégulier) :",
+      "variantes": [
+        "Vado in ufficio in treno."
+      ]
+    },
+    {
+      "note": "andare → tu vai.",
+      "depart": "Tu (andare) spesso a Milano.",
+      "solution": "Tu vai spesso a Milano.",
+      "cat": "essentiels",
+      "langueDepart": "it",
+      "cible": "Présent (irrégulier) :",
+      "variantes": [
+        "Vai spesso a Milano."
+      ]
+    },
+    {
+      "note": "andare → lui/lei va.",
+      "depart": "Lei (andare) dal medico domani.",
+      "solution": "Lei va dal medico domani.",
+      "cat": "essentiels",
+      "langueDepart": "it",
+      "cible": "Présent (irrégulier) :",
+      "variantes": [
+        "Va dal medico domani."
+      ]
+    },
+    {
+      "note": "andare → noi andiamo (régulier).",
+      "depart": "Noi (andare) al cinema stasera.",
+      "solution": "Noi andiamo al cinema stasera.",
+      "cat": "essentiels",
+      "langueDepart": "it",
+      "cible": "Présent (irrégulier) :",
+      "variantes": [
+        "Andiamo al cinema stasera."
+      ]
+    },
+    {
+      "note": "andare → voi andate (régulier).",
+      "depart": "Voi (andare) in palestra alle otto.",
+      "solution": "Voi andate in palestra alle otto.",
+      "cat": "essentiels",
+      "langueDepart": "it",
+      "cible": "Présent (irrégulier) :",
+      "variantes": [
+        "Andate in palestra alle otto."
+      ]
+    },
+    {
+      "note": "fare → io faccio.",
+      "depart": "Io (fare) colazione alle sette.",
+      "solution": "Io faccio colazione alle sette.",
+      "cat": "essentiels",
+      "langueDepart": "it",
+      "cible": "Présent (irrégulier) :",
+      "variantes": [
+        "Faccio colazione alle sette."
+      ]
+    },
+    {
+      "note": "fare → tu fai.",
+      "depart": "Tu (fare) una passeggiata nel parco.",
+      "solution": "Tu fai una passeggiata nel parco.",
+      "cat": "essentiels",
+      "langueDepart": "it",
+      "cible": "Présent (irrégulier) :",
+      "variantes": [
+        "Fai una passeggiata nel parco."
+      ]
+    },
+    {
+      "note": "fare → lui/lei fa.",
+      "depart": "Lui (fare) il cuoco a Roma.",
+      "solution": "Lui fa il cuoco a Roma.",
+      "cat": "essentiels",
+      "langueDepart": "it",
+      "cible": "Présent (irrégulier) :",
+      "variantes": [
+        "Fa il cuoco a Roma."
+      ]
+    },
+    {
+      "note": "fare → noi facciamo.",
+      "depart": "Noi (fare) la spesa il sabato.",
+      "solution": "Noi facciamo la spesa il sabato.",
+      "cat": "essentiels",
+      "langueDepart": "it",
+      "cible": "Présent (irrégulier) :",
+      "variantes": [
+        "Facciamo la spesa il sabato."
+      ]
+    },
+    {
+      "note": "fare → voi fate.",
+      "depart": "Voi (fare) molte domande.",
+      "solution": "Voi fate molte domande.",
+      "cat": "essentiels",
+      "langueDepart": "it",
+      "cible": "Présent (irrégulier) :",
+      "variantes": [
+        "Fate molte domande."
+      ]
+    },
+    {
+      "note": "fare → loro fanno.",
+      "depart": "Loro (fare) i compiti insieme.",
+      "solution": "Loro fanno i compiti insieme.",
+      "cat": "essentiels",
+      "langueDepart": "it",
+      "cible": "Présent (irrégulier) :",
+      "variantes": [
+        "Fanno i compiti insieme."
+      ]
+    },
+    {
+      "note": "venire → io vengo.",
+      "depart": "Io (venire) alla festa con Marco.",
+      "solution": "Io vengo alla festa con Marco.",
+      "cat": "essentiels",
+      "langueDepart": "it",
+      "cible": "Présent (irrégulier) :",
+      "variantes": [
+        "Vengo alla festa con Marco."
+      ]
+    },
+    {
+      "note": "venire → tu vieni.",
+      "depart": "Tu (venire) in centro con noi?",
+      "solution": "Tu vieni in centro con noi?",
+      "cat": "essentiels",
+      "langueDepart": "it",
+      "cible": "Présent (irrégulier) :",
+      "variantes": [
+        "Vieni in centro con noi?"
+      ]
+    },
+    {
+      "note": "venire → lui/lei viene.",
+      "depart": "Lei (venire) da Napoli.",
+      "solution": "Lei viene da Napoli.",
+      "cat": "essentiels",
+      "langueDepart": "it",
+      "cible": "Présent (irrégulier) :",
+      "variantes": [
+        "Viene da Napoli."
+      ]
+    },
+    {
+      "note": "venire → noi veniamo.",
+      "depart": "Noi (venire) volentieri domani.",
+      "solution": "Noi veniamo volentieri domani.",
+      "cat": "essentiels",
+      "langueDepart": "it",
+      "cible": "Présent (irrégulier) :",
+      "variantes": [
+        "Veniamo volentieri domani."
+      ]
+    },
+    {
+      "note": "venire → voi venite.",
+      "depart": "Voi (venire) in macchina?",
+      "solution": "Voi venite in macchina?",
+      "cat": "essentiels",
+      "langueDepart": "it",
+      "cible": "Présent (irrégulier) :",
+      "variantes": [
+        "Venite in macchina?"
+      ]
+    },
+    {
+      "note": "venire → loro vengono.",
+      "depart": "Loro (venire) a trovarci spesso.",
+      "solution": "Loro vengono a trovarci spesso.",
+      "cat": "essentiels",
+      "langueDepart": "it",
+      "cible": "Présent (irrégulier) :",
+      "variantes": [
+        "Vengono a trovarci spesso."
+      ]
+    },
+    {
+      "note": "cercare → io cerco (pas de h devant -o).",
+      "depart": "Io (cercare) le chiavi di casa.",
+      "solution": "Io cerco le chiavi di casa.",
+      "cat": "orthographe_futur",
+      "langueDepart": "it",
+      "cible": "Présent (-care / -gare) :",
+      "variantes": [
+        "Cerco le chiavi di casa."
+      ]
+    },
+    {
+      "note": "cercare → tu cerchi (h devant -i pour garder le son [k]).",
+      "depart": "Tu (cercare) un lavoro nuovo.",
+      "solution": "Tu cerchi un lavoro nuovo.",
+      "cat": "orthographe_futur",
+      "langueDepart": "it",
+      "cible": "Présent (-care / -gare) :",
+      "variantes": [
+        "Cerchi un lavoro nuovo."
+      ]
+    },
+    {
+      "note": "cercare → lui/lei cerca.",
+      "depart": "Lui (cercare) il suo telefono.",
+      "solution": "Lui cerca il suo telefono.",
+      "cat": "orthographe_futur",
+      "langueDepart": "it",
+      "cible": "Présent (-care / -gare) :",
+      "variantes": [
+        "Cerca il suo telefono."
+      ]
+    },
+    {
+      "note": "cercare → noi cerchiamo (h devant -iamo).",
+      "depart": "Noi (cercare) un buon ristorante.",
+      "solution": "Noi cerchiamo un buon ristorante.",
+      "cat": "orthographe_futur",
+      "langueDepart": "it",
+      "cible": "Présent (-care / -gare) :",
+      "variantes": [
+        "Cerchiamo un buon ristorante."
+      ]
+    },
+    {
+      "note": "cercare → voi cercate.",
+      "depart": "Voi (cercare) la stazione?",
+      "solution": "Voi cercate la stazione?",
+      "cat": "orthographe_futur",
+      "langueDepart": "it",
+      "cible": "Présent (-care / -gare) :",
+      "variantes": [
+        "Cercate la stazione?"
+      ]
+    },
+    {
+      "note": "cercare → loro cercano.",
+      "depart": "Loro (cercare) un appartamento.",
+      "solution": "Loro cercano un appartamento.",
+      "cat": "orthographe_futur",
+      "langueDepart": "it",
+      "cible": "Présent (-care / -gare) :",
+      "variantes": [
+        "Cercano un appartamento."
+      ]
+    },
+    {
+      "note": "andare → radical andr- (io andrò).",
+      "depart": "Io (andare) in Italia l'anno prossimo.",
+      "solution": "Io andrò in Italia l'anno prossimo.",
+      "cat": "orthographe_futur",
+      "langueDepart": "it",
+      "cible": "Futur simple (irrégulier) :",
+      "variantes": [
+        "Andrò in Italia l'anno prossimo."
+      ]
+    },
+    {
+      "note": "andare → radical andr- (tu andrai).",
+      "depart": "Tu (andare) a casa tardi?",
+      "solution": "Tu andrai a casa tardi?",
+      "cat": "orthographe_futur",
+      "langueDepart": "it",
+      "cible": "Futur simple (irrégulier) :",
+      "variantes": [
+        "Andrai a casa tardi?"
+      ]
+    },
+    {
+      "note": "andare → radical andr- (lui/lei andrà).",
+      "depart": "Lei (andare) in pensione tra poco.",
+      "solution": "Lei andrà in pensione tra poco.",
+      "cat": "orthographe_futur",
+      "langueDepart": "it",
+      "cible": "Futur simple (irrégulier) :",
+      "variantes": [
+        "Andrà in pensione tra poco."
+      ]
+    },
+    {
+      "note": "andare → radical andr- (noi andremo).",
+      "depart": "Noi (andare) al concerto insieme.",
+      "solution": "Noi andremo al concerto insieme.",
+      "cat": "orthographe_futur",
+      "langueDepart": "it",
+      "cible": "Futur simple (irrégulier) :",
+      "variantes": [
+        "Andremo al concerto insieme."
+      ]
+    },
+    {
+      "note": "andare → radical andr- (voi andrete).",
+      "depart": "Voi (andare) in montagna quest'inverno.",
+      "solution": "Voi andrete in montagna quest'inverno.",
+      "cat": "orthographe_futur",
+      "langueDepart": "it",
+      "cible": "Futur simple (irrégulier) :",
+      "variantes": [
+        "Andrete in montagna quest'inverno."
+      ]
+    },
+    {
+      "note": "andare → radical andr- (loro andranno).",
+      "depart": "Loro (andare) in Spagna in agosto.",
+      "solution": "Loro andranno in Spagna in agosto.",
+      "cat": "orthographe_futur",
+      "langueDepart": "it",
+      "cible": "Futur simple (irrégulier) :",
+      "variantes": [
+        "Andranno in Spagna in agosto."
+      ]
+    },
+    {
+      "note": "avere → radical avr- (io avrò).",
+      "depart": "Io (avere) molto tempo domani.",
+      "solution": "Io avrò molto tempo domani.",
+      "cat": "orthographe_futur",
+      "langueDepart": "it",
+      "cible": "Futur simple (irrégulier) :",
+      "variantes": [
+        "Avrò molto tempo domani."
+      ]
+    },
+    {
+      "note": "avere → radical avr- (tu avrai).",
+      "depart": "Tu (avere) una bella sorpresa.",
+      "solution": "Tu avrai una bella sorpresa.",
+      "cat": "orthographe_futur",
+      "langueDepart": "it",
+      "cible": "Futur simple (irrégulier) :",
+      "variantes": [
+        "Avrai una bella sorpresa."
+      ]
+    },
+    {
+      "note": "avere → radical avr- (lui/lei avrà).",
+      "depart": "Lui (avere) ragione, vedrai.",
+      "solution": "Lui avrà ragione, vedrai.",
+      "cat": "orthographe_futur",
+      "langueDepart": "it",
+      "cible": "Futur simple (irrégulier) :",
+      "variantes": [
+        "Avrà ragione, vedrai."
+      ]
+    },
+    {
+      "note": "avere → radical avr- (noi avremo).",
+      "depart": "Noi (avere) notizie venerdì.",
+      "solution": "Noi avremo notizie venerdì.",
+      "cat": "orthographe_futur",
+      "langueDepart": "it",
+      "cible": "Futur simple (irrégulier) :",
+      "variantes": [
+        "Avremo notizie venerdì."
+      ]
+    },
+    {
+      "note": "avere → radical avr- (voi avrete).",
+      "depart": "Voi (avere) bisogno di aiuto.",
+      "solution": "Voi avrete bisogno di aiuto.",
+      "cat": "orthographe_futur",
+      "langueDepart": "it",
+      "cible": "Futur simple (irrégulier) :",
+      "variantes": [
+        "Avrete bisogno di aiuto."
+      ]
+    },
+    {
+      "note": "avere → radical avr- (loro avranno).",
+      "depart": "Loro (avere) un esame lunedì.",
+      "solution": "Loro avranno un esame lunedì.",
+      "cat": "orthographe_futur",
+      "langueDepart": "it",
+      "cible": "Futur simple (irrégulier) :",
+      "variantes": [
+        "Avranno un esame lunedì."
+      ]
+    },
+    {
+      "note": "essere → io fui.",
+      "depart": "Io (essere) molto felice ieri.",
+      "solution": "Io fui molto felice ieri.",
+      "cat": "participes_remoto",
+      "langueDepart": "it",
+      "cible": "Passato remoto :",
+      "variantes": [
+        "Fui molto felice ieri."
+      ]
+    },
+    {
+      "note": "essere → tu fosti.",
+      "depart": "Tu (essere) il primo ad arrivare.",
+      "solution": "Tu fosti il primo ad arrivare.",
+      "cat": "participes_remoto",
+      "langueDepart": "it",
+      "cible": "Passato remoto :",
+      "variantes": [
+        "Fosti il primo ad arrivare."
+      ]
+    },
+    {
+      "note": "essere → lui/lei fu.",
+      "depart": "Lui (essere) un grande artista.",
+      "solution": "Lui fu un grande artista.",
+      "cat": "participes_remoto",
+      "langueDepart": "it",
+      "cible": "Passato remoto :",
+      "variantes": [
+        "Fu un grande artista."
+      ]
+    },
+    {
+      "note": "essere → noi fummo.",
+      "depart": "Noi (essere) sorpresi dalla notizia.",
+      "solution": "Noi fummo sorpresi dalla notizia.",
+      "cat": "participes_remoto",
+      "langueDepart": "it",
+      "cible": "Passato remoto :",
+      "variantes": [
+        "Fummo sorpresi dalla notizia."
+      ]
+    },
+    {
+      "note": "essere → voi foste.",
+      "depart": "Voi (essere) davvero gentili.",
+      "solution": "Voi foste davvero gentili.",
+      "cat": "participes_remoto",
+      "langueDepart": "it",
+      "cible": "Passato remoto :",
+      "variantes": [
+        "Foste davvero gentili."
+      ]
+    },
+    {
+      "note": "essere → loro furono.",
+      "depart": "Loro (essere) i vincitori del torneo.",
+      "solution": "Loro furono i vincitori del torneo.",
+      "cat": "participes_remoto",
+      "langueDepart": "it",
+      "cible": "Passato remoto :",
+      "variantes": [
+        "Furono i vincitori del torneo."
+      ]
+    },
+    {
+      "note": "fare → io feci.",
+      "depart": "Io (fare) tutto il possibile.",
+      "solution": "Io feci tutto il possibile.",
+      "cat": "participes_remoto",
+      "langueDepart": "it",
+      "cible": "Passato remoto :",
+      "variantes": [
+        "Feci tutto il possibile."
+      ]
+    },
+    {
+      "note": "fare → tu facesti.",
+      "depart": "Tu (fare) una scelta coraggiosa.",
+      "solution": "Tu facesti una scelta coraggiosa.",
+      "cat": "participes_remoto",
+      "langueDepart": "it",
+      "cible": "Passato remoto :",
+      "variantes": [
+        "Facesti una scelta coraggiosa."
+      ]
+    },
+    {
+      "note": "fare → lui/lei fece.",
+      "depart": "Lei (fare) un lungo viaggio.",
+      "solution": "Lei fece un lungo viaggio.",
+      "cat": "participes_remoto",
+      "langueDepart": "it",
+      "cible": "Passato remoto :",
+      "variantes": [
+        "Fece un lungo viaggio."
+      ]
+    },
+    {
+      "note": "fare → noi facemmo.",
+      "depart": "Noi (fare) una grande festa.",
+      "solution": "Noi facemmo una grande festa.",
+      "cat": "participes_remoto",
+      "langueDepart": "it",
+      "cible": "Passato remoto :",
+      "variantes": [
+        "Facemmo una grande festa."
+      ]
+    },
+    {
+      "note": "fare → voi faceste.",
+      "depart": "Voi (fare) un ottimo lavoro.",
+      "solution": "Voi faceste un ottimo lavoro.",
+      "cat": "participes_remoto",
+      "langueDepart": "it",
+      "cible": "Passato remoto :",
+      "variantes": [
+        "Faceste un ottimo lavoro."
+      ]
+    },
+    {
+      "note": "fare → loro fecero.",
+      "depart": "Loro (fare) finta di niente.",
+      "solution": "Loro fecero finta di niente.",
+      "cat": "participes_remoto",
+      "langueDepart": "it",
+      "cible": "Passato remoto :",
+      "variantes": [
+        "Fecero finta di niente."
+      ]
     }
   ]
 }
