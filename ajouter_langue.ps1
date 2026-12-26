@@ -41,7 +41,7 @@ function Retirer-Accents([string]$texte) {
     return $sb.ToString().Normalize([System.Text.NormalizationForm]::FormC)
 }
 
-Write-Host "=== Ajout rapide d'une langue dans Langues_DG ===" -ForegroundColor Cyan
+Write-Host "=== Création complète d'une langue dans Langues_DG ===" -ForegroundColor Cyan
 $saisie = Read-Host "Langue à ajouter (ex: espagnol, japonais, portugais...)"
 if ([string]::IsNullOrWhiteSpace($saisie)) { Write-Host "Annulé."; exit }
 
@@ -62,29 +62,47 @@ if ($languesConnues.ContainsKey($cle)) {
     Write-Host "Langue non listée, valeurs générées : $drapeau $nom (dossier: $id | code: $codeLangue)" -ForegroundColor Yellow
 }
 
-$dossier = Join-Path $PSScriptRoot $id
+$racine        = $PSScriptRoot
+$modeleDir     = Join-Path $racine "italien"
+$dossier       = Join-Path $racine $id
 $dossierFiches = Join-Path $dossier "fiches"
+$dossierAudio  = Join-Path $dossier "audio"
 
-if (Test-Path $dossier) {
-    Write-Host "ATTENTION : le dossier '$id' existe déjà !" -ForegroundColor Yellow
-} else {
-    New-Item -ItemType Directory -Path $dossierFiches -Force | Out-Null
-    Write-Host "OK : dossier '$id\fiches' créé." -ForegroundColor Green
+# 1. Dossiers
+New-Item -ItemType Directory -Path $dossierFiches -Force | Out-Null
+New-Item -ItemType Directory -Path $dossierAudio  -Force | Out-Null
+Write-Host "OK : dossiers '$id\fiches' et '$id\audio' prêts." -ForegroundColor Green
+
+# 2. Fichiers de l'application (copiés depuis italien\ et adaptés)
+$fichiersTexte = @("index.html", "config.js", "manifest.webmanifest", "sw.js")
+foreach ($f in $fichiersTexte) {
+    $src = Join-Path $modeleDir $f
+    $dst = Join-Path $dossier $f
+    if ((Test-Path $src) -and (-not (Test-Path $dst))) {
+        $contenu = Get-Content $src -Raw -Encoding UTF8
+        $contenu = $contenu -replace 'langue\s*:\s*"[^"]+"', "langue: `"$codeLangue`""
+        $contenu = $contenu -replace 'nomLangue\s*:\s*"[^"]+"', "nomLangue: `"$nom`""
+        $contenu = $contenu -replace '"italien"', "`"$id`""
+        $contenu = $contenu -replace 'Italien', $nom
+        $contenu = $contenu -replace 'italien', $id
+        Set-Content $dst $contenu -Encoding UTF8 -NoNewline
+        Write-Host "OK : '$id\$f' créé et adapté." -ForegroundColor Green
+    }
 }
 
-$modele = Join-Path $PSScriptRoot "italien\index.html"
-$cibleIndex = Join-Path $dossier "index.html"
-if ((Test-Path $modele) -and (-not (Test-Path $cibleIndex))) {
-    $html = Get-Content $modele -Raw -Encoding UTF8
-    $html = $html -replace 'langue\s*:\s*"[^"]+"', "langue: `"$codeLangue`""
-    $html = $html -replace 'nomLangue\s*:\s*"[^"]+"', "nomLangue: `"$nom`""
-    Set-Content $cibleIndex $html -Encoding UTF8 -NoNewline
-    Write-Host "OK : '$id\index.html' généré depuis italien\index.html." -ForegroundColor Green
+foreach ($icon in @("icon-192.png", "icon-512.png")) {
+    $src = Join-Path $modeleDir $icon
+    $dst = Join-Path $dossier $icon
+    if ((Test-Path $src) -and (-not (Test-Path $dst))) {
+        Copy-Item $src $dst
+        Write-Host "OK : '$id\$icon' copié." -ForegroundColor Green
+    }
 }
 
+# 3. Fiche d'exercices de départ
 $fiche01 = Join-Path $dossierFiches "01-bases_A1.json"
 if (-not (Test-Path $fiche01)) {
-    $contenuFiche = @"
+    @"
 {
   "id": "${id}_bases_A1",
   "activite": "grammaire",
@@ -92,7 +110,7 @@ if (-not (Test-Path $fiche01)) {
   "theme": "Bases (A1)",
   "themeOrdre": 1,
   "ordre": 1,
-  "titre": "Premiers pas",
+  "titre": "Premiers pas en $nom",
   "description": "Fiche de démarrage pour $nom.",
   "consigne": "Réponds en $nom.",
   "placeholder": "Écris ta réponse...",
@@ -108,20 +126,103 @@ if (-not (Test-Path $fiche01)) {
     }
   ]
 }
-"@
-    Set-Content $fiche01 $contenuFiche -Encoding UTF8
-    Write-Host "OK : fiche de départ '01-bases_A1.json' créée." -ForegroundColor Green
+"@ | Set-Content $fiche01 -Encoding UTF8
+    Write-Host "OK : fiche de départ '$id\fiches\01-bases_A1.json' créée." -ForegroundColor Green
+}
+
+# 4. Dictionnaire complet de départ
+$dico = Join-Path $dossierFiches "dictionnaire.json"
+if (-not (Test-Path $dico)) {
+    $dateJour = (Get-Date).ToString("yyyy-MM-dd")
+    @"
+{
+  "id": "vocabulaire_dictionnaire_${id}",
+  "activite": "dictionnaire",
+  "niveau": "A1",
+  "titre": "Vocabulaire & Dictionnaire personnel ($nom)",
+  "description": "Répertoire unifié de vocabulaire et dictionnaire personnel pour $nom.",
+  "filtresBooleens": [
+    { "cle": "irreg", "label": "Formes irrégulières / accords particuliers" }
+  ],
+  "labelDepart": "Entrée :",
+  "labelSaisie": "Traduction attendue :",
+  "placeholder": "Écris la traduction...",
+  "reglesHtml": "<h3>Vocabulaire &amp; Dictionnaire ($nom)</h3><p style=\"font-size:13px;\">Ajoute tes mots au fil de ton apprentissage, classés par <b>catégorie</b>.</p>",
+  "items": [
+    {
+      "id": "voc_001",
+      "dateAjout": "$dateJour",
+      "cat": "essentiels",
+      "sousCat": "salutations",
+      "mot": "Bonjour",
+      "traduction": "Bonjour",
+      "variantesFr": [],
+      "variantesIt": [],
+      "phrase": "",
+      "traductionPhrase": "",
+      "irreg": false,
+      "accords": "",
+      "irreguliersConjugaison": "",
+      "note": "Première entrée du dictionnaire $nom : remplace ou ajoute tes mots via l'onglet Dictionnaire ou l'IA."
+    }
+  ]
+}
+"@ | Set-Content $dico -Encoding UTF8
+    Write-Host "OK : dictionnaire '$id\fiches\dictionnaire.json' créé." -ForegroundColor Green
+}
+
+# 5. Catalogue de la langue (catalogue.json)
+$catLangue = Join-Path $dossier "catalogue.json"
+if (-not (Test-Path $catLangue)) {
+    @"
+{
+  "langue": "$id",
+  "totalFiches": 1,
+  "fiches": [
+    {
+      "fichier": "$id/fiches/01-bases_A1.json",
+      "id": "${id}_bases_A1",
+      "niveau": "A1",
+      "theme": "Bases (A1)",
+      "themeOrdre": 1,
+      "ordre": 1,
+      "titre": "Premiers pas en $nom",
+      "nbItems": 1
+    }
+  ]
+}
+"@ | Set-Content $catLangue -Encoding UTF8
+    Write-Host "OK : '$id\catalogue.json' créé." -ForegroundColor Green
+}
+
+# 6. Ajout automatique dans index.html racine (tableau catalogue)
+$rootIndex = Join-Path $racine "index.html"
+if (Test-Path $rootIndex) {
+    $html = Get-Content $rootIndex -Raw -Encoding UTF8
+    if (-not $html.Contains("id: `"$id`"")) {
+        $nouvelleEntree = "{ id: `"$id`", nom: `"$nom`", drapeau: `"$drapeau`", dossier: `"$id`" },"
+        $modifie = [regex]::Replace(
+            $html,
+            '(\{[^\}]*"?(?:espagnol|anglais|italien)"?[^\}]*\},?)',
+            "`$1`r`n  $nouvelleEntree",
+            1
+        )
+        if ($modifie -ne $html) {
+            Set-Content $rootIndex $modifie -Encoding UTF8 -NoNewline
+            Write-Host "OK : $drapeau $nom ajouté automatiquement dans index.html racine !" -ForegroundColor Green
+        } else {
+            Write-Host "ATTENTION : ajoute manuellement cette ligne dans index.html : $nouvelleEntree" -ForegroundColor Yellow
+        }
+    } else {
+        Write-Host "Info : '$id' est déjà présent dans index.html racine." -ForegroundColor Yellow
+    }
 }
 
 Write-Host ""
-Write-Host "Entrée à ajouter dans le tableau 'catalogue' de index.html :" -ForegroundColor Cyan
-Write-Host "{ id: `"$id`", nom: `"$nom`", drapeau: `"$drapeau`", dossier: `"$id`" }," -ForegroundColor White
-Write-Host ""
-
-$push = Read-Host "Veux-tu faire git add / commit / push maintenant ? (o/n)"
+$push = Read-Host "Envoyer automatiquement sur GitHub maintenant ? (o/n)"
 if ($push -eq "o" -or $push -eq "O") {
     git add -A
-    git commit -m "ajout langue : $id ($nom)"
+    git commit -m "ajout complet langue : $id ($nom)"
     git push
-    Write-Host "OK : envoyé sur GitHub !" -ForegroundColor Green
+    Write-Host "OK : $drapeau $nom est en ligne sur GitHub ! (Attends ~30s puis Ctrl+Shift+R)" -ForegroundColor Green
 }

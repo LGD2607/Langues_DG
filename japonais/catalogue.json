@@ -1,0 +1,16 @@
+﻿{
+  "langue": "japonais",
+  "totalFiches": 1,
+  "fiches": [
+    {
+      "fichier": "japonais/fiches/01-bases_A1.json",
+      "id": "japonais_bases_A1",
+      "niveau": "A1",
+      "theme": "Bases (A1)",
+      "themeOrdre": 1,
+      "ordre": 1,
+      "titre": "Premiers pas en Japonais",
+      "nbItems": 1
+    }
+  ]
+}

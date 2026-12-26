@@ -1,0 +1,32 @@
+﻿{
+  "id": "vocabulaire_dictionnaire_japonais",
+  "activite": "dictionnaire",
+  "niveau": "A1",
+  "titre": "Vocabulaire & Dictionnaire personnel (Japonais)",
+  "description": "RÃ©pertoire unifiÃ© de vocabulaire et dictionnaire personnel pour Japonais.",
+  "filtresBooleens": [
+    { "cle": "irreg", "label": "Formes irrÃ©guliÃ¨res / accords particuliers" }
+  ],
+  "labelDepart": "EntrÃ©e :",
+  "labelSaisie": "Traduction attendue :",
+  "placeholder": "Ã‰cris la traduction...",
+  "reglesHtml": "<h3>Vocabulaire &amp; Dictionnaire (Japonais)</h3><p style=\"font-size:13px;\">Ajoute tes mots au fil de ton apprentissage, classÃ©s par <b>catÃ©gorie</b>.</p>",
+  "items": [
+    {
+      "id": "voc_001",
+      "dateAjout": "2026-12-26",
+      "cat": "essentiels",
+      "sousCat": "salutations",
+      "mot": "Bonjour",
+      "traduction": "Bonjour",
+      "variantesFr": [],
+      "variantesIt": [],
+      "phrase": "",
+      "traductionPhrase": "",
+      "irreg": false,
+      "accords": "",
+      "irreguliersConjugaison": "",
+      "note": "PremiÃ¨re entrÃ©e du dictionnaire Japonais : remplace ou ajoute tes mots via l'onglet Dictionnaire ou l'IA."
+    }
+  ]
+}
