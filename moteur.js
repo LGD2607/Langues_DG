@@ -276,7 +276,7 @@ function normaliserFicheJson(raw){
 }
 
 function ajouterOuRemplacerFiche(ficheNorm){
-    const idx = fiches.findIndex(f => f.id === ficheNorm.id);
+    const idx = fiches.findIndex(f => f && f.id === ficheNorm.id);
     if(idx !== -1){
         if(ficheNorm.activite === "dictionnaire"){
             ficheNorm.items = fusionnerItemsDico(fiches[idx].items, ficheNorm.items);
@@ -2438,7 +2438,7 @@ function rendreSelecteurFiches(){
         const lignes = [...og.children].filter(op => !q || normaliser(og.label + " " + op.textContent).includes(q));
         if(!lignes.length) return;
         html += `<div class="sf-theme">${esc(og.label)}</div>` + lignes.map(op => {
-            const f = fiches.find(x => x.id === op.value);
+            const f = fiches.find(x => x && x.id === op.value);
             if(!f) return "";
             const n = f.items.length, unite = f.activite === "dictionnaire" ? (n > 1 ? "mots" : "mot") : (n > 1 ? "exercices" : "exercice");
             return `<button type="button" class="sf-fiche${op.value === sel.value ? " actif" : ""}" data-id="${esc(f.id)}"><span class="badge-niv">${esc(f.niveau)}</span><span class="sf-titre">${esc(f.titre)}</span><span class="sf-meta">${n} ${unite}${f.cours ? " · 📘 cours" : ""}</span></button>`;
@@ -2749,7 +2749,7 @@ function majCategoriesAjoutEx(){
     const ficheId = document.getElementById("exFicheSelect")?.value;
     const selCat = document.getElementById("exCatSelect");
     if(!selCat) return;
-    const f = fiches.find(x => x.id === ficheId);
+    const f = fiches.find(x => x && x.id === ficheId);
     selCat.innerHTML = "";
     (f?.categories || []).forEach(c => {
         const opt = document.createElement("option");
@@ -2785,7 +2785,7 @@ function validerGrilleExercices(){
     const ficheId = document.getElementById("exFicheSelect")?.value;
     const cat = document.getElementById("exCatSelect")?.value || "general";
     const langueDepart = document.getElementById("exLangueDepart")?.value || "fr";
-    const f = fiches.find(x => x.id === ficheId);
+    const f = fiches.find(x => x && x.id === ficheId);
     const msg = document.getElementById("msgAjoutEx");
     if(!f){ msg.style.color = "#b00000"; msg.textContent = "Fiche introuvable."; return; }
 
@@ -2832,7 +2832,7 @@ function validerGrilleExercices(){
 
 function exporterFicheExActuelle(){
     const ficheId = document.getElementById("exFicheSelect")?.value;
-    const f = fiches.find(x => x.id === ficheId);
+    const f = fiches.find(x => x && x.id === ficheId);
     if(!f) return;
     const contenu = JSON.stringify(f, null, 2) + "\n";
     const blob = new Blob([contenu], { type: "application/json;charset=utf-8" });
@@ -2949,7 +2949,7 @@ async function genererExercicesBionic(){
     const langueDepart = document.getElementById("exLangueDepart")?.value || "fr";
     const msg = document.getElementById("msgAjoutEx");
     const tbody = document.getElementById("grilleExBody");
-    const f = fiches.find(x => x.id === ficheId);
+    const f = fiches.find(x => x && x.id === ficheId);
 
     if(!f || !tbody){
         if(msg){ msg.style.color = "#b00000"; msg.textContent = "Fiche introuvable."; }
