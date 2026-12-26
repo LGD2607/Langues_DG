@@ -3320,7 +3320,7 @@ Réponds UNIQUEMENT par un tableau JSON valide, sans texte autour ni balises mar
     "traduction": "traduction exacte en ${langueRef}",
     "cat": "nom|verbe|adjectif|expression|autre",
     "sousCat": "sous_categorie_en_snake_case",
-    "exemple": "courte phrase naturelle en ${nomLangue}",
+    "exemple": "courte phrase naturelle en ${nomLangue}", "exempleTrad": "traduction exacte de cette phrase en ${langueRef}",
     "note": "précision grammaticale ou d'usage courte"
   }
 ]`;
@@ -3361,7 +3361,7 @@ Réponds UNIQUEMENT par un tableau JSON valide, sans texte autour ni balises mar
                 traduction: String(item.traduction || "").trim(),
                 cat: String(item.cat || "nom").trim(),
                 sousCat: String(item.sousCat || "").trim(),
-                exemple: String(item.exemple || "").trim(),
+                exemple: String(item.exemple || "").trim(), exempleTrad: String(item.exempleTrad || "").trim(),
                 note: String(item.note || "").trim(),
                 niveau: niveau,
                 dateAjout: new Date().toISOString()
