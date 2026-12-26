@@ -1,26 +1,34 @@
 [
   {
     "id": "italien",
-    "nom": "Italien",
+    "dossier": "italien/",
     "drapeau": "🇮🇹",
     "couleur": "#008c45",
-    "dossier": "italien/",
-    "desc": "Dictionnaire, grammaire, quiz, écoute"
+    "desc": "Dictionnaire, grammaire, quiz, écoute",
+    "nom": "Italien"
   },
   {
     "id": "anglais",
-    "nom": "Anglais",
+    "dossier": "anglais/",
     "drapeau": "🇬🇧",
     "couleur": "#1f4e9c",
-    "dossier": "anglais/",
-    "desc": "Dictionnaire, grammaire, quiz, écoute"
+    "desc": "Dictionnaire, grammaire, quiz, écoute",
+    "nom": "Anglais"
   },
   {
     "id": "espagnol",
-    "nom": "Espagnol",
+    "dossier": "espagnol/",
     "drapeau": "🇪🇸",
     "couleur": "#c60b1e",
-    "dossier": "espagnol/",
-    "desc": "Dictionnaire, grammaire, quiz, écoute"
+    "desc": "Dictionnaire, grammaire, quiz, écoute",
+    "nom": "Espagnol"
+  },
+  {
+    "id": "japonais",
+    "dossier": "japonais/",
+    "drapeau": "🇯🇵",
+    "couleur": "#bc002d",
+    "desc": "Dictionnaire, grammaire, quiz, écoute",
+    "nom": "Japonais"
   }
 ]
