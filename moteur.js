@@ -1890,26 +1890,36 @@ ${i.irreguliersConjugaison ? `<div class="cd-note">Irrégulier : ${esc(i.irregul
         '<div style="padding:16px;color:#555;">Aucun mot trouvé.</div>';
 }
 async function regenererFicheIa(it, btn){
-    const token = document.getElementById("apiTokenInput").value.trim();
-    const apiUrl = document.getElementById("apiUrlInput").value.trim();
-    const candidats = await construireCandidatsSelonMode(modeleActuelSaisi());
-    if(!token && !candidats.includes(MODELE_BIONIC_LOCAL)){
+    const cleGemini = (document.getElementById("geminiApiKey")?.value || localStorage.getItem("gemini_api_key") || localStorage.getItem("atelier_api_key") || "").trim();
+    if(!cleGemini){
         statutRapide("Renseigne d'abord ta clé API Gemini sur la page d'accueil (⚙ Mes clés).", "#b00000");
         return;
     }
+    const modeleGemini = (typeof MODELE_GEMINI !== "undefined" ? MODELE_GEMINI : "gemini-3.5-flash-lite");
     const dico = obtenirOuCreerDictionnairePerso();
-    const delaiMs = Number(document.getElementById("apiDelaiFallback")?.value || "1000");
     const txtOrig = btn ? btn.textContent : "✨";
     if(btn){ btn.disabled = true; btn.textContent = "⏳"; }
-    statutRapide(`Régénération IA : ${it.mot}…`, "#003366");
-    usageRun = { jetons: 0, cout: 0, appels: 0, echecsPayants: 0 };
+    statutRapide(`Régénération Gemini : ${it.mot}…`, "#003366");
     try {
-        const validerDico = obj => {
-            if(!(obj.mot_cible || obj.mot_it) || !obj.traduction_fr || !(obj.phrase_cible || obj.phrase_it))
-                throw new Error("Réponse sans phrase");
-        };
         const prompt = construirePromptDico(it.mot, "CIBLE_VERS_FR", resumerCategoriesPourPrompt(dico));
-        const { resultat: f } = await executerAvecSequenceFree(apiUrl, token, candidats, prompt, delaiMs, null, validerDico);
+        const resp = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${modeleGemini}:generateContent?key=${encodeURIComponent(cleGemini)}`, {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            signal: AbortSignal.timeout(45000),
+            body: JSON.stringify({
+                contents: [{ parts: [{ text: prompt }] }],
+                generationConfig: { temperature: 0.3, maxOutputTokens: 2048 }
+            })
+        });
+        if(!resp.ok) throw new Error("HTTP " + resp.status);
+        const data = await resp.json();
+        const texte = (data?.candidates?.[0]?.content?.parts?.[0]?.text || "").trim();
+        const matchJson = texte.match(/\{[\s\S]*\}/);
+        if(!matchJson) throw new Error("Réponse JSON introuvable.");
+        const f = JSON.parse(matchJson[0]);
+        if(!(f.mot_cible || f.mot_it) || !f.traduction_fr || !(f.phrase_cible || f.phrase_it))
+            throw new Error("Réponse sans phrase");
+
         const motCible = f.mot_cible || f.mot_it;
         it.mot = motCible;
         it.traduction = f.traduction_fr;
@@ -1940,7 +1950,7 @@ async function regenererFicheIa(it, btn){
         it.maj = Date.now();
         sauverLocal();
         rendreDico();
-        statutRapide(`Fiche régénérée : ${it.mot} · ${usageRun.appels} appel(s), ${usageRun.jetons.toLocaleString("fr-FR")} jetons`, "#0b6e29");
+        statutRapide(`Fiche régénérée avec Gemini : ${it.mot}`, "#0b6e29");
     } catch(e){
         statutRapide(`Échec régénération (${it.mot}) : ${e.message}`, "#b00000");
     } finally {
@@ -3361,7 +3371,7 @@ Réponds UNIQUEMENT par un tableau JSON valide, sans texte autour ni balises mar
                 traduction: String(item.traduction || "").trim(),
                 cat: String(item.cat || "nom").trim(),
                 sousCat: String(item.sousCat || "").trim(),
-                exemple: String(item.exemple || "").trim(), exempleTrad: String(item.exempleTrad || "").trim(),
+                phrase: String(item.exemple || "").trim(), traductionPhrase: String(item.exempleTrad || "").trim(),
                 note: String(item.note || "").trim(),
                 niveau: niveau,
                 dateAjout: new Date().toISOString()
