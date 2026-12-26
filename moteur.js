@@ -3165,7 +3165,7 @@ window.expliquerErreurGemini = async function(){
             signal: AbortSignal.timeout(45000),
             body: JSON.stringify({
                 contents: [{ parts: [{ text: prompt }] }],
-                generationConfig: { temperature: 0.2, maxOutputTokens: 800, thinkingConfig: { thinkingBudget: 0 } }
+                generationConfig: { temperature: 0.2, maxOutputTokens: 800 }
             })
         });
         if(!resp.ok) throw new Error("HTTP " + resp.status);
@@ -3231,7 +3231,7 @@ Réponds UNIQUEMENT par un tableau JSON valide, sans texte autour ni balises mar
             signal: AbortSignal.timeout(45000),
             body: JSON.stringify({
                 contents: [{ parts: [{ text: promptIa }] }],
-                generationConfig: { temperature: 0.3, maxOutputTokens: 2048, thinkingConfig: { thinkingBudget: 0 } }
+                generationConfig: { temperature: 0.3, maxOutputTokens: 2048 }
             })
         });
         if(!resp.ok) throw new Error("HTTP " + resp.status);
@@ -3335,7 +3335,7 @@ Réponds UNIQUEMENT par un tableau JSON valide, sans texte autour ni balises mar
             signal: AbortSignal.timeout(45000),
             body: JSON.stringify({
                 contents: [{ parts: [{ text: promptIa }] }],
-                generationConfig: { temperature: 0.3, maxOutputTokens: 2048, thinkingConfig: { thinkingBudget: 0 } }
+                generationConfig: { temperature: 0.3, maxOutputTokens: 2048 }
             })
         });
         if(!resp.ok) throw new Error("HTTP " + resp.status);
