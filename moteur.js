@@ -3154,7 +3154,7 @@ window.expliquerErreurGemini = async function(){
     zone.textContent = "Explication en cours…";
 
     const modeleGemini = (typeof MODELE_GEMINI !== "undefined" ? MODELE_GEMINI : "gemini-2.5-flash-lite");
-    const prompt = `Tu es un professeur de ${typeof CFG !== "undefined" && CFG.nomLangue ? CFG.nomLangue : "langues"}. Explique en français, en 2 phrases maximum, pourquoi la réponse de l'élève est fausse et quelle est la règle à retenir.\nQuestion : ${ctx.question}\nRéponse de l'élève : ${ctx.saisie}\nBonne réponse : ${ctx.attendu}`;
+    const prompt = `Tu es un professeur de ${typeof CFG !== "undefined" && CFG.nomLangue ? CFG.nomLangue : "langues"}. Explique en ${({fr:"français",it:"italien",en:"anglais",es:"espagnol",de:"allemand"})[localStorage.getItem("langue_ref")||"fr"]||"français"}, en 2 phrases maximum, pourquoi la réponse de l'élève est fausse et quelle est la règle à retenir.\nQuestion : ${ctx.question}\nRéponse de l'élève : ${ctx.saisie}\nBonne réponse : ${ctx.attendu}`;
 
     try {
         const resp = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${modeleGemini}:generateContent?key=${encodeURIComponent(cleGemini)}`, {
