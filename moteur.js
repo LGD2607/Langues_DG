@@ -3178,3 +3178,238 @@ window.expliquerErreurGemini = async function(){
         zone.textContent = "Erreur Gemini : " + (err?.message || err);
     }
 };
+
+// --- CRÉATION DE FICHE PERSO VIA GEMINI (stockage localStorage) ---
+function cleFichesPerso(){
+    const id = (typeof CFG !== "undefined" && (CFG.codeLangue || CFG.nomLangue)) ? (CFG.codeLangue || CFG.nomLangue) : "defaut";
+    return "fiches_perso_" + String(id).toLowerCase().replace(/[^a-z0-9]/g, "_");
+}
+
+function chargerFichesPerso(){
+    try {
+        const raw = localStorage.getItem(cleFichesPerso());
+        const arr = raw ? JSON.parse(raw) : [];
+        return Array.isArray(arr) ? arr.filter(Boolean) : [];
+    } catch { return []; }
+}
+
+function sauvegarderFichesPerso(liste){
+    localStorage.setItem(cleFichesPerso(), JSON.stringify((liste || []).filter(Boolean)));
+}
+
+window.creerFichePersoGemini = async function(){
+    const cleGemini = (document.getElementById("geminiApiKey")?.value || localStorage.getItem("gemini_api_key") || localStorage.getItem("atelier_api_key") || "").trim();
+    if(!cleGemini){
+        alert("Renseigne d'abord ta clé API Gemini sur la page d'accueil (⚙ Mes clés).");
+        return;
+    }
+    const theme = prompt("Thème de la fiche à créer (ex : vocabulaire du restaurant, se présenter, katakana de base) :");
+    if(!theme || !theme.trim()) return;
+    const niveau = (prompt("Niveau (A1, A2, B1, B2) :", "A1") || "A1").trim().toUpperCase();
+    const nb = Math.min(20, Math.max(4, parseInt(prompt("Nombre d'éléments (4 à 20) :", "10"), 10) || 10));
+
+    const modeleGemini = (typeof MODELE_GEMINI !== "undefined" ? MODELE_GEMINI : "gemini-3.5-flash-lite");
+    const nomLangue = (typeof CFG !== "undefined" && CFG.nomLangue) ? CFG.nomLangue : "langue cible";
+    const langueRef = ({fr:"français",it:"italien",en:"anglais",es:"espagnol",de:"allemand"})[localStorage.getItem("langue_ref")||"fr"] || "français";
+
+    const promptIa = `Tu es un professeur expert de ${nomLangue}.
+Crée une fiche de révision complète de ${nb} éléments pour le niveau ${niveau} sur le thème : « ${theme.trim()} ».
+Langue d'explication : ${langueRef}.
+
+Réponds UNIQUEMENT par un tableau JSON valide, sans texte autour ni balises markdown, au format exact :
+[
+  {"depart": "mot ou caractère en ${nomLangue}", "solution": "traduction ou transcription exacte", "exemple": "courte phrase ou mot d'exemple en ${nomLangue}", "note": "règle courte ou précision utile"}
+]`;
+
+    const msg = document.getElementById("msgGen") || document.getElementById("statutChargement");
+    if(msg){ msg.style.color = "#555"; msg.textContent = "Création de la fiche avec Gemini en cours…"; }
+
+    try {
+        const resp = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${modeleGemini}:generateContent?key=${encodeURIComponent(cleGemini)}`, {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            signal: AbortSignal.timeout(45000),
+            body: JSON.stringify({
+                contents: [{ parts: [{ text: promptIa }] }],
+                generationConfig: { temperature: 0.3, maxOutputTokens: 2048, thinkingConfig: { thinkingBudget: 0 } }
+            })
+        });
+        if(!resp.ok) throw new Error("HTTP " + resp.status);
+        const data = await resp.json();
+        const texte = (data?.candidates?.[0]?.content?.parts?.[0]?.text || "").trim();
+        const m = texte.match(/\[[\s\S]*\]/);
+        if(!m) throw new Error("Réponse JSON introuvable.");
+        const items = JSON.parse(m[0]).filter(Boolean);
+        if(!items.length) throw new Error("Fiche vide.");
+
+        const nouvelleFiche = {
+            id: "perso_" + Date.now(),
+            titre: "⭐ " + theme.trim(),
+            niveau: niveau,
+            perso: true,
+            langueDepart: (typeof CFG !== "undefined" && CFG.codeLangue) ? CFG.codeLangue : "cible",
+            items: items
+        };
+
+        const existantes = chargerFichesPerso();
+        existantes.push(nouvelleFiche);
+        sauvegarderFichesPerso(existantes);
+
+        if(msg){ msg.style.color = "#1a7f37"; msg.textContent = `Fiche « ${nouvelleFiche.titre} » créée (${items.length} éléments).`; }
+        alert(`Fiche « ${nouvelleFiche.titre} » enregistrée dans ce navigateur (${items.length} éléments). Recharge la page pour la voir dans la liste.`);
+    } catch (err) {
+        if(msg){ msg.style.color = "#b00000"; msg.textContent = "Erreur création fiche : " + (err?.message || err); }
+        else alert("Erreur création fiche : " + (err?.message || err));
+    }
+};
+
+// --- AJOUT DE VOCABULAIRE PAR THÈME DIRECTEMENT DANS LE DICTIONNAIRE (zéro doublon) ---
+window.ajouterVocabulaireThemeGemini = async function(){
+    const cleGemini = (document.getElementById("geminiApiKey")?.value || localStorage.getItem("gemini_api_key") || localStorage.getItem("atelier_api_key") || "").trim();
+    if(!cleGemini){
+        alert("Renseigne d'abord ta clé API Gemini sur la page d'accueil (⚙ Mes clés).");
+        return;
+    }
+
+    const theme = prompt("Thème de vocabulaire à ajouter au dictionnaire (ex : le restaurant, les transports, les émotions) :");
+    if(!theme || !theme.trim()) return;
+    const niveau = (prompt("Niveau (A1, A2, B1, B2) :", "A1") || "A1").trim().toUpperCase();
+    const nb = Math.min(20, Math.max(4, parseInt(prompt("Nombre de mots à ajouter (4 à 20) :", "10"), 10) || 10));
+
+    const modeleGemini = (typeof MODELE_GEMINI !== "undefined" ? MODELE_GEMINI : "gemini-3.5-flash-lite");
+    const nomLangue = (typeof CFG !== "undefined" && CFG.nomLangue) ? CFG.nomLangue : "langue cible";
+    const langueRef = ({fr:"français",it:"italien",en:"anglais",es:"espagnol",de:"allemand"})[localStorage.getItem("langue_ref")||"fr"] || "français";
+
+    // Détection automatique de la clé du dictionnaire de la langue active
+    const cleDico = (typeof CFG !== "undefined" && CFG.cleDico)
+        ? CFG.cleDico
+        : (Object.keys(localStorage).find(k => k.includes("_dico_")) || `atelier_${(CFG?.codeLangue || "langue")}_dico_v1`);
+
+    let dico = { items: [] };
+    try {
+        const raw = localStorage.getItem(cleDico);
+        if(raw) dico = JSON.parse(raw);
+        if(!Array.isArray(dico.items)) dico.items = [];
+    } catch { dico = { items: [] }; }
+
+    // Réutilisation dynamique des catégories existantes (source unique de vérité)
+    const catsExistantes = new Set();
+    const motsExistants = new Set();
+    const norm = s => String(s || "").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "").trim();
+
+    dico.items.forEach(it => {
+        if(!it) return;
+        if(it.cat) catsExistantes.add(`${it.cat}${it.sousCat ? " > " + it.sousCat : ""}`);
+        if(it.mot) motsExistants.add(norm(it.mot));
+        if(it.depart) motsExistants.add(norm(it.depart));
+    });
+
+    const listeCats = Array.from(catsExistantes).slice(0, 60).join(", ");
+    const exemplesDejaPresents = Array.from(motsExistants).slice(0, 30).join(", ");
+
+    const promptIa = `Tu es un professeur expert de ${nomLangue}.
+Génère ${nb} mots ou expressions essentiels de niveau ${niveau} sur le thème : « ${theme.trim()} ».
+Langue de traduction/explication : ${langueRef}.
+${listeCats ? "Catégories déjà présentes dans le dictionnaire (RÉUTILISE-LES en priorité) : " + listeCats : ""}
+${exemplesDejaPresents ? "Mots déjà présents (NE PAS RÉPÉTER) : " + exemplesDejaPresents : ""}
+
+Réponds UNIQUEMENT par un tableau JSON valide, sans texte autour ni balises markdown, au format exact :
+[
+  {
+    "mot": "mot exact en ${nomLangue}",
+    "traduction": "traduction exacte en ${langueRef}",
+    "cat": "nom|verbe|adjectif|expression|autre",
+    "sousCat": "sous_categorie_en_snake_case",
+    "exemple": "courte phrase naturelle en ${nomLangue}",
+    "note": "précision grammaticale ou d'usage courte"
+  }
+]`;
+
+    const msg = document.getElementById("msgGen") || document.getElementById("statutChargement");
+    if(msg){ msg.style.color = "#555"; msg.textContent = "Ajout du vocabulaire dans le dictionnaire avec Gemini…"; }
+
+    try {
+        const resp = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${modeleGemini}:generateContent?key=${encodeURIComponent(cleGemini)}`, {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            signal: AbortSignal.timeout(45000),
+            body: JSON.stringify({
+                contents: [{ parts: [{ text: promptIa }] }],
+                generationConfig: { temperature: 0.3, maxOutputTokens: 2048, thinkingConfig: { thinkingBudget: 0 } }
+            })
+        });
+        if(!resp.ok) throw new Error("HTTP " + resp.status);
+        const data = await resp.json();
+        const texte = (data?.candidates?.[0]?.content?.parts?.[0]?.text || "").trim();
+        const matchJson = texte.match(/\[[\s\S]*\]/);
+        if(!matchJson) throw new Error("Réponse JSON introuvable.");
+        const nouveaux = JSON.parse(matchJson[0]).filter(Boolean);
+
+        let ajoutes = 0;
+        let doublons = 0;
+        nouveaux.forEach(item => {
+            const cleMot = norm(item.mot);
+            if(!cleMot) return;
+            if(motsExistants.has(cleMot)) {
+                doublons++;
+                return;
+            }
+            motsExistants.add(cleMot);
+            dico.items.push({
+                id: "dico_" + Date.now() + "_" + Math.floor(Math.random() * 10000),
+                mot: String(item.mot || "").trim(),
+                traduction: String(item.traduction || "").trim(),
+                cat: String(item.cat || "nom").trim(),
+                sousCat: String(item.sousCat || "").trim(),
+                exemple: String(item.exemple || "").trim(),
+                note: String(item.note || "").trim(),
+                niveau: niveau,
+                dateAjout: new Date().toISOString()
+            });
+            ajoutes++;
+        });
+
+        localStorage.setItem(cleDico, JSON.stringify(dico));
+        const resume = `${ajoutes} mot(s) ajouté(s) au dictionnaire${doublons ? ` (${doublons} doublon(s) ignoré(s))` : ""}.`;
+        if(msg){ msg.style.color = "#1a7f37"; msg.textContent = resume; }
+        alert(resume + " Recharge la page pour rafraîchir l'affichage du dictionnaire.");
+    } catch (err) {
+        if(msg){ msg.style.color = "#b00000"; msg.textContent = "Erreur ajout vocabulaire : " + (err?.message || err); }
+        else alert("Erreur ajout vocabulaire : " + (err?.message || err));
+    }
+};
+
+// --- BOUTONS GÉNÉRIQUES GEMINI (Grammaire & Vocabulaire par thème) ---
+(function initBoutonsGemini(){
+    function inserer(){
+        if(document.getElementById("barreBoutonsGemini")) return;
+        const ancre = document.getElementById("btnChargerFichesGithub")
+                   || document.querySelector('button[onclick*="chargerFiches"]')
+                   || document.getElementById("msgGen")
+                   || document.getElementById("statutChargement");
+        if(!ancre || !ancre.parentNode) return;
+
+        const bar = document.createElement("div");
+        bar.id = "barreBoutonsGemini";
+        bar.style.cssText = "display:flex; flex-wrap:wrap; gap:8px; margin:8px 0;";
+
+        const btnGram = document.createElement("button");
+        btnGram.type = "button";
+        btnGram.textContent = "📘 Nouvelle fiche de grammaire (Gemini)";
+        btnGram.onclick = () => window.creerFichePersoGemini && window.creerFichePersoGemini();
+
+        const btnVocab = document.createElement("button");
+        btnVocab.type = "button";
+        btnVocab.textContent = "📚 Ajouter vocabulaire par thème (Gemini)";
+        btnVocab.onclick = () => window.ajouterVocabulaireThemeGemini && window.ajouterVocabulaireThemeGemini();
+
+        bar.appendChild(btnGram);
+        bar.appendChild(btnVocab);
+        ancre.parentNode.insertBefore(bar, ancre.nextSibling);
+    }
+    if(document.readyState === "loading") {
+        document.addEventListener("DOMContentLoaded", inserer);
+    } else {
+        inserer();
+    }
+})();
