@@ -435,12 +435,13 @@ function peuplerSelectFiches(){
     const cecrl = document.getElementById("filtreCecrl").value;
     const sel = document.getElementById("selectFiche");
     const ancienId = sel.value;
-    const visibles = cecrl === "TOUS" ? fiches : fiches.filter(f => f.niveau === cecrl);
-    const liste = visibles.length ? visibles : fiches;
+    const fichesValides = (fiches || []).filter(f => f && typeof f === "object");
+    const visibles = cecrl === "TOUS" ? fichesValides : fichesValides.filter(f => f.niveau === cecrl);
+    const liste = visibles.length ? visibles : fichesValides;
 
     sel.innerHTML = "";
-    const themeDe = f => f.theme || (f.activite === "dictionnaire" ? "Vocabulaire" : "Autres exercices");
-    const rangTheme = f => f.themeOrdre || (f.activite === "dictionnaire" ? 900 : 950);
+    const themeDe = f => (f && f.theme) || ((f && f.activite === "dictionnaire") ? "Vocabulaire" : "Autres exercices");
+    const rangTheme = f => (f && f.themeOrdre) || ((f && f.activite === "dictionnaire") ? 900 : 950);
 
     // Tri global par thème puis ordre interne avant regroupement
     const triees = liste.slice().sort((x, y) =>
