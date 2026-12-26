@@ -1,4 +1,4 @@
-﻿<!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="fr">
 <head>
 <meta charset="utf-8">
@@ -6,7 +6,7 @@
 <link rel="manifest" href="manifest.webmanifest">
 <meta name="theme-color" content="#003366">
 <link rel="apple-touch-icon" href="icon-192.png">
-<title>Atelier Italien — GitHub, PC &amp; Tablette</title>
+<title>Atelier Japonais — GitHub, PC &amp; Tablette</title>
 
 <style>
 :root {
@@ -408,8 +408,8 @@ body:is(.vue-dico,.vue-voiture) :is(#coursBox,.nav-bar,.fiche-meta,#fiche-meta,.
 
 <header>
     <div>
-        <h1>Atelier Italien</h1>
-        <div class="header-sub">Chargement auto des JSON depuis GitHub • Dictionnaire FR ↔ IT &amp; séquence `:free`</div>
+        <h1>Atelier Japonais</h1>
+        <div class="header-sub">Chargement auto des JSON depuis GitHub • Dictionnaire FR ↔ JA &amp; séquence `:free`</div>
     </div>
     <div style="font-size:13px; background:rgba(255,255,255,0.12); padding:6px 12px; border-radius:8px;">
         Cadre CECRL (A1–C2)
@@ -420,7 +420,7 @@ body:is(.vue-dico,.vue-voiture) :is(#coursBox,.nav-bar,.fiche-meta,#fiche-meta,.
     <input id="rapideMot" placeholder="Mot entendu ou à retenir…" autocomplete="off" autocapitalize="none" autocorrect="off">
     <select id="rapideContexte" onchange="onChangementRapideContexte()" title="Contexte de rencontre du mot" style="max-width:145px;">
         <option value="">📍 Contexte…</option>
-        <option value="Cours d'italien">🎓 Cours</option>
+        <option value="Cours de japonais">🎓 Cours</option>
         <option value="Conversation">💬 Conversation</option>
         <option value="Film / Série">🎬 Film / Série</option>
         <option value="Lecture / Article">📖 Lecture</option>
@@ -460,17 +460,17 @@ body:is(.vue-dico,.vue-voiture) :is(#coursBox,.nav-bar,.fiche-meta,#fiche-meta,.
 
 <div id="ajoutDicoBox" class="drawer-box">
     <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;">
-        <h3 style="margin:0;">Ajouter une entrée au Vocabulaire &amp; Dictionnaire personnel (FR ↔ IT)</h3>
+        <h3 style="margin:0;">Ajouter une entrée au Vocabulaire &amp; Dictionnaire personnel (FR ↔ JA)</h3>
         <button type="button" class="btn-voir-rep" onclick="toggleDrawer('ajoutDicoBox')">Fermer</button>
     </div>
 
     <div class="auto-fill-box">
         <div style="display:flex; gap:8px; flex-wrap:wrap; align-items:center;">
-            <input type="text" id="dicoMotAuto" placeholder="Saisir un mot en français OU en italien..." style="flex:1; min-width:210px;">
+            <input type="text" id="dicoMotAuto" placeholder="Saisir un mot en français OU en japonais..." style="flex:1; min-width:210px;">
             <select id="dicoSensAuto">
-                <option value="AUTO">Détection auto (FR ↔ IT)</option>
-                <option value="FR_IT">Français → Italien</option>
-                <option value="IT_FR">Italien → Français</option>
+                <option value="AUTO">Détection auto (FR ↔ JA)</option>
+                <option value="FR_IT">Français → Japonais</option>
+                <option value="IT_FR">Japonais → Français</option>
             </select>
             <button type="button" class="action-btn primary-btn" style="margin:0;" onclick="preremplirFicheAuto()">Préremplir la fiche</button>
         </div>
@@ -540,7 +540,7 @@ body:is(.vue-dico,.vue-voiture) :is(#coursBox,.nav-bar,.fiche-meta,#fiche-meta,.
 
     <div class="form-grid">
         <div class="form-champ">
-            <label for="dicoMotIt"><b>Mot / expression en italien *</b></label>
+            <label for="dicoMotIt"><b>Mot / expression en japonais *</b></label>
             <input type="text" id="dicoMotIt" placeholder="Ex : il preventivo, rimandare...">
         </div>
         <div class="form-champ">
@@ -565,9 +565,9 @@ body:is(.vue-dico,.vue-voiture) :is(#coursBox,.nav-bar,.fiche-meta,#fiche-meta,.
         </div>
         <div class="form-champ">
             <label for="dicoContexte"><b>Contexte d'apprentissage</b></label>
-            <input type="text" id="dicoContexte" list="listeContextesDico" placeholder="Ex : Cours d'italien, Film, Discussion…">
+            <input type="text" id="dicoContexte" list="listeContextesDico" placeholder="Ex : Cours de japonais, Film, Discussion…">
             <datalist id="listeContextesDico">
-                <option value="Cours d'italien">
+                <option value="Cours de japonais">
                 <option value="Conversation">
                 <option value="Film / Série">
                 <option value="Lecture / Article">
@@ -580,7 +580,7 @@ body:is(.vue-dico,.vue-voiture) :is(#coursBox,.nav-bar,.fiche-meta,#fiche-meta,.
             <input type="text" id="dicoAccords" placeholder="Ex : m. sg. ... → f. pl. ...">
         </div>
         <div class="form-champ full">
-            <label for="dicoPhraseIt"><b>Petite phrase d'exemple en italien</b></label>
+            <label for="dicoPhraseIt"><b>Petite phrase d'exemple en japonais</b></label>
             <input type="text" id="dicoPhraseIt">
         </div>
         <div class="form-champ full">
@@ -693,7 +693,7 @@ body:is(.vue-dico,.vue-voiture) :is(#coursBox,.nav-bar,.fiche-meta,#fiche-meta,.
         <label>Pause pour répondre <input type="number" id="vPauseRep" value="4" min="1" max="30"> s</label>
         <label>Pause pour répéter <input type="number" id="vPauseRepet" value="5" min="1" max="30"> s</label>
         <label>Vitesse <select id="vVitesse"><option value="0.7">Lente</option><option value="0.9" selected>Normale</option><option value="1.05">Rapide</option></select></label>
-        <label class="opt-dico"><input type="checkbox" id="vMotIt" checked> dire le mot italien avant la phrase</label>
+        <label class="opt-dico"><input type="checkbox" id="vMotIt" checked> dire le mot japonais avant la phrase</label>
         <label><input type="checkbox" id="vBoucle" checked> en boucle</label>
         <label class="opt-gram" style="display:none"><input type="checkbox" id="vRappel" checked> lire le rappel de chaque rubrique</label>
         <label class="opt-gram" style="display:none"><input type="checkbox" id="vNote"> lire la note après la réponse</label>
@@ -714,11 +714,11 @@ body:is(.vue-dico,.vue-voiture) :is(#coursBox,.nav-bar,.fiche-meta,#fiche-meta,.
 
 <div id="vueDico">
     <div class="dico-outils">
-        <input type="search" id="dicoRecherche" placeholder="Rechercher (français ou italien)…" oninput="rendreDico()">
+        <input type="search" id="dicoRecherche" placeholder="Rechercher (français ou japonais)…" oninput="rendreDico()">
         <select id="dicoFiltreCat" onchange="rendreDico()"></select>
         <select id="dicoTri" onchange="rendreDico()">
             <option value="recent">Plus récents</option>
-            <option value="az">A → Z (italien)</option>
+            <option value="az">A → Z (japonais)</option>
             <option value="fr">A → Z (français)</option>
             <option value="sans_phrase">Sans phrase uniquement</option>
         </select>
@@ -767,9 +767,9 @@ body:is(.vue-dico,.vue-voiture) :is(#coursBox,.nav-bar,.fiche-meta,#fiche-meta,.
         <div>
             <label for="filtreSens"><b>Sens :</b></label>
             <select id="filtreSens" onchange="appliquerFiltres()">
-                <option value="FR_IT">Français → Italien</option>
-                <option value="IT_FR">Italien → Français</option>
-                <option value="MIXTE">Aléatoire (FR ↔ IT)</option>
+                <option value="FR_IT">Français → Japonais</option>
+                <option value="IT_FR">Japonais → Français</option>
+                <option value="MIXTE">Aléatoire (FR ↔ JA)</option>
             </select>
         </div>
         <span id="compteurFiltre" style="font-size:13px; color:#555; font-weight:bold;"></span>
@@ -795,7 +795,7 @@ body:is(.vue-dico,.vue-voiture) :is(#coursBox,.nav-bar,.fiche-meta,#fiche-meta,.
             <label style="font-size:14px;"><input type="checkbox" id="audioAuto"> lecture auto</label>
         </div>
         <details class="voix-box"><summary>Réglages des voix</summary>
-            <div>Italien : <select id="voix_it_1" onchange="memoVoix()"></select> <select id="voix_it_2" onchange="memoVoix()"></select></div>
+            <div>Japonais : <select id="voix_it_1" onchange="memoVoix()"></select> <select id="voix_it_2" onchange="memoVoix()"></select></div>
             <div>Français : <select id="voix_fr_1" onchange="memoVoix()"></select> <select id="voix_fr_2" onchange="memoVoix()"></select></div>
             <small>Voix 1 = féminine, Voix 2 = masculine quand l'appareil les propose ; sinon choisissez-les ici.</small>
         </details>
