@@ -3281,8 +3281,10 @@ window.ajouterVocabulaireThemeGemini = async function(){
         return;
     }
 
-    const theme = prompt("Thème de vocabulaire à ajouter au dictionnaire (ex : le restaurant, les transports, les émotions) :");
+    const dernierTheme = localStorage.getItem("atelier_dernier_theme_vocab") || "";
+    const theme = prompt("Thème de vocabulaire à ajouter au dictionnaire (ex : le restaurant, la moto, les émotions) :", dernierTheme);
     if(!theme || !theme.trim()) return;
+    localStorage.setItem("atelier_dernier_theme_vocab", theme.trim());
     const niveau = (prompt("Niveau (A1, A2, B1, B2) :", "A1") || "A1").trim().toUpperCase();
     const nb = Math.min(20, Math.max(4, parseInt(prompt("Nombre de mots à ajouter (4 à 20) :", "10"), 10) || 10));
 
@@ -3309,7 +3311,7 @@ window.ajouterVocabulaireThemeGemini = async function(){
 
     dico.items.forEach(it => {
         if(!it) return;
-        if(it.cat) catsExistantes.add(`${it.cat}${it.sousCat ? " > " + it.sousCat : ""}`);
+        if(it.cat) catsExistantes.add(`${it.cat}${it.sousCat ? " > " + it.sousCat : ""}${it.sousSousCat ? " > " + it.sousSousCat : ""}`);
         if(it.mot) motsExistants.add(norm(it.mot));
         if(it.depart) motsExistants.add(norm(it.depart));
     });
@@ -3329,7 +3331,7 @@ Réponds UNIQUEMENT par un tableau JSON valide, sans texte autour ni balises mar
     "mot": "mot exact en ${nomLangue}",
     "traduction": "traduction exacte en ${langueRef}",
     "cat": "nom|verbe|adjectif|expression|autre",
-    "sousCat": "sous_categorie_en_snake_case",
+    "sousCat": "sous_categorie_en_snake_case", "sousSousCat": "sous_secteur_existant_ou_vide",
     "exemple": "courte phrase naturelle en ${nomLangue}", "exempleTrad": "traduction exacte de cette phrase en ${langueRef}",
     "note": "précision grammaticale ou d'usage courte"
   }
@@ -3367,7 +3369,7 @@ Réponds UNIQUEMENT par un tableau JSON valide, sans texte autour ni balises mar
             motsExistants.add(cleMot);
             dico.items.push({
                 id: "dico_" + Date.now() + "_" + Math.floor(Math.random() * 10000),
-                mot: String(item.mot || "").trim(),
+                mot: String(item.mot || "").trim(), sousSousCat: String(item.sousSousCat || "").trim(),
                 traduction: String(item.traduction || "").trim(),
                 cat: String(item.cat || "nom").trim(),
                 sousCat: String(item.sousCat || "").trim(),
