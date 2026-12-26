@@ -3383,10 +3383,12 @@ Réponds UNIQUEMENT par un tableau JSON valide, sans texte autour ni balises mar
 (function initBoutonsGemini(){
     function inserer(){
         if(document.getElementById("barreBoutonsGemini")) return;
-        const ancre = document.getElementById("btnChargerFichesGithub")
+        const ancre = document.querySelector('button[onclick*="doublon" i], button[onclick*="Doublon"], button[onclick*="Anki" i]')
+                   || document.getElementById("btnChargerFichesGithub")
                    || document.querySelector('button[onclick*="chargerFiches"]')
                    || document.getElementById("msgGen")
-                   || document.getElementById("statutChargement");
+                   || document.getElementById("statutChargement")
+                   || document.body.firstElementChild;
         if(!ancre || !ancre.parentNode) return;
 
         const bar = document.createElement("div");
@@ -3395,12 +3397,12 @@ Réponds UNIQUEMENT par un tableau JSON valide, sans texte autour ni balises mar
 
         const btnGram = document.createElement("button");
         btnGram.type = "button";
-        btnGram.textContent = "📘 Nouvelle fiche de grammaire (Gemini)";
+        btnGram.className = "btn-mini"; btnGram.textContent = "📘 Nouvelle fiche de grammaire (Gemini)";
         btnGram.onclick = () => window.creerFichePersoGemini && window.creerFichePersoGemini();
 
         const btnVocab = document.createElement("button");
         btnVocab.type = "button";
-        btnVocab.textContent = "📚 Ajouter vocabulaire par thème (Gemini)";
+        btnVocab.className = "btn-mini"; btnVocab.textContent = "📚 Ajouter vocabulaire par thème (Gemini)";
         btnVocab.onclick = () => window.ajouterVocabulaireThemeGemini && window.ajouterVocabulaireThemeGemini();
 
         bar.appendChild(btnGram);
