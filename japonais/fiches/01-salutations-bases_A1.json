@@ -1,0 +1,22 @@
+{
+  "id": "ja_salutations_A1",
+  "activite": "grammaire",
+  "niveau": "A1",
+  "theme": "Bases et salutations",
+  "themeOrdre": 1,
+  "ordre": 1,
+  "titre": "Salutations et politesse du quotidien",
+  "description": "Les expressions incontournables pour saluer, remercier et s'excuser en japonais.",
+  "consigne": "Traduis en japonais (rōmaji ou kana).",
+  "placeholder": "Ex: konnichiwa...",
+  "items": [
+    { "cat": "salutations", "cible": "En japonais :", "depart": "Bonjour (en journée)", "solution": "konnichiwa", "variantes": ["こんにちは"], "langueDepart": "fr", "note": "こんにちは (le 'wa' final s'écrit は)." },
+    { "cat": "salutations", "cible": "En japonais :", "depart": "Bonjour (le matin, poli)", "solution": "ohayou gozaimasu", "variantes": ["ohayo gozaimasu", "おはようございます"], "langueDepart": "fr", "note": "おはようございます — entre amis : ohayō." },
+    { "cat": "salutations", "cible": "En japonais :", "depart": "Bonsoir", "solution": "konbanwa", "variantes": ["こんばんは"], "langueDepart": "fr", "note": "こんばんは" },
+    { "cat": "politesse",   "cible": "En japonais :", "depart": "Merci beaucoup (poli)", "solution": "arigatou gozaimasu", "variantes": ["arigato gozaimasu", "ありがとうございます"], "langueDepart": "fr", "note": "ありがとうございます" },
+    { "cat": "politesse",   "cible": "En japonais :", "depart": "Excusez-moi / Pardon", "solution": "sumimasen", "variantes": ["すみません"], "langueDepart": "fr", "note": "すみません — sert aussi à attirer l'attention." },
+    { "cat": "reponses",    "cible": "En japonais :", "depart": "Oui", "solution": "hai", "variantes": ["はい"], "langueDepart": "fr", "note": "はい" },
+    { "cat": "reponses",    "cible": "En japonais :", "depart": "Non", "solution": "iie", "variantes": ["いいえ"], "langueDepart": "fr", "note": "いいえ" },
+    { "cat": "presentation","cible": "En japonais :", "depart": "Enchanté (première rencontre)", "solution": "hajimemashite", "variantes": ["はじめまして"], "langueDepart": "fr", "note": "はじめまして" }
+  ]
+}

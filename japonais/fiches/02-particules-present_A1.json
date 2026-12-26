@@ -1,0 +1,19 @@
+{
+  "id": "ja_particules_A1",
+  "activite": "grammaire",
+  "niveau": "A1",
+  "theme": "Particules et phrases simples",
+  "themeOrdre": 2,
+  "ordre": 1,
+  "titre": "Les particules wa, o, no et la forme desu",
+  "description": "Comprendre l'ordre des mots japonais (Sujet + Objet + Verbe) et les particules essentielles.",
+  "consigne": "Complète ou traduis en rōmaji.",
+  "placeholder": "Ex: wa, o, no...",
+  "items": [
+    { "cat": "particules", "cible": "Particule manquante :", "depart": "Watashi ___ gakusei desu. (Je suis étudiant.)", "solution": "wa", "variantes": ["は"], "langueDepart": "ja", "note": "は (wa) marque le thème de la phrase." },
+    { "cat": "particules", "cible": "Particule manquante :", "depart": "Mizu ___ nomimasu. (Je bois de l'eau.)", "solution": "o", "variantes": ["を", "wo"], "langueDepart": "ja", "note": "を (o) marque le complément d'objet direct." },
+    { "cat": "particules", "cible": "Particule manquante :", "depart": "Watashi ___ hon desu. (C'est mon livre.)", "solution": "no", "variantes": ["の"], "langueDepart": "ja", "note": "の (no) indique la possession ('de')." },
+    { "cat": "desu",       "cible": "Traduis :", "depart": "Kore wa nan desu ka?", "solution": "Qu'est-ce que c'est ?", "variantes": ["C'est quoi ?", "Qu'est-ce que c'est"], "langueDepart": "ja", "note": "か (ka) en fin de phrase transforme en question." },
+    { "cat": "desu",       "cible": "En japonais :", "depart": "Je suis japonais(e).", "solution": "watashi wa nihonjin desu", "variantes": ["nihonjin desu"], "langueDepart": "fr", "note": "日本人 (nihonjin) = personne japonaise." }
+  ]
+}

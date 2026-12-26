@@ -1,16 +1,36 @@
-﻿{
+{
   "langue": "japonais",
-  "totalFiches": 1,
   "fiches": [
     {
-      "fichier": "japonais/fiches/01-bases_A1.json",
-      "id": "japonais_bases_A1",
+      "theme": "Écriture et lecture (Hiragana)",
+      "fichier": "japonais/fiches/00-hiragana_A1.json",
+      "themeOrdre": 0.1,
+      "titre": "Hiragana essentiels (voyelles et lignes K / S)",
       "niveau": "A1",
-      "theme": "Bases (A1)",
-      "themeOrdre": 1,
+      "id": "ja_hiragana_A1",
       "ordre": 1,
-      "titre": "Premiers pas en Japonais",
-      "nbItems": 1
+      "nbItems": 10
+    },
+    {
+      "theme": "Bases et salutations",
+      "fichier": "japonais/fiches/01-salutations-bases_A1.json",
+      "themeOrdre": 1,
+      "titre": "Salutations et politesse du quotidien",
+      "niveau": "A1",
+      "id": "ja_salutations_A1",
+      "ordre": 1,
+      "nbItems": 8
+    },
+    {
+      "theme": "Particules et phrases simples",
+      "fichier": "japonais/fiches/02-particules-present_A1.json",
+      "themeOrdre": 2,
+      "titre": "Les particules wa, o, no et la forme desu",
+      "niveau": "A1",
+      "id": "ja_particules_A1",
+      "ordre": 1,
+      "nbItems": 5
     }
-  ]
+  ],
+  "totalFiches": 3
 }
