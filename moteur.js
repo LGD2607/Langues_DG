@@ -1541,7 +1541,7 @@ function parlerTexte(txt, l2, slotForce){
     const u = new SpeechSynthesisUtterance(txt);
     const s = slotForce || slotVoix || 1;
     const nom = document.getElementById(`voix_${l2}_${s}`)?.value;
-    const v = voixCache.find(x => x.name === nom) || voixCache.find(x => x.lang && x.lang.toLowerCase().startsWith((l2 === "it" && CFG.codeVoix ? CFG.codeVoix : l2).toLowerCase().slice(0,2)) && /natural|online|google/i.test(x.name));
+    const codeLang = (l2 === "it" && CFG.codeVoix ? CFG.codeVoix : (l2 === "it" ? "it-IT" : "fr-FR")); const pref = codeLang.toLowerCase().slice(0,2); const vNom = voixCache.find(x => x.name === nom && x.lang && x.lang.toLowerCase().startsWith(pref)); const v = vNom || voixCache.find(x => x.lang && x.lang.toLowerCase().startsWith(pref) && /natural|online|google/i.test(x.name)) || voixCache.find(x => x.lang && x.lang.toLowerCase().startsWith(pref));
     if(v){ u.voice = v; u.lang = v.lang; } else u.lang = l2 === "it" ? CFG.codeVoix : "fr-FR";
     const vit = parseFloat(document.getElementById("vVitesse")?.value);
     u.rate = (!isNaN(vit) && vit > 0) ? vit : 1.0;
@@ -1549,7 +1549,7 @@ function parlerTexte(txt, l2, slotForce){
 }
 function parler(quoi){
     if(!courant) return;
-    if(quoi === "mot") parlerTexte(courant.mot || ((courant.langueDepart && courant.langueDepart !== "fr") ? courant.depart : courant.solution), "it");
+    if(quoi === "mot"){ const depNonFr = (courant.langueDepart && courant.langueDepart !== "fr") || /[^\u0000-\u024F\s.,!?\x27"-]/.test(courant.depart || ""); parlerTexte(courant.mot || (depNonFr ? courant.depart : courant.solution), "it"); }
     else if(quoi === "phrase") parlerTexte(courant.phrase, "it");
     else if(estVocabulaire(courant)) parlerTexte(courant.traduction, "fr");
 }
