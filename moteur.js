@@ -486,7 +486,7 @@ function filtrerParCecrl(){ peuplerSelectFiches(); changerFiche(); }
 
 function changerFiche(){
     const idSel = document.getElementById("selectFiche").value;
-    ficheActuelle = fiches.find(f => f.id === idSel) || fiches[0] || null;
+    ficheActuelle = fiches.find(f => f && f.id === idSel) || fiches[0] || null;
     if(!ficheActuelle) return;
 
     document.getElementById("ficheDescription").textContent = ficheActuelle.description || "";
@@ -2136,7 +2136,7 @@ function remplirDatesVoiture(){
 
 function remplirCatsVoiture(){
     const gram = document.getElementById("vSource").value === "gram";
-    const cats = gram ? ((fiches.find(f => f.id === document.getElementById("vFiche").value) || {}).categories || []) : obtenirOuCreerDictionnairePerso().categories;
+    const cats = gram ? ((fiches.find(f => f && f.id === document.getElementById("vFiche").value) || {}).categories || []) : obtenirOuCreerDictionnairePerso().categories;
     document.getElementById("vCat").innerHTML = '<option value="TOUTES">Toutes</option>' + cats.map(c => `<option value="${esc(c.valeur)}">${esc(c.label)}</option>`).join("");
     remplirSousCatsVoiture();
     remplirContextesVoiture();
@@ -2173,7 +2173,7 @@ function langueDepart(it){
     return /^\s*(traduis|écris|ecris)/i.test(it.cible || "") ? "fr" : "it";
 }
 function construireFileGrammaire(){
-    const fiche = fiches.find(f => f.id === document.getElementById("vFiche").value);
+    const fiche = fiches.find(f => f && f.id === document.getElementById("vFiche").value);
     if(!fiche) return [];
     const cat = document.getElementById("vCat").value, ordre = document.getElementById("vOrdre").value;
     let l = fiche.items.filter(i => i.exercice && i.depart && i.solution && (cat === "TOUTES" || i.cat === cat));
@@ -2319,7 +2319,7 @@ async function boucleVoiture(token){
 function lancerVoiture(){
     memoVoiture();
     voiture.source = document.getElementById("vSource").value;
-    voiture.fiche = fiches.find(f => f.id === document.getElementById("vFiche").value) || null;
+    voiture.fiche = fiches.find(f => f && f.id === document.getElementById("vFiche").value) || null;
     voiture.derniereCat = null;
     if(voiture.source === "gram" && !voiture.fiche){ document.getElementById("vEtat").textContent = "Aucune fiche de grammaire chargée."; return; }
     if(!voiture.file.length || voiture.idx >= voiture.file.length){ voiture.file = construireFileVoiture(); voiture.idx = 0; }
