@@ -918,7 +918,7 @@ function extraireObjetJsonDepuisTexte(texteBrut){
 const URL_BIONIC_LOCAL = "http://localhost:1234/v1/chat/completions";
 const MODELE_BIONIC_LOCAL = "qwen/qwen3.5-9b";
 
-async function verifierBionicLocalActif(){
+async function verifierBionicLocalActif(){ return false;
     try {
         const r = await fetch("http://localhost:1234/v1/models", {
             signal: AbortSignal.timeout(3000)
@@ -1031,7 +1031,7 @@ async function testerConnexionApi(){
     const modele = modeleActuelSaisi();
     const statut = document.getElementById("statutAutoFill");
 
-    if(!token){ statut.style.color = "#b00000"; statut.textContent = "Renseigne d'abord une clé API."; return; }
+    if(!token){ statut.style.color = "#b00000"; statut.textContent = "Renseigne d'abord ta clé API Gemini sur la page d'accueil (⚙ Mes clés)."; return; }
     sauvegarderConfigApi();
     statut.style.color = "#003366";
     statut.textContent = `Test de connexion avec « ${modele} »...`;
@@ -1052,7 +1052,7 @@ async function testerSequenceFree(){
     const delaiMs = Number(document.getElementById("apiDelaiFallback")?.value || "1000");
     const statut = document.getElementById("statutAutoFill");
 
-    if(!token){ statut.style.color = "#b00000"; statut.textContent = "Renseigne d'abord une clé API."; return; }
+    if(!token){ statut.style.color = "#b00000"; statut.textContent = "Renseigne d'abord ta clé API Gemini sur la page d'accueil (⚙ Mes clés)."; return; }
     sauvegarderConfigApi();
     const sequence = obtenirListeModelesFree();
 
@@ -1149,7 +1149,7 @@ async function preremplirFicheAuto(){
 
     const candidats = await construireCandidatsSelonMode(modelePrincipal);
     if(!token && !candidats.includes(MODELE_BIONIC_LOCAL)){
-        if(statut){ statut.style.color = "#b00000"; statut.textContent = "Renseigne une clé API (ou lance Bionic en local)."; }
+        if(statut){ statut.style.color = "#b00000"; statut.textContent = "Renseigne d'abord ta clé API Gemini sur la page d'accueil (⚙ Mes clés)."; }
         return;
     }
 
@@ -1450,7 +1450,7 @@ async function completerEnAttente(){
     const apiUrl = document.getElementById("apiUrlInput").value.trim();
     const candidats = await construireCandidatsSelonMode(modeleActuelSaisi());
     if(!token && !candidats.includes(MODELE_BIONIC_LOCAL)){
-        statutRapide("Renseigne d'abord une clé API (ou lance Bionic en local).", "#b00000");
+        statutRapide("Renseigne d'abord ta clé API Gemini sur la page d'accueil (⚙ Mes clés).", "#b00000");
         return;
     }
     const delaiMs = Number(document.getElementById("apiDelaiFallback")?.value || "1000");
@@ -1894,7 +1894,7 @@ async function regenererFicheIa(it, btn){
     const apiUrl = document.getElementById("apiUrlInput").value.trim();
     const candidats = await construireCandidatsSelonMode(modeleActuelSaisi());
     if(!token && !candidats.includes(MODELE_BIONIC_LOCAL)){
-        statutRapide("Renseigne d'abord une clé API (ou lance Bionic en local).", "#b00000");
+        statutRapide("Renseigne d'abord ta clé API Gemini sur la page d'accueil (⚙ Mes clés).", "#b00000");
         return;
     }
     const dico = obtenirOuCreerDictionnairePerso();
@@ -2853,7 +2853,7 @@ async function completerMotsSansPhrase(){
     const apiUrl = document.getElementById("apiUrlInput").value.trim();
     const candidats = await construireCandidatsSelonMode(modeleActuelSaisi());
     if(!token && !candidats.includes(MODELE_BIONIC_LOCAL)){
-        statutRapide("Renseigne d'abord une clé API (ou lance Bionic en local).", "#b00000");
+        statutRapide("Renseigne d'abord ta clé API Gemini sur la page d'accueil (⚙ Mes clés).", "#b00000");
         return;
     }
     const delaiMs = Number(document.getElementById("apiDelaiFallback")?.value || "1000");
