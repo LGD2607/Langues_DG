@@ -3165,7 +3165,7 @@ window.expliquerErreurGemini = async function(){
             signal: AbortSignal.timeout(25000),
             body: JSON.stringify({
                 contents: [{ parts: [{ text: prompt }] }],
-                generationConfig: { temperature: 0.2, maxOutputTokens: 200 }
+                generationConfig: { temperature: 0.2, maxOutputTokens: 800, thinkingConfig: { thinkingBudget: 0 } }
             })
         });
         if(!resp.ok) throw new Error("HTTP " + resp.status);
