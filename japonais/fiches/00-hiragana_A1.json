@@ -6,19 +6,19 @@
   "themeOrdre": 0.1,
   "ordre": 1,
   "titre": "Hiragana essentiels (voyelles et lignes K / S)",
-  "description": "Apprendre à lire les premiers hiragana indispensables pour débuter en japonais.",
+  "description": "Apprendre à lire les premiers hiragana avec un mot d'exemple concret et sa traduction.",
   "consigne": "Écris la lecture en rōmaji.",
   "placeholder": "Ex: a, ka, shi...",
   "items": [
-    { "cat": "voyelles", "cible": "Lecture :", "depart": "あ", "solution": "a", "variantes": ["A"], "langueDepart": "ja", "note": "Voyelle a (comme dans 'chat')." },
-    { "cat": "voyelles", "cible": "Lecture :", "depart": "い", "solution": "i", "variantes": ["I"], "langueDepart": "ja", "note": "Voyelle i (comme dans 'lit')." },
-    { "cat": "voyelles", "cible": "Lecture :", "depart": "う", "solution": "u", "variantes": ["U", "ou"], "langueDepart": "ja", "note": "Entre 'u' et 'ou', lèvres peu arrondies." },
-    { "cat": "voyelles", "cible": "Lecture :", "depart": "え", "solution": "e", "variantes": ["E", "é"], "langueDepart": "ja", "note": "Proche de 'é' / 'è'." },
-    { "cat": "voyelles", "cible": "Lecture :", "depart": "お", "solution": "o", "variantes": ["O"], "langueDepart": "ja", "note": "Voyelle o ouverte." },
-    { "cat": "ligne_k",  "cible": "Lecture :", "depart": "か", "solution": "ka", "variantes": [], "langueDepart": "ja", "note": "k + a" },
-    { "cat": "ligne_k",  "cible": "Lecture :", "depart": "き", "solution": "ki", "variantes": [], "langueDepart": "ja", "note": "k + i" },
-    { "cat": "ligne_k",  "cible": "Lecture :", "depart": "く", "solution": "ku", "variantes": ["kou"], "langueDepart": "ja", "note": "k + u" },
-    { "cat": "ligne_s",  "cible": "Lecture :", "depart": "さ", "solution": "sa", "variantes": [], "langueDepart": "ja", "note": "s + a" },
-    { "cat": "ligne_s",  "cible": "Lecture :", "depart": "し", "solution": "shi", "variantes": ["si"], "langueDepart": "ja", "note": "Se prononce 'chi' (shi)." }
+    { "cat": "voyelles", "cible": "Lecture :", "depart": "あ", "solution": "a", "variantes": ["A"], "langueDepart": "ja", "note": "Voyelle a (comme dans 'chat'). Ex : あさ (asa) = le matin." },
+    { "cat": "voyelles", "cible": "Lecture :", "depart": "い", "solution": "i", "variantes": ["I"], "langueDepart": "ja", "note": "Voyelle i (comme dans 'lit'). Ex : いぬ (inu) = le chien." },
+    { "cat": "voyelles", "cible": "Lecture :", "depart": "う", "solution": "u", "variantes": ["U", "ou"], "langueDepart": "ja", "note": "Entre 'u' et 'ou', lèvres peu arrondies. Ex : うみ (umi) = la mer." },
+    { "cat": "voyelles", "cible": "Lecture :", "depart": "え", "solution": "e", "variantes": ["E", "é"], "langueDepart": "ja", "note": "Proche de 'é' / 'è'. Ex : えき (eki) = la gare." },
+    { "cat": "voyelles", "cible": "Lecture :", "depart": "お", "solution": "o", "variantes": ["O"], "langueDepart": "ja", "note": "Voyelle o ouverte. Ex : おちゃ (ocha) = le thé." },
+    { "cat": "ligne_k",  "cible": "Lecture :", "depart": "か", "solution": "ka", "variantes": [], "langueDepart": "ja", "note": "k + a. Ex : かさ (kasa) = le parapluie." },
+    { "cat": "ligne_k",  "cible": "Lecture :", "depart": "き", "solution": "ki", "variantes": [], "langueDepart": "ja", "note": "k + i. Ex : き (ki) = l'arbre." },
+    { "cat": "ligne_k",  "cible": "Lecture :", "depart": "く", "solution": "ku", "variantes": ["kou"], "langueDepart": "ja", "note": "k + u. Ex : くつ (kutsu) = les chaussures." },
+    { "cat": "ligne_s",  "cible": "Lecture :", "depart": "さ", "solution": "sa", "variantes": [], "langueDepart": "ja", "note": "s + a. Ex : さかな (sakana) = le poisson." },
+    { "cat": "ligne_s",  "cible": "Lecture :", "depart": "し", "solution": "shi", "variantes": ["si"], "langueDepart": "ja", "note": "Se prononce 'chi' (shi). Ex : しろ (shiro) = blanc / château." }
   ]
 }
