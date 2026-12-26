@@ -1434,7 +1434,7 @@ function ajoutRapide(){
         id: "voc_" + Date.now(), cat: dico.categories[0].valeur, sousCat: "",
         mot: txt, traduction: "", depart: "", solution: "", phrase: "", traductionPhrase: "",
         accords: "", irreguliersConjugaison: "", note: "", variantesFr: [], variantesIt: [],
-        dateAjout: new Date().toISOString().slice(0, 10).slice(0, 10), contexte: obtenirContexteActif(), aCompleter: true, maj: Date.now()
+        dateAjout: new Date().toISOString().slice(0, 10).slice(0, 10).slice(0, 10), contexte: obtenirContexteActif(), aCompleter: true, maj: Date.now()
     });
     inp.value = "";
     sauverLocal();
@@ -2146,7 +2146,7 @@ function remplirDatesVoiture(){
         if(ctx !== "TOUS" && (x.contexte || "").trim() !== ctx) return;
         if(cat !== "TOUTES" && x.cat !== cat) return;
         if(cat !== "TOUTES" && sousCat !== "TOUTES" && x.sousCat !== sousCat) return;
-        const d = (x.dateAjout || "").trim();
+        const d = (x.dateAjout || "").trim().slice(0, 10);
         if(d) comptes.set(d, (comptes.get(d) || 0) + 1);
     });
     const dates = Array.from(comptes.keys()).sort((a, b) => b.localeCompare(a));
@@ -2254,7 +2254,7 @@ function construireFileVoiture(){
         return d === dateFiltre;
     };
     const ordre = document.getElementById("vOrdre").value;
-    const l = dico.items.filter(i => !i.aCompleter && i.mot && i.traduction && (cat === "TOUTES" || i.cat === cat) && (cat === "TOUTES" || sousCat === "TOUTES" || i.sousCat === sousCat) && (ctx === "TOUS" || (i.contexte || "").trim() === ctx) && okDate((i.dateAjout || "").trim()));
+    const l = dico.items.filter(i => !i.aCompleter && i.mot && i.traduction && (cat === "TOUTES" || i.cat === cat) && (cat === "TOUTES" || sousCat === "TOUTES" || i.sousCat === sousCat) && (ctx === "TOUS" || (i.contexte || "").trim() === ctx) && okDate((i.dateAjout || "").trim().slice(0, 10)));
     if(ordre === "alea"){
         for(let k = l.length - 1; k > 0; k--){ const j = Math.floor(Math.random() * (k + 1)); [l[k], l[j]] = [l[j], l[k]]; }
     } else if(ordre === "recent"){
@@ -3415,7 +3415,7 @@ Réponds UNIQUEMENT par un tableau JSON valide, sans texte autour ni balises mar
                 phrase: String(item.exemple || "").trim(), traductionPhrase: String(item.exempleTrad || "").trim(),
                 note: String(item.note || "").trim(),
                 niveau: niveau,
-                dateAjout: new Date().toISOString().slice(0, 10)
+                dateAjout: new Date().toISOString().slice(0, 10).slice(0, 10)
             });
             ajoutes++;
         });
