@@ -52,14 +52,14 @@ function sauverPrefs(ids) {
 }
 
 function afficher() {
-  const filtre = actives ? catalogue.filter(l => actives.includes(l.id)) : catalogue;
+  const filtre = actives ? catalogue.filter(l => actives.includes(l.id)) : [];
   listeEl.innerHTML = filtre.length
     ? filtre.map(l => `<a class="carte" style="--c:${l.couleur}" href="${l.dossier}"><b>${l.drapeau} ${l.nom}</b><span>${l.desc}</span></a>`).join("")
     : `<p style="text-align:center;color:#6b7b8c">Aucune langue sélectionnée. Cliquez sur « Gérer mes langues ».</p>`;
 
   panneauEl.innerHTML = `<strong style="display:block;margin-bottom:8px">Langues affichées sur cet appareil :</strong>` +
     catalogue.map(l => {
-      const coche = !actives || actives.includes(l.id);
+      const coche = Array.isArray(actives) && actives.includes(l.id);
       return `<label><input type="checkbox" value="${l.id}" ${coche ? "checked" : ""}> ${l.drapeau} ${l.nom}</label>`;
     }).join("");
 
@@ -77,6 +77,7 @@ btnGerer.addEventListener("click", () => {
 });
 
 actives = chargerPrefs();
+if (!actives || actives.length === 0) { panneauEl.style.display = "block"; }
 fetch("langues.json")
   .then(r => r.json())
   .then(data => { catalogue = data; afficher(); })
@@ -85,6 +86,39 @@ fetch("langues.json")
 <p style="max-width:680px;margin:12px auto 0;padding:0 16px;text-align:center;font-size:13px;color:#57606a;">
   Une langue manque ? <a href="https://github.com/LGD2607/Langues_DG/issues/new?title=Demande+d%27ajout+de+langue&body=Bonjour%2C+j%27aimerais+que+la+langue+suivante+soit+ajout%C3%A9e+%C3%A0+l%27application+%3A%0A%0A-%20Langue+%3A%20%0A-%20Niveau+souhait%C3%A9+%3A%20" target="_blank" rel="noopener noreferrer" style="color:#0969da;text-decoration:none;font-weight:500;">↗ Demander l'ajout d'une langue sur GitHub</a>
 </p>
+<div style="max-width:680px;margin:16px auto 0;padding:0 16px;">
+  <button type="button" id="btnToggleGuide" style="width:100%;padding:10px 14px;border:1px solid #d0d7de;border-radius:8px;background:#fff;color:#0969da;font-size:14px;font-weight:600;cursor:pointer;text-align:left;">
+    📘 Comment bien débuter avec l'atelier de langues
+  </button>
+  <div id="panneauGuide" style="display:none;margin-top:8px;padding:16px;border:1px solid #d0d7de;border-radius:8px;background:#f6f8fa;color:#24292f;font-size:13px;line-height:1.5;">
+    <h3 style="margin:0 0 8px;font-size:15px;">1. Configurer vos clés (optionnel mais recommandé)</h3>
+    <p style="margin:0 0 8px;">Cliquez sur <strong>⚙ Mes clés (API Gemini &amp; GitHub Gist)</strong> juste ci-dessous :</p>
+    <ul style="margin:0 0 12px;padding-left:20px;">
+      <li><strong>Clé API Gemini</strong> : indispensable uniquement pour <em>générer de nouveaux exercices</em> et afficher les explications courtes (<em>« 💡 Pourquoi ? »</em>) en cas d'erreur. Créez-la gratuitement via le lien <em>↗ Créer une clé Gemini</em>.</li>
+      <li><strong>Token GitHub Gist</strong> : permet de sauvegarder et synchroniser vos progrès entre plusieurs appareils. Utilisez le lien <em>↗ Créer un token Gist</em> (la case <code>gist</code> est déjà cochée).</li>
+    </ul>
+    <p style="margin:0 0 12px;font-size:12px;color:#57606a;">🔒 Vos clés restent stockées <strong>uniquement dans ce navigateur</strong> (localStorage) et sont automatiquement partagées entre toutes vos langues.</p>
+
+    <h3 style="margin:0 0 8px;font-size:15px;">2. Comment fonctionne la progression pédagogique ?</h3>
+    <ul style="margin:0;padding-left:20px;">
+      <li><strong>Répétition espacée (SRS)</strong> : chaque réponse est enregistrée. Une erreur revient très vite (10 min), tandis qu'une bonne réponse espace progressivement les révisions (1 j → 3 j → 7 j → 15 j → 30 j).</li>
+      <li><strong>Bandeau « Révisions dues »</strong> : en haut du quiz, un compteur vous indique combien d'exercices sont prêts à être révisés.</li>
+      <li><strong>Montée de niveau automatique</strong> : dès que vous dépassez <strong>90 % de réussite</strong> (sur au moins 10 essais) dans une catégorie, l'application vous propose de <em>générer des exercices plus difficiles</em> avec Gemini.</li>
+      <li><strong>Explications ciblées</strong> : après une erreur, cliquez sur <em>« 💡 Pourquoi ? (Gemini) »</em> pour obtenir une explication claire en 2 phrases.</li>
+    </ul>
+  </div>
+</div>
+
+<script>
+(function(){
+  const btn = document.getElementById("btnToggleGuide");
+  const pan = document.getElementById("panneauGuide");
+  if(!btn || !pan) return;
+  btn.addEventListener("click", () => {
+    pan.style.display = pan.style.display === "block" ? "none" : "block";
+  });
+})();
+</script>
 <div style="max-width:680px;margin:24px auto;padding:0 16px;">
   <button type="button" id="btnToggleCles" style="width:100%;padding:10px 14px;border:1px solid #d0d7de;border-radius:8px;background:#f6f8fa;color:#24292f;font-size:14px;font-weight:600;cursor:pointer;text-align:left;">
     ⚙ Mes clés (API Gemini &amp; GitHub Gist)

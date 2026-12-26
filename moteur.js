@@ -623,6 +623,7 @@ function verifier(){
 
     total++;
     if(ok) bonnes++;
+    if(typeof enregistrerResultatSrs === "function") enregistrerResultatSrs(courant, ok);
     document.getElementById("bonnes").textContent = String(bonnes);
     document.getElementById("total").textContent = String(total);
 
@@ -637,7 +638,7 @@ function verifier(){
 
     msg.innerHTML = ok
         ? `<b>Correct !</b> (${esc(attendues[0])})${alerteAccent}${extra ? "<br>" + extra : ""}`
-        : `<b>Attendu :</b> ${esc(attendues.join(" / "))}${extra ? "<br>" + extra : ""}`;
+        : (() => { window._derniereErreurQuiz = { question: courant.dep || courant.fr || courant.phrase || courant.mot || "", saisie: brute, attendu: attendues[0] || "" }; return `<b>Attendu :</b> ${esc(attendues.join(" / "))}${extra ? "<br>" + extra : ""}<div style="margin-top:6px;"><button type="button" class="btn-mini" onclick="expliquerErreurGemini()">💡 Pourquoi ? (Gemini)</button><div id="explicationErreurGemini" style="margin-top:4px;font-size:12px;"></div></div>`; })();
     if(document.getElementById("audioAuto")?.checked) parler("mot");
 }
 
@@ -3053,3 +3054,102 @@ if(document.readyState === "loading"){
 } else {
     ajusterVisibiliteBoutonBionic();
 }
+
+// --- Étape 2 : Bandeau pédagogique (révisions dues & détection de maîtrise) ---
+window.majBandeauPedagogique = function(){
+    if(typeof lireSrs !== "function") return;
+    const zoneQuiz = document.getElementById("message")?.parentElement;
+    if(!zoneQuiz) return;
+
+    let bandeau = document.getElementById("bandeauPedagogique");
+    if(!bandeau){
+        bandeau = document.createElement("div");
+        bandeau.id = "bandeauPedagogique";
+        bandeau.style.cssText = "margin:10px 0;padding:10px 12px;border-radius:8px;font-size:13px;border:1px solid #d0d7de;background:#f6f8fa;color:#24292f;display:none;";
+        zoneQuiz.insertBefore(bandeau, zoneQuiz.firstChild);
+    }
+
+    const data = lireSrs();
+    const maintenant = Date.now();
+    const items = Object.values(data.items || {});
+    const nbDus = items.filter(it => it.prochaineRev && it.prochaineRev <= maintenant).length;
+
+    const cats = data.cats || {};
+    let catMaitrisee = null;
+    for(const [nom, st] of Object.entries(cats)){
+        const totalCat = (st.r || 0) + (st.e || 0);
+        if(totalCat >= 10){
+            const taux = Math.round((st.r / totalCat) * 100);
+            if(taux >= 90){
+                catMaitrisee = { nom, taux, totalCat };
+                break;
+            }
+        }
+    }
+
+    const morceaux = [];
+    if(nbDus > 0){
+        morceaux.push(`<span>🔄 <b>${nbDus}</b> révision${nbDus > 1 ? "s" : ""} due${nbDus > 1 ? "s" : ""} aujourd'hui</span>`);
+    }
+    if(catMaitrisee){
+        morceaux.push(
+            `<div style="margin-top:6px;padding:6px 8px;border-radius:6px;background:#dafbe1;color:#116329;display:flex;gap:8px;flex-wrap:wrap;align-items:center;">` +
+            `<span>🎉 Tu maîtrises <b>${catMaitrisee.nom}</b> (${catMaitrisee.taux} % sur ${catMaitrisee.totalCat} essais).</span>` +
+            `<button type="button" class="btn-mini" onclick="if(typeof genererExercicesBionic==='function')genererExercicesBionic();">✨ Générer des exercices plus durs (Gemini)</button>` +
+            `</div>`
+        );
+    }
+
+    if(morceaux.length){
+        bandeau.innerHTML = morceaux.join("");
+        bandeau.style.display = "block";
+    } else {
+        bandeau.style.display = "none";
+    }
+};
+
+if(document.readyState === "loading"){
+    document.addEventListener("DOMContentLoaded", () => window.majBandeauPedagogique());
+} else {
+    window.majBandeauPedagogique();
+}
+
+// --- Étape 3 : Explication courte des erreurs via Gemini ---
+window.expliquerErreurGemini = async function(){
+    const zone = document.getElementById("explicationErreurGemini");
+    if(!zone) return;
+    const cleGemini = (document.getElementById("geminiApiKey")?.value || localStorage.getItem("gemini_api_key") || localStorage.getItem("atelier_api_key") || "").trim();
+    if(!cleGemini){
+        zone.style.color = "#b00000";
+        zone.textContent = "Renseigne d'abord ta clé API Gemini sur la page d'accueil (⚙ Mes clés).";
+        return;
+    }
+    const ctx = window._derniereErreurQuiz;
+    if(!ctx) return;
+
+    zone.style.color = "#555";
+    zone.textContent = "Explication en cours…";
+
+    const modeleGemini = (typeof MODELE_GEMINI !== "undefined" ? MODELE_GEMINI : "gemini-2.5-flash-lite");
+    const prompt = `Tu es un professeur de ${typeof CFG !== "undefined" && CFG.nomLangue ? CFG.nomLangue : "langues"}. Explique en français, en 2 phrases maximum, pourquoi la réponse de l'élève est fausse et quelle est la règle à retenir.\nQuestion : ${ctx.question}\nRéponse de l'élève : ${ctx.saisie}\nBonne réponse : ${ctx.attendu}`;
+
+    try {
+        const resp = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${modeleGemini}:generateContent?key=${encodeURIComponent(cleGemini)}`, {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            signal: AbortSignal.timeout(25000),
+            body: JSON.stringify({
+                contents: [{ parts: [{ text: prompt }] }],
+                generationConfig: { temperature: 0.2, maxOutputTokens: 200 }
+            })
+        });
+        if(!resp.ok) throw new Error("HTTP " + resp.status);
+        const data = await resp.json();
+        const texte = (data?.candidates?.[0]?.content?.parts?.[0]?.text || "").trim();
+        zone.style.color = "#1f2328";
+        zone.textContent = texte || "Aucune explication reçue.";
+    } catch (err) {
+        zone.style.color = "#b00000";
+        zone.textContent = "Erreur Gemini : " + (err?.message || err);
+    }
+};
