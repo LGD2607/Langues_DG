@@ -378,7 +378,7 @@ const baseRaw = estLocal ? ".." : `https://raw.githubusercontent.com/${GITHUB_OW
             }
         } catch(_){}
 
-        if(nbFiches > 0) sauverCacheFiches();
+        fiches = fiches.filter(Boolean); if(nbFiches > 0) sauverCacheFiches();
         peuplerSelectFiches();
         changerFiche();
 
@@ -431,7 +431,7 @@ function enregistrerSauvegarde(){
 // NAVIGATION, FILTRES & EXERCICE
 // ============================================================================
 
-function peuplerSelectFiches(){
+function peuplerSelectFiches(){ fiches = (fiches || []).filter(Boolean);
     const cecrl = document.getElementById("filtreCecrl").value;
     const sel = document.getElementById("selectFiche");
     const ancienId = sel.value;
@@ -484,7 +484,7 @@ document.getElementById("selectFiche").addEventListener("change", e => {
 
 function filtrerParCecrl(){ peuplerSelectFiches(); changerFiche(); }
 
-function changerFiche(){
+function changerFiche(){ fiches = (fiches || []).filter(Boolean);
     const idSel = document.getElementById("selectFiche").value;
     ficheActuelle = fiches.find(f => f && f.id === idSel) || fiches[0] || null;
     if(!ficheActuelle) return;
