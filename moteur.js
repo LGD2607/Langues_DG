@@ -657,7 +657,7 @@ function verifier(){
     const extra = [
         courant.phrase ? `Exemple : <i>${courant.phrase}</i>` : "",
         courant.accords ? `Accords : ${courant.accords}` : "",
-        (courant.dateAjout || courant.contexte) ? `Contexte : ${[courant.dateAjout, courant.contexte].filter(Boolean).join(" · ")}` : "",
+        (courant.dateAjout || courant.contexte) ? `Contexte : ${[(courant.dateAjout || "").slice(0, 10), courant.contexte].filter(Boolean).join(" · ")}` : "",
         courant.note ? `Note : ${courant.note}` : ""
     ].filter(Boolean).join("<br>");
 
@@ -1759,7 +1759,7 @@ function ouvrirDoublons(){
         }
         const meilleur = g.items.reduce((a, b) => riche(b) > riche(a) ? b : a);
         return `<div class="carte-dico cd-attente" data-g="${n}"><div class="cd-meta"><b>${g.type === "doublon" ? "Doublon probable" : "Faute de frappe possible"}</b> · choisissez le mot à garder</div>` +
-            g.items.map(i => `<label style="display:block;margin:4px 0;"><input type="radio" name="g${n}" value="${esc(i.id)}"${i === meilleur ? " checked" : ""}> <b>${esc(i.mot)}</b> — ${esc(i.traduction || "(à compléter)")} <span class="cd-meta">${esc(i.dateAjout || "")}</span></label>`).join("") +
+            g.items.map(i => `<label style="display:block;margin:4px 0;"><input type="radio" name="g${n}" value="${esc(i.id)}"${i === meilleur ? " checked" : ""}> <b>${esc(i.mot)}</b> — ${esc(i.traduction || "(à compléter)")} <span class="cd-meta">${esc((i.dateAjout || "").slice(0, 10))}</span></label>`).join("") +
             `<button type="button" data-g-action="fusion">Garder la sélection, supprimer les autres</button> <button type="button" data-g-action="ignorer">Pas des doublons</button></div>`;
     }).join("") : '<div style="padding:12px;color:#0b6e29;">Aucun doublon détecté ✓</div>';
     pan.style.display = "block";
@@ -1884,15 +1884,15 @@ function rendreDico(){
 <input data-f="phrase" value="${esc(i.phrase)}" placeholder="Phrase d'exemple">
 <input data-f="traductionPhrase" value="${esc(i.traductionPhrase)}" placeholder="Traduction de la phrase">
 <input data-f="irreguliersConjugaison" value="${esc(i.irreguliersConjugaison || "")}" placeholder="Irréguliers / Conjugaison / Auxiliaire">
-<input type="date" data-f="dateAjout" value="${esc(i.dateAjout || "")}" title="Date d'ajout">
+<input type="date" data-f="dateAjout" value="${esc((i.dateAjout || "").slice(0, 10))}" title="Date d'ajout">
 <select data-f="contexte">${optionsContextesHtml(i.contexte, dico)}</select>
 <input data-f="note" value="${esc(i.note)}" placeholder="Note">
 <button type="button" data-action="save">✔ Enregistrer</button> <button type="button" data-action="cancel">Annuler</button></div>`;
         const actions = `<span class="cd-actions"><button type="button" data-action="regen" title="Régénérer par IA">✨</button> <button type="button" data-action="edit" title="Modifier">✏️</button> <button type="button" data-action="del" title="Supprimer">🗑</button></span>`;
-        if(enAttente) return `<div class="carte-dico cd-attente" data-id="${esc(i.id)}"><div class="cd-it">${esc(i.mot)} ${actions}</div><div class="cd-meta">À compléter · noté le ${esc(i.dateAjout || "?")}${i.contexte ? " · 📍 " + esc(i.contexte) : ""}</div></div>`;
+        if(enAttente) return `<div class="carte-dico cd-attente" data-id="${esc(i.id)}"><div class="cd-it">${esc(i.mot)} ${actions}</div><div class="cd-meta">À compléter · noté le ${esc((i.dateAjout || "").slice(0, 10) || "?")}${i.contexte ? " · 📍 " + esc(i.contexte) : ""}</div></div>`;
         return `<div class="carte-dico" data-id="${esc(i.id)}"><div class="cd-it">${esc(i.mot)} <button type="button" data-parler="mot">🔊</button> ${actions}</div>
 <div class="cd-fr">${esc(i.traduction)}</div>
-<div class="cd-meta"><select data-cat="1">${optsCat(i.cat)}</select> <select data-souscat="1">${optsSousCat(i.cat, i.sousCat)}</select> <select data-sousouscat="1" title="Sous-secteur">${optsSousSousCat(i.cat, i.sousCat, i.sousSousCat)}</select>${i.dateAjout ? " · " + esc(i.dateAjout) : ""} <select data-contexte="1" title="Contexte d'apprentissage">${optionsContextesHtml(i.contexte, dico)}</select>${i.accords ? " · " + esc(i.accords) : ""}</div>
+<div class="cd-meta"><select data-cat="1">${optsCat(i.cat)}</select> <select data-souscat="1">${optsSousCat(i.cat, i.sousCat)}</select> <select data-sousouscat="1" title="Sous-secteur">${optsSousSousCat(i.cat, i.sousCat, i.sousSousCat)}</select>${i.dateAjout ? " · " + esc((i.dateAjout || "").slice(0, 10)) : ""} <select data-contexte="1" title="Contexte d'apprentissage">${optionsContextesHtml(i.contexte, dico)}</select>${i.accords ? " · " + esc(i.accords) : ""}</div>
 ${i.phrase ? `<div class="cd-phrase">${esc(i.phrase)} <button type="button" data-parler="phrase">🔊</button>${i.traductionPhrase ? `<br><span style="font-style:normal;color:#555;">${esc(i.traductionPhrase)}</span>` : ""}</div>` : ""}
 ${i.irreguliersConjugaison ? `<div class="cd-note">Irrégulier : ${esc(i.irreguliersConjugaison)}</div>` : ""}${i.note ? `<div class="cd-note">${esc(i.note)}</div>` : ""}</div>`;
     };
@@ -2296,7 +2296,7 @@ function afficherVoiture(it, etat, phase){
         document.getElementById("vSub").textContent = "";
     } else if(phase === "it"){
         document.getElementById("vMain").textContent = it.mot;
-        const repere = [it.dateAjout, it.contexte ? "📍 " + it.contexte : ""].filter(Boolean).join(" · ");
+        const repere = [(it.dateAjout || "").slice(0, 10), it.contexte ? "📍 " + it.contexte : ""].filter(Boolean).join(" · ");
         document.getElementById("vSub").textContent = repere ? `${it.traduction} (${repere})` : it.traduction;
     } else if(phase === "phrase_fr"){
         document.getElementById("vMain").textContent = it.mot;
@@ -2941,7 +2941,7 @@ function basculerApercuTraduction(){
         html += `<div style="font-size:13px; color:#333; margin-top:4px;"><b>Exemple :</b> <i>${esc(courant.phrase)}</i>${courant.traductionPhrase ? " — " + esc(courant.traductionPhrase) : ""}</div>`;
     }
     if(courant.dateAjout || courant.contexte){
-        html += `<div style="font-size:13px; color:#555; margin-top:4px;"><b>Contexte :</b> ${esc([courant.dateAjout, courant.contexte].filter(Boolean).join(" · "))}</div>`;
+        html += `<div style="font-size:13px; color:#555; margin-top:4px;"><b>Contexte :</b> ${esc([(courant.dateAjout || "").slice(0, 10), courant.contexte].filter(Boolean).join(" · "))}</div>`;
     }
     if(courant.note){
         html += `<div style="font-size:13px; color:#555; margin-top:4px;"><b>Note :</b> ${esc(courant.note)}</div>`;
