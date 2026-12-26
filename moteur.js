@@ -3352,10 +3352,19 @@ Réponds UNIQUEMENT par un tableau JSON valide, sans texte autour ni balises mar
         });
         if(!resp.ok) throw new Error("HTTP " + resp.status);
         const data = await resp.json();
-        const texte = (data?.candidates?.[0]?.content?.parts?.[0]?.text || "").trim();
-        const matchJson = texte.match(/\[[\s\S]*\]/);
-        if(!matchJson) throw new Error("Réponse JSON introuvable.");
-        const nouveaux = JSON.parse(matchJson[0]).filter(Boolean);
+        const texte = (data?.candidates?.[0]?.content?.parts?.[0]?.text || "").replace(/```json|```/gi, "").trim();
+        let nouveaux = null;
+        try {
+            const parsed = JSON.parse(texte);
+            nouveaux = Array.isArray(parsed)
+                ? parsed
+                : (Array.isArray(parsed?.mots) ? parsed.mots : (Array.isArray(parsed?.items) ? parsed.items : Object.values(parsed).find(Array.isArray)));
+        } catch {
+            const mArr = texte.match(/\[[\s\S]*\]/);
+            if(mArr) nouveaux = JSON.parse(mArr[0]);
+        }
+        if(!Array.isArray(nouveaux)) throw new Error("Réponse JSON introuvable (aperçu : " + texte.slice(0, 150) + ")");
+        nouveaux = nouveaux.filter(Boolean);
 
         let ajoutes = 0;
         let doublons = 0;
