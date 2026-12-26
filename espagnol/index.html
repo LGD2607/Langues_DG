@@ -487,8 +487,10 @@ body:is(.vue-dico,.vue-voiture) :is(#coursBox,.nav-bar,.fiche-meta,#fiche-meta,.
 
                 <div style="display:flex; gap:6px; flex-wrap:wrap; align-items:center;">
                     <input type="text" id="apiTokenNom" placeholder="Libellé (ex: Gemini principal)" style="flex:1; min-width:150px;">
-                    <input type="password" id="apiTokenInput" placeholder="Clé API (sk-or-v1-...)" style="flex:2; min-width:200px;" onchange="sauvegarderConfigApi()">
+                    <input type="password" id="apiTokenInput" placeholder="Clé API Gemini (AIza...)" style="flex:2; min-width:200px;" onchange="sauvegarderConfigApi()">
                     <button type="button" class="btn-mini" onclick="enregistrerNouveauToken()">+ Mémoriser token</button>
+                    <a href="https://aistudio.google.com/app/apikey" target="_blank" rel="noopener noreferrer" class="btn-mini" style="text-decoration:none; display:inline-flex; align-items:center;">↗ Créer une clé Gemini</a>
+                    <a href="https://github.com/settings/tokens/new?description=Langues_DG&scopes=gist" target="_blank" rel="noopener noreferrer" class="btn-mini" style="text-decoration:none; display:inline-flex; align-items:center;">↗ Créer un token Gist</a>
                 </div>
 
                 <div style="display:flex; gap:6px; flex-wrap:wrap; align-items:center;">

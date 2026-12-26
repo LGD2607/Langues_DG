@@ -82,5 +82,87 @@ fetch("langues.json")
   .then(data => { catalogue = data; afficher(); })
   .catch(() => { listeEl.innerHTML = `<p style="text-align:center;color:#c60b1e">Impossible de charger langues.json</p>`; });
 </script>
+<div style="max-width:680px;margin:24px auto;padding:0 16px;">
+  <button type="button" id="btnToggleCles" style="width:100%;padding:10px 14px;border:1px solid #d0d7de;border-radius:8px;background:#f6f8fa;color:#24292f;font-size:14px;font-weight:600;cursor:pointer;text-align:left;">
+    ⚙ Mes clés (API Gemini &amp; GitHub Gist)
+  </button>
+  <div id="panneauCles" style="display:none;margin-top:8px;padding:16px;border:1px solid #d0d7de;border-radius:8px;background:#fff;box-shadow:0 1px 3px rgba(0,0,0,0.05);">
+    <p style="margin:0 0 12px;font-size:12px;color:#57606a;">
+      Ces clés restent stockées <strong>uniquement dans ce navigateur</strong> (localStorage) et sont partagées entre toutes vos langues.
+    </p>
+
+    <div style="margin-bottom:12px;">
+      <label style="display:block;font-size:13px;font-weight:600;margin-bottom:4px;">Clé API Gemini</label>
+      <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;">
+        <input type="password" id="accueilCleGemini" placeholder="AIza..." style="flex:1;min-width:200px;padding:7px 10px;border:1px solid #d0d7de;border-radius:6px;">
+        <a href="https://aistudio.google.com/app/apikey" target="_blank" rel="noopener noreferrer" style="padding:7px 10px;border:1px solid #d0d7de;border-radius:6px;background:#f6f8fa;color:#0969da;text-decoration:none;font-size:12px;font-weight:500;">↗ Créer une clé Gemini</a>
+      </div>
+    </div>
+
+    <div style="margin-bottom:12px;">
+      <label style="display:block;font-size:13px;font-weight:600;margin-bottom:4px;">Token GitHub Gist (synchronisation)</label>
+      <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;">
+        <input type="password" id="accueilTokenGist" placeholder="ghp_..." style="flex:1;min-width:200px;padding:7px 10px;border:1px solid #d0d7de;border-radius:6px;">
+        <a href="https://github.com/settings/tokens/new?description=Langues_DG&scopes=gist" target="_blank" rel="noopener noreferrer" style="padding:7px 10px;border:1px solid #d0d7de;border-radius:6px;background:#f6f8fa;color:#0969da;text-decoration:none;font-size:12px;font-weight:500;">↗ Créer un token Gist</a>
+      </div>
+    </div>
+
+    <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;">
+      <button type="button" id="btnSauverCles" style="padding:7px 14px;border:none;border-radius:6px;background:#1f883d;color:#fff;font-size:13px;font-weight:600;cursor:pointer;">Enregistrer</button>
+      <button type="button" id="btnEffacerCles" style="padding:7px 12px;border:1px solid #d0d7de;border-radius:6px;background:#fff;color:#cf222e;font-size:13px;cursor:pointer;">Effacer</button>
+      <span id="msgCles" style="font-size:12px;color:#1a7f37;"></span>
+    </div>
+  </div>
+</div>
+
+<script>
+(function(){
+  const btn = document.getElementById("btnToggleCles");
+  const pan = document.getElementById("panneauCles");
+  const inGem = document.getElementById("accueilCleGemini");
+  const inGist = document.getElementById("accueilTokenGist");
+  const msg = document.getElementById("msgCles");
+
+  if(!btn || !pan) return;
+
+  btn.addEventListener("click", () => {
+    pan.style.display = pan.style.display === "block" ? "none" : "block";
+    if(pan.style.display === "block"){
+      inGem.value = localStorage.getItem("gemini_api_key") || localStorage.getItem("atelier_api_key") || "";
+      inGist.value = localStorage.getItem("github_gist_token") || localStorage.getItem("gist_token") || "";
+    }
+  });
+
+  document.getElementById("btnSauverCles").addEventListener("click", () => {
+    const g = inGem.value.trim();
+    const t = inGist.value.trim();
+    if(g){
+      localStorage.setItem("gemini_api_key", g);
+      localStorage.setItem("atelier_api_key", g);
+    } else {
+      localStorage.removeItem("gemini_api_key");
+    }
+    if(t){
+      localStorage.setItem("github_gist_token", t);
+      localStorage.setItem("gist_token", t);
+    } else {
+      localStorage.removeItem("github_gist_token");
+    }
+    msg.style.color = "#1a7f37";
+    msg.textContent = "Clés enregistrées sur cet appareil.";
+  });
+
+  document.getElementById("btnEffacerCles").addEventListener("click", () => {
+    localStorage.removeItem("gemini_api_key");
+    localStorage.removeItem("atelier_api_key");
+    localStorage.removeItem("github_gist_token");
+    localStorage.removeItem("gist_token");
+    inGem.value = "";
+    inGist.value = "";
+    msg.style.color = "#57606a";
+    msg.textContent = "Clés effacées.";
+  });
+})();
+</script>
 </body>
 </html>
