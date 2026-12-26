@@ -246,6 +246,7 @@ function normaliserFicheJson(raw){
             variantesIt: Array.isArray(it.variantesIt) ? it.variantesIt : (Array.isArray(it.variantesCible) ? it.variantesCible : (Array.isArray(it.variantes) ? it.variantes : [])),
             phrase: it.phrase || it.exemple || (estEx ? sol : ""),
             traductionPhrase: it.traductionPhrase || "",
+            langueDepart: it.langueDepart || "",
             accords: it.accords || "",
             irreguliersConjugaison: it.irreguliersConjugaison || "",
             note: it.note || "",
