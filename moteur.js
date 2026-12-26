@@ -44,7 +44,7 @@ const LISTE_MODELES_FREE_PAR_DEFAUT = [
     "meta-llama/llama-3.3-70b-instruct:free",
     "google/gemma-4-26b-a4b-it:free",
     "qwen/qwen3-coder:free",
-    "gemini-2.5-flash-lite"
+    "gemini-2.5-flash"
 ];
 
 const SOCLE_ITALIEN = [
@@ -690,7 +690,7 @@ async function actualiserModelesFree(){
         if(!r.ok) throw new Error("HTTP " + r.status);
         const data = (await r.json()).data || [];
         const exclus = /lyria|whisper|tts|embed|speech|audio/i;
-        const libres = data.filter(m => Number(m.pricing?.prompt) === 0 && Number(m.pricing?.completion) === 0 && (m.context_length || 0) >= 8000 && m.id !== "gemini-2.5-flash-lite" && !REGEX_MODELE_NON_CHAT.test(m.id) && !REGEX_MODELE_NON_CHAT.test(m.id) && !exclus.test(m.id));
+        const libres = data.filter(m => Number(m.pricing?.prompt) === 0 && Number(m.pricing?.completion) === 0 && (m.context_length || 0) >= 8000 && m.id !== "gemini-2.5-flash" && !REGEX_MODELE_NON_CHAT.test(m.id) && !REGEX_MODELE_NON_CHAT.test(m.id) && !exclus.test(m.id));
         const ps = m => m.supported_parameters || [];
         const scoreFournisseur = id => {
             if(id.startsWith("google/gemma")) return 0;
@@ -706,7 +706,7 @@ async function actualiserModelesFree(){
             || (b.context_length || 0) - (a.context_length || 0));
         const liste = libres.slice(0, 12).map(m => m.id);
         if(!liste.length) throw new Error("aucun modèle gratuit trouvé");
-        liste.push("gemini-2.5-flash-lite");
+        liste.push("gemini-2.5-flash");
         try { localStorage.setItem(CLE_IDS_GRATUITS, JSON.stringify(liste)); } catch(e){}
         document.getElementById("apiListeFreeTextarea").value = liste.join("\n");
         sauvegarderConfigApi();
@@ -790,8 +790,8 @@ function changerTokenSelectionne(){
             const urlT = trouve.url || deduireUrlDepuisToken(trouve.token);
             document.getElementById("apiUrlInput").value = urlT;
             let modT = trouve.modele;
-            if(!modT || (urlT === URL_HUGGINGFACE && modT.includes(":free")) || (urlT === URL_HUGGINGFACE && modT === "gemini-2.5-flash-lite")){
-                modT = (urlT === URL_HUGGINGFACE) ? MODELE_HF_PAR_DEFAUT : "gemini-2.5-flash-lite";
+            if(!modT || (urlT === URL_HUGGINGFACE && modT.includes(":free")) || (urlT === URL_HUGGINGFACE && modT === "gemini-2.5-flash")){
+                modT = (urlT === URL_HUGGINGFACE) ? MODELE_HF_PAR_DEFAUT : "gemini-2.5-flash";
             }
             document.getElementById("apiModelInput").value = modT;
             synchroniserSelectAvecModele(modT);
@@ -839,7 +839,7 @@ function chargerConfigApi(){
 
         if(savedToken) document.getElementById("apiTokenInput").value = savedToken;
         if(savedUrl) document.getElementById("apiUrlInput").value = savedUrl.trim();
-        const modeleInitial = (savedModel && savedModel.trim()) ? savedModel.trim() : "gemini-2.5-flash-lite";
+        const modeleInitial = (savedModel && savedModel.trim()) ? savedModel.trim() : "gemini-2.5-flash";
         document.getElementById("apiModelInput").value = modeleInitial;
         synchroniserSelectAvecModele(modeleInitial);
         if(savedFallback !== null) document.getElementById("apiFallbackAuto").checked = (savedFallback === "true");
@@ -2569,7 +2569,7 @@ function lireModeApi(){ try { const m = localStorage.getItem(CLE_MODE_API) || lo
 function lireJson(cle, defaut){ try { return JSON.parse(localStorage.getItem(cle) || "") || defaut; } catch(e){ return defaut; } }
 function lireCoutApi(){ const c = lireJson(CLE_COUT_API, lireJson("atelier_it_cout_api", {})); return Object.assign({ total: 0, jetons: 0, appels: 0, raisonnement: 0, parModele: {} }, c); }
 function lirePlafondApi(){ const p = parseFloat(localStorage.getItem(CLE_PLAFOND_API) || localStorage.getItem("atelier_it_plafond_api")); return isFinite(p) && p > 0 ? p : 2; }
-function estModeleGratuit(m){ return /:free$/.test(m) || m === "gemini-2.5-flash-lite" || lireJson(CLE_IDS_GRATUITS, []).includes(m); }
+function estModeleGratuit(m){ return /:free$/.test(m) || m === "gemini-2.5-flash" || lireJson(CLE_IDS_GRATUITS, []).includes(m); }
 function fmtCout(x){ return Number(x || 0).toLocaleString("fr-FR", { minimumFractionDigits: 4, maximumFractionDigits: 4 }) + " $"; }
 function resumeUsage(){ return usageRun.appels ? ` · ${usageRun.appels} appel(s), ${usageRun.jetons.toLocaleString("fr-FR")} jetons, ${fmtCout(usageRun.cout)}` : ""; }
 function comptabiliser(modele, u){
@@ -2962,7 +2962,7 @@ async function genererExercicesBionic(){
         if(msg){ msg.style.color = "#b00000"; msg.textContent = "Renseigne d'abord ta clé API Gemini dans les paramètres."; }
         return;
     }
-    const modeleGemini = (typeof MODELE_GEMINI !== "undefined" ? MODELE_GEMINI : "gemini-2.5-flash-lite");
+    const modeleGemini = (typeof MODELE_GEMINI !== "undefined" ? MODELE_GEMINI : "gemini-2.5-flash");
     if(msg){ msg.style.color = "#555"; msg.textContent = "Génération des exercices avec Gemini en cours…"; }
 
     const nomCat = (f.categories || []).find(c => c.valeur === cat)?.label || cat;
@@ -3155,7 +3155,7 @@ window.expliquerErreurGemini = async function(){
     zone.style.color = "#555";
     zone.textContent = "Explication en cours…";
 
-    const modeleGemini = (typeof MODELE_GEMINI !== "undefined" ? MODELE_GEMINI : "gemini-2.5-flash-lite");
+    const modeleGemini = (typeof MODELE_GEMINI !== "undefined" ? MODELE_GEMINI : "gemini-2.5-flash");
     const prompt = `Tu es un professeur de ${typeof CFG !== "undefined" && CFG.nomLangue ? CFG.nomLangue : "langues"}. Explique en ${({fr:"français",it:"italien",en:"anglais",es:"espagnol",de:"allemand"})[localStorage.getItem("langue_ref")||"fr"]||"français"}, en 2 phrases maximum, pourquoi la réponse de l'élève est fausse et quelle est la règle à retenir.\nQuestion : ${ctx.question}\nRéponse de l'élève : ${ctx.saisie}\nBonne réponse : ${ctx.attendu}`;
 
     try {
