@@ -3379,39 +3379,43 @@ Réponds UNIQUEMENT par un tableau JSON valide, sans texte autour ni balises mar
     }
 };
 
+
 // --- BOUTONS GÉNÉRIQUES GEMINI (Grammaire & Vocabulaire par thème) ---
 (function initBoutonsGemini(){
     function inserer(){
-        if(document.getElementById("barreBoutonsGemini")) return;
-        const ancre = document.querySelector('button[onclick*="doublon" i], button[onclick*="Doublon"], button[onclick*="Anki" i]')
+        if(document.getElementById("barreBoutonsGemini")) return true;
+        const ancre = Array.from(document.querySelectorAll("button")).find(b => /doublons|anki/i.test(b.textContent || ""))
                    || document.getElementById("btnChargerFichesGithub")
                    || document.querySelector('button[onclick*="chargerFiches"]')
-                   || document.getElementById("msgGen")
-                   || document.getElementById("statutChargement")
-                   || document.body.firstElementChild;
-        if(!ancre || !ancre.parentNode) return;
+                   || document.getElementById("statutChargement");
+        if(!ancre || !ancre.parentNode) return false;
 
-        const bar = document.createElement("div");
+        const bar = document.createElement("span");
         bar.id = "barreBoutonsGemini";
-        bar.style.cssText = "display:flex; flex-wrap:wrap; gap:8px; margin:8px 0;";
+        bar.style.cssText = "display:inline-flex; flex-wrap:wrap; gap:6px; margin-left:6px; vertical-align:middle;";
 
         const btnGram = document.createElement("button");
         btnGram.type = "button";
-        btnGram.className = "btn-mini"; btnGram.textContent = "📘 Nouvelle fiche de grammaire (Gemini)";
+        btnGram.className = "btn-mini";
+        btnGram.textContent = "📘 Nouvelle fiche de grammaire (Gemini)";
         btnGram.onclick = () => window.creerFichePersoGemini && window.creerFichePersoGemini();
 
         const btnVocab = document.createElement("button");
         btnVocab.type = "button";
-        btnVocab.className = "btn-mini"; btnVocab.textContent = "📚 Ajouter vocabulaire par thème (Gemini)";
+        btnVocab.className = "btn-mini";
+        btnVocab.textContent = "📚 Ajouter vocabulaire par thème (Gemini)";
         btnVocab.onclick = () => window.ajouterVocabulaireThemeGemini && window.ajouterVocabulaireThemeGemini();
 
         bar.appendChild(btnGram);
         bar.appendChild(btnVocab);
         ancre.parentNode.insertBefore(bar, ancre.nextSibling);
+        return true;
     }
-    if(document.readyState === "loading") {
+
+    if(!inserer()){
         document.addEventListener("DOMContentLoaded", inserer);
-    } else {
-        inserer();
+        window.addEventListener("load", inserer);
+        setTimeout(inserer, 500);
+        setTimeout(inserer, 1500);
     }
 })();
