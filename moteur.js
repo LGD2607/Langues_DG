@@ -3235,15 +3235,23 @@ Réponds UNIQUEMENT par un tableau JSON valide, sans texte autour ni balises mar
     if(msg){ msg.style.color = "#555"; msg.textContent = "Création de la fiche avec Gemini en cours…"; }
 
     try {
-        const resp = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${modeleGemini}:generateContent?key=${encodeURIComponent(cleGemini)}`, {
-            method: "POST",
-            headers: { "Content-Type": "application/json" },
-            signal: AbortSignal.timeout(45000),
-            body: JSON.stringify({
-                contents: [{ parts: [{ text: promptIa }] }],
-                generationConfig: { temperature: 0.3, maxOutputTokens: 4096, responseMimeType: "application/json" }
-            })
+        const urlGem = `https://generativelanguage.googleapis.com/v1beta/models/${modeleGemini}:generateContent?key=${encodeURIComponent(cleGemini)}`;
+        const bodyGem = JSON.stringify({
+            contents: [{ parts: [{ text: promptIa }] }],
+            generationConfig: { temperature: 0.3, maxOutputTokens: 4096, responseMimeType: "application/json" }
         });
+        let resp;
+        for(let tentative = 1; tentative <= 3; tentative++){
+            resp = await fetch(urlGem, {
+                method: "POST",
+                headers: { "Content-Type": "application/json" },
+                signal: AbortSignal.timeout(45000),
+                body: bodyGem
+            });
+            if(resp.ok || (resp.status !== 503 && resp.status !== 429) || tentative === 3) break;
+            if(msg){ msg.textContent = `Gemini surchargé (HTTP ${resp.status}), nouvelle tentative ${tentative + 1}/3…`; }
+            await new Promise(r => setTimeout(r, 2000 * tentative));
+        }
         if(!resp.ok) throw new Error("HTTP " + resp.status);
         const data = await resp.json();
         const texte = (data?.candidates?.[0]?.content?.parts?.[0]?.text || "").trim();
@@ -3341,15 +3349,23 @@ Réponds UNIQUEMENT par un tableau JSON valide, sans texte autour ni balises mar
     if(msg){ msg.style.color = "#555"; msg.textContent = "Ajout du vocabulaire dans le dictionnaire avec Gemini…"; }
 
     try {
-        const resp = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${modeleGemini}:generateContent?key=${encodeURIComponent(cleGemini)}`, {
-            method: "POST",
-            headers: { "Content-Type": "application/json" },
-            signal: AbortSignal.timeout(45000),
-            body: JSON.stringify({
-                contents: [{ parts: [{ text: promptIa }] }],
-                generationConfig: { temperature: 0.3, maxOutputTokens: 4096, responseMimeType: "application/json" }
-            })
+        const urlGem = `https://generativelanguage.googleapis.com/v1beta/models/${modeleGemini}:generateContent?key=${encodeURIComponent(cleGemini)}`;
+        const bodyGem = JSON.stringify({
+            contents: [{ parts: [{ text: promptIa }] }],
+            generationConfig: { temperature: 0.3, maxOutputTokens: 4096, responseMimeType: "application/json" }
         });
+        let resp;
+        for(let tentative = 1; tentative <= 3; tentative++){
+            resp = await fetch(urlGem, {
+                method: "POST",
+                headers: { "Content-Type": "application/json" },
+                signal: AbortSignal.timeout(45000),
+                body: bodyGem
+            });
+            if(resp.ok || (resp.status !== 503 && resp.status !== 429) || tentative === 3) break;
+            if(msg){ msg.textContent = `Gemini surchargé (HTTP ${resp.status}), nouvelle tentative ${tentative + 1}/3…`; }
+            await new Promise(r => setTimeout(r, 2000 * tentative));
+        }
         if(!resp.ok) throw new Error("HTTP " + resp.status);
         const data = await resp.json();
         const texte = (data?.candidates?.[0]?.content?.parts?.[0]?.text || "").replace(/```json|```/gi, "").trim();
