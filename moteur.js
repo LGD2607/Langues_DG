@@ -1576,7 +1576,14 @@ function statutSync(t, c){
     if(m){ m.textContent = t.startsWith("Synchronisé") ? "☁✓" : (t.startsWith("Échec") ? "☁⚠" : "☁…"); m.title = t; }
 }
 function planifierSync(){
-    if(enSync || !lireGhToken()) return;
+    if(enSync){
+        statutSync("Synchronisation déjà en cours…", "#003366");
+        return;
+    }
+    if(!lireGhToken()){
+        statutSync("⚠ Renseigne d'abord ton Token GitHub Gist sur la page d'accueil (⚙ Mes clés) pour synchroniser.", "#b00000");
+        return;
+    }
     clearTimeout(minuterieSync);
     minuterieSync = setTimeout(syncGist, 3000);
 }
@@ -1605,7 +1612,14 @@ function oublierSync(){
     statutSync("Synchronisation désactivée sur cet appareil.", "#555");
 }
 async function syncGist(){
-    if(enSync || !lireGhToken()) return;
+    if(enSync){
+        statutSync("Synchronisation déjà en cours…", "#003366");
+        return;
+    }
+    if(!lireGhToken()){
+        statutSync("⚠ Renseigne d'abord ton Token GitHub Gist sur la page d'accueil (⚙ Mes clés) pour synchroniser.", "#b00000");
+        return;
+    }
     if(!navigator.onLine){ statutSync("Hors ligne : synchro à la reconnexion.", "#b36b00"); return; }
     enSync = true;
     statutSync("Synchronisation…", "#003366");
