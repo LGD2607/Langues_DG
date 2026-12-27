@@ -3343,7 +3343,17 @@ window.ajouterVocabulaireThemeGemini = async function(){
     });
 
     const listeCats = Array.from(catsExistantes).slice(0, 60).join(", ");
-    const exemplesDejaPresents = Array.from(motsExistants).slice(0, 30).join(", ");
+    const motsTheme = theme.toLowerCase().split(/\s+/).filter(w => w.length > 2);
+    const motsPrioritaires = [];
+    const motsAutres = [];
+    dico.items.forEach(it => {
+        if(!it || !it.mot) return;
+        const mTxt = String(it.mot).trim();
+        const zone = [it.cat, it.sousCat, it.sousSousCat, it.mot, it.traduction].join(" ").toLowerCase();
+        if(motsTheme.length && motsTheme.some(w => zone.includes(w))) motsPrioritaires.push(mTxt);
+        else motsAutres.push(mTxt);
+    });
+    const exemplesDejaPresents = [...new Set([...motsPrioritaires, ...motsAutres])].slice(0, 400).join(", ");
 
     const promptIa = `Tu es un professeur expert de ${nomLangue}.
 Génère ${nb} mots ou expressions essentiels de niveau ${niveau} sur le thème : « ${theme.trim()} ».
