@@ -2136,7 +2136,24 @@ function remplirContextesVoiture(){
         Array.from(connus).map(c => `<option value="${esc(c)}">📍 ${esc(c)}</option>`).join("");
     if(ancien && Array.from(sel.options).some(o => o.value === ancien)) sel.value = ancien;
 }
+function assurerRechercheVoiture(){
+    if(document.getElementById("vRecherche")) return;
+    const selDate = document.getElementById("vDate");
+    if(!selDate || !selDate.parentElement) return;
+    const lbl = document.createElement("label");
+    lbl.style.marginLeft = "6px";
+    lbl.innerHTML = 'Thème <input id="vRecherche" type="search" placeholder="ex: partie cycle, atelier…" style="width:165px;padding:2px 6px;">';
+    selDate.parentElement.insertAdjacentElement("afterend", lbl);
+    const inp = document.getElementById("vRecherche");
+    if(inp){
+        inp.addEventListener("input", () => {
+            voiture.file = [];
+            voiture.idx = 0;
+        });
+    }
+}
 function remplirDatesVoiture(){
+    assurerRechercheVoiture();
     const sel = document.getElementById("vDate");
     if(!sel) return;
     const ancien = sel.value;
@@ -2258,7 +2275,13 @@ function construireFileVoiture(){
         return d === dateFiltre;
     };
     const ordre = document.getElementById("vOrdre").value;
-    const l = dico.items.filter(i => !i.aCompleter && i.mot && i.traduction && (cat === "TOUTES" || i.cat === cat) && (cat === "TOUTES" || sousCat === "TOUTES" || i.sousCat === sousCat) && (ctx === "TOUS" || (i.contexte || "").trim() === ctx) && okDate((i.dateAjout || "").trim().slice(0, 10)));
+        const qTheme = normaliser(document.getElementById("vRecherche")?.value || "");
+    const okTheme = i => {
+        if(!qTheme) return true;
+        const h = normaliser([i.mot, i.traduction, i.cat, i.sousCat, i.sousSousCat, String(i.sousCat || "").replace(/_/g, " "), String(i.sousSousCat || "").replace(/_/g, " "), i.contexte, i.note].join(" "));
+        return h.includes(qTheme);
+    };
+    const l = dico.items.filter(i => !i.aCompleter && i.mot && i.traduction && (cat === "TOUTES" || i.cat === cat) && (cat === "TOUTES" || sousCat === "TOUTES" || i.sousCat === sousCat) && (ctx === "TOUS" || (i.contexte || "").trim() === ctx) && okDate((i.dateAjout || "").trim().slice(0, 10)) && okTheme(i));
     if(ordre === "alea"){
         for(let k = l.length - 1; k > 0; k--){ const j = Math.floor(Math.random() * (k + 1)); [l[k], l[j]] = [l[j], l[k]]; }
     } else if(ordre === "recent"){
