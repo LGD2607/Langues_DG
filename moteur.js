@@ -2278,7 +2278,7 @@ function construireFileVoiture(){
         const qTheme = normaliser(document.getElementById("vRecherche")?.value || "");
     const okTheme = i => {
         if(!qTheme) return true;
-        const h = normaliser([i.mot, i.traduction, i.cat, i.sousCat, i.sousSousCat, String(i.sousCat || "").replace(/_/g, " "), String(i.sousSousCat || "").replace(/_/g, " "), i.contexte, i.note].join(" "));
+        const h = normaliser([i.mot, i.traduction, i.cat, i.sousCat, i.sousSousCat, String(i.sousCat || "").replace(/_/g, " "), String(i.sousSousCat || "").replace(/_/g, " "), i.contexte].join(" "));
         return h.includes(qTheme);
     };
     const l = dico.items.filter(i => !i.aCompleter && i.mot && i.traduction && (cat === "TOUTES" || i.cat === cat) && (cat === "TOUTES" || sousCat === "TOUTES" || i.sousCat === sousCat) && (ctx === "TOUS" || (i.contexte || "").trim() === ctx) && okDate((i.dateAjout || "").trim().slice(0, 10)) && okTheme(i));
