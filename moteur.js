@@ -3,9 +3,13 @@ function extraireReponseCourte(item){
     if(!item || !item.depart || !item.solution) return null;
     const dep = item.depart.trim();
     const sol = item.solution.trim();
-    const idxOuv = dep.indexOf("(");
-    const idxFer = dep.indexOf(")", idxOuv + 1);
-    if(idxOuv === -1 || idxFer === -1) return null;
+    let idxOuv = dep.indexOf("("), idxFer = dep.indexOf(")", idxOuv + 1);
+    if(idxOuv === -1 || idxFer === -1){
+        const matchTrou = dep.match(/_{2,}|\.{3,}|…/);
+        if(!matchTrou) return null;
+        idxOuv = matchTrou.index;
+        idxFer = matchTrou.index + matchTrou[0].length - 1;
+    }
 
     const avant = dep.slice(0, idxOuv);
     const apres = dep.slice(idxFer + 1);
