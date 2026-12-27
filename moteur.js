@@ -1846,7 +1846,7 @@ function rendreDico(){
         if(cat !== "TOUTES" && i.cat !== cat) return false;
         if(tri === "sans_phrase" && String(i.phrase || "").trim() && String(i.traductionPhrase || "").trim()) return false;
         if(!q) return true;
-        const h = normaliser([i.mot, i.traduction, i.phrase, i.traductionPhrase, i.accords, i.irreguliersConjugaison, i.contexte, i.note, i.cat, i.sousCat, i.sousSousCat, String(i.sousCat || "").replace(/_/g, " "), String(i.sousSousCat || "").replace(/_/g, " ")].join(" "));
+        const h = normaliser([i.mot, i.traduction, i.accords, i.irreguliersConjugaison, i.contexte, i.cat, i.sousCat, i.sousSousCat, String(i.sousCat || "").replace(/_/g, " "), String(i.sousSousCat || "").replace(/_/g, " ")].join(" "));
         return h.includes(q) || (q2 && h.includes(q2));
     });
     const attente = items.filter(i => i.aCompleter);
