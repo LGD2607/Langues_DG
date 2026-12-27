@@ -3391,7 +3391,7 @@ Réponds UNIQUEMENT par un tableau JSON valide, sans texte autour ni balises mar
     "traduction": "traduction exacte en ${langueRef}",
     "cat": "nom|verbe|adjectif|expression|autre",
     "sousCat": "sous_categorie_en_snake_case", "sousSousCat": "sous_secteur_existant_ou_vide",
-    "exemple": "courte phrase naturelle en ${nomLangue}", "exempleTrad": "traduction exacte de cette phrase en ${langueRef}",
+    "exemple": "courte phrase naturelle en ${nomLangue} (vérifie la conjugaison, la personne et le temps)", "exempleTrad": "traduction exacte et fidèle de cette phrase en ${langueRef} (MÊME personne, MÊME temps et MÊME mode : ex. impératif -> impératif, jamais impératif -> je)",
     "note": "précision grammaticale ou d'usage courte"
   }
 ]`;
