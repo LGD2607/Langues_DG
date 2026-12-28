@@ -2773,7 +2773,7 @@ function ouvrirFormulaireAjoutExercices(){
         });
     }
     majCategoriesAjoutEx();
-    const selCatQuiz = document.getElementById("catSelect");
+    const selCatQuiz = document.getElementById("filtreType");
     const selCatAjout = document.getElementById("exCatSelect");
     if(selCatQuiz && selCatAjout && !selCatQuiz.dataset.syncAjoutBound){
         selCatQuiz.dataset.syncAjoutBound = "1";
@@ -2809,7 +2809,7 @@ function majCategoriesAjoutEx(){
         opt.textContent = c.label || c.valeur;
         selCat.appendChild(opt);
     });
-    const catActive = document.getElementById("catSelect")?.value;
+    const catActive = document.getElementById("filtreType")?.value;
     if(catActive && cats.some(c => c.valeur === catActive)){
         selCat.value = catActive;
     }
