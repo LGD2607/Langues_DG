@@ -927,7 +927,7 @@ function extraireObjetJsonDepuisTexte(texteBrut){
 }
 
 async function appelerUnModele(apiUrl, token, modele, promptComplet){
-    const estBionicLocal = (modele === MODELE_BIONIC_LOCAL) || /^http:\/\/(localhost|127\.0\.0\.1):1234/i.test(String(apiUrl || ""));
+    const estBionicLocal = /^http:\/\/(localhost|127\.0\.0\.1):1234/i.test(String(apiUrl || ""));
     if(estBionicLocal){
         apiUrl = URL_BIONIC_LOCAL;
         token = "bionic";
