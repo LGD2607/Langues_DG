@@ -1424,9 +1424,15 @@ async function completerEnAttente(){
     if(!liste.length){ statutRapide("Rien à compléter.", "#555"); return; }
     const token = (localStorage.getItem("gemini_api_key") || localStorage.getItem("atelier_api_key") || document.getElementById("apiTokenInput")?.value || "").trim();
     const apiUrl = (document.getElementById("apiUrlInput")?.value || localStorage.getItem("atelier_langues_url") || "https://generativelanguage.googleapis.com/v1beta/openai/chat/completions").trim();
-    const candidats = await construireCandidatsSelonMode(modeleActuelSaisi());
     if(!token){
         statutRapide("Renseigne d'abord ta clé API Gemini sur la page d'accueil (⚙ Mes clés).", "#b00000");
+        return;
+    }
+    let candidats = [];
+    try {
+        candidats = await construireCandidatsSelonMode(modeleActuelSaisi());
+    } catch(e) {
+        statutRapide("Erreur modèles IA : " + (e.message || e), "#b00000");
         return;
     }
     const delaiMs = Number(document.getElementById("apiDelaiFallback")?.value || "1000");
@@ -2931,9 +2937,15 @@ async function completerMotsSansPhrase(){
     if(!liste.length){ statutRapide("Tous les mots ont déjà une phrase !", "#0b6e29"); return; }
     const token = (localStorage.getItem("gemini_api_key") || localStorage.getItem("atelier_api_key") || document.getElementById("apiTokenInput")?.value || "").trim();
     const apiUrl = (document.getElementById("apiUrlInput")?.value || localStorage.getItem("atelier_langues_url") || "https://generativelanguage.googleapis.com/v1beta/openai/chat/completions").trim();
-    const candidats = await construireCandidatsSelonMode(modeleActuelSaisi());
     if(!token){
         statutRapide("Renseigne d'abord ta clé API Gemini sur la page d'accueil (⚙ Mes clés).", "#b00000");
+        return;
+    }
+    let candidats = [];
+    try {
+        candidats = await construireCandidatsSelonMode(modeleActuelSaisi());
+    } catch(e) {
+        statutRapide("Erreur modèles IA : " + (e.message || e), "#b00000");
         return;
     }
     const delaiMs = Number(document.getElementById("apiDelaiFallback")?.value || "1000");
