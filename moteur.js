@@ -1030,7 +1030,7 @@ async function executerAvecSequenceFree(apiUrl, token, candidats, promptComplet,
 }
 
 async function testerConnexionApi(){
-    const token = (document.getElementById("apiTokenInput")?.value || localStorage.getItem("gemini_api_key") || localStorage.getItem("atelier_api_key") || "").trim();
+    const token = (localStorage.getItem("gemini_api_key") || localStorage.getItem("atelier_api_key") || document.getElementById("apiTokenInput")?.value || "").trim();
     const apiUrl = document.getElementById("apiUrlInput").value.trim();
     const modele = modeleActuelSaisi();
     const statut = document.getElementById("statutAutoFill");
@@ -1051,7 +1051,7 @@ async function testerConnexionApi(){
 }
 
 async function testerSequenceFree(){
-    const token = (document.getElementById("apiTokenInput")?.value || localStorage.getItem("gemini_api_key") || localStorage.getItem("atelier_api_key") || "").trim();
+    const token = (localStorage.getItem("gemini_api_key") || localStorage.getItem("atelier_api_key") || document.getElementById("apiTokenInput")?.value || "").trim();
     const apiUrl = document.getElementById("apiUrlInput").value.trim();
     const delaiMs = Number(document.getElementById("apiDelaiFallback")?.value || "1000");
     const statut = document.getElementById("statutAutoFill");
@@ -1142,7 +1142,7 @@ async function preremplirFicheAuto(){
     const inpMot = document.getElementById("dicoMotAuto");
     const motSaisi = (inpMot?.value || "").trim();
     const sens = document.getElementById("dicoSensAuto")?.value || "AUTO";
-    const token = (document.getElementById("apiTokenInput")?.value || "").trim();
+    const token = (localStorage.getItem("gemini_api_key") || localStorage.getItem("atelier_api_key") || document.getElementById("apiTokenInput")?.value || "").trim();
     const apiUrl = (document.getElementById("apiUrlInput")?.value || "").trim();
     const modelePrincipal = modeleActuelSaisi();
     const delaiMs = Number(document.getElementById("apiDelaiFallback")?.value || "1000");
@@ -1450,7 +1450,7 @@ async function completerEnAttente(){
     const dico = obtenirOuCreerDictionnairePerso();
     const liste = dico.items.filter(i => i.aCompleter);
     if(!liste.length){ statutRapide("Rien à compléter.", "#555"); return; }
-    const token = (document.getElementById("apiTokenInput")?.value || localStorage.getItem("gemini_api_key") || localStorage.getItem("atelier_api_key") || "").trim();
+    const token = (localStorage.getItem("gemini_api_key") || localStorage.getItem("atelier_api_key") || document.getElementById("apiTokenInput")?.value || "").trim();
     const apiUrl = document.getElementById("apiUrlInput").value.trim();
     const candidats = await construireCandidatsSelonMode(modeleActuelSaisi());
     if(!token && !candidats.includes(MODELE_BIONIC_LOCAL)){
@@ -2900,7 +2900,7 @@ async function completerMotsSansPhrase(){
     const dico = obtenirOuCreerDictionnairePerso();
     const liste = dico.items.filter(i => !i.aCompleter && (!String(i.phrase || "").trim() || !String(i.traductionPhrase || "").trim() || !String(i.sousCat || "").trim() || !String(i.sousSousCat || "").trim()));
     if(!liste.length){ statutRapide("Tous les mots ont déjà une phrase !", "#0b6e29"); return; }
-    const token = (document.getElementById("apiTokenInput")?.value || localStorage.getItem("gemini_api_key") || localStorage.getItem("atelier_api_key") || "").trim();
+    const token = (localStorage.getItem("gemini_api_key") || localStorage.getItem("atelier_api_key") || document.getElementById("apiTokenInput")?.value || "").trim();
     const apiUrl = document.getElementById("apiUrlInput").value.trim();
     const candidats = await construireCandidatsSelonMode(modeleActuelSaisi());
     if(!token && !candidats.includes(MODELE_BIONIC_LOCAL)){
