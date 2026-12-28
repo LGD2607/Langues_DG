@@ -2675,7 +2675,7 @@ function comptabiliser(modele, u){
 async function construireCandidatsSelonMode(modelePrincipal){
 
     if(!(document.getElementById("apiUrlInput")?.value || localStorage.getItem("atelier_langues_url") || "").includes("openrouter.ai")){
-        const m = modelePrincipal || localStorage.getItem("atelier_langues_modele") || localStorage.getItem("gemini_model") || "gemini-2.5-flash"; return [m].filter(Boolean);
+        const m = modelePrincipal || localStorage.getItem("atelier_langues_modele") || localStorage.getItem("gemini_model") || "gemini-3.5-flash-lite"; return [m].filter(Boolean);
     }
     const mode = lireModeApi();
     const gratuits = obtenirListeModelesFree().filter(estModeleGratuit);
