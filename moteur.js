@@ -2773,6 +2773,20 @@ function ouvrirFormulaireAjoutExercices(){
         });
     }
     majCategoriesAjoutEx();
+    const selCatQuiz = document.getElementById("catSelect");
+    const selCatAjout = document.getElementById("exCatSelect");
+    if(selCatQuiz && selCatAjout && !selCatQuiz.dataset.syncAjoutBound){
+        selCatQuiz.dataset.syncAjoutBound = "1";
+        selCatQuiz.addEventListener("change", () => {
+            const boxAjout = document.getElementById("ajoutExBox");
+            if(boxAjout && boxAjout.style.display !== "none"){
+                const catVal = selCatQuiz.value;
+                if(Array.from(selCatAjout.options).some(o => o.value === catVal)){
+                    selCatAjout.value = catVal;
+                }
+            }
+        });
+    }
     const tbody = document.getElementById("grilleExBody");
     if(tbody && !tbody.children.length){
         for(let i = 0; i < 5; i++) ajouterLigneGrilleEx();
