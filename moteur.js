@@ -1438,7 +1438,7 @@ function ajoutRapide(){
         id: "voc_" + Date.now(), cat: dico.categories[0].valeur, sousCat: "",
         mot: txt, traduction: "", depart: "", solution: "", phrase: "", traductionPhrase: "",
         accords: "", irreguliersConjugaison: "", note: "", variantesFr: [], variantesIt: [],
-        dateAjout: new Date().toISOString().slice(0, 10).slice(0, 10).slice(0, 10), contexte: obtenirContexteActif(), aCompleter: true, maj: Date.now()
+        dateAjout: new Date().toISOString().slice(0, 10).slice(0, 10), contexte: obtenirContexteActif(), aCompleter: true, maj: Date.now()
     });
     inp.value = "";
     sauverLocal();
@@ -3448,11 +3448,11 @@ Réponds UNIQUEMENT par un tableau JSON valide, sans texte autour ni balises mar
                 mot: String(item.mot || "").trim(), sousSousCat: String(item.sousSousCat || "").trim(),
                 traduction: String(item.traduction || "").trim(),
                 cat: String(item.cat || "nom").trim(),
-                sousCat: String(item.sousCat || "").trim(),
+                sousCat: String(item.sousCat || "").trim(), contexte: String(item.contexte || theme).trim(),
                 phrase: String(item.exemple || "").trim(), traductionPhrase: String(item.exempleTrad || "").trim(),
                 note: String(item.note || "").trim(),
                 niveau: niveau,
-                dateAjout: new Date().toISOString().slice(0, 10).slice(0, 10)
+                dateAjout: new Date().toISOString().slice(0, 10)
             });
             ajoutes++;
         });
