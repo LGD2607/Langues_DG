@@ -2825,6 +2825,11 @@ function majCategoriesAjoutEx(){
     if(catActive && cats.some(c => c.valeur === catActive)){
         selCat.value = catActive;
     }
+    const lblCat = document.getElementById("exCatLabel");
+    if(lblCat){
+        const optSel = selCat.options[selCat.selectedIndex];
+        lblCat.textContent = optSel ? optSel.textContent : (selCat.value || "—");
+    }
 }
 
 function ajouterLigneGrilleEx(dep = "", sol = "", consigne = "", note = ""){

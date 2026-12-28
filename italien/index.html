@@ -278,7 +278,7 @@
     </div>
     <div style="display:flex; gap:8px; flex-wrap:wrap; align-items:center; margin-bottom:10px;">
         <label><b>Fiche :</b> <select id="exFicheSelect" onchange="majCategoriesAjoutEx()"></select></label>
-        <label><b>Catégorie :</b> <select id="exCatSelect"></select></label>
+        <span id="exCatRappel" style="font-size:13px; color:#003366; background:#eef3fa; padding:4px 8px; border-radius:6px; border:1px solid #cfd8e3;"><b>Catégorie cible :</b> <span id="exCatLabel">—</span></span><select id="exCatSelect" style="display:none;"></select>
         <label><b>Sens :</b>
             <select id="exLangueDepart">
                 <option value="fr">Départ en français (traduction)</option>
