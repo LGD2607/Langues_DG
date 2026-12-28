@@ -1631,8 +1631,49 @@ async function syncGist(){
             );
             return JSON.stringify(dico.categories) !== avantCats;
         })();
-        if(cle(dico.items) !== cle(distant.items || []) || cleS(sm) !== cleS(sd) || catModifiees || JSON.stringify(dico.categories) !== JSON.stringify(distant.categories || [])){
-            const contenu = JSON.stringify({ version: 1, maj: new Date().toISOString(), categories: dico.categories, items: dico.items, supprimes: sm }, null, 1);
+        // --- Synchronisation des exercices supplémentaires (_perso_) dans le Gist ---
+        const exSupLoc = (() => { try { return JSON.parse(localStorage.getItem("atelier_langues_ex_supprimes") || "{}"); } catch(e){ return {}; } })();
+        const exSupDist = distant.exercicesPersoSupprimes || {};
+        const exSupMerged = { ...exSupDist, ...exSupLoc };
+        try { localStorage.setItem("atelier_langues_ex_supprimes", JSON.stringify(exSupMerged)); } catch(e){}
+
+        const exDist = distant.exercicesPerso || {};
+        let exLocalModifie = false;
+        const collecterExPerso = () => {
+            const out = {};
+            (fiches || []).forEach(fiche => {
+                if(!fiche || fiche.activite === "dictionnaire") return;
+                const perso = (fiche.items || []).filter(it => String(it.id || "").includes("_perso_") && !exSupMerged[it.id]);
+                if(perso.length) out[fiche.id] = perso;
+            });
+            return out;
+        };
+        const exAvantLocal = JSON.stringify(collecterExPerso());
+        Object.keys(exDist).forEach(fid => {
+            const fiche = (fiches || []).find(x => x && x.id === fid);
+            if(!fiche) return;
+            const idsLoc = new Set((fiche.items || []).map(it => it.id));
+            (exDist[fid] || []).forEach(it => {
+                if(it && it.id && !exSupMerged[it.id] && !idsLoc.has(it.id)){
+                    fiche.items.push(it);
+                    idsLoc.add(it.id);
+                    exLocalModifie = true;
+                }
+            });
+        });
+        // Retirer localement les exercices marqués supprimés
+        (fiches || []).forEach(fiche => {
+            if(!fiche || fiche.activite === "dictionnaire") return;
+            const avant = fiche.items.length;
+            fiche.items = (fiche.items || []).filter(it => !exSupMerged[it.id]);
+            if(fiche.items.length !== avant) exLocalModifie = true;
+        });
+        if(exLocalModifie) sauverCacheFiches();
+        const exMerged = collecterExPerso();
+        const exChange = JSON.stringify(exMerged) !== JSON.stringify(exDist) || cleS(exSupMerged) !== cleS(exSupDist);
+
+        if(cle(dico.items) !== cle(distant.items || []) || cleS(sm) !== cleS(sd) || catModifiees || JSON.stringify(dico.categories) !== JSON.stringify(distant.categories || []) || exChange){
+            const contenu = JSON.stringify({ version: 2, maj: new Date().toISOString(), categories: dico.categories, items: dico.items, supprimes: sm, exercicesPerso: exMerged, exercicesPersoSupprimes: exSupMerged }, null, 1);
             const corps = JSON.stringify({ description: DESC_GIST, public: false, files: { [FICHIER_GIST]: { content: contenu } } });
             if(id) await ghFetch("https://api.github.com/gists/" + id, { method: "PATCH", body: corps });
             else {
@@ -1641,7 +1682,7 @@ async function syncGist(){
             }
         }
         sauverLocal();
-        if(cle(dico.items) !== avantLocal){ peuplerSelectFiches(); changerFiche(); }
+        if(cle(dico.items) !== avantLocal || exLocalModifie){ peuplerSelectFiches(); changerFiche(); }
         statutSync("Synchronisé ✓ " + new Date().toLocaleTimeString("fr-FR", { hour: "2-digit", minute: "2-digit" }), "#0b6e29");
     } catch(e){
         statutSync("Échec synchro : " + e.message, "#b00000");
@@ -2789,6 +2830,7 @@ function validerGrilleExercices(){
     if(document.getElementById("selectFiche")?.value === f.id){
         changerFiche();
     }
+    if(typeof syncGist === "function" && typeof lireGhToken === "function" && lireGhToken().trim()) syncGist();
     reinitialiserGrilleEx();
     msg.style.color = "#0b6e29";
     msg.textContent = `${ajouts} exercice(s) ajouté(s) dans « ${f.titre} » !`;
@@ -3499,4 +3541,36 @@ window.addEventListener("DOMContentLoaded", () => {
     btn.textContent = "+ Ajouter des exercices";
     btn.onclick = () => { if (typeof ouvrirFormulaireAjoutExercices === "function") ouvrirFormulaireAjoutExercices(); };
     compteur.after(btn);
+    if (!document.getElementById("btnRenouvExLocal")) {
+        const btnR = document.createElement("button");
+        btnR.type = "button";
+        btnR.id = "btnRenouvExLocal";
+        btnR.className = "btn-mini";
+        btnR.style.marginLeft = "6px";
+        btnR.title = "Supprime les exercices ajoutés sur cette fiche et ouvre la grille pour en générer de nouveaux.";
+        btnR.textContent = "↻ Renouveler";
+        btnR.onclick = () => { if (typeof renouvelerSupplementsFiche === "function") renouvelerSupplementsFiche(); };
+        btn.after(btnR);
+    }
 });
+
+function renouvelerSupplementsFiche(){
+    const ficheId = document.getElementById("selectFiche")?.value;
+    const f = (fiches || []).find(x => x && x.id === ficheId);
+    if(!f || f.activite === "dictionnaire") return;
+    const persos = (f.items || []).filter(it => String(it.id || "").includes("_perso_"));
+    if(!persos.length){
+        if(typeof ouvrirFormulaireAjoutExercices === "function") ouvrirFormulaireAjoutExercices();
+        return;
+    }
+    if(!confirm(`Supprimer les ${persos.length} exercice(s) supplémentaire(s) de « ${f.titre} » pour les renouveler ?`)) return;
+    const sup = (() => { try { return JSON.parse(localStorage.getItem("atelier_langues_ex_supprimes") || "{}"); } catch(e){ return {}; } })();
+    persos.forEach(it => { if(it.id) sup[it.id] = Date.now(); });
+    try { localStorage.setItem("atelier_langues_ex_supprimes", JSON.stringify(sup)); } catch(e){}
+    f.items = (f.items || []).filter(it => !String(it.id || "").includes("_perso_"));
+    sauverCacheFiches();
+    sauverLocal();
+    changerFiche();
+    if(typeof syncGist === "function" && typeof lireGhToken === "function" && lireGhToken().trim()) syncGist();
+    if(typeof ouvrirFormulaireAjoutExercices === "function") ouvrirFormulaireAjoutExercices();
+}
