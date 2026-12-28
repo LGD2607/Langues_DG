@@ -712,7 +712,7 @@ async function actualiserModelesFree(){
         if(!liste.length) throw new Error("aucun modèle gratuit trouvé");
         liste.push("gemini-3.5-flash-lite");
         try { localStorage.setItem(CLE_IDS_GRATUITS, JSON.stringify(liste)); } catch(e){}
-        document.getElementById("apiListeFreeTextarea").value = liste.join("\n");
+        if(document.getElementById("apiListeFreeTextarea")) document.getElementById("apiListeFreeTextarea").value = liste.join("\n");
         sauvegarderConfigApi();
         dire(`${liste.length - 1} modèles gratuits récupérés.`, "#0b6e29");
     } catch(e){ dire("Échec de la récupération : " + e.message, "#b00000"); }
@@ -772,7 +772,7 @@ function enregistrerNouveauToken(){
     const tokens = lireListeTokens();
     const existant = tokens.find(t => t.token === tokenVal);
     let idCible = existant ? existant.id : ("tok_" + Date.now());
-    const urlVal = (document.getElementById("apiUrlInput").value || "").trim() || deduireUrlDepuisToken(tokenVal);
+    const urlVal = (document.getElementById("apiUrlInput")?.value || localStorage.getItem("atelier_langues_url") || "").trim() || deduireUrlDepuisToken(tokenVal);
     const modeleVal = modeleActuelSaisi();
     if(existant){ existant.nom = nomVal; existant.url = urlVal; existant.modele = modeleVal; }
     else tokens.push({ id: idCible, nom: nomVal, token: tokenVal, url: urlVal, modele: modeleVal });
@@ -785,26 +785,26 @@ function enregistrerNouveauToken(){
     statut.textContent = `Token « ${nomVal} » mémorisé.`;
 }
 function changerTokenSelectionne(){
-    const id = document.getElementById("apiTokenSelect").value;
+    const id = (document.getElementById("apiTokenSelect")?.value || "");
     try { localStorage.setItem(CLE_TOKEN_ACTIF_STORAGE, id); } catch(e){}
     if(id){
         const trouve = lireListeTokens().find(t => t.id === id);
         if(trouve){
-            document.getElementById("apiTokenInput").value = trouve.token;
+            if(document.getElementById("apiTokenInput")) document.getElementById("apiTokenInput").value = trouve.token;
             const urlT = trouve.url || deduireUrlDepuisToken(trouve.token);
-            document.getElementById("apiUrlInput").value = urlT;
+            if(document.getElementById("apiUrlInput")) document.getElementById("apiUrlInput").value = urlT;
             let modT = trouve.modele;
             if(!modT || (urlT === URL_HUGGINGFACE && modT.includes(":free")) || (urlT === URL_HUGGINGFACE && modT === "gemini-3.5-flash-lite")){
                 modT = (urlT === URL_HUGGINGFACE) ? MODELE_HF_PAR_DEFAUT : "gemini-3.5-flash-lite";
             }
-            document.getElementById("apiModelInput").value = modT;
+            if(document.getElementById("apiModelInput")) document.getElementById("apiModelInput").value = modT;
             synchroniserSelectAvecModele(modT);
         }
     }
     sauvegarderConfigApi();
 }
 function supprimerTokenSelectionne(){
-    const id = document.getElementById("apiTokenSelect").value;
+    const id = (document.getElementById("apiTokenSelect")?.value || "");
     if(!id) return;
     ecrireListeTokens(lireListeTokens().filter(t => t.id !== id));
     try { localStorage.removeItem(CLE_TOKEN_ACTIF_STORAGE); } catch(e){}
@@ -826,7 +826,7 @@ function onChangementSelectModele(){
     sauvegarderConfigApi();
 }
 function onChangementChampModeleManuel(){
-    const val = (document.getElementById("apiModelInput").value || "").trim();
+    const val = (document.getElementById("apiModelInput")?.value || localStorage.getItem("atelier_langues_modele") || "").trim();
     const select = document.getElementById("apiModelSelect");
     select.value = Array.from(select.options).some(o => o.value === val) ? val : "__CUSTOM__";
     sauvegarderConfigApi();
@@ -841,10 +841,10 @@ function chargerConfigApi(){
         const savedDelai = localStorage.getItem("atelier_langues_delai_fallback") || localStorage.getItem("atelier_it_delai_fallback");
         const savedListe = localStorage.getItem("atelier_langues_liste_free") || localStorage.getItem("atelier_it_liste_free");
 
-        if(savedToken) document.getElementById("apiTokenInput").value = savedToken;
-        if(savedUrl) document.getElementById("apiUrlInput").value = savedUrl.trim();
+        if(savedToken) if(document.getElementById("apiTokenInput")) document.getElementById("apiTokenInput").value = savedToken;
+        if(savedUrl) if(document.getElementById("apiUrlInput")) document.getElementById("apiUrlInput").value = savedUrl.trim();
         const modeleInitial = (savedModel && savedModel.trim()) ? savedModel.trim() : "gemini-3.5-flash-lite";
-        document.getElementById("apiModelInput").value = modeleInitial;
+        if(document.getElementById("apiModelInput")) document.getElementById("apiModelInput").value = modeleInitial;
         synchroniserSelectAvecModele(modeleInitial);
         if(savedFallback !== null) document.getElementById("apiFallbackAuto").checked = (savedFallback === "true");
         if(savedDelai !== null) document.getElementById("apiDelaiFallback").value = savedDelai;
@@ -861,8 +861,8 @@ function sauvegarderConfigApi(){
         const select = document.getElementById("apiModelSelect");
         const inputModele = document.getElementById("apiModelInput");
         const modeleActif = (select && select.value && select.value !== "__CUSTOM__") ? select.value.trim() : (inputModele.value || "").trim();
-        localStorage.setItem("atelier_langues_token", (document.getElementById("apiTokenInput").value || "").trim());
-        localStorage.setItem("atelier_langues_url", (document.getElementById("apiUrlInput").value || "").trim());
+        localStorage.setItem("atelier_langues_token", (document.getElementById("apiTokenInput")?.value || localStorage.getItem("gemini_api_key") || localStorage.getItem("atelier_langues_token") || "").trim());
+        localStorage.setItem("atelier_langues_url", (document.getElementById("apiUrlInput")?.value || localStorage.getItem("atelier_langues_url") || "").trim());
         localStorage.setItem("atelier_langues_model", modeleActif);
         localStorage.setItem("atelier_langues_fallback", String(Boolean(document.getElementById("apiFallbackAuto")?.checked)));
         localStorage.setItem("atelier_langues_delai_fallback", document.getElementById("apiDelaiFallback")?.value || "1000");
@@ -872,7 +872,7 @@ function sauvegarderConfigApi(){
             const tokens = lireListeTokens();
             const t = tokens.find(x => x.id === idActif);
             if(t){
-                t.url = (document.getElementById("apiUrlInput").value || "").trim();
+                t.url = (document.getElementById("apiUrlInput")?.value || localStorage.getItem("atelier_langues_url") || "").trim();
                 t.modele = modeleActif;
                 ecrireListeTokens(tokens);
             }
@@ -1031,7 +1031,7 @@ async function executerAvecSequenceFree(apiUrl, token, candidats, promptComplet,
 
 async function testerConnexionApi(){
     const token = (localStorage.getItem("gemini_api_key") || localStorage.getItem("atelier_api_key") || document.getElementById("apiTokenInput")?.value || "").trim();
-    const apiUrl = document.getElementById("apiUrlInput").value.trim();
+    const apiUrl = (document.getElementById("apiUrlInput")?.value || localStorage.getItem("atelier_langues_url") || "https://generativelanguage.googleapis.com/v1beta/openai/chat/completions").trim();
     const modele = modeleActuelSaisi();
     const statut = document.getElementById("statutAutoFill");
 
@@ -1052,7 +1052,7 @@ async function testerConnexionApi(){
 
 async function testerSequenceFree(){
     const token = (localStorage.getItem("gemini_api_key") || localStorage.getItem("atelier_api_key") || document.getElementById("apiTokenInput")?.value || "").trim();
-    const apiUrl = document.getElementById("apiUrlInput").value.trim();
+    const apiUrl = (document.getElementById("apiUrlInput")?.value || localStorage.getItem("atelier_langues_url") || "https://generativelanguage.googleapis.com/v1beta/openai/chat/completions").trim();
     const delaiMs = Number(document.getElementById("apiDelaiFallback")?.value || "1000");
     const statut = document.getElementById("statutAutoFill");
 
@@ -1065,7 +1065,7 @@ async function testerSequenceFree(){
             apiUrl, token, sequence, 'Réponds UNIQUEMENT par {"ok":"pret"}', delaiMs,
             (idx, total, m) => { statut.style.color = "#003366"; statut.textContent = `Test séquence (${idx}/${total}) → ${m}...`; }
         );
-        document.getElementById("apiModelInput").value = modeleUtilise;
+        if(document.getElementById("apiModelInput")) document.getElementById("apiModelInput").value = modeleUtilise;
         synchroniserSelectAvecModele(modeleUtilise);
         sauvegarderConfigApi();
         statut.style.color = "#0b6e29";
@@ -1206,7 +1206,7 @@ async function preremplirFicheAuto(){
             actualiserSelectSousCatFormulaire(sousCat || null);
         }
         if(modeleUtilise !== modelePrincipal && modeleUtilise !== MODELE_BIONIC_LOCAL){
-            document.getElementById("apiModelInput").value = modeleUtilise;
+            if(document.getElementById("apiModelInput")) document.getElementById("apiModelInput").value = modeleUtilise;
             synchroniserSelectAvecModele(modeleUtilise);
             sauvegarderConfigApi();
         }
@@ -1451,7 +1451,7 @@ async function completerEnAttente(){
     const liste = dico.items.filter(i => i.aCompleter);
     if(!liste.length){ statutRapide("Rien à compléter.", "#555"); return; }
     const token = (localStorage.getItem("gemini_api_key") || localStorage.getItem("atelier_api_key") || document.getElementById("apiTokenInput")?.value || "").trim();
-    const apiUrl = document.getElementById("apiUrlInput").value.trim();
+    const apiUrl = (document.getElementById("apiUrlInput")?.value || localStorage.getItem("atelier_langues_url") || "https://generativelanguage.googleapis.com/v1beta/openai/chat/completions").trim();
     const candidats = await construireCandidatsSelonMode(modeleActuelSaisi());
     if(!token && !candidats.includes(MODELE_BIONIC_LOCAL)){
         statutRapide("Renseigne d'abord ta clé API Gemini sur la page d'accueil (⚙ Mes clés).", "#b00000");
@@ -2638,7 +2638,7 @@ async function construireCandidatsSelonMode(modelePrincipal){
     const localOk = await verifierBionicLocalActif();
     const prefixeLocal = localOk ? [MODELE_BIONIC_LOCAL] : [];
 
-    if(!(document.getElementById("apiUrlInput").value || "").includes("openrouter.ai")){
+    if(!(document.getElementById("apiUrlInput")?.value || localStorage.getItem("atelier_langues_url") || "").includes("openrouter.ai")){
         return [...prefixeLocal, modelePrincipal].filter((v, i, a) => v && a.indexOf(v) === i);
     }
     const mode = lireModeApi();
@@ -2901,7 +2901,7 @@ async function completerMotsSansPhrase(){
     const liste = dico.items.filter(i => !i.aCompleter && (!String(i.phrase || "").trim() || !String(i.traductionPhrase || "").trim() || !String(i.sousCat || "").trim() || !String(i.sousSousCat || "").trim()));
     if(!liste.length){ statutRapide("Tous les mots ont déjà une phrase !", "#0b6e29"); return; }
     const token = (localStorage.getItem("gemini_api_key") || localStorage.getItem("atelier_api_key") || document.getElementById("apiTokenInput")?.value || "").trim();
-    const apiUrl = document.getElementById("apiUrlInput").value.trim();
+    const apiUrl = (document.getElementById("apiUrlInput")?.value || localStorage.getItem("atelier_langues_url") || "https://generativelanguage.googleapis.com/v1beta/openai/chat/completions").trim();
     const candidats = await construireCandidatsSelonMode(modeleActuelSaisi());
     if(!token && !candidats.includes(MODELE_BIONIC_LOCAL)){
         statutRapide("Renseigne d'abord ta clé API Gemini sur la page d'accueil (⚙ Mes clés).", "#b00000");
