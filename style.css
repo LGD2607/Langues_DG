@@ -390,3 +390,29 @@ body:is(.vue-dico,.vue-voiture) :is(#coursBox,.nav-bar,.fiche-meta,#fiche-meta,.
 .cours-ex{margin:6px 0}.ex-it{font-weight:bold}.ex-fr{font-size:13px;color:#555}
 .cours-ex button{border:1px solid #003366;background:#eef3fa;border-radius:6px;min-height:32px;cursor:pointer}
 .cours-astuce{background:#fff8ec;border-left:4px solid #b36b00;padding:6px 10px;margin:8px 0;border-radius:4px}
+/* Mode focus exercice : libère un maximum d'écran */
+body.simple .barre-rapide,
+body.simple .seance-bar,
+body.simple #statutSeance {
+    display: none !important;
+}
+.focus-bar {
+    display: none;
+    align-items: center;
+    gap: 8px;
+    padding: 6px 10px;
+    background: #f4f7fb;
+    border-bottom: 1px solid #d5e0ee;
+}
+body.simple .focus-bar {
+    display: flex;
+}
+.focus-bar button {
+    border: 1px solid #003366;
+    background: #fff;
+    color: #003366;
+    border-radius: 6px;
+    padding: 6px 12px;
+    font-size: 14px;
+    cursor: pointer;
+}

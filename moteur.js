@@ -3553,3 +3553,14 @@ document.addEventListener("visibilitychange", () => {
     if (document.visibilityState === "hidden") lancerSyncAutoFermeture();
 });
 window.addEventListener("pagehide", lancerSyncAutoFermeture);
+// Mini-barre Retour / Grammaire en mode focus (body.simple)
+window.addEventListener("DOMContentLoaded", () => {
+    if (document.querySelector(".focus-bar")) return;
+    const bar = document.createElement("div");
+    bar.className = "focus-bar";
+    bar.innerHTML = `
+        <button type="button" onclick="basculerMode()" title="Revenir aux onglets, réglages et barre d'actions">← Retour</button>
+        <button type="button" onclick="if (typeof basculerRappel === 'function') basculerRappel();" title="Afficher ou masquer le rappel grammatical">📖 Grammaire</button>
+    `;
+    document.body.prepend(bar);
+});
