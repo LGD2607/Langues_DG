@@ -2142,7 +2142,7 @@ function assurerRechercheVoiture(){
     if(!selDate || !selDate.parentElement) return;
     const lbl = document.createElement("label");
     lbl.style.marginLeft = "6px";
-    lbl.innerHTML = 'Thème <input id="vRecherche" type="search" placeholder="ex: partie cycle, atelier…" style="width:165px;padding:2px 6px;">';
+    lbl.innerHTML = 'Thème <input id="vRecherche" type="search" placeholder="ex: partie cycle, atelier…" style="width:185px;padding:6px 10px;border:1px solid #cbd5e1;border-radius:8px;font-size:inherit;background:#fff;box-sizing:border-box;">';
     selDate.parentElement.insertAdjacentElement("afterend", lbl);
     const inp = document.getElementById("vRecherche");
     if(inp){
