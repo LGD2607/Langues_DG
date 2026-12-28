@@ -2758,6 +2758,20 @@ function ouvrirFormulaireAjoutExercices(){
     if(ficheCourante && grammaire.some(f => f.id === ficheCourante)){
         selFiche.value = ficheCourante;
     }
+    if(selFiche && !selFiche.dataset.syncBound){
+        selFiche.dataset.syncBound = "1";
+        selFiche.addEventListener("change", () => {
+            const tbodySync = document.getElementById("grilleExBody");
+            if(tbodySync) tbodySync.innerHTML = "";
+            majCategoriesAjoutEx();
+            const tbAfter = document.getElementById("grilleExBody");
+            if(tbAfter && !tbAfter.children.length){
+                for(let i = 0; i < 5; i++) ajouterLigneGrilleEx();
+            }
+            const msgSync = document.getElementById("msgAjoutEx");
+            if(msgSync) msgSync.textContent = "";
+        });
+    }
     majCategoriesAjoutEx();
     const tbody = document.getElementById("grilleExBody");
     if(tbody && !tbody.children.length){
@@ -2774,12 +2788,17 @@ function majCategoriesAjoutEx(){
     if(!selCat) return;
     const f = fiches.find(x => x && x.id === ficheId);
     selCat.innerHTML = "";
-    (f?.categories || []).forEach(c => {
+    const cats = (f?.categories && f.categories.length) ? f.categories : [{ valeur: "general", label: "Général" }];
+    cats.forEach(c => {
         const opt = document.createElement("option");
         opt.value = c.valeur;
         opt.textContent = c.label || c.valeur;
         selCat.appendChild(opt);
     });
+    const catActive = document.getElementById("catSelect")?.value;
+    if(catActive && cats.some(c => c.valeur === catActive)){
+        selCat.value = catActive;
+    }
 }
 
 function ajouterLigneGrilleEx(dep = "", sol = "", consigne = "", note = ""){
