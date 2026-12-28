@@ -2713,7 +2713,7 @@ function ouvrirFormulaireAjoutExercices(){
         opt.textContent = `${f.niveau ? "[" + f.niveau + "] " : ""}${f.titre}`;
         selFiche.appendChild(opt);
     });
-    const ficheCourante = document.getElementById("ficheSelect")?.value;
+    const ficheCourante = document.getElementById("selectFiche")?.value;
     if(ficheCourante && grammaire.some(f => f.id === ficheCourante)){
         selFiche.value = ficheCourante;
     }
@@ -2804,7 +2804,7 @@ function validerGrilleExercices(){
     }
     sauverCacheFiches();
     sauverLocal();
-    if(document.getElementById("ficheSelect")?.value === f.id){
+    if(document.getElementById("selectFiche")?.value === f.id){
         changerFiche();
     }
     reinitialiserGrilleEx();
