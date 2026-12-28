@@ -936,7 +936,7 @@ async function appelerUnModele(apiUrl, token, modele, promptComplet){
         token = String(token || "").replace(/\s+/g, "");
     }
 
-    const headers = { "Content-Type": "application/json" }; if (apiUrl.includes("generativelanguage.googleapis.com") || /^AIza/.test(token)) { headers["x-goog-api-key"] = token; } else if (token) { headers["Authorization"] = `Bearer ${token}`; }
+    const headers = { "Content-Type": "application/json" }; if (token) { if (apiUrl.includes("generativelanguage.googleapis.com") && !apiUrl.includes("/openai/")) { headers["x-goog-api-key"] = token; } else { headers["Authorization"] = `Bearer ${token}`; } }
     if(apiUrl.includes("openrouter.ai")){
         headers["HTTP-Referer"] = window.location.origin && window.location.origin !== "null" ? window.location.origin : "https://localhost";
         headers["X-Title"] = CFG.nomApp;
