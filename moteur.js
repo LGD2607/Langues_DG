@@ -729,13 +729,7 @@ function obtenirListeModelesFree(){
     return txt.split(/\r?\n/).map(l => l.trim()).filter(l => l && !REGEX_MODELE_NON_CHAT.test(l));
 }
 
-async function actualiserModelesFree(){ /* désactivé : l'appli utilise uniquement Gemini */ }
 
-function reinitialiserListeFree(){
-    const ta = document.getElementById("apiListeFreeTextarea");
-    if(ta) ta.value = LISTE_MODELES_FREE_PAR_DEFAUT.join("\n");
-    sauvegarderConfigApi();
-}
 
 const URL_GEMINI = "https://generativelanguage.googleapis.com/v1beta/openai/chat/completions";
 
@@ -771,28 +765,6 @@ function rafraichirSelectTokens(selectionId = null){
     });
     select.value = (actifId && tokens.some(t => t.id === actifId)) ? actifId : "";
 }
-function enregistrerNouveauToken(){
-    const nomInput = document.getElementById("apiTokenNom");
-    const tokenInput = document.getElementById("apiTokenInput");
-    const statut = document.getElementById("statutAutoFill");
-    const tokenVal = (tokenInput.value || "").trim();
-    if(!tokenVal){ statut.style.color = "#b00000"; statut.textContent = "Saisis d'abord une clé API."; return; }
-    const nomVal = (nomInput.value || "").trim() || `Clé ${lireListeTokens().length + 1}`;
-    const tokens = lireListeTokens();
-    const existant = tokens.find(t => t.token === tokenVal);
-    let idCible = existant ? existant.id : ("tok_" + Date.now());
-    const urlVal = (document.getElementById("apiUrlInput")?.value || localStorage.getItem("atelier_langues_url") || "").trim() || deduireUrlDepuisToken(tokenVal);
-    const modeleVal = modeleActuelSaisi();
-    if(existant){ existant.nom = nomVal; existant.url = urlVal; existant.modele = modeleVal; }
-    else tokens.push({ id: idCible, nom: nomVal, token: tokenVal, url: urlVal, modele: modeleVal });
-    ecrireListeTokens(tokens);
-    try { localStorage.setItem(CLE_TOKEN_ACTIF_STORAGE, idCible); } catch(e){}
-    nomInput.value = "";
-    rafraichirSelectTokens(idCible);
-    sauvegarderConfigApi();
-    statut.style.color = "#0b6e29";
-    statut.textContent = `Token « ${nomVal} » mémorisé.`;
-}
 function changerTokenSelectionne(){
     const id = (document.getElementById("apiTokenSelect")?.value || "");
     try { localStorage.setItem(CLE_TOKEN_ACTIF_STORAGE, id); } catch(e){}
@@ -810,33 +782,12 @@ function changerTokenSelectionne(){
     }
     sauvegarderConfigApi();
 }
-function supprimerTokenSelectionne(){
-    const id = (document.getElementById("apiTokenSelect")?.value || "");
-    if(!id) return;
-    ecrireListeTokens(lireListeTokens().filter(t => t.id !== id));
-    try { localStorage.removeItem(CLE_TOKEN_ACTIF_STORAGE); } catch(e){}
-    rafraichirSelectTokens("");
-    sauvegarderConfigApi();
-}
 function synchroniserSelectAvecModele(modele){
     const select = document.getElementById("apiModelSelect");
     const input = document.getElementById("apiModelInput");
     const existe = Array.from(select.options).some(o => o.value === modele);
     select.value = existe ? modele : "__CUSTOM__";
     input.style.display = existe ? "none" : "inline-block";
-}
-function onChangementSelectModele(){
-    const select = document.getElementById("apiModelSelect");
-    const input = document.getElementById("apiModelInput");
-    if(select.value === "__CUSTOM__"){ input.style.display = "inline-block"; input.focus(); }
-    else { input.style.display = "none"; input.value = select.value; }
-    sauvegarderConfigApi();
-}
-function onChangementChampModeleManuel(){
-    const val = (document.getElementById("apiModelInput")?.value || localStorage.getItem("atelier_langues_modele") || "").trim();
-    const select = document.getElementById("apiModelSelect");
-    select.value = Array.from(select.options).some(o => o.value === val) ? val : "__CUSTOM__";
-    sauvegarderConfigApi();
 }
 function chargerConfigApi(){
     const ta = document.getElementById("apiListeFreeTextarea");
@@ -1020,52 +971,7 @@ async function executerAvecSequenceFree(apiUrl, token, candidats, promptComplet,
     throw derniereErreur || new Error("Aucun modèle disponible");
 }
 
-async function testerConnexionApi(){
-    const token = (localStorage.getItem("gemini_api_key") || localStorage.getItem("atelier_api_key") || document.getElementById("apiTokenInput")?.value || "").trim();
-    const apiUrl = (document.getElementById("apiUrlInput")?.value || localStorage.getItem("atelier_langues_url") || "https://generativelanguage.googleapis.com/v1beta/openai/chat/completions").trim();
-    const modele = modeleActuelSaisi();
-    const statut = document.getElementById("statutAutoFill");
 
-    if(!token){ statut.style.color = "#b00000"; statut.textContent = "Renseigne d'abord ta clé API Gemini sur la page d'accueil (⚙ Mes clés)."; return; }
-    sauvegarderConfigApi();
-    statut.style.color = "#003366";
-    statut.textContent = `Test de connexion avec « ${modele} »...`;
-
-    try {
-        const res = await appelerUnModele(apiUrl, token, modele, 'Réponds UNIQUEMENT par {"ok":"bonjour"}');
-        statut.style.color = "#0b6e29";
-        statut.textContent = `Connexion OK avec « ${modele} » (${res.ok || "valide"}).`;
-    } catch(err){
-        statut.style.color = "#b00000";
-        statut.textContent = `Échec du test (${modele}) → ${err.message}`;
-    }
-}
-
-async function testerSequenceFree(){
-    const token = (localStorage.getItem("gemini_api_key") || localStorage.getItem("atelier_api_key") || document.getElementById("apiTokenInput")?.value || "").trim();
-    const apiUrl = (document.getElementById("apiUrlInput")?.value || localStorage.getItem("atelier_langues_url") || "https://generativelanguage.googleapis.com/v1beta/openai/chat/completions").trim();
-    const delaiMs = Number(document.getElementById("apiDelaiFallback")?.value || "1000");
-    const statut = document.getElementById("statutAutoFill");
-
-    if(!token){ statut.style.color = "#b00000"; statut.textContent = "Renseigne d'abord ta clé API Gemini sur la page d'accueil (⚙ Mes clés)."; return; }
-    sauvegarderConfigApi();
-    const sequence = obtenirListeModelesFree();
-
-    try {
-        const { modeleUtilise } = await executerAvecSequenceFree(
-            apiUrl, token, sequence, 'Réponds UNIQUEMENT par {"ok":"pret"}', delaiMs,
-            (idx, total, m) => { statut.style.color = "#003366"; statut.textContent = `Test séquence (${idx}/${total}) → ${m}...`; }
-        );
-        if(document.getElementById("apiModelInput")) document.getElementById("apiModelInput").value = modeleUtilise;
-        synchroniserSelectAvecModele(modeleUtilise);
-        sauvegarderConfigApi();
-        statut.style.color = "#0b6e29";
-        statut.textContent = `Modèle fonctionnel trouvé : « ${modeleUtilise} ».`;
-    } catch(err){
-        statut.style.color = "#b00000";
-        statut.textContent = `Aucun modèle n'a répondu. Dernière erreur → ${err.message}`;
-    }
-}
 
 function slugifierCategorie(txt){
     return String(txt || "").trim().toLowerCase()
@@ -2689,26 +2595,8 @@ async function construireCandidatsSelonMode(modelePrincipal){
 }
 const LIBELLES_MODE = { gratuit: ["🆓", "Gratuit seulement"], mixte: ["🆓→💲", "Gratuit d'abord, payant en dernier recours"], payant: ["💲", "Payant seulement"] };
 function majAffichageCout(){}
-function changerModeApi(m){ try { localStorage.setItem(CLE_MODE_API, m); } catch(e){} majAffichageCout(); }
 // installerModeApi retiré : l'appli utilise uniquement Gemini
 
-async function verifierModele(){
-    const st = document.getElementById("statutAutoFill") || document.getElementById("statutRapide");
-    const dire = (t, c) => { if(st){ st.textContent = t; st.style.color = c || "#333"; } };
-    const id = modeleActuelSaisi().trim();
-    if(!id){ dire("Saisissez d'abord un identifiant de modèle.", "#b00000"); return; }
-    dire("Vérification auprès de Gemini…", "#003366");
-    try {
-        return; // OpenRouter retiré
-        if(!r.ok) throw new Error("HTTP " + r.status);
-        const liste = (await r.json()).data || [];
-        const m = liste.find(x => x.id === id);
-        if(!m){ dire(`Modèle introuvable : ${id}.`, "#b00000"); return; }
-        const pe = Number(m.pricing?.prompt) || 0, ps = Number(m.pricing?.completion) || 0;
-        const prix = (pe === 0 && ps === 0) ? "gratuit" : `payant : ${(pe * 1e6).toFixed(2)} $ / ${(ps * 1e6).toFixed(2)} $ par M jetons`;
-        dire(`${m.name || m.id} · ${prix} · contexte ${(m.context_length || 0).toLocaleString("fr-FR")} jetons`, "#0b6e29");
-    } catch(e){ dire("Vérification impossible : " + e.message, "#b00000"); }
-}
 
 // ============================================================================
 // INITIALISATION & TEST LOCAL UBUNTU
