@@ -439,13 +439,7 @@ body:is(.vue-dico,.vue-voiture) :is(#coursBox,.nav-bar,.fiche-meta,#fiche-meta,.
         <button type="button" id="ongVoiture" onclick="afficherVue('voiture')">🚗 Écoute</button>
     </div>
 </div>
-<details class="voix-box" style="padding:6px 12px;"><summary>☁ Synchronisation entre appareils</summary>
-    <input type="password" id="ghTokenInput" placeholder="Jeton GitHub (droit « gist » uniquement)" autocomplete="off" style="width:100%;padding:8px;box-sizing:border-box;">
-    <button type="button" class="btn-mini" onclick="memoriserTokenGh()">Activer</button>
-    <button type="button" class="btn-mini" onclick="syncGist()">Synchroniser maintenant</button>
-    <button type="button" class="btn-mini" onclick="oublierSync()">Oublier le jeton</button>
-    <div id="statutSync" style="font-size:13px;"></div>
-</details>
+<div class="voix-box" style="padding:6px 12px;font-size:0.9em;color:#475569;">⚙ Clés API et jeton GitHub gérés sur <a href="../index.html" style="color:#1d4ed8;text-decoration:underline;font-weight:600;">la page d'accueil</a>.</div>
 
 <div class="seance-bar">
     <button type="button" class="btn-ouverture" onclick="chargerJsonDepuisGitHub()">Sync GitHub (.json)</button>
