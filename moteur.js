@@ -612,7 +612,7 @@ function nouvelleQuestion(focus){
     if(estDico){
         if(sensCourant === "IT_FR"){
             departTxt = courant.mot;
-            cibleTxt = "Traduire en français";
+            cibleTxt = `Traduire en ${getLangueRef().nom}`;
         } else {
             departTxt = courant.traduction;
             cibleTxt = "Traduire en " + CFG.nomLangue;
@@ -3049,8 +3049,8 @@ async function genererExercicesBionic(){
     const regle = (f.regle || f.description || f.resume || "").toString().slice(0, 1500);
     const exemplesExistants = (f.items || []).slice(0, 20).map(it => it.phrase || it.mot || it.dep || "").filter(Boolean).join(" | ");
     const sens = langueDepart === "fr"
-        ? `français -> ${CFG.nomLangue}`
-        : `${CFG.nomLangue} -> français`;
+        ? `${getLangueRef().nom} -> ${CFG.nomLangue}`
+        : `${CFG.nomLangue} -> ${getLangueRef().nom}`;
 
     const prompt = `Tu es un professeur expert de ${CFG.nomLangue}. Sois 100 % rigoureux et factuel.
 Génère entre 6 et 8 exercices UNIQUEMENT pour la catégorie ciblée ci-dessous :
@@ -3065,7 +3065,7 @@ RÈGLES STRICTES :
 1. Chaque exercice doit illustrer EXACTEMENT la catégorie « ${nomCat} » (ne mélange jamais futur simple, futur antérieur et conditionnel ; ne mélange jamais verbes en -isc- et autres irréguliers).
 2. N'utilise JAMAIS de verbe régulier si la fiche porte sur des verbes irréguliers.
 3. N'invente JAMAIS de règles étymologiques ou de « familles » imaginaires dans "note". Donne uniquement la forme exacte (ex: "andare → io vado" ou "vedere → ho visto").
-4. Si le sens est ${CFG.nomLangue} -> français, ou si la fiche demande de conjuguer, reste court, naturel et sans faute d'accord.
+4. Si le sens est ${CFG.nomLangue} -> ${getLangueRef().nom}, ou si la fiche demande de conjuguer, reste court, naturel et sans faute d'accord.
 
 Réponds UNIQUEMENT par un tableau JSON valide, sans texte autour, sans balises markdown, au format exact :
 [
@@ -3758,7 +3758,7 @@ function injecterGrilleAjoutEx(){
         <select id="exCatSelect" style="display:none;"></select>
         <label><b>Sens :</b>
             <select id="exLangueDepart">
-                <option value="fr">Départ en français (traduction)</option>
+                <option value="fr">Départ en ${getLangueRef().nom} (traduction)</option>
                 <option value="cible">Départ en langue cible (trous / transformation)</option>
             </select>
         </label>
