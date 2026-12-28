@@ -1,34 +1,42 @@
 [
-  {
-    "id": "italien",
-    "dossier": "italien/",
-    "drapeau": "🇮🇹",
-    "couleur": "#008c45",
-    "desc": "Dictionnaire, grammaire, quiz, écoute",
-    "nom": "Italien"
-  },
-  {
-    "id": "anglais",
-    "dossier": "anglais/",
-    "drapeau": "🇬🇧",
-    "couleur": "#1f4e9c",
-    "desc": "Dictionnaire, grammaire, quiz, écoute",
-    "nom": "Anglais"
-  },
-  {
-    "id": "espagnol",
-    "dossier": "espagnol/",
-    "drapeau": "🇪🇸",
-    "couleur": "#c60b1e",
-    "desc": "Dictionnaire, grammaire, quiz, écoute",
-    "nom": "Espagnol"
-  },
-  {
-    "id": "japonais",
-    "dossier": "japonais/",
-    "drapeau": "🇯🇵",
-    "couleur": "#bc002d",
-    "desc": "Dictionnaire, grammaire, quiz, écoute",
-    "nom": "Japonais"
-  }
+    {
+        "id":  "italien",
+        "dossier":  "italien/",
+        "drapeau":  "🇮🇹",
+        "couleur":  "#008c45",
+        "desc":  "Dictionnaire, grammaire, quiz, écoute",
+        "nom":  "Italien"
+    },
+    {
+        "id":  "anglais",
+        "dossier":  "anglais/",
+        "drapeau":  "🇬🇧",
+        "couleur":  "#1f4e9c",
+        "desc":  "Dictionnaire, grammaire, quiz, écoute",
+        "nom":  "Anglais"
+    },
+    {
+        "id":  "espagnol",
+        "dossier":  "espagnol/",
+        "drapeau":  "🇪🇸",
+        "couleur":  "#c60b1e",
+        "desc":  "Dictionnaire, grammaire, quiz, écoute",
+        "nom":  "Espagnol"
+    },
+    {
+        "id":  "japonais",
+        "dossier":  "japonais/",
+        "drapeau":  "🇯🇵",
+        "couleur":  "#bc002d",
+        "desc":  "Dictionnaire, grammaire, quiz, écoute",
+        "nom":  "Japonais"
+    },
+    {
+        "id":  "fle",
+        "dossier":  "fle/",
+        "drapeau":  "🇫🇷",
+        "couleur":  "#0055a4",
+        "desc":  "Dictionnaire, grammaire, quiz, écoute",
+        "nom":  "Français (FLE)"
+    }
 ]
