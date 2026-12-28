@@ -3694,6 +3694,12 @@ function renouvelerSupplementsFiche(){
                     <li><b>Micro 🎤</b> : répond à l'oral dans la langue de la fiche (Chrome PC/Android et Safari iPhone/iPad, sans clé API).</li>
                     <li><b>Mise à jour</b> : fais <b>Ctrl + Shift + R</b> sur PC après un déploiement.</li>
                 </ul>
+                <h3 style="margin:12px 0 4px 0;font-size:15px;color:#003366;">4. Sécurité &amp; confidentialité (non intrusif)</h3>
+                <ul style="margin:4px 0 0 18px;padding:0;">
+                    <li><b>Aucun serveur central ni pistage</b> : application 100 % statique, sans compte, sans cookie publicitaire et sans analytics.</li>
+                    <li><b>Données chez toi</b> : tes clés restent dans ton navigateur (<code>localStorage</code>) et la synchro va directement vers <b>ton Gist privé</b> en HTTPS.</li>
+                    <li><b>Respectueux et révocable</b> : le micro ne s'active que sur clic (sans enregistrement), et tu peux révoquer tes clés ou vider le stockage local à tout moment.</li>
+                </ul>
             </div>
         `;
 
