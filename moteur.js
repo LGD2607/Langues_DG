@@ -1585,7 +1585,7 @@ function planifierSync(){
         return;
     }
     if(!lireGhToken()){
-        statutSync("⚠ Token GitHub manquant - <a href="../index.html">page accueil</a>", "#b00000");
+        statutSync("⚠ Token GitHub manquant - <a href='../index.html'>page accueil</a>", "#b00000");
         return;
     }
     clearTimeout(minuterieSync);
@@ -1597,7 +1597,7 @@ async function ghFetch(url, opts = {}){
         "Authorization": "Bearer " + lireGhToken(),
         "Content-Type": "application/json" } });
     if(!r.ok){
-        const e = new Error(r.status === 401 ? "jeton refuse (401) - <a href="../index.html">page accueil</a>" : "GitHub HTTP " + r.status);
+        const e = new Error(r.status === 401 ? "jeton refuse (401) - <a href='../index.html'>page accueil</a>" : "GitHub HTTP " + r.status);
         e.status = r.status;
         throw e;
     }
@@ -1621,7 +1621,7 @@ async function syncGist(){
         return;
     }
     if(!lireGhToken()){
-        statutSync("⚠ Token GitHub manquant - <a href="../index.html">page accueil</a>", "#b00000");
+        statutSync("⚠ Token GitHub manquant - <a href='../index.html'>page accueil</a>", "#b00000");
         return;
     }
     if(!navigator.onLine){ statutSync("Hors ligne : synchro à la reconnexion.", "#b36b00"); return; }
