@@ -1,3 +1,22 @@
+// --- Gestion de la langue de référence (ex: "fr" par défaut, dynamique pour le FLE) ---
+const NOMS_LANGUES_REF = {
+    fr: { nom: "français", codeTTS: "fr-FR" },
+    en: { nom: "anglais", codeTTS: "en-US" },
+    es: { nom: "espagnol", codeTTS: "es-ES" },
+    it: { nom: "italien", codeTTS: "it-IT" },
+    pt: { nom: "portugais", codeTTS: "pt-PT" },
+    de: { nom: "allemand", codeTTS: "de-DE" },
+    ja: { nom: "japonais", codeTTS: "ja-JP" }
+};
+
+function getLangueRef(){
+    const code = (
+        localStorage.getItem("langue_ref")
+        || (typeof CONFIG_LANGUE !== "undefined" && CONFIG_LANGUE.langue_ref)
+        || "fr"
+    ).slice(0, 2).toLowerCase();
+    return { code, ...(NOMS_LANGUES_REF[code] || NOMS_LANGUES_REF.fr) };
+}
 // --- Accepte uniquement le mot/groupe manquant dans une phrase à trou ---
 function extraireReponseCourte(item){
     if(!item) return null;
@@ -730,7 +749,7 @@ function nomFournisseur(url){
 function modeleActuelSaisi(){
     const select = document.getElementById("apiModelSelect");
     const input = document.getElementById("apiModelInput");
-    return (select && select.value && select.value !== "__CUSTOM__") ? select.value.trim() : (input.value || "").trim();
+    return (select && select.value && select.value !== "__CUSTOM__") ? select.value.trim() : (input?.value || "").trim();
 }
 function lireListeTokens(){
     try { return JSON.parse(localStorage.getItem(CLE_TOKENS_STORAGE) || localStorage.getItem("atelier_it_tokens_liste") || "[]"); } catch(e){ return []; }
