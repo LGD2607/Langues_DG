@@ -3067,10 +3067,16 @@ Réponds UNIQUEMENT par un tableau JSON valide, sans texte autour, sans balises 
                 <td><input type="text" class="ex-cible" style="width:100%;box-sizing:border-box;"></td>
                 <td><input type="text" class="ex-note" style="width:100%;box-sizing:border-box;"></td>
             `;
-            tr.querySelector(".ex-dep").value = ex.dep || "";
-            tr.querySelector(".ex-sol").value = ex.sol || "";
-            tr.querySelector(".ex-cible").value = ex.cible || "";
-            tr.querySelector(".ex-note").value = ex.note || "";
+            const depVal = String(ex.dep || ex.depart || ex.question || "").trim();
+            const solVal = String(ex.sol || ex.solution || ex.reponse || "").trim();
+            let cibleVal = String(ex.cible || ex.mot_cible || ex.mot || ex.reponse_courte || "").trim();
+            if(!cibleVal && typeof extraireReponseCourte === "function"){
+                cibleVal = extraireReponseCourte({ depart: depVal, solution: solVal }) || "";
+            }
+            tr.querySelector(".ex-dep").value = depVal;
+            tr.querySelector(".ex-sol").value = solVal;
+            tr.querySelector(".ex-cible").value = cibleVal;
+            tr.querySelector(".ex-note").value = String(ex.note || ex.explication || "").trim();
             tbody.appendChild(tr);
         });
 
