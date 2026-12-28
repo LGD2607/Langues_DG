@@ -3527,3 +3527,35 @@ window.addEventListener("DOMContentLoaded", () => {
         document.body.prepend(bandeau);
     }
 });
+// Génération centralisée de la barre d'actions (seance-bar)
+window.addEventListener("DOMContentLoaded", () => {
+    const bar = document.querySelector(".seance-bar");
+    if (!bar) return;
+    bar.innerHTML = `
+        <button type="button" class="btn-ajout-dico" onclick="ouvrirFormulaireAjoutDico()" title="Ajoute une nouvelle fiche de vocabulaire dans ton dictionnaire personnel.">+ Ajouter un mot</button>
+        <button type="button" class="btn-ajout-dico" onclick="ouvrirFormulaireAjoutExercices()" title="Ajoute de nouveaux exercices dans une fiche.">+ Ajouter des exercices</button>
+        <button type="button" class="btn-ouverture" onclick="syncGist()" title="Force la synchronisation entre le PC, le téléphone et la tablette via ton Gist GitHub.">☁ Synchro</button>
+        <details style="display:inline-block; margin-left:8px; font-size:13px;">
+            <summary style="cursor:pointer; color:#555; padding:4px 8px;">Sauvegarde / Export</summary>
+            <div style="margin-top:6px; display:flex; gap:6px; flex-wrap:wrap; justify-content:center;">
+                <button type="button" class="btn-ajout-dico" onclick="chargerJsonDepuisGitHub()" title="Recharge uniquement les fiches de cours et exercices statiques depuis GitHub.">↻ Fiches de cours (GitHub)</button>
+                <button type="button" class="btn-ajout-dico" onclick="ouvertureSeanceFichiers()" title="Importe un fichier .json depuis ton ordinateur.">Charger local (.json)</button>
+                <button type="button" class="btn-save" onclick="enregistrerSauvegarde()" title="Télécharge une copie de sécurité au format .json sur ton appareil.">Enregistrer sauvegarde (.json)</button>
+            </div>
+        </details>
+    `;
+});
+// Synchronisation automatique en arrière-plan à la fermeture ou au changement d'onglet
+let _syncAutoEnCours = false;
+function lancerSyncAutoFermeture() {
+    if (_syncAutoEnCours) return;
+    if (typeof syncGist === "function" && typeof lireGhToken === "function" && lireGhToken().trim()) {
+        _syncAutoEnCours = true;
+        try { syncGist(); } catch (e) {}
+        setTimeout(() => { _syncAutoEnCours = false; }, 5000);
+    }
+}
+document.addEventListener("visibilitychange", () => {
+    if (document.visibilityState === "hidden") lancerSyncAutoFermeture();
+});
+window.addEventListener("pagehide", lancerSyncAutoFermeture);
