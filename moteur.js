@@ -1534,7 +1534,7 @@ const DESC_GIST = CFG.descGist;
 const FICHIER_GIST = "dictionnaire.json";
 let enSync = false, minuterieSync = null;
 
-function lireGhToken(){ return localStorage.getItem(CLE_GH_TOKEN) || localStorage.getItem("atelier_it_gh_token") || ""; }
+function lireGhToken(){ return localStorage.getItem(CLE_GH_TOKEN) || localStorage.getItem("github_gist_token") || localStorage.getItem("gist_token") || localStorage.getItem("atelier_it_gh_token") || ""; }
 
 function statutSync(t, c){
     const e = document.getElementById("statutSync");
