@@ -3463,7 +3463,6 @@ window.addEventListener("DOMContentLoaded", () => {
     if (!bar) return;
     bar.innerHTML = `
         <button type="button" class="btn-ajout-dico" onclick="ouvrirFormulaireAjoutDico()" title="Ajoute une nouvelle fiche de vocabulaire dans ton dictionnaire personnel.">+ Ajouter un mot</button>
-        <button type="button" class="btn-ajout-dico" onclick="ouvrirFormulaireAjoutExercices()" title="Ajoute de nouveaux exercices dans une fiche.">+ Ajouter des exercices</button>
         <button type="button" class="btn-ouverture" onclick="syncGist()" title="Force la synchronisation entre le PC, le téléphone et la tablette via ton Gist GitHub.">☁ Synchro</button>
         <details style="display:inline-block; margin-left:8px; font-size:13px;">
             <summary style="cursor:pointer; color:#555; padding:4px 8px;">Sauvegarde / Export</summary>
@@ -3499,4 +3498,18 @@ window.addEventListener("DOMContentLoaded", () => {
         <button type="button" onclick="if (typeof basculerRappel === 'function') basculerRappel();" title="Afficher ou masquer le rappel grammatical">📖 Grammaire</button>
     `;
     document.body.prepend(bar);
+});
+// Place "+ Ajouter des exercices" directement sur la ligne de l'exercice en cours (#compteurFiltre)
+window.addEventListener("DOMContentLoaded", () => {
+    const compteur = document.getElementById("compteurFiltre");
+    if (!compteur || document.getElementById("btnAjoutExLocal")) return;
+    const btn = document.createElement("button");
+    btn.type = "button";
+    btn.id = "btnAjoutExLocal";
+    btn.className = "btn-mini";
+    btn.style.marginLeft = "10px";
+    btn.title = "Ajoute de nouveaux exercices dans la fiche en cours.";
+    btn.textContent = "+ Ajouter des exercices";
+    btn.onclick = () => { if (typeof ouvrirFormulaireAjoutExercices === "function") ouvrirFormulaireAjoutExercices(); };
+    compteur.after(btn);
 });
