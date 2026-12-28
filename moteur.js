@@ -3523,7 +3523,7 @@ window.addEventListener("DOMContentLoaded", () => {
         if (!aGithub) manquants.push("jeton GitHub");
         const bandeau = document.createElement("div");
         bandeau.style.cssText = "background:#fef2f2;color:#991b1b;border:1px solid #fecaca;padding:8px 14px;margin:8px 0;border-radius:6px;font-size:0.95em;text-align:center;";
-        bandeau.innerHTML = "⚠ Configuration incomplète (" + manquants.join(" et ") + " manquant(s)) — <a href='../index.html' style='color:#991b1b;font-weight:bold;text-decoration:underline;'>configurer sur la page d'accueil</a>.";
+        bandeau.innerHTML = "⚠ Configuration incomplète (" + ((!aGemini && !aGithub) ? "clé Gemini et jeton GitHub manquants" : (!aGemini ? "clé Gemini manquante" : "jeton GitHub manquant")) + ") — <a href='../index.html' style='color:#991b1b;font-weight:bold;text-decoration:underline;'>configurer sur la page d'accueil</a>.";
         document.body.prepend(bandeau);
     }
 });
