@@ -882,22 +882,6 @@ function extraireObjetJsonDepuisTexte(texteBrut){
     }
 }
 
-const URL_BIONIC_LOCAL = "http://localhost:1234/v1/chat/completions";
-const MODELE_BIONIC_LOCAL = "qwen/qwen3.5-9b";
-
-async function verifierBionicLocalActif(){ return false;
-    try {
-        const r = await fetch("http://localhost:1234/v1/models", {
-            signal: AbortSignal.timeout(3000)
-        });
-        if(!r.ok) return false;
-        const data = await r.json();
-        return Array.isArray(data?.data) && data.data.length > 0;
-    } catch(_){
-        return false;
-    }
-}
-
 async function appelerUnModele(apiUrl, token, modele, promptComplet){
     const estBionicLocal = (modele === MODELE_BIONIC_LOCAL) || /^http:\/\/(localhost|127\.0\.0\.1):1234/i.test(String(apiUrl || ""));
     if(estBionicLocal){
@@ -914,14 +898,14 @@ async function appelerUnModele(apiUrl, token, modele, promptComplet){
         headers["X-Title"] = CFG.nomApp;
     }
 
-    const payant = !estBionicLocal && !estModeleGratuit(modele), urlOr = apiUrl.includes("openrouter.ai");
+    const payant = !estModeleGratuit(modele), urlOr = apiUrl.includes("openrouter.ai");
     if(payant && urlOr){
         const c = lireCoutApi(), plafond = lirePlafondApi();
         if(c.total >= plafond) throw new Error(`plafond de dépense atteint (${fmtCout(c.total)} sur ${plafond} $)`);
         if(usageRun.echecsPayants >= 2) throw new Error("2 échecs payants dans cette série : arrêt pour limiter les frais");
     }
 
-    const contenuPrompt = estBionicLocal ? (promptComplet + "\n/no_think") : promptComplet;
+    const contenuPrompt = promptComplet;
     const essais = !urlOr ? [null] : [{ enabled: false }, { effort: "none", exclude: true }, { effort: "none" }, null];
     let resp, corpsTexte;
     for(const r of essais){
@@ -929,19 +913,19 @@ async function appelerUnModele(apiUrl, token, modele, promptComplet){
             resp = await fetch(apiUrl, {
                 method: "POST",
                 headers,
-                signal: AbortSignal.timeout(estBionicLocal ? 180000 : 25000),
+                signal: AbortSignal.timeout(25000),
                 body: JSON.stringify({
                     model: modele,
                     messages: [{ role: "user", content: contenuPrompt }],
                     temperature: 0.2,
-                    max_tokens: estBionicLocal ? 4096 : (urlOr ? (payant ? 240 : 260) : 600),
-                    ...(r ? { reasoning: r } : {}), ...(estBionicLocal ? { reasoning_effort: "none", chat_template_kwargs: { enable_thinking: false } } : {})
+                    max_tokens: urlOr ? (payant ? 240 : 260) : 600,
+                    ...(r ? { reasoning: r } : {})
                 })
             });
             corpsTexte = await resp.text();
         } catch(err){
             if(err?.name === "TimeoutError" || err?.name === "AbortError"){
-                throw new Error(estBionicLocal ? "délai dépassé sur Bionic local (30 s)" : "délai dépassé sur l'API distante (25 s)");
+                throw new Error("délai dépassé sur l'API distante (25 s)");
             }
             throw err;
         }
@@ -955,7 +939,7 @@ async function appelerUnModele(apiUrl, token, modele, promptComplet){
 
     const data = JSON.parse(corpsTexte);
     if(data?.error) throw new Error(data.error.message || "Erreur JSON API");
-    comptabiliser(estBionicLocal ? (data.model || "bionic-local") : modele, data.usage);
+    comptabiliser(modele, data.usage);
 
     try {
         const msg = data?.choices?.[0]?.message || {};
@@ -970,7 +954,7 @@ async function executerAvecSequenceFree(apiUrl, token, candidats, promptComplet,
     candidats = (candidats || []).filter(c => !REGEX_MODELE_NON_CHAT.test(typeof c === "string" ? c : (c?.id || "")));
     candidats = candidats.filter(c => {
         const id = typeof c === "string" ? c : (c?.id || "");
-        return id === MODELE_BIONIC_LOCAL || (echecsModeleSession.get(id) || 0) < 2;
+        return (echecsModeleSession.get(id) || 0) < 2;
     });
     if(!candidats.length) throw new Error("aucun modèle utilisable dans ce mode");
     let derniereErreur = null;
@@ -1115,7 +1099,7 @@ async function preremplirFicheAuto(){
     if(!motSaisi){ if(statut){ statut.style.color = "#b00000"; statut.textContent = "Saisis d'abord un mot."; } inpMot?.focus(); return; }
 
     const candidats = await construireCandidatsSelonMode(modelePrincipal);
-    if(!token && !candidats.includes(MODELE_BIONIC_LOCAL)){
+    if(!token){
         if(statut){ statut.style.color = "#b00000"; statut.textContent = "Renseigne d'abord ta clé API Gemini sur la page d'accueil (⚙ Mes clés)."; }
         return;
     }
@@ -1168,7 +1152,7 @@ async function preremplirFicheAuto(){
             selCat.value = cat;
             actualiserSelectSousCatFormulaire(sousCat || null);
         }
-        if(modeleUtilise !== modelePrincipal && modeleUtilise !== MODELE_BIONIC_LOCAL){
+        if(modeleUtilise !== modelePrincipal){
             if(document.getElementById("apiModelInput")) document.getElementById("apiModelInput").value = modeleUtilise;
             synchroniserSelectAvecModele(modeleUtilise);
             sauvegarderConfigApi();
@@ -1416,7 +1400,7 @@ async function completerEnAttente(){
     const token = (localStorage.getItem("gemini_api_key") || localStorage.getItem("atelier_api_key") || document.getElementById("apiTokenInput")?.value || "").trim();
     const apiUrl = (document.getElementById("apiUrlInput")?.value || localStorage.getItem("atelier_langues_url") || "https://generativelanguage.googleapis.com/v1beta/openai/chat/completions").trim();
     const candidats = await construireCandidatsSelonMode(modeleActuelSaisi());
-    if(!token && !candidats.includes(MODELE_BIONIC_LOCAL)){
+    if(!token){
         statutRapide("Renseigne d'abord ta clé API Gemini sur la page d'accueil (⚙ Mes clés).", "#b00000");
         return;
     }
@@ -2598,8 +2582,6 @@ function comptabiliser(modele, u){
     majAffichageCout();
 }
 async function construireCandidatsSelonMode(modelePrincipal){
-    const localOk = await verifierBionicLocalActif();
-    const prefixeLocal = localOk ? [MODELE_BIONIC_LOCAL] : [];
 
     if(!(document.getElementById("apiUrlInput")?.value || localStorage.getItem("atelier_langues_url") || "").includes("openrouter.ai")){
         return [...prefixeLocal, modelePrincipal].filter((v, i, a) => v && a.indexOf(v) === i);
@@ -2833,7 +2815,7 @@ async function completerMotsSansPhrase(){
     const token = (localStorage.getItem("gemini_api_key") || localStorage.getItem("atelier_api_key") || document.getElementById("apiTokenInput")?.value || "").trim();
     const apiUrl = (document.getElementById("apiUrlInput")?.value || localStorage.getItem("atelier_langues_url") || "https://generativelanguage.googleapis.com/v1beta/openai/chat/completions").trim();
     const candidats = await construireCandidatsSelonMode(modeleActuelSaisi());
-    if(!token && !candidats.includes(MODELE_BIONIC_LOCAL)){
+    if(!token){
         statutRapide("Renseigne d'abord ta clé API Gemini sur la page d'accueil (⚙ Mes clés).", "#b00000");
         return;
     }
@@ -3042,23 +3024,6 @@ Réponds UNIQUEMENT par un tableau JSON valide, sans texte autour, sans balises 
             msg.textContent = "Erreur Gemini : " + (err?.message || err);
         }
     }
-}
-
-
-
-// --- Masquer les boutons Bionic et Ajout d'exercices hors Windows (ex. Android) ---
-function ajusterVisibiliteBoutonBionic(){
-    const estWindows = /Windows/i.test(navigator.userAgent || "") || /Win/i.test(navigator.platform || "");
-    const estAndroid = /Android/i.test(navigator.userAgent || "");
-    const afficher = estWindows && !estAndroid;
-    document.querySelectorAll('button[onclick="genererExercicesBionic()"], button[onclick="ouvrirFormulaireAjoutExercices()"]').forEach(btn => {
-        btn.style.display = afficher ? "" : "none";
-    });
-}
-if(document.readyState === "loading"){
-    document.addEventListener("DOMContentLoaded", ajusterVisibiliteBoutonBionic);
-} else {
-    ajusterVisibiliteBoutonBionic();
 }
 
 // --- Étape 2 : Bandeau pédagogique (révisions dues & détection de maîtrise) ---
