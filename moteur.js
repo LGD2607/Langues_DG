@@ -2675,7 +2675,7 @@ function comptabiliser(modele, u){
 async function construireCandidatsSelonMode(modelePrincipal){
 
     if(!(document.getElementById("apiUrlInput")?.value || localStorage.getItem("atelier_langues_url") || "").includes("openrouter.ai")){
-        return [...prefixeLocal, modelePrincipal].filter((v, i, a) => v && a.indexOf(v) === i);
+        return [modelePrincipal].filter(Boolean);
     }
     const mode = lireModeApi();
     const gratuits = obtenirListeModelesFree().filter(estModeleGratuit);
@@ -2685,7 +2685,7 @@ async function construireCandidatsSelonMode(modelePrincipal){
         ? payant
         : (mode === "gratuit" ? gratuits.slice(0, 8) : [...gratuits.slice(0, 8), ...payant]);
 
-    return localOk ? prefixeLocal : distants;
+    return distants;
 }
 const LIBELLES_MODE = { gratuit: ["🆓", "Gratuit seulement"], mixte: ["🆓→💲", "Gratuit d'abord, payant en dernier recours"], payant: ["💲", "Payant seulement"] };
 function majAffichageCout(){}
