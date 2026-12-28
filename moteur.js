@@ -11,14 +11,21 @@ function extraireReponseCourte(item){
         idxFer = matchTrou.index + matchTrou[0].length - 1;
     }
 
-    const avant = dep.slice(0, idxOuv);
-    const apres = dep.slice(idxFer + 1);
+    const net = s => String(s || "").replace(/[\u2018\u2019]/g, "'").replace(/\s+/g, " ").trim();
+    const avant = net(dep.slice(0, idxOuv));
+    const apres = net(dep.slice(idxFer + 1)).replace(/[.!?]+$/g, "").trim();
+    const solNet = net(sol).replace(/[.!?]+$/g, "").trim();
 
-    const depNorm = sol.toLowerCase().startsWith(avant.toLowerCase());
-    const finNorm = sol.toLowerCase().endsWith(apres.toLowerCase());
-    if(!depNorm || !finNorm) return null;
+    const sLow = solNet.toLowerCase();
+    const aLow = avant.toLowerCase();
+    const pLow = apres.toLowerCase();
 
-    const extrait = sol.slice(avant.length, sol.length - apres.length).trim();
+    if(aLow && !sLow.startsWith(aLow)) return null;
+    if(pLow && !sLow.endsWith(pLow)) return null;
+
+    const debut = aLow ? avant.length : 0;
+    const fin = pLow ? solNet.length - apres.length : solNet.length;
+    const extrait = solNet.slice(debut, fin).replace(/^[,;:\s]+|[,;:\s]+$/g, "").trim();
     return extrait || null;
 }
 const echecsModeleSession = new Map();
