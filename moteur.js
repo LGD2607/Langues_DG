@@ -1877,7 +1877,7 @@ function rendreDico(){
     const q2 = sansArticle(document.getElementById("dicoRecherche").value);
     const cat = document.getElementById("dicoFiltreCat").value || "TOUTES";
     const tri = document.getElementById("dicoTri").value;
-    const horodatage = i => parseInt(String(i.id || "").replace(/\D/g, ""), 10) || 0;
+    const horodatage = i => { const m = String(i.id || "").match(/(\d{10,13})/); if (m) return parseInt(m[1], 10); const d = Date.parse(i.dateAjout || ""); return isNaN(d) ? 0 : d; };
     const nbSp = document.getElementById("nbSansPhrase");
     if(nbSp) nbSp.textContent = String(dico.items.filter(i => !i.aCompleter && (!String(i.phrase || "").trim() || !String(i.traductionPhrase || "").trim() || !String(i.sousCat || "").trim() || !String(i.sousSousCat || "").trim())).length);
     let items = dico.items.filter(i => {
