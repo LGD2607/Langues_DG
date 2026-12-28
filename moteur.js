@@ -370,6 +370,17 @@ const baseRaw = estLocal ? ".." : `https://raw.githubusercontent.com/${GITHUB_OW
         for(const data of resultats){
             const ficheNorm = normaliserFicheJson(data);
             if(ficheNorm){
+                // Conserver les exercices supplémentaires (_perso_) déjà présents dans le cache local
+                const existante = (fiches || []).find(x => x && x.id === ficheNorm.id);
+                if(existante && Array.isArray(existante.items)){
+                    const idsOfficiels = new Set((ficheNorm.items || []).map(it => it.id));
+                    existante.items.forEach(it => {
+                        if(it && String(it.id || "").includes("_perso_") && !idsOfficiels.has(it.id)){
+                            ficheNorm.items.push(it);
+                            idsOfficiels.add(it.id);
+                        }
+                    });
+                }
                 ajouterOuRemplacerFiche(ficheNorm);
                 nbFiches++;
             }
