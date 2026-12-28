@@ -685,38 +685,7 @@ function obtenirListeModelesFree(){
     return txt.split(/\r?\n/).map(l => l.trim()).filter(l => l && !REGEX_MODELE_NON_CHAT.test(l));
 }
 
-async function actualiserModelesFree(){
-    const st = document.getElementById("statutAutoFill") || document.getElementById("statutRapide");
-    const dire = (t, c) => { if(st){ st.textContent = t; st.style.color = c || "#333"; } };
-    dire("Récupération de la liste des modèles gratuits…", "#003366");
-    try {
-        const r = await fetch("https://openrouter.ai/api/v1/models");
-        if(!r.ok) throw new Error("HTTP " + r.status);
-        const data = (await r.json()).data || [];
-        const exclus = /lyria|whisper|tts|embed|speech|audio/i;
-        const libres = data.filter(m => Number(m.pricing?.prompt) === 0 && Number(m.pricing?.completion) === 0 && (m.context_length || 0) >= 8000 && m.id !== "gemini-3.5-flash-lite" && !REGEX_MODELE_NON_CHAT.test(m.id) && !REGEX_MODELE_NON_CHAT.test(m.id) && !exclus.test(m.id));
-        const ps = m => m.supported_parameters || [];
-        const scoreFournisseur = id => {
-            if(id.startsWith("google/gemma")) return 0;
-            if(id.startsWith("meta-llama/") || id.startsWith("meta/")) return 1;
-            if(id.startsWith("mistralai/")) return 2;
-            if(id.startsWith("qwen/")) return 3;
-            if(id.startsWith("nvidia/")) return 8;
-            return 4;
-        };
-        libres.sort((a, b) => (ps(a).includes("reasoning") ? 1 : 0) - (ps(b).includes("reasoning") ? 1 : 0)
-            || scoreFournisseur(a.id) - scoreFournisseur(b.id)
-            || ((ps(b).includes("response_format") || ps(b).includes("structured_outputs")) ? 1 : 0) - ((ps(a).includes("response_format") || ps(a).includes("structured_outputs")) ? 1 : 0)
-            || (b.context_length || 0) - (a.context_length || 0));
-        const liste = libres.slice(0, 12).map(m => m.id);
-        if(!liste.length) throw new Error("aucun modèle gratuit trouvé");
-        liste.push("gemini-3.5-flash-lite");
-        try { localStorage.setItem(CLE_IDS_GRATUITS, JSON.stringify(liste)); } catch(e){}
-        if(document.getElementById("apiListeFreeTextarea")) document.getElementById("apiListeFreeTextarea").value = liste.join("\n");
-        sauvegarderConfigApi();
-        dire(`${liste.length - 1} modèles gratuits récupérés.`, "#0b6e29");
-    } catch(e){ dire("Échec de la récupération : " + e.message, "#b00000"); }
-}
+async function actualiserModelesFree(){ /* désactivé : l'appli utilise uniquement Gemini */ }
 
 function reinitialiserListeFree(){
     const ta = document.getElementById("apiListeFreeTextarea");
@@ -724,13 +693,9 @@ function reinitialiserListeFree(){
     sauvegarderConfigApi();
 }
 
-const URL_OPENROUTER = "https://generativelanguage.googleapis.com/v1beta/openai/chat/completions";
-const URL_HUGGINGFACE = "https://router.huggingface.co/v1/chat/completions";
-const MODELE_HF_PAR_DEFAUT = "meta-llama/Llama-3.3-70B-Instruct";
+const URL_GEMINI = "https://generativelanguage.googleapis.com/v1beta/openai/chat/completions";
 
-function deduireUrlDepuisToken(token){
-    return (token || "").trim().startsWith("hf_") ? URL_HUGGINGFACE : URL_OPENROUTER;
-}
+function deduireUrlDepuisToken(){ return URL_GEMINI; }
 function nomFournisseur(url){
     const u = (url || "").toLowerCase();
     if(u.includes("huggingface")) return "Hugging Face";
@@ -794,9 +759,7 @@ function changerTokenSelectionne(){
             const urlT = trouve.url || deduireUrlDepuisToken(trouve.token);
             if(document.getElementById("apiUrlInput")) document.getElementById("apiUrlInput").value = urlT;
             let modT = trouve.modele;
-            if(!modT || (urlT === URL_HUGGINGFACE && modT.includes(":free")) || (urlT === URL_HUGGINGFACE && modT === "gemini-3.5-flash-lite")){
-                modT = (urlT === URL_HUGGINGFACE) ? MODELE_HF_PAR_DEFAUT : "gemini-3.5-flash-lite";
-            }
+            if(!modT) modT = "gemini-3.5-flash-lite";
             if(document.getElementById("apiModelInput")) document.getElementById("apiModelInput").value = modT;
             synchroniserSelectAvecModele(modT);
         }
@@ -2652,36 +2615,9 @@ async function construireCandidatsSelonMode(modelePrincipal){
     return localOk ? prefixeLocal : distants;
 }
 const LIBELLES_MODE = { gratuit: ["🆓", "Gratuit seulement"], mixte: ["🆓→💲", "Gratuit d'abord, payant en dernier recours"], payant: ["💲", "Payant seulement"] };
-function majAffichageCout(){
-    const b = document.getElementById("btnModeApi"), mode = lireModeApi();
-    if(b){ b.textContent = LIBELLES_MODE[mode][0]; b.title = "Mode API : " + LIBELLES_MODE[mode][1]; }
-    const s = document.getElementById("apiModeSel"); if(s) s.value = mode;
-    const el = document.getElementById("apiCoutResume"); if(!el) return;
-    const c = lireCoutApi(), top = Object.entries(c.parModele).sort((a, b) => b[1].cout - a[1].cout).slice(0, 5);
-    el.innerHTML = `<b>${fmtCout(c.total)}</b> dépensés · ${c.appels} appel(s) · ${c.jetons.toLocaleString("fr-FR")} jetons` +
-        (top.length ? "<br>" + top.map(([k, v]) => `${esc(k)} : ${fmtCout(v.cout)} (${v.appels} appel(s))`).join("<br>") : "");
-}
+function majAffichageCout(){}
 function changerModeApi(m){ try { localStorage.setItem(CLE_MODE_API, m); } catch(e){} majAffichageCout(); }
-(function installerModeApi(){
-    if(/Android|iPad|iPhone|Mobile|Tablet/i.test(navigator.userAgent) || (navigator.maxTouchPoints > 1 && window.innerWidth <= 1280)){
-        const btnPc = document.querySelector('button[onclick="completerMotsSansPhrase()"]');
-        if(btnPc) btnPc.style.display = "none";
-    }
-    // Bouton mode API (gratuit/payant) retiré de la barre rapide
-    const ref = document.querySelector('button[onclick="actualiserModelesFree()"]');
-    if(ref && ref.parentElement){
-        const d = document.createElement("div");
-        d.style.cssText = "margin:8px 0;padding:8px;border:1px solid #cfd8e3;border-radius:8px;background:#f7fafd;font-size:13px;";
-        d.innerHTML = `<b>Mode d'API</b> : <select id="apiModeSel"><option value="mixte">Gratuit d'abord, payant en dernier recours</option><option value="gratuit">Gratuit seulement</option><option value="payant">Payant seulement</option></select>
-<br>Plafond : <input id="apiPlafond" type="number" min="0.1" step="0.5" style="width:70px"> $ <div id="apiCoutResume" style="margin-top:6px;"></div><button type="button" class="btn-mini" id="apiCoutRaz">Remettre à zéro</button>`;
-        ref.parentElement.after(d);
-        const pl = d.querySelector("#apiPlafond"); pl.value = lirePlafondApi();
-        d.querySelector("#apiModeSel").addEventListener("change", e => changerModeApi(e.target.value));
-        pl.addEventListener("change", () => { try { localStorage.setItem(CLE_PLAFOND_API, pl.value); } catch(e){} });
-        d.querySelector("#apiCoutRaz").addEventListener("click", () => { try { localStorage.removeItem(CLE_COUT_API); } catch(e){} majAffichageCout(); });
-    }
-    majAffichageCout();
-})();
+// installerModeApi retiré : l'appli utilise uniquement Gemini
 
 async function verifierModele(){
     const st = document.getElementById("statutAutoFill") || document.getElementById("statutRapide");
@@ -2690,7 +2626,7 @@ async function verifierModele(){
     if(!id){ dire("Saisissez d'abord un identifiant de modèle.", "#b00000"); return; }
     dire("Vérification auprès de Gemini…", "#003366");
     try {
-        const r = await fetch("https://openrouter.ai/api/v1/models");
+        return; // OpenRouter retiré
         if(!r.ok) throw new Error("HTTP " + r.status);
         const liste = (await r.json()).data || [];
         const m = liste.find(x => x.id === id);
