@@ -1,6 +1,13 @@
 // --- Accepte uniquement le mot/groupe manquant dans une phrase à trou ---
 function extraireReponseCourte(item){
-    if(!item || !item.depart || !item.solution) return null;
+    if(!item) return null;
+    if(item.cible && typeof item.cible === "string"){
+        const c = item.cible.trim();
+        if(c && !/^(traduis|conjugue|compl[eè]te|r[eé]ponds|transforme)\b/i.test(c) && !c.endsWith(":")){
+            return c;
+        }
+    }
+    if(!item.depart || !item.solution) return null;
     const dep = item.depart.trim();
     const sol = item.solution.trim();
     let idxOuv = dep.indexOf("("), idxFer = dep.indexOf(")", idxOuv + 1);
