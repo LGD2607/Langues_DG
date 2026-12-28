@@ -3513,3 +3513,17 @@ document.addEventListener("DOMContentLoaded", () => {
     const champ = document.getElementById("apiTokenInput");
     if(cle && champ && !champ.value) champ.value = cle;
 });
+// Contrôle automatique des clés API et GitHub à l'ouverture
+window.addEventListener("DOMContentLoaded", () => {
+    const aGemini = !!(localStorage.getItem("gemini_api_key") || localStorage.getItem("atelier_api_key") || "").trim();
+    const aGithub = (typeof lireGhToken === "function") ? !!lireGhToken().trim() : false;
+    if (!aGemini || !aGithub) {
+        const manquants = [];
+        if (!aGemini) manquants.push("clé Gemini");
+        if (!aGithub) manquants.push("jeton GitHub");
+        const bandeau = document.createElement("div");
+        bandeau.style.cssText = "background:#fef2f2;color:#991b1b;border:1px solid #fecaca;padding:8px 14px;margin:8px 0;border-radius:6px;font-size:0.95em;text-align:center;";
+        bandeau.innerHTML = "⚠ Configuration incomplète (" + manquants.join(" et ") + " manquant(s)) — <a href='../index.html' style='color:#991b1b;font-weight:bold;text-decoration:underline;'>configurer sur la page d'accueil</a>.";
+        document.body.prepend(bandeau);
+    }
+});
