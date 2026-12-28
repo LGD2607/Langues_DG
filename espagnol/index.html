@@ -136,89 +136,15 @@
     </div>
 </div>
 
-<div id="ajoutExBox" class="drawer-box">
-    <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; margin-bottom:8px;">
-        <h3 style="margin:0;">Grille d'ajout d'exercices dans une fiche</h3>
-        <button type="button" class="btn-voir-rep" onclick="toggleDrawer('ajoutExBox')">Fermer</button>
-    </div>
-    <div style="display:flex; gap:8px; flex-wrap:wrap; align-items:center; margin-bottom:10px;">
-        <label><b>Fiche :</b> <select id="exFicheSelect" onchange="majCategoriesAjoutEx()"></select></label>
-        <label><b>Rubrique :</b> <select id="exCatSelect"></select></label>
-        <label><b>Sens :</b>
-            <select id="exLangueDepart">
-                <option value="fr">Départ en français (traduction)</option>
-                <option value="cible">Départ en langue cible (trous / transformation)</option>
-            </select>
-        </label>
-        <button type="button" class="btn-mini" onclick="ajouterLigneGrilleEx()">+ Ligne</button>
-        <button type="button" class="btn-mini" onclick="exporterFicheExActuelle()">Exporter cette fiche (.json)</button>
-    </div>
-    <div style="overflow-x:auto;">
-        <table style="width:100%; border-collapse:collapse; font-size:14px; background:#fff;">
-            <thead>
-                <tr style="background:#eef3fa; color:#003366;">
-                    <th style="border:1px solid #cfd8e3; padding:6px; text-align:left;">Phrase de départ *</th>
-                    <th style="border:1px solid #cfd8e3; padding:6px; text-align:left;">Solution attendue *</th>
-                    <th style="border:1px solid #cfd8e3; padding:6px; text-align:left;">Consigne (optionnel)</th>
-                    <th style="border:1px solid #cfd8e3; padding:6px; text-align:left;">Note / règle (optionnel)</th>
-                    <th style="border:1px solid #cfd8e3; padding:6px; width:36px;"></th>
-                </tr>
-            </thead>
-            <tbody id="grilleExBody"></tbody>
-        </table>
-    </div>
-    <div style="display:flex; gap:10px; align-items:center; flex-wrap:wrap; margin-top:10px;">
-        <button type="button" class="action-btn primary-btn" style="margin:0;" onclick="validerGrilleExercices()">Enregistrer dans la fiche</button>
-        <button type="button" class="btn-mini" onclick="genererExercicesBionic()" title="Demande à Gemini de générer automatiquement des exercices couvrant tous les cas de la fiche sélectionnée.">✨ Générer avec Gemini</button>
-        <button type="button" class="btn-mini" onclick="reinitialiserGrilleEx()">Vider la grille</button>
-        <span id="msgAjoutEx" style="font-size:13px; color:#0b6e29; font-weight:bold;"></span>
-    </div>
-</div>
 
-<div id="ajoutExBox" class="drawer-box">
-    <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; margin-bottom:8px;">
-        <h3 style="margin:0;">Grille d'ajout d'exercices dans une fiche</h3>
-        <button type="button" class="btn-voir-rep" onclick="toggleDrawer('ajoutExBox')">Fermer</button>
-    </div>
-    <div style="display:flex; gap:8px; flex-wrap:wrap; align-items:center; margin-bottom:10px;">
-        <label><b>Fiche :</b> <select id="exFicheSelect" onchange="majCategoriesAjoutEx()"></select></label>
-        <label><b>Rubrique :</b> <select id="exCatSelect"></select></label>
-        <label><b>Sens :</b>
-            <select id="exLangueDepart">
-                <option value="fr">Départ en français (traduction)</option>
-                <option value="cible">Départ en langue cible (trous / transformation)</option>
-            </select>
-        </label>
-        <button type="button" class="btn-mini" onclick="ajouterLigneGrilleEx()">+ Ligne</button>
-        <button type="button" class="btn-mini" onclick="exporterFicheExActuelle()">Exporter cette fiche (.json)</button>
-    </div>
-    <div style="overflow-x:auto;">
-        <table style="width:100%; border-collapse:collapse; font-size:14px; background:#fff;">
-            <thead>
-                <tr style="background:#eef3fa; color:#003366;">
-                    <th style="border:1px solid #cfd8e3; padding:6px; text-align:left;">Phrase de départ *</th>
-                    <th style="border:1px solid #cfd8e3; padding:6px; text-align:left;">Solution attendue *</th>
-                    <th style="border:1px solid #cfd8e3; padding:6px; text-align:left;">Consigne (optionnel)</th>
-                    <th style="border:1px solid #cfd8e3; padding:6px; text-align:left;">Note / règle (optionnel)</th>
-                    <th style="border:1px solid #cfd8e3; padding:6px; width:36px;"></th>
-                </tr>
-            </thead>
-            <tbody id="grilleExBody"></tbody>
-        </table>
-    </div>
-    <div style="display:flex; gap:10px; align-items:center; flex-wrap:wrap; margin-top:10px;">
-        <button type="button" class="action-btn primary-btn" style="margin:0;" onclick="validerGrilleExercices()">Enregistrer dans la fiche</button>
-        <button type="button" class="btn-mini" onclick="genererExercicesBionic()" title="Demande à Gemini de générer automatiquement des exercices couvrant tous les cas de la fiche sélectionnée.">✨ Générer avec Gemini</button>
-        <button type="button" class="btn-mini" onclick="reinitialiserGrilleEx()">Vider la grille</button>
-        <span id="msgAjoutEx" style="font-size:13px; color:#0b6e29; font-weight:bold;"></span>
-    </div>
-</div>
+
+
 
 <div id="vueVoiture">
     <div class="voiture-reglages">
         <label>Source <select id="vSource"><option value="dico">Vocabulaire (dictionnaire)</option><option value="gram">Grammaire</option></select></label>
         <label class="opt-gram" style="display:none">Fiche <select id="vFiche"></select></label>
-        <label>Rubrique / catégorie <select id="vCat"></select></label>
+        <label>Catégorie <select id="vCat"></select></label>
         <label class="opt-dico" id="lblVSousCat" style="display:none">Sous-catégorie <select id="vSousCat"></select></label>
         <label class="opt-dico">Contexte <select id="vContexte"></select></label>
         <label class="opt-dico">Date <select id="vDate"></select></label>
@@ -337,6 +263,45 @@
         <button type="button" class="action-btn" id="btnVoirTrad" onclick="basculerApercuTraduction()">👁 Traduction</button>
         <div id="apercuTraduction" style="display:none; margin-top:10px; padding:10px 12px; background:#f4f8ff; border-left:4px solid #003366; border-radius:6px; font-size:15px;"></div>
         <div id="message"></div>
+    </div>
+</div>
+
+<div id="ajoutExBox" class="drawer-box">
+    <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; margin-bottom:8px;">
+        <h3 style="margin:0;">Grille d'ajout d'exercices dans une fiche</h3>
+        <button type="button" class="btn-voir-rep" onclick="toggleDrawer('ajoutExBox')">Fermer</button>
+    </div>
+    <div style="display:flex; gap:8px; flex-wrap:wrap; align-items:center; margin-bottom:10px;">
+        <label><b>Fiche :</b> <select id="exFicheSelect" onchange="majCategoriesAjoutEx()"></select></label>
+        <span id="exCatRappel" style="font-size:13px; color:#003366; background:#eef3fa; padding:4px 8px; border-radius:6px; border:1px solid #cfd8e3;"><b>Catégorie cible :</b> <span id="exCatLabel">—</span></span><select id="exCatSelect" style="display:none;"></select>
+        <label><b>Sens :</b>
+            <select id="exLangueDepart">
+                <option value="fr">Départ en français (traduction)</option>
+                <option value="cible">Départ en langue cible (trous / transformation)</option>
+            </select>
+        </label>
+        <button type="button" class="btn-mini" onclick="ajouterLigneGrilleEx()">+ Ligne</button>
+        <button type="button" class="btn-mini" onclick="exporterFicheExActuelle()">Exporter cette fiche (.json)</button>
+    </div>
+    <div style="overflow-x:auto;">
+        <table style="width:100%; border-collapse:collapse; font-size:14px; background:#fff;">
+            <thead>
+                <tr style="background:#eef3fa; color:#003366;">
+                    <th style="border:1px solid #cfd8e3; padding:6px; text-align:left;">Phrase de départ *</th>
+                    <th style="border:1px solid #cfd8e3; padding:6px; text-align:left;">Solution attendue *</th>
+                    <th style="border:1px solid #cfd8e3; padding:6px; text-align:left;">Mot simple / cible</th>
+                    <th style="border:1px solid #cfd8e3; padding:6px; text-align:left;">Note / règle (optionnel)</th>
+                    <th style="border:1px solid #cfd8e3; padding:6px; width:36px;"></th>
+                </tr>
+            </thead>
+            <tbody id="grilleExBody"></tbody>
+        </table>
+    </div>
+    <div style="display:flex; gap:10px; align-items:center; flex-wrap:wrap; margin-top:10px;">
+        <button type="button" class="action-btn primary-btn" style="margin:0;" onclick="validerGrilleExercices()">Enregistrer dans la fiche</button>
+        <button type="button" class="btn-mini" onclick="genererExercicesBionic()" title="Demande à Gemini de générer automatiquement des exercices couvrant tous les cas de la fiche sélectionnée.">✨ Générer avec Gemini</button>
+        <button type="button" class="btn-mini" onclick="reinitialiserGrilleEx()">Vider la grille</button>
+        <span id="msgAjoutEx" style="font-size:13px; color:#0b6e29; font-weight:bold;"></span>
     </div>
 </div>
 
