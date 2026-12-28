@@ -3574,3 +3574,68 @@ function renouvelerSupplementsFiche(){
     if(typeof syncGist === "function" && typeof lireGhToken === "function" && lireGhToken().trim()) syncGist();
     if(typeof ouvrirFormulaireAjoutExercices === "function") ouvrirFormulaireAjoutExercices();
 }
+
+// --- Saisie vocale (micro) pour répondre aux exercices ---
+(function initBoutonMicro(){
+    function monter(){
+        const input = document.getElementById("reponse");
+        if(!input || document.getElementById("btnMicroReponse")) return;
+        const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+        if(!SR) return;
+
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.id = "btnMicroReponse";
+        btn.className = "btn-mini";
+        btn.style.marginLeft = "6px";
+        btn.style.fontSize = "15px";
+        btn.title = "Répondre à l'oral (reconnaissance vocale)";
+        btn.textContent = "🎤";
+
+        let recog = null;
+        let ecoute = false;
+
+        const mapLang = { it: "it-IT", en: "en-GB", es: "es-ES", de: "de-DE", pt: "pt-PT", fr: "fr-FR" };
+
+        btn.addEventListener("click", () => {
+            if(ecoute && recog){
+                try { recog.stop(); } catch(e){}
+                return;
+            }
+            const code = (typeof CFG !== "undefined" && CFG.langue) ? String(CFG.langue).toLowerCase() : "it";
+            recog = new SR();
+            recog.lang = mapLang[code] || code;
+            recog.interimResults = false;
+            recog.maxAlternatives = 1;
+
+            recog.onstart = () => {
+                ecoute = true;
+                btn.textContent = "🔴";
+                btn.title = "Écoute en cours… clique pour arrêter";
+            };
+            recog.onresult = (ev) => {
+                const txt = ev.results?.[0]?.[0]?.transcript || "";
+                if(txt){
+                    input.value = txt.trim();
+                    input.dispatchEvent(new Event("input", { bubbles: true }));
+                    input.focus();
+                }
+            };
+            recog.onerror = () => {
+                ecoute = false;
+                btn.textContent = "🎤";
+                btn.title = "Répondre à l'oral (reconnaissance vocale)";
+            };
+            recog.onend = () => {
+                ecoute = false;
+                btn.textContent = "🎤";
+                btn.title = "Répondre à l'oral (reconnaissance vocale)";
+            };
+            try { recog.start(); } catch(e){ ecoute = false; btn.textContent = "🎤"; }
+        });
+
+        input.after(btn);
+    }
+    if(document.readyState === "loading") document.addEventListener("DOMContentLoaded", monter);
+    else monter();
+})();
