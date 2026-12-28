@@ -3049,11 +3049,31 @@ Réponds UNIQUEMENT par un tableau JSON valide, sans texte autour, sans balises 
         if(!resp.ok) throw new Error("Erreur HTTP Gemini " + resp.status);
         const data = await resp.json();
         let texte = (data?.candidates?.[0]?.content?.parts?.[0]?.text || "").trim();
-        texte = texte.replace(/<think>[\s\S]*?<\/think>/gi, "").trim();
-        const m = texte.match(/\[[\s\S]*\]/);
-        if(!m) throw new Error("Réponse JSON introuvable.");
-        const exercices = JSON.parse(m[0]);
-        if(!Array.isArray(exercices) || !exercices.length) throw new Error("Liste d'exercices vide.");
+        texte = texte.replace(/<think>[\s\S]*?<\/think>/gi, "")
+                     .replace(/```(?:json)?/gi, "")
+                     .replace(/```/g, "")
+                     .trim();
+        let exercices = null;
+        try {
+            const direct = JSON.parse(texte);
+            exercices = Array.isArray(direct) ? direct : (direct?.exercices || direct?.items || null);
+        } catch(_){}
+        if(!Array.isArray(exercices)){
+            const mArr = texte.match(/\[[\s\S]*\]/);
+            if(mArr){
+                exercices = JSON.parse(mArr[0]);
+            } else {
+                const mObj = texte.match(/\{[\s\S]*\}/);
+                if(mObj){
+                    const parsed = JSON.parse(mObj[0]);
+                    exercices = Array.isArray(parsed) ? parsed : (parsed?.exercices || parsed?.items || null);
+                }
+            }
+        }
+        if(!Array.isArray(exercices) || !exercices.length){
+            console.warn("Réponse brute Gemini :", texte);
+            throw new Error("Réponse JSON introuvable.");
+        }
 
         const norm = s => String(s || "").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/[.,;:!?¿¡"'()«»]/g, "").replace(/\s+/g, " ").trim();
         const dejaVus = new Set();
