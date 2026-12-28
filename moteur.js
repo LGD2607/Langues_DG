@@ -2667,13 +2667,7 @@ function changerModeApi(m){ try { localStorage.setItem(CLE_MODE_API, m); } catch
         const btnPc = document.querySelector('button[onclick="completerMotsSansPhrase()"]');
         if(btnPc) btnPc.style.display = "none";
     }
-    const completer = document.querySelector('.barre-rapide button[onclick="completerEnAttente()"]');
-    if(completer){
-        const b = document.createElement("button");
-        b.type = "button"; b.id = "btnModeApi";
-        b.onclick = () => { const o = ["mixte", "gratuit", "payant"]; changerModeApi(o[(o.indexOf(lireModeApi()) + 1) % 3]); };
-        completer.after(b);
-    }
+    // Bouton mode API (gratuit/payant) retiré de la barre rapide
     const ref = document.querySelector('button[onclick="actualiserModelesFree()"]');
     if(ref && ref.parentElement){
         const d = document.createElement("div");
