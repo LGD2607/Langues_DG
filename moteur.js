@@ -2787,6 +2787,18 @@ function ouvrirFormulaireAjoutExercices(){
             }
         });
     }
+    if(selCatAjout && selCatQuiz && !selCatAjout.dataset.syncQuizBound){
+        selCatAjout.dataset.syncQuizBound = "1";
+        selCatAjout.addEventListener("change", () => {
+            const catVal = selCatAjout.value;
+            if(Array.from(selCatQuiz.options).some(o => o.value === catVal) && selCatQuiz.value !== catVal){
+                selCatQuiz.value = catVal;
+                if(typeof onChangementCategorieFiltre === "function"){
+                    onChangementCategorieFiltre();
+                }
+            }
+        });
+    }
     const tbody = document.getElementById("grilleExBody");
     if(tbody && !tbody.children.length){
         for(let i = 0; i < 5; i++) ajouterLigneGrilleEx();
