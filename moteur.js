@@ -1522,7 +1522,7 @@ function lireGhToken(){ return localStorage.getItem(CLE_GH_TOKEN) || localStorag
 
 function statutSync(t, c){
     const e = document.getElementById("statutSync");
-    if(e){ e.textContent = t; e.style.color = c || "#333"; }
+    if(e){ e.innerHTML = t; e.style.color = c || "#333"; }
     const m = document.getElementById("syncMini");
     if(m){ m.textContent = t.startsWith("Synchronisé") ? "☁✓" : (t.startsWith("Échec") ? "☁⚠" : "☁…"); m.title = t; }
 }
@@ -3435,7 +3435,7 @@ window.addEventListener("DOMContentLoaded", () => {
         wrap.id = "blocSyncRapide";
         wrap.style.cssText = "display:inline-flex; align-items:center; gap:6px; margin-left:8px;";
         wrap.innerHTML = `
-            <button type="button" class="btn-ouverture" onclick="syncGist()" title="Force la synchronisation entre le PC, le téléphone et la tablette via ton Gist GitHub.">☁ Synchro</button>
+            <button type="button" class="btn-ouverture" style="background:#003366;color:#fff;border-color:#003366;" onclick="syncGist()" title="Force la synchronisation entre le PC, le téléphone et la tablette via ton Gist GitHub.">☁ Synchro</button>
             <details style="display:inline-block; font-size:13px;">
                 <summary style="cursor:pointer; color:#555; padding:4px 8px;">Sauvegarde / Export</summary>
                 <div style="position:absolute; z-index:99; background:#fff; border:1px solid #d5e0ee; border-radius:8px; padding:8px; display:flex; flex-direction:column; gap:6px; box-shadow:0 4px 12px rgba(0,0,0,0.12);">
