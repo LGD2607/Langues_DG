@@ -3459,20 +3459,42 @@ window.addEventListener("DOMContentLoaded", () => {
 });
 // Génération centralisée de la barre d'actions (seance-bar)
 window.addEventListener("DOMContentLoaded", () => {
-    const bar = document.querySelector(".seance-bar");
-    if (!bar) return;
-    bar.innerHTML = `
-        <button type="button" class="btn-ajout-dico" onclick="ouvrirFormulaireAjoutDico()" title="Ajoute une nouvelle fiche de vocabulaire dans ton dictionnaire personnel.">+ Ajouter un mot</button>
-        <button type="button" class="btn-ouverture" onclick="syncGist()" title="Force la synchronisation entre le PC, le téléphone et la tablette via ton Gist GitHub.">☁ Synchro</button>
-        <details style="display:inline-block; margin-left:8px; font-size:13px;">
-            <summary style="cursor:pointer; color:#555; padding:4px 8px;">Sauvegarde / Export</summary>
-            <div style="margin-top:6px; display:flex; gap:6px; flex-wrap:wrap; justify-content:center;">
-                <button type="button" class="btn-ajout-dico" onclick="chargerJsonDepuisGitHub()" title="Recharge uniquement les fiches de cours et exercices statiques depuis GitHub.">↻ Fiches de cours (GitHub)</button>
-                <button type="button" class="btn-ajout-dico" onclick="ouvertureSeanceFichiers()" title="Importe un fichier .json depuis ton ordinateur.">Charger local (.json)</button>
-                <button type="button" class="btn-save" onclick="enregistrerSauvegarde()" title="Télécharge une copie de sécurité au format .json sur ton appareil.">Enregistrer sauvegarde (.json)</button>
-            </div>
-        </details>
-    `;
+    // 1. Masquer définitivement la seance-bar
+    const seanceBar = document.querySelector(".seance-bar");
+    if (seanceBar) { seanceBar.innerHTML = ""; seanceBar.style.display = "none"; }
+
+    // 2. Remonter Synchro + Sauvegarde / Export sur la ligne .barre-rapide
+    const rapide = document.querySelector(".barre-rapide");
+    if (rapide && !document.getElementById("blocSyncRapide")) {
+        const wrap = document.createElement("span");
+        wrap.id = "blocSyncRapide";
+        wrap.style.cssText = "display:inline-flex; align-items:center; gap:6px; margin-left:8px;";
+        wrap.innerHTML = `
+            <button type="button" class="btn-ouverture" onclick="syncGist()" title="Force la synchronisation entre le PC, le téléphone et la tablette via ton Gist GitHub.">☁ Synchro</button>
+            <details style="display:inline-block; font-size:13px;">
+                <summary style="cursor:pointer; color:#555; padding:4px 8px;">Sauvegarde / Export</summary>
+                <div style="position:absolute; z-index:99; background:#fff; border:1px solid #d5e0ee; border-radius:8px; padding:8px; display:flex; flex-direction:column; gap:6px; box-shadow:0 4px 12px rgba(0,0,0,0.12);">
+                    <button type="button" class="btn-save" onclick="enregistrerSauvegarde()" title="Télécharge une copie de sécurité au format .json sur ton appareil.">Enregistrer</button>
+                    <button type="button" onclick="exporterVersGemini()">Exporter</button>
+                </div>
+            </details>
+        `;
+        rapide.appendChild(wrap);
+    }
+
+    // 3. Placer "+ Ajouter un mot" uniquement dans le Dictionnaire (à côté de #dicoCompte)
+    const dicoCompte = document.getElementById("dicoCompte");
+    if (dicoCompte && !document.getElementById("btnAjoutMotDico")) {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.id = "btnAjoutMotDico";
+        btn.className = "btn-mini";
+        btn.style.marginLeft = "10px";
+        btn.title = "Ajoute une nouvelle fiche de vocabulaire dans ton dictionnaire personnel.";
+        btn.textContent = "+ Ajouter un mot";
+        btn.onclick = () => { if (typeof ouvrirFormulaireAjoutDico === "function") ouvrirFormulaireAjoutDico(); };
+        dicoCompte.appendChild(btn);
+    }
 });
 // Synchronisation automatique en arrière-plan à la fermeture ou au changement d'onglet
 let _syncAutoEnCours = false;
