@@ -3724,3 +3724,80 @@ if(document.readyState === "loading"){
 } else {
     injecterGrilleAjoutEx();
 }
+
+// ============================================================================
+// ERGONOMIE MOBILE : masquer le haut au focus clavier + compacter + anti-zoom
+// ============================================================================
+(function installerErgonomieMobile(){
+    if(document.getElementById("styleErgonomieMobile")) return;
+
+    const st = document.createElement("style");
+    st.id = "styleErgonomieMobile";
+    st.textContent = `
+@media (max-width: 768px) {
+    /* Levier 3 : empêcher le zoom automatique iOS / Android sur le champ de réponse */
+    #reponse {
+        font-size: 16px !important;
+    }
+
+    /* Levier 2 : compacter les marges et aligner les boutons sur mobile */
+    header {
+        padding: 8px 12px !important;
+    }
+    .barre-rapide {
+        padding: 6px 8px !important;
+        gap: 4px !important;
+    }
+    .container {
+        padding: 10px !important;
+    }
+    .action-btn {
+        padding: 8px 10px !important;
+        font-size: 14px !important;
+    }
+
+    /* Levier 1 : masquer le haut quand le clavier est ouvert (#reponse actif) */
+    body.clavier-ouvert header,
+    body.clavier-ouvert .barre-rapide,
+    body.clavier-ouvert .seance-bar,
+    body.clavier-ouvert .nav-bar,
+    body.clavier-ouvert .filtres,
+    body.clavier-ouvert #filtres,
+    body.clavier-ouvert .fiche-meta,
+    body.clavier-ouvert #fiche-meta,
+    body.clavier-ouvert #coursBox,
+    body.clavier-ouvert .voix-box {
+        display: none !important;
+    }
+    body.clavier-ouvert .container {
+        margin-top: 4px !important;
+        padding-top: 6px !important;
+    }
+}
+`;
+    document.head.appendChild(st);
+
+    // Suivi du focus sur #reponse pour activer / désactiver body.clavier-ouvert
+    const attacherFocusReponse = () => {
+        const inp = document.getElementById("reponse");
+        if(!inp || inp.dataset.ergoMobileOk) return;
+        inp.dataset.ergoMobileOk = "1";
+        inp.addEventListener("focus", () => {
+            document.body.classList.add("clavier-ouvert");
+            setTimeout(() => {
+                inp.scrollIntoView({ behavior: "smooth", block: "center" });
+            }, 150);
+        });
+        inp.addEventListener("blur", () => {
+            setTimeout(() => {
+                document.body.classList.remove("clavier-ouvert");
+            }, 150);
+        });
+    };
+
+    if(document.readyState === "loading"){
+        document.addEventListener("DOMContentLoaded", attacherFocusReponse);
+    } else {
+        attacherFocusReponse();
+    }
+})();
