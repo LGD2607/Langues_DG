@@ -237,3 +237,12 @@ if ($push -eq "o" -or $push -eq "O") {
     git push
     Write-Host "OK : $drapeau $nom est sur GitHub ! (Attends ~30s puis Ctrl+Shift+R)" -ForegroundColor Green
 }
+
+$dstIndex = Join-Path $dossier "index.html"
+if (Test-Path $dstIndex) {
+    $idxHtml = Get-Content $dstIndex -Raw -Encoding UTF8
+    if ($idxHtml -notmatch 'rel="icon"' -and $idxHtml -match '(?i)</head>') {
+        $idxHtml = [regex]::Replace($idxHtml, '(?i)</head>', "    <link rel=`"icon`" href=`"data:,`">`r`n</head>", 1)
+        [System.IO.File]::WriteAllText((Resolve-Path $dstIndex), $idxHtml, (New-Object System.Text.UTF8Encoding($false)))
+    }
+}

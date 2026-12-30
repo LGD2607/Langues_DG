@@ -1335,7 +1335,7 @@ function ajoutRapide(){
         id: "voc_" + Date.now(), cat: dico.categories[0].valeur, sousCat: "",
         mot: txt, traduction: "", depart: "", solution: "", phrase: "", traductionPhrase: "",
         accords: "", irreguliersConjugaison: "", note: "", variantesFr: [], variantesIt: [],
-        dateAjout: new Date().toISOString().slice(0, 10).slice(0, 10), contexte: obtenirContexteActif(), aCompleter: true, maj: Date.now()
+        dateAjout: new Date().toISOString().slice(0, 10), contexte: obtenirContexteActif(), aCompleter: true, maj: Date.now()
     });
     inp.value = "";
     sauverLocal();
