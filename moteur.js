@@ -4093,13 +4093,62 @@ if(document.readyState === "loading"){
 }
 
 
-// Intégration du bouton "🎙 Quotidien live" dans la barre d'onglets (avec Quiz, Dictionnaire, Écoute)
-(function integrerBoutonQuotidienLive(){
+
+// Vue autonome "Quotidien live" (4e onglet au même niveau que Quiz, Dictionnaire, Écoute)
+(function installerVueLiveAutonome(){
+    function injecterCss(){
+        if(document.getElementById("cssVueLive")) return;
+        const st = document.createElement("style");
+        st.id = "cssVueLive";
+        st.textContent = `
+            body.vue-live #vueDico,
+            body.vue-live #vueVoiture,
+            body.vue-live #zoneQuiz,
+            body.vue-live .quiz-box,
+            body.vue-live .carte-quiz,
+            body.vue-live #carte,
+            body.vue-live .controls,
+            body.vue-live .seance-bar,
+            body.vue-live #statutSync { display: none !important; }
+            #quotidienLiveBox { display: none; }
+            body.vue-live #quotidienLiveBox {
+                display: block !important;
+                max-width: 900px;
+                margin: 14px auto;
+                background: #fff;
+                border: 1px solid #cfd8e3;
+                border-radius: 12px;
+                padding: 16px;
+            }
+        `;
+        document.head.appendChild(st);
+    }
+
+    function brancherAfficherVue(){
+        if(typeof window.afficherVue !== "function" || window.afficherVue._avecLive) return;
+        const orig = window.afficherVue;
+        window.afficherVue = function(v){
+            const estLive = (v === "live");
+            document.body.classList.toggle("vue-live", estLive);
+            const btn = document.getElementById("btnQuotidienLive");
+            if(btn) btn.classList.toggle("actif", estLive);
+            if(estLive){
+                document.body.classList.remove("vue-dico", "vue-voiture");
+                ["ongQuiz", "ongDico", "ongVoiture"].forEach(id => document.getElementById(id)?.classList.remove("actif"));
+                if(typeof arreterVoiture === "function") arreterVoiture();
+                return;
+            }
+            orig(v);
+        };
+        window.afficherVue._avecLive = true;
+    }
+
     function monter(){
+        injecterCss();
+        brancherAfficherVue();
+        const conteneur = document.querySelector(".onglets");
         const box = document.getElementById("quotidienLiveBox");
-        if(!box) return;
-        const conteneur = document.querySelector(".onglets") || document.querySelector(".seance-bar");
-        if(!conteneur) return;
+        if(!conteneur || !box) return;
 
         let btn = document.getElementById("btnQuotidienLive");
         if(!btn){
@@ -4108,28 +4157,22 @@ if(document.readyState === "loading"){
             btn.id = "btnQuotidienLive";
         }
         btn.textContent = "🎙 Live";
-        btn.title = "Quotidien live : dicter une scène, proposer une traduction, correction DG et ajout des exceptions.";
-        btn.className = conteneur.classList.contains("onglets") ? "" : "btn-ajout-dico";
+        btn.title = "Quotidien live : décrire une scène, proposer une traduction, correction DG et ajout des exceptions.";
+        btn.className = "";
         btn.style.cssText = "";
+        btn.onclick = () => window.afficherVue("live");
 
-        btn.onclick = () => {
-            const visible = box.style.display && box.style.display !== "none";
-            box.style.display = visible ? "none" : "block";
-            if(!visible){
-                box.style.cssText = "display:block; margin:12px auto; max-width:900px; background:#fff; border:1px solid #cfd8e3; border-radius:10px; padding:12px;";
-                box.scrollIntoView({ behavior: "smooth", block: "nearest" });
-            }
-        };
+        const ongVoiture = document.getElementById("ongVoiture");
+        if(ongVoiture && ongVoiture.parentElement === conteneur) ongVoiture.after(btn);
+        else if(btn.parentElement !== conteneur) conteneur.appendChild(btn);
 
-        if(btn.parentElement !== conteneur){
-            const ongVoiture = document.getElementById("ongVoiture");
-            if(ongVoiture && ongVoiture.parentElement === conteneur){
-                ongVoiture.after(btn);
-            } else {
-                conteneur.appendChild(btn);
-            }
+        // Le bouton "Fermer" interne ramène au Quiz
+        const btnFermer = box.querySelector("button");
+        if(btnFermer && /fermer/i.test(btnFermer.textContent)){
+            btnFermer.onclick = () => window.afficherVue("quiz");
         }
     }
+
     if(document.readyState === "loading") document.addEventListener("DOMContentLoaded", monter);
     else monter();
     window.addEventListener("load", () => setTimeout(monter, 200));
