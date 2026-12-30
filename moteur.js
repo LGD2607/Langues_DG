@@ -4103,11 +4103,14 @@ if(document.readyState === "loading"){
         st.textContent = `
             body.vue-live #vueDico,
             body.vue-live #vueVoiture,
-            body.vue-live #zoneQuiz,
-            body.vue-live .quiz-box,
-            body.vue-live .carte-quiz,
-            body.vue-live #carte,
-            body.vue-live .controls,
+            body.vue-live #coursBox,
+            body.vue-live .nav-bar,
+            body.vue-live .fiche-meta,
+            body.vue-live #fiche-meta,
+            body.vue-live .filtres,
+            body.vue-live #filtres,
+            body.vue-live .container,
+            body.vue-live #score,
             body.vue-live .seance-bar,
             body.vue-live #statutSync { display: none !important; }
             #quotidienLiveBox { display: none; }
