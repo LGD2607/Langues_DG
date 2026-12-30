@@ -1,4 +1,35 @@
-const MODELE_GEMINI = "gemini-3.5-flash-lite";
+const MODELE_GEMINI_DEFAUT = "gemini-3.5-flash-lite";
+let MODELE_GEMINI = localStorage.getItem("atelier_langues_modele_auto") || MODELE_GEMINI_DEFAUT;
+
+async function detecterModeleGeminiRecent(forcer = false){
+    const cle = (localStorage.getItem("gemini_api_key") || localStorage.getItem("atelier_api_key") || "").trim();
+    if(!cle) return MODELE_GEMINI;
+    const derniere = Number(localStorage.getItem("atelier_langues_modele_auto_ts") || 0);
+    if(!forcer && Date.now() - derniere < 86400000 && localStorage.getItem("atelier_langues_modele_auto")) return MODELE_GEMINI;
+    try {
+        const r = await fetch(`https://generativelanguage.googleapis.com/v1beta/models?key=${encodeURIComponent(cle)}`);
+        if(!r.ok) return MODELE_GEMINI;
+        const data = await r.json();
+        const eligibles = (data.models || [])
+            .filter(x => (x.supportedGenerationMethods || []).includes("generateContent") && /gemini-\d+(\.\d+)?-flash(-lite)?$/i.test(x.name.replace("models/", "")))
+            .map(x => x.name.replace("models/", ""));
+        const versionScore = n => {
+            const mv = n.match(/gemini-(\d+)(?:\.(\d+))?/i);
+            const maj = mv ? Number(mv[1]) : 0;
+            const min = mv && mv[2] ? Number(mv[2]) : 0;
+            const estLite = /flash-lite$/i.test(n) ? 1 : 0;
+            return maj * 10000 + min * 100 + estLite;
+        };
+        eligibles.sort((a, b) => versionScore(b) - versionScore(a));
+        if(eligibles.length){
+            MODELE_GEMINI = eligibles[0];
+            localStorage.setItem("atelier_langues_modele_auto", MODELE_GEMINI);
+            localStorage.setItem("atelier_langues_modele_auto_ts", String(Date.now()));
+        }
+    } catch(_){}
+    return MODELE_GEMINI;
+}
+window.addEventListener("load", () => { detecterModeleGeminiRecent(); });
 // --- Gestion de la langue de référence (ex: "fr" par défaut, dynamique pour le FLE) ---
 const NOMS_LANGUES_REF = {
     fr: { nom: "français", codeTTS: "fr-FR" },
