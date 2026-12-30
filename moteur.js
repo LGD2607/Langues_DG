@@ -1,3 +1,4 @@
+const MODELE_GEMINI = "gemini-3.5-flash-lite";
 // --- Gestion de la langue de référence (ex: "fr" par défaut, dynamique pour le FLE) ---
 const NOMS_LANGUES_REF = {
     fr: { nom: "français", codeTTS: "fr-FR" },
@@ -81,7 +82,7 @@ const LISTE_MODELES_FREE_PAR_DEFAUT = [
     "meta-llama/llama-3.3-70b-instruct:free",
     "google/gemma-4-26b-a4b-it:free",
     "qwen/qwen3-coder:free",
-    "gemini-3.5-flash-lite"
+    MODELE_GEMINI
 ];
 
 const SOCLE_ITALIEN = [
@@ -775,7 +776,7 @@ function changerTokenSelectionne(){
             const urlT = trouve.url || deduireUrlDepuisToken(trouve.token);
             if(document.getElementById("apiUrlInput")) document.getElementById("apiUrlInput").value = urlT;
             let modT = trouve.modele;
-            if(!modT) modT = "gemini-3.5-flash-lite";
+            if(!modT) modT = MODELE_GEMINI;
             if(document.getElementById("apiModelInput")) document.getElementById("apiModelInput").value = modT;
             synchroniserSelectAvecModele(modT);
         }
@@ -801,7 +802,7 @@ function chargerConfigApi(){
 
         if(savedToken) if(document.getElementById("apiTokenInput")) document.getElementById("apiTokenInput").value = savedToken;
         if(savedUrl) if(document.getElementById("apiUrlInput")) document.getElementById("apiUrlInput").value = savedUrl.trim();
-        const modeleInitial = (savedModel && savedModel.trim()) ? savedModel.trim() : "gemini-3.5-flash-lite";
+        const modeleInitial = (savedModel && savedModel.trim()) ? savedModel.trim() : MODELE_GEMINI;
         if(document.getElementById("apiModelInput")) document.getElementById("apiModelInput").value = modeleInitial;
         synchroniserSelectAvecModele(modeleInitial);
         if(savedFallback !== null) document.getElementById("apiFallbackAuto").checked = (savedFallback === "true");
@@ -1857,7 +1858,7 @@ async function regenererFicheIa(it, btn){
         statutRapide("Renseigne d'abord ta clé API Gemini sur la page d'accueil (⚙ Mes clés).", "#b00000");
         return;
     }
-    const modeleGemini = (typeof MODELE_GEMINI !== "undefined" ? MODELE_GEMINI : "gemini-3.5-flash-lite");
+    const modeleGemini = MODELE_GEMINI;
     const dico = obtenirOuCreerDictionnairePerso();
     const txtOrig = btn ? btn.textContent : "✨";
     if(btn){ btn.disabled = true; btn.textContent = "⏳"; }
@@ -2564,7 +2565,7 @@ function lireModeApi(){ try { const m = localStorage.getItem(CLE_MODE_API) || lo
 function lireJson(cle, defaut){ try { return JSON.parse(localStorage.getItem(cle) || "") || defaut; } catch(e){ return defaut; } }
 function lireCoutApi(){ const c = lireJson(CLE_COUT_API, lireJson("atelier_it_cout_api", {})); return Object.assign({ total: 0, jetons: 0, appels: 0, raisonnement: 0, parModele: {} }, c); }
 function lirePlafondApi(){ const p = parseFloat(localStorage.getItem(CLE_PLAFOND_API) || localStorage.getItem("atelier_it_plafond_api")); return isFinite(p) && p > 0 ? p : 2; }
-function estModeleGratuit(m){ return /:free$/.test(m) || m === "gemini-3.5-flash-lite" || lireJson(CLE_IDS_GRATUITS, []).includes(m); }
+function estModeleGratuit(m){ return /:free$/.test(m) || m === MODELE_GEMINI || lireJson(CLE_IDS_GRATUITS, []).includes(m); }
 function fmtCout(x){ return Number(x || 0).toLocaleString("fr-FR", { minimumFractionDigits: 4, maximumFractionDigits: 4 }) + " $"; }
 function resumeUsage(){ return usageRun.appels ? ` · ${usageRun.appels} appel(s), ${usageRun.jetons.toLocaleString("fr-FR")} jetons, ${fmtCout(usageRun.cout)}` : ""; }
 function comptabiliser(modele, u){
@@ -2581,7 +2582,7 @@ function comptabiliser(modele, u){
 async function construireCandidatsSelonMode(modelePrincipal){
 
     if(!(document.getElementById("apiUrlInput")?.value || localStorage.getItem("atelier_langues_url") || "").includes("openrouter.ai")){
-        const m = modelePrincipal || localStorage.getItem("atelier_langues_modele") || localStorage.getItem("gemini_model") || "gemini-3.5-flash-lite"; return [m].filter(Boolean);
+        const m = modelePrincipal || localStorage.getItem("atelier_langues_modele") || localStorage.getItem("gemini_model") || MODELE_GEMINI; return [m].filter(Boolean);
     }
     const mode = lireModeApi();
     const gratuits = obtenirListeModelesFree().filter(estModeleGratuit);
@@ -2961,7 +2962,7 @@ async function genererExercicesBionic(){
         if(msg){ msg.style.color = "#b00000"; msg.textContent = "Renseigne d'abord ta clé API Gemini dans les paramètres."; }
         return;
     }
-    const modeleGemini = (typeof MODELE_GEMINI !== "undefined" ? MODELE_GEMINI : "gemini-3.5-flash-lite");
+    const modeleGemini = MODELE_GEMINI;
     if(msg){ msg.style.color = "#555"; msg.textContent = "Génération des exercices avec Gemini en cours…"; }
 
     const nomCat = (f.categories || []).find(c => c.valeur === cat)?.label || cat;
@@ -3163,7 +3164,7 @@ window.expliquerErreurGemini = async function(){
     zone.style.color = "#555";
     zone.textContent = "Explication en cours…";
 
-    const modeleGemini = (typeof MODELE_GEMINI !== "undefined" ? MODELE_GEMINI : "gemini-3.5-flash-lite");
+    const modeleGemini = MODELE_GEMINI;
     const prompt = `Tu es un professeur de ${typeof CFG !== "undefined" && CFG.nomLangue ? CFG.nomLangue : "langues"}. Explique en ${({fr:"français",it:"italien",en:"anglais",es:"espagnol",de:"allemand"})[localStorage.getItem("langue_ref")||"fr"]||"français"}, en 2 phrases maximum, pourquoi la réponse de l'élève est fausse et quelle est la règle à retenir.\nQuestion : ${ctx.question}\nRéponse de l'élève : ${ctx.saisie}\nBonne réponse : ${ctx.attendu}`;
 
     try {
@@ -3216,7 +3217,7 @@ window.creerFichePersoGemini = async function(){
     const niveau = (prompt("Niveau (A1, A2, B1, B2) :", "A1") || "A1").trim().toUpperCase();
     const nb = Math.min(20, Math.max(4, parseInt(prompt("Nombre d'éléments (4 à 20) :", "10"), 10) || 10));
 
-    const modeleGemini = (typeof MODELE_GEMINI !== "undefined" ? MODELE_GEMINI : "gemini-3.5-flash-lite");
+    const modeleGemini = MODELE_GEMINI;
     const nomLangue = (typeof CFG !== "undefined" && CFG.nomLangue) ? CFG.nomLangue : "langue cible";
     const langueRef = ({fr:"français",it:"italien",en:"anglais",es:"espagnol",de:"allemand"})[localStorage.getItem("langue_ref")||"fr"] || "français";
 
@@ -3294,7 +3295,7 @@ window.ajouterVocabulaireThemeGemini = async function(){
     const niveau = (prompt("Niveau (A1, A2, B1, B2) :", "A1") || "A1").trim().toUpperCase();
     const nb = Math.min(20, Math.max(4, parseInt(prompt("Nombre de mots à ajouter (4 à 20) :", "10"), 10) || 10));
 
-    const modeleGemini = (typeof MODELE_GEMINI !== "undefined" ? MODELE_GEMINI : "gemini-3.5-flash-lite");
+    const modeleGemini = MODELE_GEMINI;
     const nomLangue = (typeof CFG !== "undefined" && CFG.nomLangue) ? CFG.nomLangue : "langue cible";
     const langueRef = ({fr:"français",it:"italien",en:"anglais",es:"espagnol",de:"allemand"})[localStorage.getItem("langue_ref")||"fr"] || "français";
 
@@ -3914,7 +3915,7 @@ async function qlCorrigerDG(){
     const catsRef = (dico && typeof resumerCategoriesPourPrompt === "function") ? resumerCategoriesPourPrompt(dico) : "général";
     const nomLangue = (typeof CFG !== "undefined" && CFG.nomLangue) ? CFG.nomLangue : "italien";
     const codeLangue = (typeof CFG !== "undefined" && CFG.langue) ? CFG.langue : "it";
-    const modele = (typeof MODELE_GEMINI !== "undefined" ? MODELE_GEMINI : "gemini-3.5-flash-lite");
+    const modele = MODELE_GEMINI;
 
     const prompt = [
         `Tu es un professeur de ${nomLangue} (${codeLangue}) pour francophones.`,
