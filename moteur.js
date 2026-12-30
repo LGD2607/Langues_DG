@@ -29,7 +29,7 @@ async function detecterModeleGeminiRecent(forcer = false){
     } catch(_){}
     return MODELE_GEMINI;
 }
-window.addEventListener("load", () => { detecterModeleGeminiRecent(); });
+// Auto-détection désactivée au chargement : on reste sur gemini-3.5-flash-lite tant qu'il fonctionne
 // --- Gestion de la langue de référence (ex: "fr" par défaut, dynamique pour le FLE) ---
 const NOMS_LANGUES_REF = {
     fr: { nom: "français", codeTTS: "fr-FR" },
