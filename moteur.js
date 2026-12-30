@@ -4091,56 +4091,31 @@ if(document.readyState === "loading"){
 } else {
     injecterQuotidienLive();
 }
-// Repli d'injection du bouton "🎙 Quotidien live" si .seance-bar/.barre-rapide était absent au 1er passage
-(function assurerBoutonQuotidienLive(){
-    function placer(){
-        if(typeof injecterQuotidienLive === "function") injecterQuotidienLive();
-        if(document.getElementById("btnQuotidienLive")) return;
-        const cible =
-            document.querySelector(".seance-bar") ||
-            document.querySelector(".barre-rapide") ||
-            document.querySelector(".onglets") ||
-            document.querySelector("header");
-        if(!cible) return;
-        const btn = document.createElement("button");
-        btn.type = "button";
-        btn.id = "btnQuotidienLive";
-        btn.className = "btn-ajout-dico";
-        btn.textContent = "🎙 Quotidien live";
+
+// Affichage garanti du bouton "🎙 Quotidien live" (PC + mobile, mode simple ou complet)
+(function garantirBoutonQuotidienLive(){
+    function monter(){
+        const box = document.getElementById("quotidienLiveBox");
+        if(!box) return;
+        let btn = document.getElementById("btnQuotidienLive");
+        if(!btn){
+            btn = document.createElement("button");
+            btn.type = "button";
+            btn.id = "btnQuotidienLive";
+            btn.textContent = "🎙 Quotidien live";
+        }
+        // Style flottant compact en bas à droite : impossible à cacher par un menu ou un mode simple
+        btn.style.cssText = "position:fixed; right:14px; bottom:14px; z-index:9999; padding:10px 14px; border-radius:999px; border:1px solid #003366; background:#003366; color:#fff; font-weight:600; font-size:14px; box-shadow:0 4px 12px rgba(0,0,0,.22); cursor:pointer;";
         btn.onclick = () => {
-            const box = document.getElementById("quotidienLiveBox");
-            if(typeof toggleDrawer === "function" && box && box.classList.contains("drawer-box")){
-                toggleDrawer("quotidienLiveBox");
-            } else if(box){
-                box.style.display = (box.style.display === "none" || !box.style.display) ? "block" : "none";
+            const visible = box.style.display && box.style.display !== "none";
+            box.style.display = visible ? "none" : "block";
+            if(!visible){
+                box.style.cssText = "display:block; position:fixed; left:10px; right:10px; bottom:64px; max-height:75vh; overflow:auto; z-index:9998; background:#fff; border:2px solid #003366; border-radius:12px; padding:12px; box-shadow:0 8px 24px rgba(0,0,0,.25);";
             }
         };
-        cible.appendChild(btn);
+        if(btn.parentElement !== document.body) document.body.appendChild(btn);
     }
-    if(document.readyState === "loading"){
-        document.addEventListener("DOMContentLoaded", () => setTimeout(placer, 150));
-    } else {
-        setTimeout(placer, 150);
-    }
-    window.addEventListener("load", () => setTimeout(placer, 300));
-})();
-// Sortir le bouton "🎙 Quotidien live" du menu <details> et le rendre toujours visible
-(function sortirBoutonQuotidienLive(){
-    function placer(){
-        const btn = document.getElementById("btnQuotidienLive");
-        const box = document.getElementById("quotidienLiveBox");
-        const seance = document.querySelector(".seance-bar");
-        if(!btn || !seance) return;
-        if(btn.closest("details")) seance.appendChild(btn);
-        btn.style.display = "inline-flex";
-        btn.onclick = () => {
-            if(!box) return;
-            const estVisible = box.style.display && box.style.display !== "none";
-            box.style.display = estVisible ? "none" : "block";
-            if(!estVisible) box.scrollIntoView({ behavior: "smooth", block: "nearest" });
-        };
-    }
-    if(document.readyState === "loading") document.addEventListener("DOMContentLoaded", () => setTimeout(placer, 200));
-    else setTimeout(placer, 200);
-    window.addEventListener("load", () => setTimeout(placer, 400));
+    if(document.readyState === "loading") document.addEventListener("DOMContentLoaded", monter);
+    else monter();
+    window.addEventListener("load", () => setTimeout(monter, 250));
 })();
