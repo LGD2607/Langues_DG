@@ -3801,3 +3801,293 @@ if(document.readyState === "loading"){
         attacherFocusReponse();
     }
 })();
+// ============================================================================
+// QUOTIDIEN LIVE (2 étapes : 🎤 Scène -> Traduction/Correction DG -> Candidats)
+// ============================================================================
+const _qlState = {
+    etape: 1,
+    rec: null,
+    actif: false,
+    cibleMicro: null,
+    candidats: [],
+    correction: null
+};
+
+function qlLireCleGemini(){
+    return (
+        localStorage.getItem("gemini_api_key") ||
+        localStorage.getItem("atelier_api_key") ||
+        document.getElementById("apiTokenInput")?.value ||
+        ""
+    ).trim();
+}
+
+function qlSetStatut(msg, couleur = "#003366"){
+    const el = document.getElementById("qlStatut");
+    if(el){ el.style.color = couleur; el.textContent = msg; }
+}
+
+function qlBasculerMicro(champId, langCode){
+    const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+    if(!SR){
+        qlSetStatut("Reconnaissance vocale indisponible ici : saisis ou colle le texte.", "#b00000");
+        return;
+    }
+    if(_qlState.actif){
+        try { _qlState.rec.stop(); } catch(e){}
+        _qlState.actif = false;
+        qlSetStatut("Micro arrêté.", "#555");
+        return;
+    }
+    const rec = new SR();
+    rec.lang = langCode;
+    rec.continuous = true;
+    rec.interimResults = true;
+
+    const champ = document.getElementById(champId);
+    const baseTxt = (champ?.value || "").trim();
+    let finalSegment = "";
+
+    rec.onresult = (ev) => {
+        let interim = "";
+        for(let i = ev.resultIndex; i < ev.results.length; i++){
+            const tr = ev.results[i][0]?.transcript || "";
+            if(ev.results[i].isFinal) finalSegment += (finalSegment ? " " : "") + tr.trim();
+            else interim += tr;
+        }
+        if(champ){
+            const joint = [baseTxt, finalSegment, interim].filter(Boolean).join(" ").replace(/\s+/g, " ");
+            champ.value = joint;
+        }
+    };
+    rec.onerror = (ev) => {
+        _qlState.actif = false;
+        qlSetStatut("Erreur micro : " + (ev.error || "inconnue"), "#b00000");
+    };
+    rec.onend = () => {
+        _qlState.actif = false;
+        if(champ && finalSegment){
+            champ.value = [baseTxt, finalSegment].filter(Boolean).join(" ").replace(/\s+/g, " ");
+        }
+    };
+
+    _qlState.rec = rec;
+    _qlState.actif = true;
+    _qlState.cibleMicro = champId;
+    qlSetStatut(`🎤 Écoute en cours (${langCode})…`, "#0b6e29");
+    rec.start();
+}
+
+function qlValiderEtape1(){
+    if(_qlState.actif && _qlState.rec){ try { _qlState.rec.stop(); } catch(e){} }
+    const scene = (document.getElementById("qlScene")?.value || "").trim();
+    if(!scene){
+        qlSetStatut("Décris d'abord ce que tu fais à l'étape 1.", "#b00000");
+        return;
+    }
+    document.getElementById("qlEtape2Box").style.display = "block";
+    document.getElementById("qlTradProp")?.focus();
+    qlSetStatut("Étape 1 validée. Propose ta traduction (micro ou texte) puis clique sur Corriger DG.", "#003366");
+}
+
+function qlExtraireJson(texte){
+    const propre = String(texte || "").replace(/```json|```/gi, "").trim();
+    const m = propre.match(/\{[\s\S]*\}/);
+    return JSON.parse(m ? m[0] : propre);
+}
+
+async function qlCorrigerDG(){
+    if(_qlState.actif && _qlState.rec){ try { _qlState.rec.stop(); } catch(e){} }
+    const scene = (document.getElementById("qlScene")?.value || "").trim();
+    const prop = (document.getElementById("qlTradProp")?.value || "").trim();
+    if(!scene || !prop){
+        qlSetStatut("Renseigne la scène (étape 1) et ta proposition de traduction (étape 2).", "#b00000");
+        return;
+    }
+    const cle = qlLireCleGemini();
+    if(!cle){
+        qlSetStatut("Clé API Gemini manquante (page d'accueil / réglages).", "#b00000");
+        return;
+    }
+
+    const dico = (typeof obtenirOuCreerDictionnairePerso === "function") ? obtenirOuCreerDictionnairePerso() : null;
+    const catsRef = (dico && typeof resumerCategoriesPourPrompt === "function") ? resumerCategoriesPourPrompt(dico) : "général";
+    const nomLangue = (typeof CFG !== "undefined" && CFG.nomLangue) ? CFG.nomLangue : "italien";
+    const codeLangue = (typeof CFG !== "undefined" && CFG.langue) ? CFG.langue : "it";
+    const modele = (typeof modeleActuelSaisi === "function" && modeleActuelSaisi()) || "gemini-2.5-flash";
+
+    const prompt = [
+        `Tu es un professeur de ${nomLangue} (${codeLangue}) pour francophones.`,
+        `Scène du quotidien (FR) : ${scene}`,
+        `Proposition de traduction de l'utilisateur : ${prop}`,
+        `Arbre de catégories existant à réutiliser en priorité : ${catsRef}`,
+        `Règles strictes :`,
+        `- Corrige la proposition de façon naturelle.`,
+        `- Liste variantes courantes / faux amis éventuels.`,
+        `- Explication courte (temps, accord, préposition, registre).`,
+        `- Dans "candidats", ne garde QUE des mots unitaires utiles (article + nom, infinitif si verbe) et des expressions exceptionnelles/singulières (idiomes, tournures non littérales, faux amis). EXCLURE les phrases banales composables mot à mot.`,
+        `Réponds en JSON strict uniquement :`,
+        `{"corrige":"","variantes":[],"faux_amis":[],"explication":"","candidats":[{"type":"mot|expression","cible":"","fr":"","cat":"","sousCat":"","sousSousCat":""}]}`
+    ].join("\n");
+
+    qlSetStatut("⏳ Correction DG en cours…", "#003366");
+    try {
+        let dataObj = null;
+        if(typeof executerAvecSequenceFree === "function" && typeof construireCandidatsSelonMode === "function"){
+            const apiUrl = (document.getElementById("apiUrlInput")?.value || localStorage.getItem("atelier_langues_url") || "https://generativelanguage.googleapis.com/v1beta/openai/chat/completions").trim();
+            const candidatsMod = await construireCandidatsSelonMode(modele);
+            const delai = Number(document.getElementById("apiDelaiFallback")?.value || "1000");
+            const { resultat } = await executerAvecSequenceFree(apiUrl, cle, candidatsMod, prompt, delai, null, o => {
+                if(!o || !o.corrige) throw new Error("JSON incomplet");
+            });
+            dataObj = resultat;
+        } else {
+            const url = `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(modele)}:generateContent?key=${encodeURIComponent(cle)}`;
+            const resp = await fetch(url, {
+                method: "POST",
+                headers: { "Content-Type": "application/json" },
+                body: JSON.stringify({
+                    contents: [{ parts: [{ text: prompt }] }],
+                    generationConfig: { temperature: 0.2 }
+                })
+            });
+            if(!resp.ok) throw new Error("HTTP " + resp.status);
+            const raw = await resp.json();
+            const txt = raw?.candidates?.[0]?.content?.parts?.[0]?.text || "";
+            dataObj = qlExtraireJson(txt);
+        }
+
+        _qlState.correction = dataObj;
+        _qlState.candidats = Array.isArray(dataObj.candidats) ? dataObj.candidats : [];
+        qlAfficherResultat();
+        qlSetStatut("Correction prête. Coche les exceptions à ajouter.", "#0b6e29");
+    } catch(err){
+        qlSetStatut("Erreur correction DG : " + (err.message || err), "#b00000");
+    }
+}
+
+function qlAfficherResultat(){
+    const box = document.getElementById("qlResultatBox");
+    const c = _qlState.correction;
+    if(!box || !c) return;
+
+    const vars = Array.isArray(c.variantes) && c.variantes.length ? c.variantes.join(" · ") : "—";
+    const amis = Array.isArray(c.faux_amis) && c.faux_amis.length ? c.faux_amis.join(" · ") : "—";
+    const listHtml = _qlState.candidats.length
+        ? _qlState.candidats.map((item, idx) => {
+            const catTxt = [item.cat, item.sousCat, item.sousSousCat].filter(Boolean).join(" > ");
+            return `<label style="display:block; margin:4px 0;">
+                <input type="checkbox" class="ql-chk-cand" data-idx="${idx}" checked>
+                <b>[${esc(item.type || "mot")}]</b> ${esc(item.cible || "")} — ${esc(item.fr || "")}
+                ${catTxt ? `<span style="color:#555; font-size:12px;">(${esc(catTxt)})</span>` : ""}
+            </label>`;
+        }).join("")
+        : `<div style="color:#666;">Aucun candidat exceptionnel détecté.</div>`;
+
+    box.innerHTML = `
+        <div style="padding:10px; border:1px solid #cfd8e3; border-radius:8px; background:#fff;">
+            <div><b>Correction naturelle :</b> ${esc(c.corrige || "")}</div>
+            <div style="margin-top:4px;"><b>Variantes :</b> ${esc(vars)}</div>
+            <div style="margin-top:4px;"><b>Faux amis :</b> ${esc(amis)}</div>
+            <div style="margin-top:4px;"><b>Explication :</b> ${esc(c.explication || "")}</div>
+            <div style="margin-top:10px;"><b>Candidats (exceptions uniquement) :</b>${listHtml}</div>
+            <button type="button" class="action-btn primary-btn" style="margin-top:10px;" onclick="qlAjouterAuDictionnaire()">+ Dictionnaire (sélection)</button>
+        </div>`;
+    box.style.display = "block";
+}
+
+function qlAjouterAuDictionnaire(){
+    const dico = (typeof obtenirOuCreerDictionnairePerso === "function") ? obtenirOuCreerDictionnairePerso() : null;
+    if(!dico){ qlSetStatut("Dictionnaire introuvable.", "#b00000"); return; }
+    const checks = Array.from(document.querySelectorAll(".ql-chk-cand:checked"));
+    if(!checks.length){ qlSetStatut("Coche au moins un élément.", "#b00000"); return; }
+
+    const today = new Date().toISOString().slice(0, 10);
+    let ajoutes = 0;
+
+    checks.forEach(chk => {
+        const item = _qlState.candidats[Number(chk.dataset.idx)];
+        if(!item || !item.cible) return;
+        let cat = item.cat || "general";
+        let sousCat = item.sousCat || "";
+        let sousSousCat = item.sousSousCat || "";
+        if(typeof assurerCategorieEtSousCat === "function"){
+            const resCat = assurerCategorieEtSousCat(dico, cat, sousCat);
+            cat = resCat.cat || cat;
+            sousCat = resCat.sousCat || sousCat;
+        }
+        dico.items.push({
+            id: "ql_" + Date.now() + "_" + ajoutes,
+            mot: String(item.cible).trim(),
+            traduction: String(item.fr || "").trim(),
+            depart: String(item.fr || "").trim(),
+            solution: String(item.cible).trim(),
+            cat,
+            sousCat,
+            sousSousCat,
+            dateAjout: today,
+            contexte: "Quotidien live",
+            maj: Date.now()
+        });
+        ajoutes++;
+    });
+
+    if(typeof sauverLocal === "function") sauverLocal();
+    if(typeof peuplerSelectFiches === "function") peuplerSelectFiches();
+    if(typeof changerFiche === "function") changerFiche();
+    qlSetStatut(`${ajoutes} élément(s) ajouté(s) avec contexte "Quotidien live" (${today}).`, "#0b6e29");
+}
+
+function injecterQuotidienLive(){
+    if(document.getElementById("quotidienLiveBox")) return;
+    const langCible = (typeof CFG !== "undefined" && CFG.langue) ? `${CFG.langue}-${(CFG.langue || "it").toUpperCase()}` : "it-IT";
+    const html = `
+<div id="quotidienLiveBox" class="drawer-box" style="display:none; margin-top:16px;">
+    <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; margin-bottom:8px;">
+        <h3 style="margin:0;">Quotidien live (2 étapes)</h3>
+        <button type="button" class="btn-voir-rep" onclick="toggleDrawer('quotidienLiveBox')">Fermer</button>
+    </div>
+    <div>
+        <label><b>Étape 1 — Scène en direct (FR)</b></label>
+        <textarea id="qlScene" rows="2" style="width:100%; margin-top:4px;" placeholder="Décris ce que tu fais en temps réel…"></textarea>
+        <div style="margin-top:6px; display:flex; gap:8px; flex-wrap:wrap;">
+            <button type="button" class="btn-mini" onclick="qlBasculerMicro('qlScene','fr-FR')">🎤 Dicter scène</button>
+            <button type="button" class="btn-mini" onclick="qlValiderEtape1()">Valider l'étape 1 →</button>
+        </div>
+    </div>
+    <div id="qlEtape2Box" style="display:none; margin-top:12px;">
+        <label><b>Étape 2 — Proposition de traduction</b></label>
+        <textarea id="qlTradProp" rows="2" style="width:100%; margin-top:4px;" placeholder="Propose ta traduction…"></textarea>
+        <div style="margin-top:6px; display:flex; gap:8px; flex-wrap:wrap;">
+            <button type="button" class="btn-mini" onclick="qlBasculerMicro('qlTradProp','${langCible}')">🎤 Dicter traduction</button>
+            <button type="button" class="action-btn primary-btn" onclick="qlCorrigerDG()">Corriger DG</button>
+        </div>
+    </div>
+    <div id="qlResultatBox" style="display:none; margin-top:12px;"></div>
+    <div id="qlStatut" style="margin-top:8px; font-size:13px;"></div>
+</div>`;
+    document.body.insertAdjacentHTML("beforeend", html);
+
+    const barre = document.querySelector(".seance-bar") || document.querySelector(".barre-rapide");
+    if(barre && !document.getElementById("btnQuotidienLive")){
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.id = "btnQuotidienLive";
+        btn.className = "btn-ajout-dico";
+        btn.textContent = "🎙 Quotidien live";
+        btn.onclick = () => {
+            if(typeof toggleDrawer === "function") toggleDrawer("quotidienLiveBox");
+            else {
+                const b = document.getElementById("quotidienLiveBox");
+                if(b) b.style.display = b.style.display === "none" ? "block" : "none";
+            }
+        };
+        barre.appendChild(btn);
+    }
+}
+
+if(document.readyState === "loading"){
+    document.addEventListener("DOMContentLoaded", injecterQuotidienLive);
+} else {
+    injecterQuotidienLive();
+}
