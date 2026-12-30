@@ -4124,3 +4124,23 @@ if(document.readyState === "loading"){
     }
     window.addEventListener("load", () => setTimeout(placer, 300));
 })();
+// Sortir le bouton "🎙 Quotidien live" du menu <details> et le rendre toujours visible
+(function sortirBoutonQuotidienLive(){
+    function placer(){
+        const btn = document.getElementById("btnQuotidienLive");
+        const box = document.getElementById("quotidienLiveBox");
+        const seance = document.querySelector(".seance-bar");
+        if(!btn || !seance) return;
+        if(btn.closest("details")) seance.appendChild(btn);
+        btn.style.display = "inline-flex";
+        btn.onclick = () => {
+            if(!box) return;
+            const estVisible = box.style.display && box.style.display !== "none";
+            box.style.display = estVisible ? "none" : "block";
+            if(!estVisible) box.scrollIntoView({ behavior: "smooth", block: "nearest" });
+        };
+    }
+    if(document.readyState === "loading") document.addEventListener("DOMContentLoaded", () => setTimeout(placer, 200));
+    else setTimeout(placer, 200);
+    window.addEventListener("load", () => setTimeout(placer, 400));
+})();
