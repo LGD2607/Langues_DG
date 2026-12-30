@@ -92,35 +92,65 @@
         const cfg = PREFIXES[langId];
         if(!cfg || !expressions.length) return 0;
         const cleCache = cfg.prefix + "cache_fiches_v1";
-        let fiches = [];
-        try { fiches = JSON.parse(localStorage.getItem(cleCache) || "[]"); } catch(_){ fiches = []; }
-        let dico = fiches.find(f => f && f.activite === "dictionnaire");
-        if(!dico){
-            dico = { id: "dictionnaire", activite: "dictionnaire", titre: "Dictionnaire personnel", categories: [], items: [] };
-            fiches.unshift(dico);
-        }
-        if(!Array.isArray(dico.items)) dico.items = [];
-        let ajouts = 0;
+        const cleDico = cfg.prefix + "dico_v1";
         const auj = new Date().toISOString().slice(0, 10);
-        expressions.forEach(exp => {
+        const now = Date.now();
+
+        const normItem = (exp, idx) => {
             const mot = (exp.mot || "").trim();
-            if(!mot) return;
-            const existe = dico.items.some(it => (it.mot || it.it || "").toLowerCase() === mot.toLowerCase());
-            if(existe) return;
-            dico.items.push({
+            const trad = (exp.fr || exp.traduction || "").trim();
+            if(!mot) return null;
+            return {
+                id: "live_" + now + "_" + idx,
                 mot,
-                it: mot,
-                fr: (exp.fr || "").trim(),
+                traduction: trad,
                 phrase: (exp.phrase || "").trim(),
                 traductionPhrase: (exp.traductionPhrase || "").trim(),
                 note: (exp.note || "").trim(),
-                cat: "quotidien",
-                sousCat: "",
+                accords: "",
+                irreguliersConjugaison: "",
+                variantesFr: trad ? [trad] : [],
+                variantesIt: [mot],
+                cat: "general",
+                sousCat: "conversation",
+                sousSousCat: "",
                 contexte: "Live",
-                dateAjout: auj
-            });
-            ajouts++;
+                dateAjout: auj,
+                aCompleter: false,
+                maj: now
+            };
+        };
+
+        // 1. Mettre à jour le dictionnaire direct (atelier_xx_dico_v1)
+        let dicoDirect = null;
+        try { dicoDirect = JSON.parse(localStorage.getItem(cleDico) || "null"); } catch(_){ dicoDirect = null; }
+        if(!dicoDirect || !Array.isArray(dicoDirect.items)){
+            dicoDirect = { id: "vocabulaire_dictionnaire", activite: "dictionnaire", titre: "Dictionnaire personnel", categories: [], items: [] };
+        }
+
+        // 2. Mettre à jour aussi le cache des fiches (atelier_xx_cache_fiches_v1)
+        let fiches = [];
+        try { fiches = JSON.parse(localStorage.getItem(cleCache) || "[]"); } catch(_){ fiches = []; }
+        let dicoCache = fiches.find(f => f && f.activite === "dictionnaire");
+        if(!dicoCache){
+            dicoCache = { id: "vocabulaire_dictionnaire", activite: "dictionnaire", titre: "Dictionnaire personnel", categories: [], items: [] };
+            fiches.unshift(dicoCache);
+        }
+        if(!Array.isArray(dicoCache.items)) dicoCache.items = [];
+
+        let ajouts = 0;
+        expressions.forEach((exp, idx) => {
+            const item = normItem(exp, idx);
+            if(!item) return;
+            const motLow = item.mot.toLowerCase();
+            const existeDirect = dicoDirect.items.some(it => (it.mot || "").toLowerCase() === motLow);
+            const existeCache = dicoCache.items.some(it => (it.mot || "").toLowerCase() === motLow);
+            if(!existeDirect) dicoDirect.items.unshift(item);
+            if(!existeCache) dicoCache.items.unshift(item);
+            if(!existeDirect || !existeCache) ajouts++;
         });
+
+        localStorage.setItem(cleDico, JSON.stringify(dicoDirect));
         localStorage.setItem(cleCache, JSON.stringify(fiches));
         return ajouts;
     }
