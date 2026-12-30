@@ -170,7 +170,7 @@
                 headers: { "Content-Type": "application/json" },
                 body: JSON.stringify({
                     contents: [{ parts: [{ text: prompt }] }],
-                    generationConfig: { temperature: 0.2 }
+                    generationConfig: { temperature: 0.2, thinkingConfig: { thinkingBudget: 0 } }
                 })
             });
             if(!r.ok) throw new Error(`HTTP ${r.status}`);
@@ -222,7 +222,7 @@ Réponds UNIQUEMENT en JSON valide (sans markdown) avec ce format exact :
                 headers: { "Content-Type": "application/json" },
                 body: JSON.stringify({
                     contents: [{ parts: [{ text: prompt }] }],
-                    generationConfig: { temperature: 0.3, responseMimeType: "application/json" }
+                    generationConfig: { temperature: 0.3, responseMimeType: "application/json", thinkingConfig: { thinkingBudget: 0 } }
                 })
             });
             if(!r.ok) throw new Error(`HTTP ${r.status}`);
