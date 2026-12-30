@@ -3914,7 +3914,7 @@ async function qlCorrigerDG(){
     const catsRef = (dico && typeof resumerCategoriesPourPrompt === "function") ? resumerCategoriesPourPrompt(dico) : "général";
     const nomLangue = (typeof CFG !== "undefined" && CFG.nomLangue) ? CFG.nomLangue : "italien";
     const codeLangue = (typeof CFG !== "undefined" && CFG.langue) ? CFG.langue : "it";
-    const modele = (typeof modeleActuelSaisi === "function" && modeleActuelSaisi()) || "gemini-2.5-flash";
+    const modele = (typeof MODELE_GEMINI !== "undefined" ? MODELE_GEMINI : "gemini-3.5-flash-lite");
 
     const prompt = [
         `Tu es un professeur de ${nomLangue} (${codeLangue}) pour francophones.`,
