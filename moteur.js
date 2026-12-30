@@ -4091,3 +4091,36 @@ if(document.readyState === "loading"){
 } else {
     injecterQuotidienLive();
 }
+// Repli d'injection du bouton "🎙 Quotidien live" si .seance-bar/.barre-rapide était absent au 1er passage
+(function assurerBoutonQuotidienLive(){
+    function placer(){
+        if(typeof injecterQuotidienLive === "function") injecterQuotidienLive();
+        if(document.getElementById("btnQuotidienLive")) return;
+        const cible =
+            document.querySelector(".seance-bar") ||
+            document.querySelector(".barre-rapide") ||
+            document.querySelector(".onglets") ||
+            document.querySelector("header");
+        if(!cible) return;
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.id = "btnQuotidienLive";
+        btn.className = "btn-ajout-dico";
+        btn.textContent = "🎙 Quotidien live";
+        btn.onclick = () => {
+            const box = document.getElementById("quotidienLiveBox");
+            if(typeof toggleDrawer === "function" && box && box.classList.contains("drawer-box")){
+                toggleDrawer("quotidienLiveBox");
+            } else if(box){
+                box.style.display = (box.style.display === "none" || !box.style.display) ? "block" : "none";
+            }
+        };
+        cible.appendChild(btn);
+    }
+    if(document.readyState === "loading"){
+        document.addEventListener("DOMContentLoaded", () => setTimeout(placer, 150));
+    } else {
+        setTimeout(placer, 150);
+    }
+    window.addEventListener("load", () => setTimeout(placer, 300));
+})();
