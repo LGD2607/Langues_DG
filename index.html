@@ -89,36 +89,36 @@ fetch("langues.json")
     📘 Comment utiliser l'atelier de langues
   </button>
   <div id="panneauGuide" style="display:none;margin-top:8px;padding:16px;border:1px solid #d0d7de;border-radius:8px;background:#f6f8fa;color:#24292f;font-size:13px;line-height:1.5;">
-    <h3 style="margin:0 0 8px;font-size:15px;">1. Les deux clés (optionnelles mais recommandées)</h3>
-    <p style="margin:0 0 8px;">Cliquez sur <strong>⚙ Mes clés (API Gemini &amp; GitHub Gist)</strong> juste ci-dessous :</p>
-    <ul style="margin:0 0 12px;padding-left:20px;">
-      <li><strong>Jeton GitHub (Gist)</strong> : clé d'accès à votre <em>Gist privé</em> pour sauvegarder votre dictionnaire, vos exercices ajoutés (<code>_perso_</code>) et synchroniser vos progrès entre PC, tablette et téléphone via <strong>☁ Synchro</strong> (la case <code>gist</code> est déjà cochée).</li>
-      <li><strong>Clé API Gemini</strong> : sert uniquement à <em>compléter un mot</em> (traduction, phrase d'exemple, accords, catégorie), <em>générer de nouveaux exercices</em> et afficher les explications courtes (<em>« 💡 Pourquoi ? »</em>) en cas d'erreur. Créez-la gratuitement via <em>↗ Créer une clé Gemini</em>.</li>
-    </ul>
+    <h3>1. Les deux clés (optionnelles mais recommandées)</h3>
+<p>Cliquez sur <b>⚙ Mes clés (API Gemini &amp; GitHub Gist)</b> juste ci-dessous :</p>
+<ul>
+  <li><b>Jeton GitHub (Gist)</b> : accède à votre Gist privé pour sauvegarder votre dictionnaire et vos exercices ajoutés (<code>_perso_</code>), et synchroniser vos progrès entre PC, tablette et téléphone via <b>☁ Synchro</b> (case <code>gist</code> déjà cochée).</li>
+  <li><b>Clé API Gemini</b> : complète vos mots (traduction, phrase d'exemple, accords, catégorie), génère des exercices, affiche les explications (<b>« 💡 Pourquoi ? »</b>) et corrige le mode <b>Live</b>. Créez-la gratuitement via <b>↗ Créer une clé Gemini</b>.</li>
+</ul>
 
-    <h3 style="margin:0 0 8px;font-size:15px;">2. Ajouter, synchroniser et renouveler des exercices</h3>
-    <ul style="margin:0 0 12px;padding-left:20px;">
-      <li><strong>+ Ajouter des exercices</strong> : choisissez une fiche, remplissez la grille (manuellement ou avec l'IA) puis enregistrez. Les exercices (<code>_perso_</code>) sont conservés en local et envoyés automatiquement dans votre Gist.</li>
-      <li><strong>☁ Synchro</strong> : sur un autre appareil, récupère vos derniers mots du dictionnaire et vos exercices supplémentaires.</li>
-      <li><strong>↻ Renouveler</strong> : supprime proprement les exercices ajoutés de la fiche sur tous vos appareils et rouvre la grille.</li>
-    </ul>
+<h3>2. Ajouter, synchroniser et renouveler des exercices</h3>
+<ul>
+  <li><b><code>+ Ajouter des exercices</code></b> : choisissez une fiche, remplissez la grille (manuellement ou avec l'IA) puis enregistrez. Les exercices (<code>_perso_</code>) sont gardés en local et envoyés automatiquement dans votre Gist.</li>
+  <li><b><code>☁ Synchro</code></b> : récupère vos derniers mots et exercices ajoutés sur un autre appareil.</li>
+  <li><b><code>↻ Renouveler</code></b> : supprime les exercices ajoutés de la fiche sur tous vos appareils et rouvre la grille.</li>
+</ul>
 
-    <h3 style="margin:0 0 8px;font-size:15px;">3. Astuces d'entraînement &amp; progression pédagogique</h3>
-    <ul style="margin:0 0 12px;padding-left:20px;">
-      <li><strong>Réponse courte ou phrase entière</strong> : dans les phrases à trous (<code>(...)</code>, <code>___</code>), vous pouvez saisir juste le mot/groupe manquant ou la phrase complète.</li>
-      <li><strong>Répondre à l'oral (🎤)</strong> : cliquez sur le micro à côté du champ de réponse. Il écoute automatiquement dans la langue de la fiche (Chrome PC/Android et Safari iPhone/iPad, sans clé API).</li>
-      <li><strong>Répétition espacée (SRS)</strong> : chaque réponse est enregistrée. Une erreur revient très vite (10 min), tandis qu'une bonne réponse espace progressivement les révisions (1 j → 3 j → 7 j → 15 j → 30 j).</li>
-      <li><strong>Bandeau « Révisions dues »</strong> : en haut du quiz, un compteur vous indique combien d'exercices sont prêts à être révisés.</li>
-      <li><strong>Montée de niveau automatique</strong> : dès que vous dépassez <strong>90 % de réussite</strong> (sur au moins 10 essais) dans une catégorie, l'application vous propose de <em>générer des exercices plus difficiles</em> avec Gemini.</li>
-      <li><strong>Mise à jour</strong> : après un déploiement, faites <strong>Ctrl + Shift + R</strong> sur PC.</li>
-    </ul>
+<h3>3. Onglets, astuces &amp; progression pédagogique</h3>
+<ul>
+  <li><b>4 vues dédiées</b> : <b>🎯 Quiz</b>, <b>📖 Dictionnaire</b>, <b>🚗 Écoute</b> (lecture en boucle avec pauses) et <b>🎙 Live</b> (décrivez une scène en français, proposez votre traduction, puis cliquez sur <b>Corriger DG</b> pour obtenir la correction et ajouter les expressions à votre dictionnaire).</li>
+  <li><b>Réponse courte ou complète</b> : dans les phrases à trous (<code>(...)</code>, <code>___</code>), saisissez juste le mot manquant ou la phrase entière.</li>
+  <li><b>Répondre à l'oral (<code>🎤</code>)</b> : le micro écoute automatiquement dans la langue de la fiche (Chrome PC/Android, Safari iPhone/iPad, sans clé API).</li>
+  <li><b>Répétition espacée (SRS)</b> : une erreur revient en 10 min ; une bonne réponse espace les révisions (<code>1 j → 3 j → 7 j → 15 j → 30 j</code>).</li>
+  <li><b>Révisions dues &amp; montée de niveau</b> : le bandeau en haut du quiz indique les exercices prêts ; au-delà de <b>90 % de réussite</b> (sur 10 essais min.), Gemini propose des exercices plus difficiles.</li>
+  <li><b>Mise à jour</b> : après un déploiement, faites <b><code>Ctrl + Shift + R</code></b> sur PC.</li>
+</ul>
 
-    <h3 style="margin:0 0 8px;font-size:15px;">4. Sécurité des données et approche non intrusive</h3>
-    <ul style="margin:0;padding-left:20px;">
-      <li><strong>Aucun serveur central ni pistage</strong> : application 100 % statique (GitHub Pages), sans compte, sans cookie publicitaire et sans analytics.</li>
-      <li><strong>Vos données restent chez vous</strong> : vos clés sont stockées uniquement dans ce navigateur (<code>localStorage</code>) et la synchro transite directement vers <strong>votre Gist privé</strong> en HTTPS.</li>
-      <li><strong>Respectueux et révocable</strong> : aucune notification, micro actif uniquement sur clic (sans enregistrement audio), et clés révocables à tout moment.</li>
-    </ul>
+<h3>4. Sécurité des données &amp; approche non intrusive</h3>
+<ul>
+  <li><b>100 % statique, zéro pistage</b> : hébergé sur GitHub Pages, sans compte, sans cookie publicitaire ni analytics.</li>
+  <li><b>Données privées</b> : clés stockées uniquement dans votre navigateur (<code>localStorage</code>) ; synchro directe en HTTPS vers votre Gist privé.</li>
+  <li><b>Révocable &amp; respectueux</b> : aucune notification, micro actif uniquement au clic (sans enregistrement audio), clés révocables à tout moment.</li>
+</ul>
   </div>
 </div>
 
