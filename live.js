@@ -36,20 +36,55 @@
         return Object.keys(PREFIXES);
     }
 
+    let recActif = null;
+    let btnRecActif = null;
+
     function demarrerDictee(langCode, targetId, btn){
         const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
         if(!SR){ alert("La dictée vocale n'est pas disponible sur ce navigateur."); return; }
+        if(recActif && btnRecActif === btn){
+            recActif.stop();
+            return;
+        }
+        if(recActif){ recActif.stop(); }
+
         const rec = new SR();
         rec.lang = langCode;
+        rec.continuous = true;
         rec.interimResults = false;
         const txtOrig = btn.textContent;
+        recActif = rec;
+        btnRecActif = btn;
         btn.textContent = "🔴";
+        btn.title = "Clique pour arrêter la dictée";
+
         rec.onresult = e => {
             const el = document.getElementById(targetId);
-            if(el){ el.value = (el.value ? el.value + " " : "") + e.results[0][0].transcript; el.style.height = "auto"; el.style.height = el.scrollHeight + "px"; }
+            if(!el) return;
+            for(let i = e.resultIndex; i < e.results.length; i++){
+                if(e.results[i].isFinal){
+                    const txt = e.results[i][0].transcript.trim();
+                    if(txt) el.value = (el.value ? el.value.trimEnd() + " " : "") + txt;
+                }
+            }
+            el.style.height = "auto";
+            el.style.height = el.scrollHeight + "px";
         };
-        rec.onend = () => { btn.textContent = txtOrig; };
-        rec.onerror = () => { btn.textContent = txtOrig; };
+        rec.onend = () => {
+            if(btnRecActif === btn){
+                btn.textContent = txtOrig;
+                btn.title = "Dicter";
+                recActif = null;
+                btnRecActif = null;
+            }
+        };
+        rec.onerror = () => {
+            if(btnRecActif === btn){
+                btn.textContent = txtOrig;
+                recActif = null;
+                btnRecActif = null;
+            }
+        };
         rec.start();
     }
 
@@ -114,6 +149,44 @@
         });
         const cibleLabel = document.getElementById("liveLangCibleLabel");
         if(cibleLabel && PREFIXES[langueActive]) cibleLabel.textContent = PREFIXES[langueActive].nom;
+    }
+
+    async function traduirePropositionLive(){
+        const st = document.getElementById("liveStatut");
+        const fr = (document.getElementById("liveSceneFr")?.value || "").trim();
+        const propEl = document.getElementById("liveProposition");
+        const cle = getCleGemini();
+        if(!fr){ st.textContent = "Saisis ou dicte d'abord une scène en français."; return; }
+        if(!cle){ st.textContent = "Ajoute d'abord ta clé API Gemini dans « ⚙ Mes clés »."; return; }
+        const cfg = PREFIXES[langueActive];
+        const btn = document.getElementById("liveBtnTraduire");
+        if(btn) btn.disabled = true;
+        st.textContent = `Traduction en ${cfg.nom}…`;
+        try {
+            const url = `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(getModeleGemini())}:generateContent?key=${encodeURIComponent(cle)}`;
+            const prompt = `Traduis naturellement cette phrase en ${cfg.nom}. Réponds uniquement par la phrase traduite, sans guillemets ni explication :\n${fr}`;
+            const r = await fetch(url, {
+                method: "POST",
+                headers: { "Content-Type": "application/json" },
+                body: JSON.stringify({
+                    contents: [{ parts: [{ text: prompt }] }],
+                    generationConfig: { temperature: 0.2 }
+                })
+            });
+            if(!r.ok) throw new Error(`HTTP ${r.status}`);
+            const data = await r.json();
+            const txt = (data?.candidates?.[0]?.content?.parts?.[0]?.text || "").trim();
+            if(propEl && txt){
+                propEl.value = txt;
+                propEl.style.height = "auto";
+                propEl.style.height = propEl.scrollHeight + "px";
+            }
+            st.textContent = "";
+        } catch(err){
+            st.textContent = "Erreur Gemini : " + (err.message || err);
+        } finally {
+            if(btn) btn.disabled = false;
+        }
     }
 
     async function corrigerLive(){
@@ -222,6 +295,7 @@ Réponds UNIQUEMENT en JSON valide (sans markdown) avec ce format exact :
                     <div style="display:flex;gap:6px;margin-bottom:10px;">
                         <textarea id="liveProposition" rows="2" placeholder="Écris ou dicte ta proposition..." style="flex:1;padding:8px 10px;border:1px solid #bbb;border-radius:6px;font-size:14px;resize:vertical;overflow:hidden;line-height:1.4;font-family:inherit;"></textarea>
                         <button type="button" id="liveMicCible" title="Dicter dans la langue cible" style="padding:8px 12px;border:1px solid #bbb;border-radius:6px;background:#f8f8f8;cursor:pointer;">🎤</button>
+                        <button type="button" id="liveBtnTraduire" title="Compléter la traduction depuis la scène en français" style="padding:8px 10px;border:1px solid #003366;border-radius:6px;background:#f4f7fb;color:#003366;font-size:13px;font-weight:600;cursor:pointer;white-space:nowrap;">✨ Traduire</button>
                     </div>
                     <button type="button" id="liveBtnCorriger" style="padding:8px 16px;border:none;border-radius:6px;background:#003366;color:#fff;font-weight:600;cursor:pointer;">Corriger &amp; extraire</button>
                     <span id="liveStatut" style="margin-left:10px;font-size:13px;color:#555;"></span>
@@ -239,6 +313,7 @@ Réponds UNIQUEMENT en JSON valide (sans markdown) avec ce format exact :
             if(!el) return;
             el.addEventListener("input", () => { el.style.height = "auto"; el.style.height = el.scrollHeight + "px"; });
         });
+        document.getElementById("liveBtnTraduire").addEventListener("click", traduirePropositionLive);
         document.getElementById("liveBtnCorriger").addEventListener("click", corrigerLive);
     }
 
