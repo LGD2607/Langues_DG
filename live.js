@@ -19,6 +19,16 @@
     }
 
     function getLanguesActives(){
+        // 1. Lire directement les cartes de langues actuellement affichées sur la page d'accueil
+        const visibles = Array.from(document.querySelectorAll("a[href]"))
+            .filter(a => a.offsetParent !== null)
+            .map(a => {
+                const h = (a.getAttribute("href") || "").toLowerCase();
+                return Object.keys(PREFIXES).find(id => h.includes(id + "/"));
+            })
+            .filter(Boolean);
+        if(visibles.length) return [...new Set(visibles)];
+        // 2. Sinon repli sur localStorage
         try {
             const prefs = JSON.parse(localStorage.getItem("atelier_langues_actives") || "null");
             if (Array.isArray(prefs) && prefs.length) return prefs.filter(id => PREFIXES[id]);
@@ -36,7 +46,7 @@
         btn.textContent = "🔴";
         rec.onresult = e => {
             const el = document.getElementById(targetId);
-            if(el) el.value = (el.value ? el.value + " " : "") + e.results[0][0].transcript;
+            if(el){ el.value = (el.value ? el.value + " " : "") + e.results[0][0].transcript; el.style.height = "auto"; el.style.height = el.scrollHeight + "px"; }
         };
         rec.onend = () => { btn.textContent = txtOrig; };
         rec.onerror = () => { btn.textContent = txtOrig; };
@@ -203,14 +213,14 @@ Réponds UNIQUEMENT en JSON valide (sans markdown) avec ce format exact :
                 <div style="margin-top:12px;">
                     <label style="font-size:13px;font-weight:600;color:#333;display:block;margin-bottom:4px;">1. Scène en français :</label>
                     <div style="display:flex;gap:6px;margin-bottom:10px;">
-                        <input type="text" id="liveSceneFr" placeholder="Ex : Je vais chercher du pain avant de partir..." style="flex:1;padding:8px 10px;border:1px solid #bbb;border-radius:6px;font-size:14px;">
+                        <textarea id="liveSceneFr" rows="2" placeholder="Ex : Je vais chercher du pain avant de partir..." style="flex:1;padding:8px 10px;border:1px solid #bbb;border-radius:6px;font-size:14px;resize:vertical;overflow:hidden;line-height:1.4;font-family:inherit;"></textarea>
                         <button type="button" id="liveMicFr" title="Dicter en français" style="padding:8px 12px;border:1px solid #bbb;border-radius:6px;background:#f8f8f8;cursor:pointer;">🎤</button>
                     </div>
                     <div style="font-size:13px;font-weight:600;color:#333;margin-bottom:6px;">2. Choisir la langue :</div>
                     <div id="liveLangPastilles" style="display:flex;gap:6px;flex-wrap:wrap;margin-bottom:10px;"></div>
                     <label style="font-size:13px;font-weight:600;color:#333;display:block;margin-bottom:4px;">3. Ta traduction en <span id="liveLangCibleLabel">Italien</span> (optionnel) :</label>
                     <div style="display:flex;gap:6px;margin-bottom:10px;">
-                        <input type="text" id="liveProposition" placeholder="Écris ou dicte ta proposition..." style="flex:1;padding:8px 10px;border:1px solid #bbb;border-radius:6px;font-size:14px;">
+                        <textarea id="liveProposition" rows="2" placeholder="Écris ou dicte ta proposition..." style="flex:1;padding:8px 10px;border:1px solid #bbb;border-radius:6px;font-size:14px;resize:vertical;overflow:hidden;line-height:1.4;font-family:inherit;"></textarea>
                         <button type="button" id="liveMicCible" title="Dicter dans la langue cible" style="padding:8px 12px;border:1px solid #bbb;border-radius:6px;background:#f8f8f8;cursor:pointer;">🎤</button>
                     </div>
                     <button type="button" id="liveBtnCorriger" style="padding:8px 16px;border:none;border-radius:6px;background:#003366;color:#fff;font-weight:600;cursor:pointer;">Corriger &amp; extraire</button>
@@ -224,9 +234,14 @@ Réponds UNIQUEMENT en JSON valide (sans markdown) avec ce format exact :
 
         document.getElementById("liveMicFr").addEventListener("click", function(){ demarrerDictee("fr-FR", "liveSceneFr", this); });
         document.getElementById("liveMicCible").addEventListener("click", function(){ demarrerDictee(PREFIXES[langueActive]?.lang || "it-IT", "liveProposition", this); });
+        ["liveSceneFr", "liveProposition"].forEach(id => {
+            const el = document.getElementById(id);
+            if(!el) return;
+            el.addEventListener("input", () => { el.style.height = "auto"; el.style.height = el.scrollHeight + "px"; });
+        });
         document.getElementById("liveBtnCorriger").addEventListener("click", corrigerLive);
     }
 
     if(document.readyState === "loading") document.addEventListener("DOMContentLoaded", monterLiveAccueil);
-    else monterLiveAccueil();
+    else monterLiveAccueil(); setTimeout(majPastilles, 400); setTimeout(majPastilles, 1200);
 })();
