@@ -4092,30 +4092,45 @@ if(document.readyState === "loading"){
     injecterQuotidienLive();
 }
 
-// Affichage garanti du bouton "🎙 Quotidien live" (PC + mobile, mode simple ou complet)
-(function garantirBoutonQuotidienLive(){
+
+// Intégration du bouton "🎙 Quotidien live" dans la barre d'onglets (avec Quiz, Dictionnaire, Écoute)
+(function integrerBoutonQuotidienLive(){
     function monter(){
         const box = document.getElementById("quotidienLiveBox");
         if(!box) return;
+        const conteneur = document.querySelector(".onglets") || document.querySelector(".seance-bar");
+        if(!conteneur) return;
+
         let btn = document.getElementById("btnQuotidienLive");
         if(!btn){
             btn = document.createElement("button");
             btn.type = "button";
             btn.id = "btnQuotidienLive";
-            btn.textContent = "🎙 Quotidien live";
         }
-        // Style flottant compact en bas à droite : impossible à cacher par un menu ou un mode simple
-        btn.style.cssText = "position:fixed; right:14px; bottom:14px; z-index:9999; padding:10px 14px; border-radius:999px; border:1px solid #003366; background:#003366; color:#fff; font-weight:600; font-size:14px; box-shadow:0 4px 12px rgba(0,0,0,.22); cursor:pointer;";
+        btn.textContent = "🎙 Live";
+        btn.title = "Quotidien live : dicter une scène, proposer une traduction, correction DG et ajout des exceptions.";
+        btn.className = conteneur.classList.contains("onglets") ? "" : "btn-ajout-dico";
+        btn.style.cssText = "";
+
         btn.onclick = () => {
             const visible = box.style.display && box.style.display !== "none";
             box.style.display = visible ? "none" : "block";
             if(!visible){
-                box.style.cssText = "display:block; position:fixed; left:10px; right:10px; bottom:64px; max-height:75vh; overflow:auto; z-index:9998; background:#fff; border:2px solid #003366; border-radius:12px; padding:12px; box-shadow:0 8px 24px rgba(0,0,0,.25);";
+                box.style.cssText = "display:block; margin:12px auto; max-width:900px; background:#fff; border:1px solid #cfd8e3; border-radius:10px; padding:12px;";
+                box.scrollIntoView({ behavior: "smooth", block: "nearest" });
             }
         };
-        if(btn.parentElement !== document.body) document.body.appendChild(btn);
+
+        if(btn.parentElement !== conteneur){
+            const ongVoiture = document.getElementById("ongVoiture");
+            if(ongVoiture && ongVoiture.parentElement === conteneur){
+                ongVoiture.after(btn);
+            } else {
+                conteneur.appendChild(btn);
+            }
+        }
     }
     if(document.readyState === "loading") document.addEventListener("DOMContentLoaded", monter);
     else monter();
-    window.addEventListener("load", () => setTimeout(monter, 250));
+    window.addEventListener("load", () => setTimeout(monter, 200));
 })();
