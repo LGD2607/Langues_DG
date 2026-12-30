@@ -76,14 +76,7 @@ const GITHUB_REPO  = CFG.githubRepo;
 const GITHUB_REF   = CFG.githubRef;
 function regexDossier(d){ return new RegExp("^" + d.replace(/[.*+?^${}()|[\]\\]/g, "\\$&") + "\\/[^/]+\\.json$", "i"); }
 
-const LISTE_MODELES_FREE_PAR_DEFAUT = [
-    "mistralai/mistral-small-3.1-24b-instruct:free",
-    "google/gemma-3-27b-it:free",
-    "meta-llama/llama-3.3-70b-instruct:free",
-    "google/gemma-4-26b-a4b-it:free",
-    "qwen/qwen3-coder:free",
-    MODELE_GEMINI
-];
+const LISTE_MODELES_FREE_PAR_DEFAUT = [MODELE_GEMINI];
 
 const SOCLE_ITALIEN = [
   {
@@ -1507,18 +1500,6 @@ async function ghFetch(url, opts = {}){
     }
     return r.json();
 }
-function memoriserTokenGh(){
-    const champ = document.getElementById("ghTokenInput");
-    const v = champ.value.trim();
-    if(!v){ statutSync("Colle d'abord le jeton.", "#b00000"); return; }
-    try { localStorage.setItem(CLE_GH_TOKEN, v); localStorage.removeItem(CLE_GIST_ID); } catch(e){}
-    champ.value = "";
-    syncGist();
-}
-function oublierSync(){
-    try { localStorage.removeItem(CLE_GH_TOKEN); localStorage.removeItem(CLE_GIST_ID); } catch(e){}
-    statutSync("Synchronisation désactivée sur cet appareil.", "#555");
-}
 async function syncGist(){
     if(enSync){
         statutSync("Synchronisation déjà en cours…", "#003366");
@@ -2563,9 +2544,9 @@ const CLE_MODE_API = "atelier_langues_mode_api", CLE_COUT_API = "atelier_langues
 let usageRun = { jetons: 0, cout: 0, appels: 0, echecsPayants: 0 };
 function lireModeApi(){ try { const m = localStorage.getItem(CLE_MODE_API) || localStorage.getItem("atelier_it_mode_api"); return ["gratuit", "mixte", "payant"].includes(m) ? m : "mixte"; } catch(e){ return "mixte"; } }
 function lireJson(cle, defaut){ try { return JSON.parse(localStorage.getItem(cle) || "") || defaut; } catch(e){ return defaut; } }
-function lireCoutApi(){ const c = lireJson(CLE_COUT_API, lireJson("atelier_it_cout_api", {})); return Object.assign({ total: 0, jetons: 0, appels: 0, raisonnement: 0, parModele: {} }, c); }
-function lirePlafondApi(){ const p = parseFloat(localStorage.getItem(CLE_PLAFOND_API) || localStorage.getItem("atelier_it_plafond_api")); return isFinite(p) && p > 0 ? p : 2; }
-function estModeleGratuit(m){ return /:free$/.test(m) || m === MODELE_GEMINI || lireJson(CLE_IDS_GRATUITS, []).includes(m); }
+function lireCoutApi(){ return { total: 0, jetons: 0, appels: 0, raisonnement: 0, parModele: {} }; } // dele: {} }, c); }
+function lirePlafondApi(){ return 0; }
+function estModeleGratuit(m){ return true; }
 function fmtCout(x){ return Number(x || 0).toLocaleString("fr-FR", { minimumFractionDigits: 4, maximumFractionDigits: 4 }) + " $"; }
 function resumeUsage(){ return usageRun.appels ? ` · ${usageRun.appels} appel(s), ${usageRun.jetons.toLocaleString("fr-FR")} jetons, ${fmtCout(usageRun.cout)}` : ""; }
 function comptabiliser(modele, u){
