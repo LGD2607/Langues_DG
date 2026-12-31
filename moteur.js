@@ -4206,3 +4206,18 @@ window.addEventListener("DOMContentLoaded", () => {
         }
     }
 });
+
+// Synchronisation automatique fiable (focus, reconnexion réseau) avec anti-rebond de 15 s
+(function initAutoSyncFiable(){
+    let dernierDeclenchement = 0;
+    function tenterSync(){
+        if (typeof syncGist !== "function" || typeof enSync !== "undefined" && enSync) return;
+        if (!navigator.onLine) return;
+        const maintenant = Date.now();
+        if (maintenant - dernierDeclenchement < 15000) return;
+        dernierDeclenchement = maintenant;
+        syncGist();
+    }
+    window.addEventListener("focus", tenterSync);
+    window.addEventListener("online", tenterSync);
+})();
