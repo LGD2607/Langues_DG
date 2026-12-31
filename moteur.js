@@ -4193,3 +4193,16 @@ if(document.readyState === "loading"){
     else monter();
     window.addEventListener("load", () => setTimeout(monter, 200));
 })();
+
+// Injection automatique de #statutSync sous la seance-bar pour toutes les langues
+window.addEventListener("DOMContentLoaded", () => {
+    if (!document.getElementById("statutSync")) {
+        const barre = document.querySelector(".seance-bar");
+        if (barre) {
+            const div = document.createElement("div");
+            div.id = "statutSync";
+            div.style.cssText = "font-size:13px; text-align:center; margin:4px 0;";
+            barre.insertAdjacentElement("afterend", div);
+        }
+    }
+});
