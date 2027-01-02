@@ -1038,6 +1038,18 @@ function assurerCategorieEtSousCat(dico, catBrute, sousCatBrute){
 }
 
 function construirePromptDico(motSaisi, sens, listeCats){
+    const cadresVariete = [
+        "dans une conversation quotidienne (avec tu/vous ou nous)",
+        "au restaurant, au café ou en faisant les courses",
+        "en voyage, à l'hôtel ou dans les transports",
+        "au travail, pendant une réunion ou un appel",
+        "à la maison, en famille ou entre amis",
+        "sous forme de question naturelle",
+        "sous forme de phrase négative",
+        "en exprimant un projet futur ou une envie",
+        "en racontant une anecdote au passé (sans utiliser acheter/prendre)"
+    ];
+    const cadreChoisi = cadresVariete[Math.floor(Math.random() * cadresVariete.length)];
     const dir = sens === "FR_VERS_CIBLE"
         ? `du FRANÇAIS vers l'${CFG.nomLangue.toUpperCase()}`
         : sens === "CIBLE_VERS_FR"
@@ -1050,7 +1062,7 @@ Réponds par un objet JSON strict sans markdown :
 - "categorie_suggeree" : choisis UNE SEULE catégorie parmi : ${listeCats}, strictement cohérente avec la nature grammaticale (un nom ou adjectif ne va jamais dans les verbes/expressions).
 - "sous_categorie_suggeree" : 1 thème général en français (1 mot) sans répéter le mot ni la catégorie.
 - "sous_sous_categorie_suggeree" : OBLIGATOIRE, jamais vide : 1 sous-secteur précis en français (1 à 2 mots) rattaché à sous_categorie_suggeree (ex. "Véhicules", "Santé & soins", "Émotions", "Infractions", "Actions courantes").
-- "phrase_cible" : courte phrase naturelle en ${CFG.nomLangue} qui doit OBLIGATOIREMENT contenir exactement le mot "mot_cible" (ou sa forme conjuguée/accordée), jamais un synonyme.
+- "phrase_cible" : courte phrase naturelle et concrète en ${CFG.nomLangue}, située ${cadreChoisi}, qui doit OBLIGATOIREMENT contenir exactement le mot "mot_cible" (ou sa forme conjuguée/accordée), jamais un synonyme. Varie les sujets (je, tu, nous, vous, ils) et les temps. INTERDIT : les tournures génériques et répétitives comme "il a acheté / elle a acheté / ha comprato / he bought / she bought / j'aime".
 - "phrase_fr" : traduction française de cette phrase.
 - "accords" : genre/nombre ou type grammatical (ex. "féminin singulier").
 - "pluriel" : forme plurielle avec son article si c'est un nom commun (ex. "le mani"), sinon "".
