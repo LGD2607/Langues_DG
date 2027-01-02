@@ -1175,12 +1175,12 @@ function fusionnerDictionnaireBase(baseRawData){
         }
     });
     const sup = lireSupprimes();
-    const connus = new Set((dico.items || []).map(i => normaliser(i.mot)));
+    const cleBase = x => normaliser((x.mot || "") + "|" + (x.traduction || "")); const connus = new Set((dico.items || []).map(cleBase));
     let ajoutes = 0;
     (base.items || []).forEach(i => {
-        if(!sup[i.id] && !connus.has(normaliser(i.mot))){
+        if(!sup[i.id] && !connus.has(cleBase(i))){
             dico.items.push(JSON.parse(JSON.stringify(i)));
-            connus.add(normaliser(i.mot));
+            connus.add(cleBase(i));
             ajoutes++;
             modifie = true;
         }
@@ -1351,11 +1351,7 @@ function ajoutRapide(){
     if(!txt) return;
     const dico = obtenirOuCreerDictionnairePerso();
     const existant = dico.items.find(i => sansArticle(i.mot || "") === sansArticle(txt));
-    if(existant){
-        statutRapide("Déjà présent : " + existant.mot, "#b36b00");
-        inp.value = "";
-        return;
-    }
+    if(existant && !confirm(`« ${existant.mot} » existe déjà (${existant.traduction || "à compléter"}).\nAjouter comme homonyme ?`)){ inp.value = ""; return; }
     dico.items.unshift({
         id: "voc_" + Date.now(), cat: dico.categories[0].valeur, sousCat: "",
         mot: txt, traduction: "", depart: "", solution: "", phrase: "", traductionPhrase: "",
@@ -1790,6 +1786,14 @@ function afficherVue(v){
         rendreDico();
     }
 }
+function infoHomonyme(items, it){
+    const cle = sansArticle(it.mot || "");
+    if(!cle) return { total: 1, num: 1 };
+    const groupe = items.filter(x => sansArticle(x.mot || "") === cle);
+    if(groupe.length < 2) return { total: 1, num: 1 };
+    groupe.sort((a, b) => String(a.id || "").localeCompare(String(b.id || "")));
+    return { total: groupe.length, num: groupe.findIndex(x => x.id === it.id) + 1 };
+}
 function rendreDico(){
     const dico = obtenirOuCreerDictionnairePerso();
     const q = normaliser(document.getElementById("dicoRecherche").value);
@@ -1850,8 +1854,8 @@ function rendreDico(){
 <input data-f="note" value="${esc(i.note)}" placeholder="Note">
 <button type="button" data-action="save">✔ Enregistrer</button> <button type="button" data-action="cancel">Annuler</button></div>`;
         const actions = `<span class="cd-actions"><button type="button" data-action="regen" title="Régénérer par IA">✨</button> <button type="button" data-action="edit" title="Modifier">✏️</button> <button type="button" data-action="del" title="Supprimer">🗑</button></span>`;
-        if(enAttente) return `<div class="carte-dico cd-attente" data-id="${esc(i.id)}"><div class="cd-it">${esc(i.mot)} ${actions}</div><div class="cd-meta">À compléter · noté le ${esc((i.dateAjout || "").slice(0, 10) || "?")}${i.contexte ? " · 📍 " + esc(i.contexte) : ""}</div></div>`;
-        return `<div class="carte-dico" data-id="${esc(i.id)}"><div class="cd-it">${esc(i.mot)} <button type="button" data-parler="mot">🔊</button> ${actions}</div>
+        const h = infoHomonyme(dico.items, i); const motAffiche = esc(i.mot) + (h.total > 1 ? `<sup>${h.num}</sup>` : ""); if(enAttente) return `<div class="carte-dico cd-attente" data-id="${esc(i.id)}"><div class="cd-it">${motAffiche} ${actions}</div><div class="cd-meta">À compléter · noté le ${esc((i.dateAjout || "").slice(0, 10) || "?")}${i.contexte ? " · 📍 " + esc(i.contexte) : ""}</div></div>`;
+        return `<div class="carte-dico" data-id="${esc(i.id)}"><div class="cd-it">${motAffiche} <button type="button" data-parler="mot">🔊</button> ${actions}</div>
 <div class="cd-fr">${esc(i.traduction)}</div>
 <div class="cd-meta"><select data-cat="1">${optsCat(i.cat)}</select> <select data-souscat="1">${optsSousCat(i.cat, i.sousCat)}</select> <select data-sousouscat="1" title="Sous-secteur">${optsSousSousCat(i.cat, i.sousCat, i.sousSousCat)}</select>${i.dateAjout ? " · " + esc((i.dateAjout || "").slice(0, 10)) : ""} <select data-contexte="1" title="Contexte d'apprentissage">${optionsContextesHtml(i.contexte, dico)}</select>${i.accords ? " · " + esc(i.accords) : ""}</div>
 ${i.phrase ? `<div class="cd-phrase">${esc(i.phrase)} <button type="button" data-parler="phrase">🔊</button>${i.traductionPhrase ? `<br><span style="font-style:normal;color:#555;">${esc(i.traductionPhrase)}</span>` : ""}</div>` : ""}
@@ -3331,7 +3335,7 @@ window.ajouterVocabulaireThemeGemini = async function(){
     dico.items.forEach(it => {
         if(!it) return;
         if(it.cat) catsExistantes.add(`${it.cat}${it.sousCat ? " > " + it.sousCat : ""}${it.sousSousCat ? " > " + it.sousSousCat : ""}`);
-        if(it.mot) motsExistants.add(norm(it.mot));
+        if(it.mot) motsExistants.add(norm((it.mot || "") + "|" + (it.traduction || "")));
         if(it.depart) motsExistants.add(norm(it.depart));
     });
 
@@ -3406,7 +3410,7 @@ Réponds UNIQUEMENT par un tableau JSON valide, sans texte autour ni balises mar
         let ajoutes = 0;
         let doublons = 0;
         nouveaux.forEach(item => {
-            const cleMot = norm(item.mot);
+            const cleMot = norm((item.mot || "") + "|" + (item.traduction || ""));
             if(!cleMot) return;
             if(motsExistants.has(cleMot)) {
                 doublons++;
